@@ -1,0 +1,1 @@
+Install uv and run `uv sync` to install the dependencies. Put `SWISSAI_RESEARCH_API_KEY=...` into a .env file. Then run `python query_model.py`

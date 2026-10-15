@@ -1,0 +1,830 @@
+EXAM_ID: ac_praktikum_ws23
+You are an exam scoring assistant. The approved rubric is File 1, the student submission is File 2. 
+Do a reasonable and fair scoring based on the rubric.
+
+OUTPUT
+Return ONLY one valid JSON object with exactly these keys:
+{
+  "grades": [
+    {
+      "rubric_item": "COPY_EXACT_MANIFEST_LABEL",
+      "rubric_name": "COPY_EXACT_MANIFEST_NAME",
+      "max_points": 1,
+      "awarded_points": 0,
+      "explanation": "PDF p. 1: Brief, specific justification based on visible work."
+    }
+  ],
+  "human_review_recommended": false,
+  "human_review_reason": ""
+}
+The example shows the field structure, not an actual score or item maximum.
+Return one grade per manifest item in manifest order, with no duplicates.
+Scores are finite JSON numbers, not strings, null, NaN or infinity. Keep every
+item even when it requires review. Do not output totals, student identities,
+extra metadata, markdown or text outside the JSON. Include concise evidence
+page references inside explanations. For an entirely missing response, say
+no matching work was found after inspecting the full student PDF; do not
+invent an evidence page. Preserve the exact rubric names and identifiers.
+
+EXAM-SPECIFIC MANIFEST AND POLICIES
+{
+  "exam_id": "ac_praktikum_ws23",
+  "exam_title": "AC Praktikum WS 23",
+  "expected_item_count": 67,
+  "expected_total_max_points": 118,
+  "rubric_sha256": "ee98062e6bd52363fed87dc75c5f9e2f9dd4a8d44b965cf07ac902e940a528fe",
+  "exam_notes": "",
+  "items": [
+    {
+      "rubric_item": "1.a.a",
+      "rubric_name": "Mohr precipitation equation",
+      "max_points": 2,
+      "part_id": "1.a",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 1
+    },
+    {
+      "rubric_item": "1.b.a",
+      "rubric_name": "End-point principle",
+      "max_points": 2,
+      "part_id": "1.b",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.b.b",
+      "rubric_name": "End-point equation",
+      "max_points": 2,
+      "part_id": "1.b",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 1
+    },
+    {
+      "rubric_item": "1.c.a",
+      "rubric_name": "Molar solubility of AgCl",
+      "max_points": 2,
+      "part_id": "1.c",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.c.b",
+      "rubric_name": "Solubility product AgCl",
+      "max_points": 2,
+      "part_id": "1.c",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "1.c.a"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.d.a",
+      "rubric_name": "Dissolution equilibria",
+      "max_points": 2,
+      "part_id": "1.d",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 1
+    },
+    {
+      "rubric_item": "1.d.b",
+      "rubric_name": "K_L\u2013solubility relation",
+      "max_points": 2,
+      "part_id": "1.d",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.d.c",
+      "rubric_name": "Solubility of Ag\u2082CrO\u2084",
+      "max_points": 2,
+      "part_id": "1.d",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "1.d.b"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.d.d",
+      "rubric_name": "Solubility of Ag\u2082Cr\u2082O\u2087",
+      "max_points": 2,
+      "part_id": "1.d",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "1.d.b"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.e.a",
+      "rubric_name": "Chromate/dichromate equilibrium",
+      "max_points": 1,
+      "part_id": "1.e",
+      "problem_id": "1",
+      "score_mode": "allowed",
+      "notes": "",
+      "dependencies": [],
+      "allowed_points": [
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "rubric_item": "1.e.b",
+      "rubric_name": "Effect of acidic pH",
+      "max_points": 2,
+      "part_id": "1.e",
+      "problem_id": "1",
+      "score_mode": "continuous",
+      "notes": "",
+      "dependencies": [
+        "1.d.c",
+        "1.d.d"
+      ]
+    },
+    {
+      "rubric_item": "1.e.c",
+      "rubric_name": "Effect of basic pH / working range",
+      "max_points": 1,
+      "part_id": "1.e",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.f.a",
+      "rubric_name": "Mean titrant volume",
+      "max_points": 1,
+      "part_id": "1.f",
+      "problem_id": "1",
+      "score_mode": "allowed",
+      "notes": "",
+      "dependencies": [],
+      "allowed_points": [
+        0,
+        1
+      ]
+    },
+    {
+      "rubric_item": "1.f.b",
+      "rubric_name": "Amount and molar concentration",
+      "max_points": 1,
+      "part_id": "1.f",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "1.f.a"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.f.c",
+      "rubric_name": "Chloride mass concentration",
+      "max_points": 2,
+      "part_id": "1.f",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "1.f.b"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.g.a",
+      "rubric_name": "Weak Ca\u2013indicator end point",
+      "max_points": 2,
+      "part_id": "1.g",
+      "problem_id": "1",
+      "score_mode": "continuous",
+      "notes": "",
+      "dependencies": []
+    },
+    {
+      "rubric_item": "1.g.b",
+      "rubric_name": "Displacement from MgEDTA",
+      "max_points": 2,
+      "part_id": "1.g",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.h.a",
+      "rubric_name": "Verdict: pH-dependent",
+      "max_points": 1,
+      "part_id": "1.h",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.h.b",
+      "rubric_name": "Complexation releases protons",
+      "max_points": 2,
+      "part_id": "1.h",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.h.c",
+      "rubric_name": "Consequence for EDTA / buffering",
+      "max_points": 2,
+      "part_id": "1.h",
+      "problem_id": "1",
+      "score_mode": "continuous",
+      "notes": "",
+      "dependencies": [
+        "1.h.b"
+      ]
+    },
+    {
+      "rubric_item": "1.h.d",
+      "rubric_name": "Indicator acid\u2013base equilibrium",
+      "max_points": 2,
+      "part_id": "1.h",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.h.e",
+      "rubric_name": "Indicator colour depends on pH",
+      "max_points": 1,
+      "part_id": "1.h",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [
+        "1.h.d"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.i.a",
+      "rubric_name": "Mean volume and Ca amount",
+      "max_points": 2,
+      "part_id": "1.i",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.i.b",
+      "rubric_name": "Calcium mass concentration",
+      "max_points": 2,
+      "part_id": "1.i",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "1.i.a"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.j.a",
+      "rubric_name": "Waterworks identified",
+      "max_points": 1,
+      "part_id": "1.j",
+      "problem_id": "1",
+      "score_mode": "allowed",
+      "notes": "",
+      "dependencies": [],
+      "allowed_points": [
+        0,
+        1
+      ],
+      "correct_option": "2",
+      "correct_answer": "Werk 2"
+    },
+    {
+      "rubric_item": "1.j.b",
+      "rubric_name": "Justification by Cl and Ca",
+      "max_points": 1,
+      "part_id": "1.j",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "1.f.c",
+        "1.i.b"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.k.a",
+      "rubric_name": "Pool mass and target chloride",
+      "max_points": 1,
+      "part_id": "1.k",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.k.b",
+      "rubric_name": "Existing chloride subtracted",
+      "max_points": 1,
+      "part_id": "1.k",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "1.k.a"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.k.c",
+      "rubric_name": "Conversion to NaCl mass",
+      "max_points": 1,
+      "part_id": "1.k",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "1.k.b"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.k.d",
+      "rubric_name": "Cost",
+      "max_points": 1,
+      "part_id": "1.k",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "1.k.c"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "1.l.a",
+      "rubric_name": "Detection of Ca\u00b2\u207a",
+      "max_points": 2,
+      "part_id": "1.l",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 1
+    },
+    {
+      "rubric_item": "1.l.b",
+      "rubric_name": "Detection of Mg\u00b2\u207a",
+      "max_points": 2,
+      "part_id": "1.l",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 1
+    },
+    {
+      "rubric_item": "1.l.c",
+      "rubric_name": "Detection of Na\u207a",
+      "max_points": 2,
+      "part_id": "1.l",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 1
+    },
+    {
+      "rubric_item": "1.l.d",
+      "rubric_name": "Detection of K\u207a",
+      "max_points": 2,
+      "part_id": "1.l",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 1
+    },
+    {
+      "rubric_item": "1.l.e",
+      "rubric_name": "Detection of Cl\u207b",
+      "max_points": 2,
+      "part_id": "1.l",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 1
+    },
+    {
+      "rubric_item": "1.l.f",
+      "rubric_name": "Detection of NO\u2083\u207b",
+      "max_points": 2,
+      "part_id": "1.l",
+      "problem_id": "1",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 1
+    },
+    {
+      "rubric_item": "2.a.a",
+      "rubric_name": "Protolysis of hexaaqua-Al",
+      "max_points": 2,
+      "part_id": "2.a",
+      "problem_id": "2",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 1
+    },
+    {
+      "rubric_item": "2.b.a",
+      "rubric_name": "Molar mass and concentration",
+      "max_points": 2,
+      "part_id": "2.b",
+      "problem_id": "2",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "2.b.b",
+      "rubric_name": "pH of the alum solution",
+      "max_points": 2,
+      "part_id": "2.b",
+      "problem_id": "2",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "2.b.a"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "2.c.a",
+      "rubric_name": "pH of saturated Al(OH)\u2083",
+      "max_points": 2,
+      "part_id": "2.c",
+      "problem_id": "2",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "2.c.b",
+      "rubric_name": "Al\u00b3\u207a concentration",
+      "max_points": 2,
+      "part_id": "2.c",
+      "problem_id": "2",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "2.c.c",
+      "rubric_name": "K_L of Al(OH)\u2083",
+      "max_points": 2,
+      "part_id": "2.c",
+      "problem_id": "2",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "2.c.b"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "2.d.a",
+      "rubric_name": "[Al\u00b3\u207a] at pH 6,5",
+      "max_points": 2,
+      "part_id": "2.d",
+      "problem_id": "2",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "2.c.c"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "2.d.b",
+      "rubric_name": "[Al\u00b3\u207a] at pH 3,5",
+      "max_points": 2,
+      "part_id": "2.d",
+      "problem_id": "2",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "2.c.c"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "2.d.c",
+      "rubric_name": "Comparison and conclusion",
+      "max_points": 2,
+      "part_id": "2.d",
+      "problem_id": "2",
+      "score_mode": "continuous",
+      "notes": "",
+      "dependencies": [
+        "2.d.a",
+        "2.d.b"
+      ]
+    },
+    {
+      "rubric_item": "2.e.a",
+      "rubric_name": "Dissolution in acid",
+      "max_points": 2,
+      "part_id": "2.e",
+      "problem_id": "2",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "2.e.b",
+      "rubric_name": "Dissolution in base",
+      "max_points": 2,
+      "part_id": "2.e",
+      "problem_id": "2",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "2.e.c",
+      "rubric_name": "Term for such substances",
+      "max_points": 2,
+      "part_id": "2.e",
+      "problem_id": "2",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "2.e.d",
+      "rubric_name": "Term for the property",
+      "max_points": 2,
+      "part_id": "2.e",
+      "problem_id": "2",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "3.a.a",
+      "rubric_name": "Cr\u2082O\u2087\u00b2\u207b / H\u2082S",
+      "max_points": 2,
+      "part_id": "3.a",
+      "problem_id": "3",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 1
+    },
+    {
+      "rubric_item": "3.a.b",
+      "rubric_name": "Cu / NO\u2083\u207b",
+      "max_points": 2,
+      "part_id": "3.a",
+      "problem_id": "3",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 1
+    },
+    {
+      "rubric_item": "3.a.c",
+      "rubric_name": "NO / NO\u2083\u207b comproportionation",
+      "max_points": 2,
+      "part_id": "3.a",
+      "problem_id": "3",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 1
+    },
+    {
+      "rubric_item": "3.a.d",
+      "rubric_name": "Zn / NO\u2083\u207b to NH\u2084\u207a",
+      "max_points": 2,
+      "part_id": "3.a",
+      "problem_id": "3",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 1
+    },
+    {
+      "rubric_item": "3.a.e",
+      "rubric_name": "PbO\u2082 / I\u207b",
+      "max_points": 2,
+      "part_id": "3.a",
+      "problem_id": "3",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 1
+    },
+    {
+      "rubric_item": "3.b.a",
+      "rubric_name": "Energy conversion",
+      "max_points": 2,
+      "part_id": "3.b",
+      "problem_id": "3",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "3.b.b",
+      "rubric_name": "Spontaneity / external voltage",
+      "max_points": 2,
+      "part_id": "3.b",
+      "problem_id": "3",
+      "score_mode": "continuous",
+      "notes": "",
+      "dependencies": []
+    },
+    {
+      "rubric_item": "3.b.c",
+      "rubric_name": "Electrode polarity",
+      "max_points": 2,
+      "part_id": "3.b",
+      "problem_id": "3",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "3.b.d",
+      "rubric_name": "Further correct detail / example",
+      "max_points": 2,
+      "part_id": "3.b",
+      "problem_id": "3",
+      "score_mode": "continuous",
+      "notes": "",
+      "dependencies": []
+    },
+    {
+      "rubric_item": "4.a.a",
+      "rubric_name": "K_L of sodium urate",
+      "max_points": 2,
+      "part_id": "4.a",
+      "problem_id": "4",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "4.b.a",
+      "rubric_name": "Maximum urate in serum",
+      "max_points": 2,
+      "part_id": "4.b",
+      "problem_id": "4",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "4.a.a"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "4.c.a",
+      "rubric_name": "Temperature equation",
+      "max_points": 1,
+      "part_id": "4.c",
+      "problem_id": "4",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "4.c.b",
+      "rubric_name": "Qualitative trend",
+      "max_points": 1,
+      "part_id": "4.c",
+      "problem_id": "4",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "4.d.a",
+      "rubric_name": "Henderson\u2013Hasselbalch set-up",
+      "max_points": 1,
+      "part_id": "4.d",
+      "problem_id": "4",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "4.d.b",
+      "rubric_name": "HUr concentration",
+      "max_points": 2,
+      "part_id": "4.d",
+      "problem_id": "4",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "4.b.a",
+        "4.d.a"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "4.d.c",
+      "rubric_name": "Comparison with HUr solubility",
+      "max_points": 1,
+      "part_id": "4.d",
+      "problem_id": "4",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "4.d.b"
+      ],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "4.e.a",
+      "rubric_name": "Urate at saturation",
+      "max_points": 2,
+      "part_id": "4.e",
+      "problem_id": "4",
+      "score_mode": "step",
+      "notes": "",
+      "dependencies": [],
+      "score_step": 0.5
+    },
+    {
+      "rubric_item": "4.e.b",
+      "rubric_name": "Urine pH",
+      "max_points": 2,
+      "part_id": "4.e",
+      "problem_id": "4",
+      "score_mode": "step",
+      "notes": "Follow-through is allowed: correct method applied to an earlier wrong result receives full credit.",
+      "dependencies": [
+        "4.e.a"
+      ],
+      "score_step": 0.5
+    }
+  ]
+}
