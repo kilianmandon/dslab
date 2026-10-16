@@ -177,7 +177,7 @@ wheels = [
 ]
 
 [[package]]
-name = "llm-evaluation"
+name = "llm-exam-solving"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
