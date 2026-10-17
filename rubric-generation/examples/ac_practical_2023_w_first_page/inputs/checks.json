@@ -1,0 +1,15 @@
+{
+  "expected_total_max_points": 10,
+  "expected_parts": {
+    "1.a": 2,
+    "1.b": 4,
+    "1.c": 4
+  },
+  "normalization_notes": [
+    "This is a deliberately shortened example: original physical page 1 only, in each supplied PDF. Only tasks 1a, 1b and 1c are retained, with stable IDs 1.a, 1.b and 1.c and maxima 2, 4 and 4. One problem, three tasks, ten total points.",
+    "The original full-exam points table was replaced with a visibly labelled ten-point subset header. The printed original course title is retained. Do not infer other tasks, other problems, or 118 points from the original exam's name.",
+    "The family/waterworks story, table and question 'Woher kam nun das Wasser fuer das Schwimmbecken?' are retained as introductory context. The new header explicitly says to answer only 1a-1c. Do not invent a separately scored waterworks-identification task.",
+    "Both selected sources contain exactly one page. There is no periodic-table appendix in this subset; required atomic masses for 1c are printed on the selected page.",
+    "Source review issue for 1.c: the supplied solution uses the ambiguous shorthand '[AgCl] = [Ag+]'. Preserve that source distinction and flag any clarified ion-concentration notation as a proposed interpretation requiring review."
+  ]
+}

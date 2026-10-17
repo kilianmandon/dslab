@@ -1,0 +1,24 @@
+[project]
+name = "dslab-rubric-generation"
+version = "0.1.0"
+description = "Reviewable chemistry exam rubrics and capability tags"
+requires-python = ">=3.12"
+dependencies = [
+  "openai>=3.31,<4",
+  "pydantic>=2.14,<3",
+  "python-dotenv>=1.2,<2",
+  "pymupdf>=1.28,<2",
+  "pypdf>=6.21,<7",
+  "reportlab>=4.5,<5",
+  "openpyxl>=3.1,<4",
+]
+
+[project.scripts]
+rubricgen = "rubricgen.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["rubricgen*"]
