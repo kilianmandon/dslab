@@ -1,7 +1,6 @@
 # Automatic rubric generation
 
-This is my contribution to `dslab`: generate an **English rubric PDF**, a scoring-toolkit-compatible **rubric_manifest.json**, and **per-task capability tags and summaries** from an exam and its solutions. Questions and supplied answers are translated faithfully; original source-page images retain their language. The implementation is separate from Kilian's `llm-exam-solving` code and uses `command_line_scoring` for format validation.
-
+Generate an **English rubric PDF**, a scoring-toolkit-compatible **rubric_manifest.json**, and **per-task capability tags and summaries** from an exam and its solutions. Questions and supplied answers are translated faithfully; original source-page images retain their language.
 ## 1. Use the project in Ubuntu / WSL
 
 From the root of your `dslab` checkout, install the dependencies with Python 3.12 or newer and `uv`:
