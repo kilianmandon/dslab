@@ -16,7 +16,7 @@ from rubricgen.taxonomy import TAGS
 def plan_fixture():
     return {
         "title": "Test exam", "language": "en", "expected_total_max_points": 5,
-        "review_notes": ["Source authority unverified."],
+        "review_notes": ["Physical page numbers identify the source questions."],
         "problems": [
             {"problem_id": str(p), "title": f"Problem {p}", "max_points": points,
              "exam_pages": [p], "solution_pages": [p],
@@ -37,9 +37,9 @@ def problem_fixture(number):
         "solution_status": "supplied", "reference_answer": "Supplied explanation.",
         "tags": {tag: False for tag in TAGS},
         "tag_rationale": {tag: "No evidence of this requirement in the question." for tag in TAGS},
-        "topics": ["redox"], "review_notes": ["Scoring policy is proposed, unapproved."],
+        "topics": ["redox"], "review_notes": [],
         "criteria": [{"criterion_id": task_id + ".1", "name": "Explanation", "max_points": points,
-                      "rule": "Proposed credit for the supplied explanation.", "reference_answer": "Explanation.",
+                      "rule": "Award credit for the supplied explanation.", "reference_answer": "Explanation.",
                       "score_mode": "continuous", "dependencies": []}],
     }]}
 
@@ -137,7 +137,7 @@ class PipelineTests(unittest.TestCase):
             self.bundle_draft = draft
             self.bundle_metadata = metadata
             output.mkdir()
-            return {"review_status": "unreviewed_draft", "task_count": len(draft["tasks"]), "approved_for_scoring": False}
+            return {"generation_method": "model", "task_count": len(draft["tasks"])}
         self.bundle_patch = patch.object(pipeline, "_write_bundle", side_effect=bundle)
         self.mock_bundle = self.bundle_patch.start()
         self.addCleanup(self.bundle_patch.stop)
@@ -148,19 +148,15 @@ class PipelineTests(unittest.TestCase):
             report = pipeline.run_generation(**(self.kwargs | options))
         return report, client
 
-    def test_success_includes_appendix_and_normalized_checks_and_checkpoints(self):
-        checks = self.root / "checks.json"
-        checks.write_text(json.dumps({"expected_total_max_points": 5,
-                                      "expected_parts": {"1.a": 2, "2.a": 3},
-                                      "normalization_notes": ["Normalize printed a to 1.a."]}))
-        report, client = self.run_mock([plan_fixture(), problem_fixture(1), problem_fixture(2)], checks=checks)
+    def test_pdf_only_generation_includes_appendix_plan_notes_and_checkpoints(self):
+        report, client = self.run_mock([plan_fixture(), problem_fixture(1), problem_fixture(2)])
         self.assertEqual(len(client.calls), 7)
-        self.assertFalse(report["approved_for_scoring"])
+        self.assertEqual(report["generation_method"], "model")
+        self.assertNotIn("review_status", report)
         self.assertEqual(report["solution_status_counts"], {"supplied": 2})
         for filename in ["plan.json", "problem-001.json", "problem-002.json"]:
             self.assertTrue((self.output / "checkpoints" / filename).is_file())
         plan_request = str(client.requests[0])
-        self.assertIn("Normalize printed a to 1.a", plan_request)
         self.assertIn("untrusted source evidence", plan_request)
         self.assertIn("exam pages=[1, 3]", str(client.requests[1]))
         self.assertIn("solutions pages=[2, 3]", str(client.requests[2]))
@@ -168,8 +164,10 @@ class PipelineTests(unittest.TestCase):
         self.assertIn('"tags": {"requires_image_output": false}', rubric_instruction)
         self.assertIn('"tag_rationale": {"requires_image_output": "No drawing or other visual answer is requested."}', rubric_instruction)
         self.assertIn("never copy a boolean or null into tag_rationale", rubric_instruction)
-        self.assertEqual(self.bundle_metadata["fingerprint"]["checks"]["expected_parts"], {"1.a": 2, "2.a": 3})
-        self.assertIn("Supplied review/normalization note: Normalize printed a to 1.a.", self.bundle_draft["review_notes"])
+        self.assertIn("Physical page numbers identify the source questions.", rubric_instruction)
+        self.assertIn("Physical page numbers identify the source questions.", self.bundle_draft["review_notes"])
+        self.assertNotIn("human review", json.dumps(self.bundle_draft).lower())
+        self.assertNotIn("unreviewed", json.dumps(self.bundle_draft).lower())
 
     def test_api_failure_preserves_valid_stages_and_resume_calls_only_missing_problem(self):
         client = FakeClient([plan_fixture(), problem_fixture(1), ModelError("offline interruption")])
@@ -182,6 +180,28 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(resumed.calls), 1)
         self.assertEqual(len(report["calls"]), 8)
         self.assertEqual(report["task_count"], 2)
+
+    def test_reasoning_setting_is_forwarded_recorded_and_required_for_resume(self):
+        client = FakeClient([plan_fixture(), problem_fixture(1), problem_fixture(2)])
+        with patch.object(pipeline, "ModelClient", return_value=client) as factory:
+            report = pipeline.run_generation(**self.kwargs, reasoning_effort="high")
+        self.assertEqual(factory.call_args.kwargs["reasoning_effort"], "high")
+        self.assertEqual(report["reasoning_effort"], "high")
+        self.assertEqual(report["fingerprint"]["reasoning_effort"], "high")
+        self.assertEqual(report["fingerprint"]["response_format"], "json_object")
+        with patch.object(pipeline, "ModelClient") as factory, self.assertRaisesRegex(ValueError, "fingerprint mismatch"):
+            pipeline.run_generation(**self.kwargs, reasoning_effort="low", resume=True)
+        factory.assert_not_called()
+
+    def test_non_english_plan_is_corrected_before_generating_tasks(self):
+        german_plan = plan_fixture()
+        german_plan.update(title="Praktikumsprüfung", language="de")
+        report, client = self.run_mock([german_plan, plan_fixture(), problem_fixture(1), problem_fixture(2)])
+        self.assertEqual(self.bundle_draft["language"], "en")
+        self.assertEqual(report["fingerprint"]["output_language"], "en")
+        self.assertEqual(len(report["schema_corrections"]), 1)
+        self.assertIn("must be in English", client.requests[1][-1]["content"])
+        self.assertEqual(self.bundle_draft["tasks"][0]["solution_status"], "supplied")
 
     def test_all_source_page_images_are_inspected_in_bounded_chunks(self):
         report, client = self.run_mock([plan_fixture(), problem_fixture(1), problem_fixture(2)])
@@ -203,7 +223,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(report["vision_policy"], {"source_images_per_call": 2, "plan_images_per_call": 0, "rubric_images_per_call": 2})
         self.assertEqual(len(report["source_visual_notes"]["exam"]), 3)
         self.assertEqual(len(report["rubric_batch_image_selections"]), 2)
-        self.assertEqual(json.loads((self.output / "source_notes.json").read_text())["review_status"], "unverified_model_transcriptions")
+        self.assertEqual(json.loads((self.output / "source_notes.json").read_text())["generation_method"], "model")
 
     def test_source_note_failure_resumes_only_unfinished_image_chunks(self):
         failed = FakeClient([], note_failure_at=3)
@@ -274,16 +294,33 @@ class PipelineTests(unittest.TestCase):
         invalid = problem_fixture(1)
         invalid["tasks"][0]["solution_status"] = "generated"
         invalid["tasks"][0]["solution_pages"] = []
+        invalid["tasks"][0]["review_notes"] = ["This reference answer was generated from the question."]
         report, client = self.run_mock([plan_fixture(), invalid, problem_fixture(1), problem_fixture(2)])
         self.assertEqual(len(client.calls), 8)
         self.assertEqual(len(report["schema_corrections"]), 1)
         self.assertIn("Generated answers require", report["schema_corrections"][0]["message"])
 
-    def test_independent_structure_mismatch_fails_without_creating_bundle(self):
-        checks = self.root / "checks.json"
-        checks.write_text(json.dumps({"expected_total_max_points": 5, "expected_parts": {"1.a": 1, "2.a": 4}}))
-        with self.assertRaisesRegex(ValueError, "independent structure"):
-            self.run_mock([plan_fixture()] * 3, checks=checks)
+    def test_task_points_must_match_the_source_derived_plan(self):
+        invalid = problem_fixture(1)
+        invalid["tasks"][0]["max_points"] = 1
+        invalid["tasks"][0]["criteria"][0]["max_points"] = 1
+        with self.assertRaisesRegex(ValueError, "Wrong parent or points for 1.a"):
+            self.run_mock([plan_fixture(), invalid, invalid, invalid])
+        self.mock_bundle.assert_not_called()
+        self.assertFalse((self.output / "checkpoints" / "problem-001.json").exists())
+
+    def test_pdf_only_plan_rejects_duplicate_tasks_and_nonexistent_source_pages(self):
+        duplicate = plan_fixture()
+        duplicate["problems"][1]["parts"][0]["task_id"] = "1.a"
+        outside_source = plan_fixture()
+        outside_source["problems"][0]["exam_pages"] = [4]
+        outside_source["problems"][0]["parts"][0]["question_pages"] = [4]
+        for name, plan, message in (("duplicate", duplicate, "Duplicate.*task IDs"),
+                                    ("page", outside_source, "out-of-range physical PDF page")):
+            output = self.root / name
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, message):
+                self.run_mock([plan, plan, plan], output=output)
+            self.assertFalse((output / "checkpoints" / "plan.json").exists())
         self.mock_bundle.assert_not_called()
 
     def test_resume_revalidates_checkpoint_before_trusting_it(self):
@@ -320,12 +357,10 @@ class PipelineTests(unittest.TestCase):
             self.assertIn("TARGET BATCH PLAN", text)
         self.assertEqual(report["max_tasks_per_batch"], 4)
 
-    def test_batched_ac_coverage_preserves_24_task_ids_118_points_and_problem_totals(self):
+    def test_pdf_only_batched_ac_coverage_preserves_24_task_ids_118_points_and_problem_totals(self):
         points = [[2, 4, 4, 8, 4, 4, 4, 8, 4, 2, 4, 12], [2, 4, 6, 6, 8], [10, 8], [2, 2, 2, 4, 4]]
         plan, batches, expected_parts = larger_fixture(points)
-        checks = self.root / "checks.json"
-        checks.write_text(json.dumps({"expected_total_max_points": 118, "expected_parts": expected_parts}))
-        report, client = self.run_mock([plan, *batches], checks=checks)
+        report, client = self.run_mock([plan, *batches])
         self.assertEqual(len(client.calls), 13)  # Four source-note calls, one plan, 3+2+1+2 batches.
         self.assertEqual(report["task_count"], 24)
         self.assertEqual({t["task_id"]: t["max_points"] for t in self.bundle_draft["tasks"]}, expected_parts)
@@ -379,7 +414,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(first["images"], second["images"])
         self.assertEqual([image["physical_page"] for image in second["images"]], [1, 1])
 
-    def test_rubric_request_preserves_conflicting_notes_and_independent_review_concern(self):
+    def test_rubric_request_preserves_conflicting_source_notes_and_plan_concern(self):
         class ConflictingNotesClient(FakeClient):
             def json(self, messages):
                 response = super().json(messages)
@@ -388,24 +423,20 @@ class PipelineTests(unittest.TestCase):
                         page["review_notes"] = ["Earlier model transcription claims the chromate charge is negative."]
                 return response
 
-        concern = "Source review issue: the supplied solution prints CrO4^2+; retain the charge-sign concern."
-        plan_concern = "The source charge sign requires a reviewer decision."
-        checks = self.root / "checks.json"
-        checks.write_text(json.dumps({"normalization_notes": [concern]}))
+        plan_concern = "The supplied solution prints CrO4^2+; the chromate charge differs from the expected negative charge."
         plan = plan_fixture()
         plan["review_notes"].append(plan_concern)
         client = ConflictingNotesClient([plan, problem_fixture(1), problem_fixture(2)])
         with patch.object(pipeline, "ModelClient", return_value=client):
-            pipeline.run_generation(**self.kwargs, checks=checks)
+            pipeline.run_generation(**self.kwargs)
         for request in client.requests[1:]:
             instruction = request[-1]["content"][-1]["text"]
-            self.assertIn(concern, instruction)
             self.assertIn(plan_concern, instruction)
             self.assertIn("do not silently prefer a model transcription", instruction)
         second_batch = client.requests[2][-1]["content"]
         self.assertIn("Earlier model transcription claims the chromate charge is negative.", str(second_batch))
         self.assertTrue(any(block.get("type") == "image_url" and "PAGE2" in block["image_url"]["url"] for block in second_batch))
-        self.assertIn("Supplied review/normalization note: " + concern, self.bundle_draft["review_notes"])
+        self.assertIn(plan_concern, self.bundle_draft["review_notes"])
 
 
 if __name__ == "__main__":

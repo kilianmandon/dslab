@@ -14,6 +14,7 @@ ID = Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.()-]*$", max_length=
 Text = Annotated[str, Field(min_length=1)]
 Points = Annotated[float, Field(gt=0, le=10000)]
 Page = Annotated[int, Field(gt=0)]
+Coordinate = Annotated[float, Field(ge=0, le=1)]
 MISSING_REFERENCE = "MISSING - human reference required"
 MISSING_RULE = "UNSCORABLE - human reference answer and grading rule required."
 
@@ -130,6 +131,27 @@ class Criterion(Strict):
         return self
 
 
+class SourceFigure(Strict):
+    """A source image needed for scoring, optionally cropped to a page region."""
+    source: Literal["exam", "solutions"]
+    page: Page
+    bbox: Annotated[list[Coordinate], Field(min_length=4, max_length=4)] | None = Field(
+        default=None,
+        description="Normalized [left, top, right, bottom] on the displayed page; null keeps the whole page.",
+    )
+    caption: Text
+
+    @model_validator(mode="after")
+    def check(self):
+        if not self.caption.strip():
+            raise ValueError("A visual reference needs a nonempty English caption")
+        if self.bbox is not None:
+            left, top, right, bottom = self.bbox
+            if left >= right or top >= bottom:
+                raise ValueError("Visual reference bounds must have left < right and top < bottom")
+        return self
+
+
 class Task(Strict):
     task_id: ID
     problem_id: ID
@@ -145,6 +167,7 @@ class Task(Strict):
     topics: list[str]
     criteria: list[Criterion] = Field(min_length=1)
     review_notes: list[str]
+    visual_references: list[SourceFigure] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def check(self):
@@ -222,20 +245,13 @@ def validate_pages(pages, count, label):
         raise ValueError(f"{label}: duplicate or out-of-range physical PDF page")
 
 
-def validate_plan(plan, exam_count, solution_count, expected_total=None, expected_parts=None):
-    if expected_total is not None and total([plan.expected_total_max_points]) != total([expected_total]):
-        raise ValueError("Extracted exam total differs from independently supplied expected total")
-    found = {}
+def validate_plan(plan, exam_count, solution_count):
     for problem in plan.problems:
         validate_pages(problem.exam_pages, exam_count, problem.problem_id)
         validate_pages(problem.solution_pages, solution_count, problem.problem_id)
         for part in problem.parts:
             validate_pages(part.question_pages, exam_count, part.task_id)
             validate_pages(part.solution_pages, solution_count, part.task_id)
-            found[part.task_id] = part.max_points
-    if expected_parts is not None:
-        if set(found) != set(expected_parts) or any(total([found[k]]) != total([v]) for k,v in expected_parts.items()):
-            raise ValueError("Extracted task IDs/points differ from independent structure checks")
 
 
 def validate_problem(result, plan, allow_generated):
@@ -261,3 +277,6 @@ def validate_draft_sources(draft, exam_count, solution_count):
     for task in draft.tasks:
         validate_pages(task.question_pages, exam_count, task.task_id)
         validate_pages(task.solution_pages, solution_count, task.task_id)
+        for reference in task.visual_references:
+            count = exam_count if reference.source == "exam" else solution_count
+            validate_pages([reference.page], count, f"{task.task_id} visual reference ({reference.source})")

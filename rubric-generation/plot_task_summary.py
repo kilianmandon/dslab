@@ -1,4 +1,4 @@
-"""Export a presentation-friendly, provisional task distribution as a PDF.
+"""Export a presentation-friendly task distribution as a PDF.
 
 Usage: python plot_task_summary.py RUN/bundle/task_summary.json --output chart.pdf
 This is an offline reader. It never changes the source bundle or calls a model.
@@ -82,7 +82,7 @@ def render_summary(summary_path: Path, output: Path) -> dict:
     width, height = landscape(A4)
     page = io.BytesIO()
     pdf = canvas.Canvas(page, pagesize=(width, height), invariant=1)
-    pdf.setTitle("Task requirements - provisional unreviewed draft")
+    pdf.setTitle("Task requirements")
     pdf.setAuthor("Rubric generation: offline task-summary export")
     dark = colors.HexColor("#163147")
     blue = colors.HexColor("#2474a6")
@@ -93,9 +93,6 @@ def render_summary(summary_path: Path, output: Path) -> dict:
     pdf.setFillColor(dark)
     pdf.setFont("Helvetica-Bold", 20)
     pdf.drawString(38, height - 42, "What does this exam require?")
-    pdf.setFillColor(colors.HexColor("#9c2c21"))
-    pdf.setFont("Helvetica-Bold", 9)
-    pdf.drawRightString(width - 38, height - 39, "DRAFT / PROVISIONAL / UNREVIEWED")
     pdf.setFillColor(grey)
     pdf.setFont("Helvetica", 10)
     pdf.drawString(38, height - 64, f"{count} task parts | {summary['total_points']:g} maximum points | Unweighted task counts")
@@ -117,7 +114,7 @@ def render_summary(summary_path: Path, output: Path) -> dict:
     pdf.drawString(plot_left + 18, height - 107, "Required (true)")
     pdf.setFillColor(amber)
     pdf.rect(plot_left + 140, height - 106, 12, 6, fill=1, stroke=0)
-    pdf.drawString(plot_left + 158, height - 107, "Unknown / needs review")
+    pdf.drawString(plot_left + 158, height - 107, "Unknown")
 
     pdf.setFillColor(grey)
     pdf.setFont("Helvetica-Bold", 8)
@@ -168,7 +165,7 @@ def render_summary(summary_path: Path, output: Path) -> dict:
         os.link(temporary, output)
     finally:
         temporary.unlink(missing_ok=True)
-    return {"output": str(output), "total_tasks": count, "tags": len(LABELS), "review_status": "unreviewed_draft", "summary_sha256": digest}
+    return {"output": str(output), "total_tasks": count, "tags": len(LABELS), "summary_sha256": digest}
 
 
 def main(argv=None):

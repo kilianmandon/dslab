@@ -1,4 +1,4 @@
-"""Command-line entry point; run with this folder's virtual environment."""
+"""Command-line entry point"""
 from rubricgen.cli import main
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Capability labels and task-level summaries for reviewable exam drafts.
+"""Capability labels and task-level summaries for exam rubrics.
 
 Tags are independent, overlapping requirements. ``None`` (or a missing tag)
 means the requirement has not been determined, not that it is absent. A task

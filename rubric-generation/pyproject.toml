@@ -1,7 +1,7 @@
 [project]
 name = "dslab-rubric-generation"
 version = "0.1.0"
-description = "Reviewable chemistry exam rubrics and capability tags"
+description = "Chemistry exam rubrics and capability tags"
 requires-python = ">=3.12"
 dependencies = [
   "openai>=3.31,<4",

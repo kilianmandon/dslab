@@ -1,4 +1,4 @@
-"""Command-line interface for live generation and offline review operations."""
+"""Command-line interface for generation, rendering and validation."""
 from __future__ import annotations
 
 import argparse
@@ -15,7 +15,7 @@ DEFAULT_TOOLKIT = PACKAGE_ROOT.parent / "command_line_scoring"
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Generate reviewable draft rubrics and task tags using Swiss AI, then validate locally.")
+    parser = argparse.ArgumentParser(description="Generate rubrics and task tags using Swiss AI, then validate locally.")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("models", help="List exact model IDs available through the Swiss AI API (requires a key)")
 
@@ -28,24 +28,25 @@ def _parser() -> argparse.ArgumentParser:
     def toolkit(command):
         command.add_argument("--toolkit", type=Path, default=DEFAULT_TOOLKIT, help="Scoring toolkit folder (default: sibling command_line_scoring)")
 
-    generate = commands.add_parser("generate", help="Call a Swiss AI model to draft rubrics and tags from PDF text and page images")
+    generate = commands.add_parser("generate", help="Generate rubrics and tags from PDF text and page images using Swiss AI")
     sources(generate)
     toolkit(generate)
     generate.add_argument("--output", required=True, type=Path, help="New generation run directory; the validated workspace will be output/bundle/")
     generate.add_argument("--model", help="Exact model ID, or set SWISSAI_MODEL in this project's .env")
     generate.add_argument("--allow-generated-solutions", action="store_true", help="Explicitly allow model-proposed answers when supplied answers are missing")
-    generate.add_argument("--checks", type=Path, help="Independent expected_total_max_points and expected_parts JSON")
     generate.add_argument("--dpi", type=int, default=120, help="Resolution of PDF page images sent to the model (default: 120)")
     generate.add_argument("--timeout", type=float, default=180, help="Timeout in seconds per request (default: 180)")
+    generate.add_argument("--reasoning-effort", choices=("low", "medium", "high", "max", "default"), default="low",
+                          help="Model reasoning effort (default: low); 'default' leaves it to the provider. Supported levels depend on the model.")
     generate.add_argument("--resume", action="store_true", help="Reuse validated checkpoints only when inputs, settings and implementation match")
 
-    render = commands.add_parser("render", help="Re-render an editable draft into a fresh scoring workspace without model calls")
+    render = commands.add_parser("render", help="Render editable rubric JSON into a fresh scoring workspace without model calls")
     sources(render)
     toolkit(render)
-    render.add_argument("--draft", required=True, type=Path, help="Editable draft.json")
+    render.add_argument("--draft", required=True, type=Path, help="Editable rubric JSON (draft.json)")
     render.add_argument("--output", required=True, type=Path, help="New bundle directory; it must not already exist")
 
-    validate = commands.add_parser("validate", help="Run the actual toolkit's read-only prepare --check; no API calls")
+    validate = commands.add_parser("validate", help="Run the scoring toolkit's prepare_exam.py --check (read-only; no API calls)")
     toolkit(validate)
     validate.add_argument("--config", required=True, type=Path, help="Generated exam_config.json")
     return parser
@@ -64,7 +65,7 @@ def _error_message(error: Exception) -> str:
     from pydantic import ValidationError
     if isinstance(error, ValidationError):
         details = error.errors(include_input=False, include_url=False)
-        message = "Draft validation failed: " + "; ".join(".".join(map(str, row["loc"])) + ": " + row["msg"] for row in details[:12])
+        message = "Rubric validation failed: " + "; ".join(".".join(map(str, row["loc"])) + ": " + row["msg"] for row in details[:12])
     elif isinstance(error, (ValueError, OSError, RuntimeError, subprocess.SubprocessError)):
         message = str(error)
     else:
@@ -100,6 +101,7 @@ def _render(args) -> dict:
 
 
 def _validate(args) -> str:
+    from .bundle import toolkit_validation_output
     script = args.toolkit.resolve() / "prepare_exam.py"
     if not script.is_file():
         raise ValueError(f"Scoring toolkit prepare_exam.py not found: {script}")
@@ -111,7 +113,7 @@ def _validate(args) -> str:
     message = result.stdout + result.stderr
     if result.returncode:
         raise ValueError("Toolkit compatibility check failed:\n" + message)
-    return message
+    return toolkit_validation_output(message)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -139,9 +141,10 @@ def main(argv: list[str] | None = None) -> int:
             from .pipeline import run_generation
             report = run_generation(exam=args.exam, solutions=args.solutions, output=args.output,
                                     model=model.strip(), toolkit_root=args.toolkit,
-                                    allow_generated=args.allow_generated_solutions, checks=args.checks,
+                                    allow_generated=args.allow_generated_solutions,
                                     dpi=args.dpi, timeout=args.timeout, resume=args.resume,
-                                    exam_has_solutions=args.exam_has_solutions)
+                                    exam_has_solutions=args.exam_has_solutions,
+                                    reasoning_effort=None if args.reasoning_effort == "default" else args.reasoning_effort)
         elif args.command == "render":
             report = _render(args)
         else:

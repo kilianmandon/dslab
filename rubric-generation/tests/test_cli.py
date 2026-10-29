@@ -26,7 +26,7 @@ class CLITests(unittest.TestCase):
         pipeline.run_generation = Mock(return_value={"approved_for_scoring": False})
         with patch.dict(sys.modules, {"rubricgen.pipeline": pipeline}), contextlib.redirect_stdout(io.StringIO()):
             result = cli.main(["generate", "--exam", "exam.pdf", "--exam-has-solutions", "--model", "vision-model",
-                               "--output", "run", "--checks", "checks.json", "--allow-generated-solutions", "--resume"])
+                               "--output", "run", "--allow-generated-solutions", "--resume"])
         self.assertEqual(result, 0)
         args = pipeline.run_generation.call_args.kwargs
         self.assertEqual(args["exam"], Path("exam.pdf"))
@@ -34,7 +34,19 @@ class CLITests(unittest.TestCase):
         self.assertTrue(args["exam_has_solutions"])
         self.assertTrue(args["allow_generated"])
         self.assertTrue(args["resume"])
-        self.assertEqual(args["checks"], Path("checks.json"))
+        self.assertEqual(args["reasoning_effort"], "low")
+
+    def test_generate_accepts_exam_and_solutions_with_model_default_reasoning(self):
+        pipeline = types.ModuleType("rubricgen.pipeline")
+        pipeline.run_generation = Mock(return_value={})
+        with patch.dict(sys.modules, {"rubricgen.pipeline": pipeline}), contextlib.redirect_stdout(io.StringIO()):
+            result = cli.main(["generate", "--exam", "exam.pdf", "--model", "vision-model",
+                               "--solutions", "solutions.pdf", "--output", "run", "--reasoning-effort", "default"])
+        self.assertEqual(result, 0)
+        args = pipeline.run_generation.call_args.kwargs
+        self.assertEqual(args["exam"], Path("exam.pdf"))
+        self.assertEqual(args["solutions"], Path("solutions.pdf"))
+        self.assertIsNone(args["reasoning_effort"])
 
     def test_error_message_redacts_key_without_traceback(self):
         provider = types.ModuleType("rubricgen.provider")

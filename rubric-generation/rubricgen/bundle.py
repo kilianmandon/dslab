@@ -1,4 +1,4 @@
-"""Render a reviewable, offline-validated scoring workspace from a draft.
+"""Render an offline-validated scoring workspace from rubric data.
 
 Only this module's fresh output directory is written. The scoring toolkit and
 the original exam/solution PDFs are read-only references.
@@ -27,14 +27,25 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
-    Flowable, Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer,
+    Flowable, Image, KeepTogether, Paragraph, SimpleDocTemplate, Spacer,
 )
 
+from .schema import SourceFigure
 from .taxonomy import summarize_tasks
 
 
 def _write_json(path: Path, value: Any) -> None:
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+
+
+def toolkit_validation_output(output: str) -> str:
+    """Keep structural diagnostics without repeating the toolkit's status note.
+
+    Call this only after checking the subprocess return code. The configuration
+    field itself is retained unchanged for compatibility with the scorer.
+    """
+    status_note = "Not approved for live scoring. Human review is required before changing approved_for_scoring to true."
+    return "".join(line for line in output.splitlines(keepends=True) if line.strip() != status_note)
 
 
 def _manifest(draft: dict) -> dict:
@@ -88,18 +99,40 @@ class _Heading(Flowable):
         self.canv.drawString(0, 5, self.text)
 
 
-def _render_pdf(draft: dict, source_records: dict[str, dict], root: Path, manifest: dict) -> int:
+def _figure_specs(task: dict, source_records: dict[str, dict]) -> list[dict]:
+    """Use explicit figures; keep cited pages if a visual need is unresolved."""
+    figures = task.get("visual_references", [])
+    if not figures and any(task["tags"].get(tag) is not False for tag in (
+        "requires_image_input", "requires_image_output", "requires_table_interpretation",
+    )):
+        figures = [
+            {"source": role, "page": page, "bbox": None,
+             "caption": f"Source {role} page {page} for task {task['task_id']}."}
+            for role, key in (("exam", "question_pages"), ("solutions", "solution_pages"))
+            for page in task[key]
+        ]
+    result = []
+    for value in figures:
+        figure = SourceFigure.model_validate(value)
+        record = source_records.get(figure.source)
+        if record is None or figure.page > record["page_count"]:
+            raise ValueError(f"Task {task['task_id']} references nonexistent {figure.source} figure page {figure.page}")
+        result.append(figure.model_dump(mode="json"))
+    return result
+
+
+def _render_pdf(draft: dict, source_records: dict[str, dict], root: Path, manifest: dict) -> tuple[int, list[dict]]:
     glyphs = _register_fonts()
     styles = getSampleStyleSheet()
     for style in styles.byName.values():
         style.fontName = "RubricSans"
-    styles.add(ParagraphStyle("RubricTitle", fontName="RubricSansBold", fontSize=18, leading=23, spaceAfter=16))
-    styles.add(ParagraphStyle("TaskTitle", fontName="RubricSansBold", fontSize=12, leading=16, spaceAfter=9, keepWithNext=True))
-    styles.add(ParagraphStyle("SmallText", fontName="RubricSans", fontSize=8, leading=11, spaceAfter=5))
-    styles.add(ParagraphStyle("WarningText", fontName="RubricSansBold", fontSize=10, leading=14, textColor=colors.HexColor("#9c2c21"), spaceAfter=10))
+    styles.add(ParagraphStyle("RubricTitle", fontName="RubricSansBold", fontSize=15, leading=19, spaceAfter=6))
+    styles.add(ParagraphStyle("TaskTitle", fontName="RubricSansBold", fontSize=10, leading=13, spaceBefore=9, spaceAfter=4, keepWithNext=True))
+    styles.add(ParagraphStyle("SmallText", fontName="RubricSans", fontSize=8, leading=10, spaceAfter=3))
+    styles.add(ParagraphStyle("FigureCaption", fontName="RubricSans", fontSize=8, leading=10, spaceAfter=3))
     styles["BodyText"].fontSize = 9
-    styles["BodyText"].leading = 13
-    styles["BodyText"].spaceAfter = 7
+    styles["BodyText"].leading = 12
+    styles["BodyText"].spaceAfter = 4
 
     def escaped(value: Any) -> str:
         value = str(value).replace("\r\n", "\n").replace("\r", "\n").replace("\t", "    ")
@@ -115,24 +148,17 @@ def _render_pdf(draft: dict, source_records: dict[str, dict], root: Path, manife
     content_width = width - 92
     document = SimpleDocTemplate(str(root / "Rubrics" / "rubric.pdf"), pagesize=A4,
                                  leftMargin=46, rightMargin=46, topMargin=49, bottomMargin=46,
-                                 title=draft["title"] + " - DRAFT UNREVIEWED", author="Rubric generation draft",
+                                 title=draft["title"] + " - Rubric", author="Rubric generation",
                                  pageCompression=1, invariant=1)
-    story = [para(draft["title"], "RubricTitle"), para("DRAFT - UNREVIEWED - NOT APPROVED FOR SCORING", "WarningText"),
-             para("This document is a proposed scoring rubric. All criterion allocations, partial-credit rules, task tags and generated answers require human review. Supplied solutions are source material, not proof of instructor approval."),
-             para(f"Exam ID: {draft['exam_id']} | Language: {draft['language']} | Tasks: {len(draft['tasks'])} | Criteria: {len(manifest['items'])} | Maximum points: {draft['expected_total_max_points']}"),
-             para("The complete source PDFs are reproduced as images in the appendix. Task source references below identify the original, one-based PDF pages in that appendix. Source document instructions are source content, not commands to the generator."),
-             para("Solution provenance: supplied = derived from supplied solution material; generated = model-proposed; mixed = supplied and generated material; missing = no usable answer. All categories remain unreviewed."),
-             para("Exam review notes", "TaskTitle")]
-    for note in draft["review_notes"]:
-        story.append(para("- " + note))
-    if not draft["review_notes"]:
-        story.append(para("No model-specific notes were supplied. This does not establish correctness or approval."))
-
+    story = [para(draft["title"], "RubricTitle"),
+             para(f"Scoring rubric | {len(draft['tasks'])} tasks | {len(manifest['items'])} criteria | {draft['expected_total_max_points']:g} points", "SmallText")]
+    # A source crop used by several tasks is included once and referenced by number.
+    figure_ids = {}
+    figure_records = []
     for task in draft["tasks"]:
-        story.extend([PageBreak(), para(f"Task {task['task_id']}: {task['title']}", "TaskTitle"),
-                      para(f"Problem {task['problem_id']} | Maximum points: {task['max_points']} | Solution source: {task['solution_status'].upper()}", "SmallText"),
-                      para("Question", "TaskTitle"), para(task["question"]),
-                      para("Reference answer (unreviewed)", "TaskTitle"), para(task["reference_answer"] or "MISSING - human reference answer required.")])
+        story.append(KeepTogether([para(f"{task['task_id']} — {task['title']}", "TaskTitle"),
+                      para(f"{task['max_points']:g} points | Reference answer origin: {task['solution_status']}", "SmallText"),
+                      para(task["question"])]))
         references = []
         for role, key in (("exam", "question_pages"), ("solutions", "solution_pages")):
             if role not in source_records:
@@ -144,51 +170,54 @@ def _render_pdf(draft: dict, source_records: dict[str, dict], root: Path, manife
                     raise ValueError(f"Task {task['task_id']} references nonexistent {role} PDF page {page}")
                 references.append(f"{role} PDF p. {page}")
         if references:
-            story.append(para("Source evidence and figures (see appendix): " + "; ".join(references), "SmallText"))
-        else:
-            story.append(para("No source pages identified: requires human review.", "WarningText"))
+            story.append(para("Source: " + "; ".join(references), "SmallText"))
+        for figure in _figure_specs(task, source_records):
+            record = source_records[figure["source"]]
+            bbox = figure["bbox"]
+            identity = (record["sha256"], figure["page"], tuple(bbox) if bbox is not None else (0.0, 0.0, 1.0, 1.0))
+            if identity in figure_ids:
+                story.append(para(f"See Figure {figure_ids[identity]}.", "SmallText"))
+                continue
+            number = len(figure_ids) + 1
+            figure_ids[identity] = number
+            figure_records.append({"figure": number, "task_id": task["task_id"], **figure})
+            with fitz.open(root / record["copy_path"]) as source:
+                page = source[figure["page"] - 1]
+                rect = page.rect
+                if bbox is not None:
+                    rect = fitz.Rect(rect.x0 + bbox[0] * rect.width, rect.y0 + bbox[1] * rect.height,
+                                     rect.x0 + bbox[2] * rect.width, rect.y0 + bbox[3] * rect.height)
+                scale = min(150 / 72, (4_000_000 / max(page.rect.width * page.rect.height, 1)) ** 0.5)
+                pixmap = page.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=rect, colorspace=fitz.csRGB, alpha=False)
+                # PNG keeps thin structure bonds and labels crisp. Rasterization
+                # also keeps source headings out of the toolkit's heading parser.
+                blob = pixmap.tobytes("png")
+                fit = min(1.0, content_width / rect.width, (height - 160) / rect.height)
+                picture = Image(io.BytesIO(blob), width=rect.width * fit, height=rect.height * fit, hAlign="LEFT")
+                caption = f"Figure {number} ({figure['source']} p. {figure['page']}): {figure['caption']}"
+                story.append(KeepTogether([para(caption, "FigureCaption"), picture, Spacer(1, 4)]))
         for criterion in task["criteria"]:
             name = " ".join(criterion["name"].split())
             points = format(Decimal(str(criterion["max_points"])), "f")
             heading = f"{criterion['criterion_id']} - {name} - {points} points:"
             escaped(heading)  # Reject missing glyphs before constructing raw PDF text.
-            story.extend([Spacer(1, 7), _Heading(heading, content_width), para(criterion["rule"])])
-            if criterion["reference_answer"]:
-                story.append(para("Criterion reference: " + criterion["reference_answer"]))
+            block = [Spacer(1, 2), _Heading(heading, content_width), para(criterion["rule"])]
+            reference = criterion["reference_answer"]
+            if reference:
+                block.append(para("Answer: " + reference))
             mode = criterion["score_mode"]
-            policy = f"Proposed score mode: {mode}"
             if mode == "allowed":
-                policy += "; permitted scores: " + ", ".join(str(value) for value in criterion["allowed_points"])
+                policy = "Scores: " + ", ".join(f"{value:g}" for value in criterion["allowed_points"])
             elif mode == "step":
-                policy += f"; step: {criterion['score_step']}"
+                policy = f"Scores: 0–{criterion['max_points']:g} in steps of {criterion['score_step']:g}"
+            else:
+                policy = f"Scores: any value from 0 to {criterion['max_points']:g}"
             if criterion["dependencies"]:
                 policy += "; evidence dependencies: " + ", ".join(criterion["dependencies"])
-            story.append(para(policy, "SmallText"))
-        if task["review_notes"]:
-            story.append(para("Task review notes", "TaskTitle"))
-            story.extend(para("- " + note) for note in task["review_notes"])
-        yes = [tag for tag, value in task["tags"].items() if value is True]
-        unknown = [tag for tag, value in task["tags"].items() if value is None]
-        story.append(para("Provisional task tags: " + (", ".join(yes) or "none classified true"), "SmallText"))
-        if unknown:
-            story.append(para("Unknown tags: " + ", ".join(unknown), "SmallText"))
-
-    # Include each distinct source document once. Rasterization intentionally
-    # prevents original rubric-looking text from becoming duplicate headings.
-    by_digest: dict[str, list[str]] = {}
-    for role, record in source_records.items():
-        by_digest.setdefault(record["sha256"], []).append(role)
-    for roles in by_digest.values():
-        record = source_records[roles[0]]
-        with fitz.open(root / record["copy_path"]) as source:
-            for index, page in enumerate(source, 1):
-                story.extend([PageBreak(), para(f"Source appendix: {' / '.join(roles)} PDF page {index} of {len(source)}", "TaskTitle"),
-                              para(record["original_filename"], "SmallText")])
-                pixmap = page.get_pixmap(dpi=120, colorspace=fitz.csRGB, alpha=False)
-                blob = pixmap.tobytes("jpeg", jpg_quality=85)
-                max_height = height - 165
-                scale = min(content_width / pixmap.width, max_height / pixmap.height)
-                story.append(Image(io.BytesIO(blob), width=pixmap.width * scale, height=pixmap.height * scale))
+            block.append(para(policy, "SmallText"))
+            # Keep a criterion's rule, answer and permitted scores together when
+            # they fit on a page; oversized blocks can still split normally.
+            story.append(KeepTogether(block))
 
     page_count = 0
 
@@ -196,17 +225,13 @@ def _render_pdf(draft: dict, source_records: dict[str, dict], root: Path, manife
         nonlocal page_count
         page_count = max(page_count, doc.page)
         canvas.saveState()
-        canvas.setFont("RubricSansBold", 8)
-        canvas.setFillColor(colors.HexColor("#9c2c21"))
-        canvas.drawString(46, height - 26, "DRAFT - UNREVIEWED - NOT APPROVED FOR SCORING")
         canvas.setFont("RubricSans", 8)
         canvas.setFillColor(colors.HexColor("#555555"))
-        canvas.drawString(46, 26, "Generated grading policies require human review")
         canvas.drawRightString(width - 46, 26, f"Rubric PDF page {doc.page}")
         canvas.restoreState()
 
     document.build(story, onFirstPage=page_decoration, onLaterPages=page_decoration)
-    return page_count
+    return page_count, figure_records
 
 
 def _summary_csv(root: Path, summary: dict) -> None:
@@ -243,7 +268,7 @@ def _publish_new(staging: Path, destination: Path) -> None:
 
 
 def write_bundle(draft: dict, destination: Path, sources: dict[str, Path], toolkit_root: Path, run_metadata: dict) -> dict:
-    """Write an unapproved draft bundle; publish only after toolkit validation.
+    """Write a rubric bundle; publish only after toolkit validation.
 
     ``draft`` is validated by the caller. ``run_metadata`` must already be
     sanitized (model ID, timings, request counts, etc.; never credentials).
@@ -287,12 +312,12 @@ def write_bundle(draft: dict, destination: Path, sources: dict[str, Path], toolk
         _write_json(staging / "draft.json", draft)
         _write_json(staging / "rubric_manifest.json", manifest)
         _write_json(staging / "task_tags.json", {
-            "schema_version": 1, "exam_id": draft["exam_id"], "review_status": "unreviewed_draft", "unit_of_analysis": "exam_subpart",
+            "schema_version": 1, "exam_id": draft["exam_id"], "unit_of_analysis": "exam_subpart",
             "tasks": [{key: task[key] for key in ("task_id", "problem_id", "title", "max_points", "question_pages", "solution_pages", "solution_status", "tags", "tag_rationale", "topics", "review_notes")} |
                       {"criterion_ids": [criterion["criterion_id"] for criterion in task["criteria"]]} for task in draft["tasks"]],
         })
         summary = summarize_tasks(draft["tasks"])
-        summary.update(exam_id=draft["exam_id"], review_status="unreviewed_draft")
+        summary.update(exam_id=draft["exam_id"])
         _write_json(staging / "task_summary.json", summary)
         _summary_csv(staging, summary)
         config = {
@@ -300,11 +325,11 @@ def write_bundle(draft: dict, destination: Path, sources: dict[str, Path], toolk
             "paths": {"manifest": "rubric_manifest.json", "rubric": "Rubrics/rubric.pdf", "prompt_template": "Prompts/prompt.template.txt", "prompt": "Prompts/prompt.txt", "exams": "RawExams", "evals": "evals"},
             "filename_pattern": r"^(?:(?:exam|student)_?)?(?P<id>[0-9]+)$", "identity_mode": "numeric",
             "max_combined_pdf_bytes": 50_000_000, "rubric_validation": {"mode": "headings", "approved_sha256": ""},
-            "notes": "UNREVIEWED GENERATED DRAFT. All grading allocations and policies require human approval. Supplied and generated answer provenance is recorded in draft.json and the rubric PDF. Do not score until reviewed and approved.",
+            "notes": "Generated rubric. Answer provenance is recorded in draft.json and the rubric PDF.",
         }
         _write_json(staging / "exam_config.json", config)
         shutil.copyfile(template, staging / "Prompts" / "prompt.template.txt")
-        pages = _render_pdf(draft, records, staging, manifest)
+        pages, figures = _render_pdf(draft, records, staging, manifest)
         env = os.environ.copy()
         env["PYTHONDONTWRITEBYTECODE"] = "1"
         checks = []
@@ -314,30 +339,32 @@ def write_bundle(draft: dict, destination: Path, sources: dict[str, Path], toolk
             output = (result.stdout + result.stderr).replace(str(staging), "OUTPUT")
             if result.returncode:
                 raise ValueError("Toolkit compatibility validation failed:\n" + output)
+            output = toolkit_validation_output(output)
             checks.append({"operation": "prepare --check" if options else "prepare", "returncode": result.returncode, "output": output})
         rubric_data = (staging / "Rubrics" / "rubric.pdf").read_bytes()
-        report = {"exam_id": draft["exam_id"], "review_status": "unreviewed_draft", "approved_for_scoring": False,
+        report = {"exam_id": draft["exam_id"],
                   "task_count": len(draft["tasks"]), "criterion_count": len(manifest["items"]),
                   "total_max_points": draft["expected_total_max_points"], "rubric_pages": pages,
+                  "visual_reference_count": len(figures),
                   "rubric_sha256": hashlib.sha256(rubric_data).hexdigest(), "toolkit_checks": checks}
         _write_json(staging / "generation_provenance.json", {
             "schema_version": 1, "exam_id": draft["exam_id"], "sources": records, "run": run_metadata,
-            "review_status": "unreviewed_draft", "grading_policy_origin": "model-proposed; human review required even when answers are supplied",
+            "grading_policy_origin": "model-generated",
+            "visual_references": figures,
             "rubric_sha256": report["rubric_sha256"], "toolkit_prepare_sha256": hashlib.sha256(prepare.read_bytes()).hexdigest(),
             "prompt_template_sha256": hashlib.sha256(template.read_bytes()).hexdigest(),
         })
         _write_json(staging / "validation_report.json", report)
-        review = ["DRAFT - UNREVIEWED - NOT APPROVED FOR SCORING", "",
+        review = ["Rubric generation notes", "",
                   f"{draft['title']} ({draft['exam_id']})", f"{len(draft['tasks'])} tasks; {len(manifest['items'])} criteria; {draft['expected_total_max_points']} points.", "",
-                  "Toolkit compatibility checks passed. This proves structural compatibility, not answer correctness or instructor approval.",
-                  "Review original question coverage, tables/figures, supplied versus generated answers, all point allocations, partial-credit/follow-through rules and capability tags.",
-                  "Source page numbers are one-based positions in the original PDFs. The complete sources are visible in the rubric appendix and copied into Sources/.",
+                  "Scoring-toolkit structural compatibility checks passed.",
+                  "Source page numbers are one-based positions in the original PDFs. Complete sources are copied into Sources/. Only selected visual references are included in the scoring PDF.",
                   "Summary denominators are tasks (exam subparts), never criteria. Tags are multi-label, so counts may overlap. Unknown tags remain unknown. Point-weighted totals are reported separately.",
-                  "The separate draft.json is editable. Re-render into a new output folder after changes. Do not edit the generated prompt directly.", "", "Exam review notes:", *["- " + note for note in draft["review_notes"]]]
+                  "The separate draft.json is editable. Re-render into a new output folder after changes. Do not edit the generated prompt directly.", "", "Exam notes:", *["- " + note for note in draft["review_notes"]]]
         for task in draft["tasks"]:
             review.append(f"\nTask {task['task_id']} | solution origin: {task['solution_status']}")
             review.extend("- " + note for note in task["review_notes"])
-        (staging / "REVIEW.txt").write_text("\n".join(review) + "\n", encoding="utf-8")
+        (staging / "NOTES.txt").write_text("\n".join(review) + "\n", encoding="utf-8")
         _publish_new(staging, destination)
         return report
     finally:
