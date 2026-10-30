@@ -1,13 +1,20 @@
 import contextlib
+import hashlib
 import io
+import json
 import os
 from pathlib import Path
 import sys
+import tempfile
 import types
 import unittest
 from unittest.mock import Mock, patch
 
+import pymupdf
+
 from rubricgen import cli
+from rubricgen.schema import Draft
+from rubricgen.taxonomy import TAGS
 
 
 class CLITests(unittest.TestCase):
@@ -47,6 +54,59 @@ class CLITests(unittest.TestCase):
         self.assertEqual(args["exam"], Path("exam.pdf"))
         self.assertEqual(args["solutions"], Path("solutions.pdf"))
         self.assertIsNone(args["reasoning_effort"])
+
+    def test_render_canonical_bundle_draft_without_model_calls(self):
+        draft = Draft.model_validate({
+            "exam_id": "offline_render", "title": "Editable rubric", "language": "en",
+            "expected_total_max_points": 2, "review_notes": ["Source-reviewed correction retained."],
+            "tasks": [{
+                "task_id": "1.a", "problem_id": "1", "title": "Addition", "question": "Calculate 1 + 1.",
+                "max_points": 2, "question_pages": [1], "solution_pages": [1],
+                "solution_status": "supplied", "reference_answer": "2",
+                "tags": {key: key == "requires_calculations" for key in TAGS},
+                "tag_rationale": {key: "Addition only." for key in TAGS},
+                "topics": [], "review_notes": [],
+                "criteria": [{
+                    "criterion_id": "1.a.1", "name": "Sum", "max_points": 2,
+                    "rule": "Award 2 for the correct sum, otherwise 0.", "reference_answer": "2",
+                    "score_mode": "allowed", "allowed_points": [0, 2],
+                }],
+            }],
+        }).model_dump(mode="json")
+        provider = types.ModuleType("rubricgen.provider")
+        provider.ModelClient = Mock(side_effect=AssertionError("Offline rendering must not call the provider"))
+        provider.list_models = Mock(side_effect=AssertionError("Offline rendering must not query model IDs"))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bundle = root / "run" / "bundle"
+            bundle.mkdir(parents=True)
+            draft_path = bundle / "draft.json"
+            draft_bytes = (json.dumps(draft, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+            draft_path.write_bytes(draft_bytes)
+            exam, solutions = root / "exam.pdf", root / "solutions.pdf"
+            for path in (exam, solutions):
+                with pymupdf.open() as pdf:
+                    pdf.new_page().insert_text((50, 50), "1 + 1 = 2")
+                    pdf.save(path)
+            destination = root / "rendered"
+            toolkit = root / "toolkit"
+            with patch.dict(sys.modules, {"rubricgen.provider": provider}), \
+                    patch("rubricgen.bundle.write_bundle", return_value={"task_count": 1}) as write_bundle, \
+                    contextlib.redirect_stdout(io.StringIO()):
+                result = cli.main([
+                    "render", "--draft", str(draft_path), "--exam", str(exam),
+                    "--solutions", str(solutions), "--output", str(destination), "--toolkit", str(toolkit),
+                ])
+            self.assertEqual(result, 0)
+            write_bundle.assert_called_once_with(
+                draft, destination, {"exam": exam, "solutions": solutions}, toolkit,
+                {"mode": "offline_render", "call_count": 0, "draft_filename": "draft.json",
+                 "draft_sha256": hashlib.sha256(draft_bytes).hexdigest()},
+            )
+            self.assertEqual(draft_path.read_bytes(), draft_bytes)
+            self.assertFalse((root / "run" / "internal").exists())
+        provider.ModelClient.assert_not_called()
+        provider.list_models.assert_not_called()
 
     def test_error_message_redacts_key_without_traceback(self):
         provider = types.ModuleType("rubricgen.provider")

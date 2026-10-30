@@ -79,6 +79,15 @@ TOPICS: dict[str, str] = {
     "thermodynamics": "Energy, free energy, entropy and temperature-dependent equilibria.",
     "kinetics": "Reaction rates, rate laws and kinetic mechanisms.",
     "organic_reactions": "Transformations and reactivity of organic compounds.",
+    "biochemistry": "Biomolecules, enzyme function, metabolism and biochemical pathways.",
+    "molecular_biology": "DNA, RNA, gene expression, inheritance and molecular genetic methods.",
+    "cell_biology": "Cell structures, membranes, transport, signaling and the cell cycle.",
+    "microbiology": "Microorganisms, microbial growth, interactions and control.",
+    "biotechnology": "Biological engineering, bioprocesses and the practical use of cells or biomolecules.",
+    "physiology": "Functions and regulation of tissues, organs and biological systems.",
+    "pharmacology": "Drug actions, dose-response relationships and drug disposition in organisms.",
+    "experimental_design": "Experimental controls, sampling, measurement strategies and reproducibility.",
+    "data_analysis": "Interpretation of experimental data, statistical methods, uncertainty and model fitting.",
 }
 
 
@@ -108,7 +117,7 @@ def summarize_tasks(tasks: list[dict]) -> dict:
 
     Raises ValueError for duplicate task IDs, invalid points, non-boolean tag
     values, unknown label keys or duplicate topic labels. It does not approve
-    tags or verify the chemistry: the summary is only as reliable as its input.
+    tags or verify subject-matter accuracy: the summary is only as reliable as its input.
     """
     if not isinstance(tasks, list):
         raise ValueError("tasks must be a list")

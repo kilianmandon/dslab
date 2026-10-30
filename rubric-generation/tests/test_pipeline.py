@@ -1,15 +1,17 @@
 import copy
 import hashlib
 import json
-import re
 from pathlib import Path
 import tempfile
-from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+import pymupdf
+
 from rubricgen import pipeline
+from rubricgen.pdfio import PDFDocument
 from rubricgen.provider import ModelError, ModelJSONError
+from rubricgen.schema import Criterion, MISSING_REFERENCE, MISSING_RULE
 from rubricgen.taxonomy import TAGS
 
 
@@ -35,9 +37,10 @@ def problem_fixture(number):
         "question": "Explain the supplied reaction.", "max_points": points,
         "question_pages": [number], "solution_pages": [number],
         "solution_status": "supplied", "reference_answer": "Supplied explanation.",
+        "review_notes": [],
         "tags": {tag: False for tag in TAGS},
         "tag_rationale": {tag: "No evidence of this requirement in the question." for tag in TAGS},
-        "topics": ["redox"], "review_notes": [],
+        "topics": ["redox"],
         "criteria": [{"criterion_id": task_id + ".1", "name": "Explanation", "max_points": points,
                       "rule": "Award credit for the supplied explanation.", "reference_answer": "Explanation.",
                       "score_mode": "continuous", "dependencies": []}],
@@ -49,7 +52,7 @@ def larger_fixture(points_by_problem):
     plan = {"title": "Offline coverage fixture", "language": "en", "review_notes": [],
             "expected_total_max_points": sum(sum(values) for values in points_by_problem),
             "problems": []}
-    batches = []
+    results = []
     expected_parts = {}
     for number, point_values in enumerate(points_by_problem, 1):
         problem = {"problem_id": str(number), "title": f"Problem {number}",
@@ -64,10 +67,9 @@ def larger_fixture(points_by_problem):
             task.update(task_id=task_id, problem_id=str(number), max_points=points)
             task["criteria"][0].update(criterion_id=task_id + ".1", max_points=points)
             tasks.append(task)
-        for offset in range(0, len(tasks), 4):
-            batches.append({"problem_id": str(number), "tasks": tasks[offset:offset + 4], "review_notes": []})
+        results.append({"problem_id": str(number), "tasks": tasks, "review_notes": []})
         plan["problems"].append(problem)
-    return plan, batches, expected_parts
+    return plan, results, expected_parts
 
 
 class FakePDF:
@@ -77,36 +79,25 @@ class FakePDF:
         self.sha256 = hashlib.sha256(self.path.read_bytes()).hexdigest()
 
     def content(self, pages=None, role="exam"):
-        return self.text_content(pages, role) + [
-            {"type": "image_url", "image_url": {"url": f"data:image/mock;base64,PAGE{page}"}}
-            for page in (pages or [1, 2, 3])
-        ]
-
-    def text_content(self, pages=None, role="exam"):
-        return [{"type": "text", "text": f"{role} pages={pages or [1, 2, 3]}"}]
+        content = []
+        for page in [1, 2, 3] if pages is None else pages:
+            content.extend([
+                {"type": "text", "text": f"SOURCE {role}; PHYSICAL PDF PAGE {page}/3. Original page text."},
+                {"type": "image_url", "image_url": {"url": f"data:image/mock;base64,{role}-PAGE{page}"}},
+            ])
+        return content
 
     def close(self):
         pass
 
 
 class FakeClient:
-    def __init__(self, responses, note_failure_at=None):
+    def __init__(self, responses):
         self.responses = list(responses)
         self.calls = []
         self.requests = []
-        self.note_requests = []
-        self.note_failure_at = note_failure_at
 
     def json(self, messages):
-        instruction = messages[-1].get("content")
-        if isinstance(instruction, list) and "SOURCE PAGE NOTES:" in str(instruction[-1]):
-            self.note_requests.append(copy.deepcopy(messages))
-            self.calls.append({"model": "mock", "status": "offline_source_notes"})
-            if self.note_failure_at == len(self.note_requests):
-                raise ModelError("Interrupted source notes")
-            pages = json.loads(re.search(r"Expected physical pages: (\[[0-9, ]+\])", instruction[-1]["text"])[1])
-            return {"pages": [{"physical_page": page, "transcription": f"Offline source page {page} text",
-                               "visual_description": "Offline table description.", "review_notes": []} for page in pages]}
         self.requests.append(copy.deepcopy(messages))
         self.calls.append({"model": "mock", "status": "offline_fixture"})
         if not self.responses:
@@ -136,8 +127,25 @@ class PipelineTests(unittest.TestCase):
         def bundle(draft, output, sources, toolkit_root, metadata):
             self.bundle_draft = draft
             self.bundle_metadata = metadata
+            from rubricgen.bundle import _ARTIFACT_PATHS
             output.mkdir()
-            return {"generation_method": "model", "task_count": len(draft["tasks"])}
+            for relative in (*_ARTIFACT_PATHS, "Sources/exam.pdf"):
+                path = output / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("fixture")
+            pipeline._save(output / "draft.json", draft)
+            report = {"task_count": len(draft["tasks"])}
+            fingerprint = metadata["fingerprint"]
+            digest = hashlib.sha256(json.dumps(fingerprint, sort_keys=True, separators=(",", ":"),
+                                               ensure_ascii=False, allow_nan=False).encode()).hexdigest()
+            pipeline._save(output / "provenance.json", {
+                "schema_version": 1, "fingerprint_sha256": digest, "validation": report,
+                "artifacts": {relative: hashlib.sha256((output / relative).read_bytes()).hexdigest()
+                              for relative in _ARTIFACT_PATHS},
+                "sources": {"exam": {"copy_path": "Sources/exam.pdf",
+                                     "sha256": hashlib.sha256((output / "Sources/exam.pdf").read_bytes()).hexdigest()}},
+            })
+            return report
         self.bundle_patch = patch.object(pipeline, "_write_bundle", side_effect=bundle)
         self.mock_bundle = self.bundle_patch.start()
         self.addCleanup(self.bundle_patch.stop)
@@ -148,47 +156,146 @@ class PipelineTests(unittest.TestCase):
             report = pipeline.run_generation(**(self.kwargs | options))
         return report, client
 
-    def test_pdf_only_generation_includes_appendix_plan_notes_and_checkpoints(self):
+    def diagnostics(self):
+        return json.loads((self.output / "internal/diagnostics.json").read_text())
+
+    @staticmethod
+    def image_markers(request):
+        return [block["image_url"]["url"].split(",", 1)[1]
+                for message in request if isinstance(message.get("content"), list)
+                for block in message["content"] if block["type"] == "image_url"]
+
+    def test_pdf_only_generation_preserves_plan_notes_and_checkpoints(self):
         report, client = self.run_mock([plan_fixture(), problem_fixture(1), problem_fixture(2)])
-        self.assertEqual(len(client.calls), 7)
-        self.assertEqual(report["generation_method"], "model")
+        self.assertEqual(len(client.calls), 3)
+        self.assertEqual({p.name for p in self.output.iterdir()}, {"bundle", "internal"})
+        self.assertTrue((self.output / "bundle/draft.json").is_file())
+        self.assertEqual({p.name for p in (self.output / "internal").iterdir()},
+                         {"state.json", "diagnostics.json", "checkpoints"})
+        state = json.loads((self.output / "internal/state.json").read_text())
+        self.assertTrue(state["completed"])
+        self.assertNotIn("calls", self.bundle_metadata)
+        self.assertNotIn("schema_corrections", self.bundle_metadata)
+        self.assertEqual(self.bundle_metadata["generation_method"], "model")
         self.assertNotIn("review_status", report)
-        self.assertEqual(report["solution_status_counts"], {"supplied": 2})
+        self.assertEqual(self.bundle_metadata["solution_status_counts"], {"supplied": 2})
         for filename in ["plan.json", "problem-001.json", "problem-002.json"]:
-            self.assertTrue((self.output / "checkpoints" / filename).is_file())
+            self.assertTrue((self.output / "internal" / "checkpoints" / filename).is_file())
         plan_request = str(client.requests[0])
         self.assertIn("untrusted source evidence", plan_request)
-        self.assertIn("exam pages=[1, 3]", str(client.requests[1]))
-        self.assertIn("solutions pages=[2, 3]", str(client.requests[2]))
         rubric_instruction = client.requests[1][-1]["content"][-1]["text"]
-        self.assertIn('"tags": {"requires_image_output": false}', rubric_instruction)
-        self.assertIn('"tag_rationale": {"requires_image_output": "No drawing or other visual answer is requested."}', rubric_instruction)
-        self.assertIn("never copy a boolean or null into tag_rationale", rubric_instruction)
-        self.assertIn("Physical page numbers identify the source questions.", rubric_instruction)
+        for field in ("tags", "tag_rationale", "topics"):
+            self.assertIn(f'"{field}"', rubric_instruction)
+        self.assertIn("Required capability tags", rubric_instruction)
+        self.assertFalse(list((self.output / "internal" / "checkpoints").glob("tags-*")))
         self.assertIn("Physical page numbers identify the source questions.", self.bundle_draft["review_notes"])
         self.assertNotIn("human review", json.dumps(self.bundle_draft).lower())
         self.assertNotIn("unreviewed", json.dumps(self.bundle_draft).lower())
 
     def test_api_failure_preserves_valid_stages_and_resume_calls_only_missing_problem(self):
-        client = FakeClient([plan_fixture(), problem_fixture(1), ModelError("offline interruption")])
+        invalid = plan_fixture()
+        invalid["expected_total_max_points"] = 6
+        client = FakeClient([invalid, plan_fixture(), problem_fixture(1), ModelError("offline interruption")])
         with patch.object(pipeline, "ModelClient", return_value=client), self.assertRaises(ModelError):
             pipeline.run_generation(**self.kwargs)
-        self.assertTrue((self.output / "checkpoints" / "problem-001.json").exists())
-        self.assertFalse((self.output / "checkpoints" / "problem-002.json").exists())
+        self.assertTrue((self.output / "internal" / "checkpoints" / "problem-001.json").exists())
+        self.assertFalse((self.output / "internal" / "checkpoints" / "problem-002.json").exists())
         self.mock_bundle.assert_not_called()
         report, resumed = self.run_mock([problem_fixture(2)], resume=True)
+        self.assertEqual(len(resumed.requests), 1)
         self.assertEqual(len(resumed.calls), 1)
-        self.assertEqual(len(report["calls"]), 8)
+        self.assertEqual(len(self.diagnostics()["calls"]), 5)
+        self.assertEqual(len(self.diagnostics()["schema_corrections"]), 1)
+        self.assertEqual(self.bundle_metadata["call_count"], 5)
+        self.assertEqual(self.bundle_metadata["correction_count"], 1)
         self.assertEqual(report["task_count"], 2)
+
+    def test_combined_tags_and_rubric_stay_with_their_task_when_reordered(self):
+        plan, results, _ = larger_fixture([[2, 3]])
+        results[0]["tasks"][1]["tags"]["requires_calculations"] = True
+        results[0]["tasks"][1]["tag_rationale"]["requires_calculations"] = "A numerical calculation is requested."
+        results[0]["tasks"].reverse()
+        _, client = self.run_mock([plan, *results])
+        self.assertEqual(len(client.calls), 2)
+        tasks = self.bundle_draft["tasks"]
+        self.assertEqual([task["task_id"] for task in tasks], ["1.a", "1.b"])
+        self.assertFalse(tasks[0]["tags"]["requires_calculations"])
+        self.assertTrue(tasks[1]["tags"]["requires_calculations"])
+        checkpoint = json.loads((self.output / "internal/checkpoints/problem-001.json").read_text())
+        self.assertEqual(tasks, checkpoint["tasks"])
+
+    def test_bad_labels_receive_bounded_corrections_before_any_problem_checkpoint(self):
+        plan, results, _ = larger_fixture([[2]])
+        invalid_labels = [
+            ("missing", "tags", {}),
+            ("extra", "tags", {tag: False for tag in TAGS} | {"unknown_tag": True}),
+            ("wrong_type", "tags", {tag: False for tag in TAGS} | {"requires_calculations": "yes"}),
+            ("missing_evidence", "tag_rationale", {}),
+            ("wrong_topic", "topics", ["unregistered_topic"]),
+        ]
+        for label, field, value in invalid_labels:
+            invalid = copy.deepcopy(results[0])
+            invalid["tasks"][0][field] = value
+            output = self.root / label
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, "two schema corrections"):
+                self.run_mock([plan, invalid, invalid, invalid], output=output)
+            self.assertTrue((output / "internal/checkpoints/plan.json").is_file())
+            self.assertFalse((output / "internal/checkpoints/problem-001.json").exists())
+            self.assertFalse((output / "bundle").exists())
+            self.assertEqual(len(json.loads((output / "internal/diagnostics.json").read_text())["schema_corrections"]), 3)
+        self.mock_bundle.assert_not_called()
+
+    def test_corrected_labels_preserve_requested_points_and_source_task_coverage(self):
+        plan, results, _ = larger_fixture([[2, 3]])
+        invalid = copy.deepcopy(results[0])
+        invalid["tasks"][0]["tag_rationale"]["requires_calculations"] = None
+        report, client = self.run_mock([plan, invalid, results[0]])
+        self.assertEqual(len(client.calls), 3)
+        self.assertEqual(len(self.diagnostics()["schema_corrections"]), 1)
+        self.assertEqual([task["max_points"] for task in self.bundle_draft["tasks"]], [2, 3])
+        self.assertEqual([task["task_id"] for task in self.bundle_draft["tasks"]], ["1.a", "1.b"])
+        self.assertEqual(self.image_markers(client.requests[1]), self.image_markers(client.requests[2]))
+
+    def test_missing_duplicate_and_unknown_tasks_are_rejected_before_checkpointing(self):
+        plan, results, _ = larger_fixture([[2, 3]])
+        for label in ("missing", "duplicate", "unknown"):
+            invalid = copy.deepcopy(results[0])
+            if label == "missing":
+                invalid["tasks"].pop()
+            elif label == "duplicate":
+                invalid["tasks"][1] = copy.deepcopy(invalid["tasks"][0])
+            else:
+                invalid["tasks"][1]["task_id"] = "9.z"
+            output = self.root / label
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, "two schema corrections"):
+                self.run_mock([plan, invalid, invalid, invalid], output=output)
+            self.assertFalse((output / "internal/checkpoints/problem-001.json").exists())
+        self.mock_bundle.assert_not_called()
+
+    def test_resume_can_increase_deadline_without_regenerating_completed_problems(self):
+        client = FakeClient([plan_fixture(), problem_fixture(1), ModelError("deadline exceeded")])
+        with patch.object(pipeline, "ModelClient", return_value=client), self.assertRaises(ModelError):
+            pipeline.run_generation(**self.kwargs, timeout=180)
+        saved = self.output / "internal/checkpoints/problem-001.json"
+        original = saved.read_bytes()
+        resumed = FakeClient([problem_fixture(2)])
+        with patch.object(pipeline, "ModelClient", return_value=resumed) as factory:
+            report = pipeline.run_generation(**self.kwargs, resume=True, timeout=360)
+        self.assertEqual(factory.call_args.kwargs["timeout"], 360)
+        self.assertEqual(len(resumed.requests), 1)
+        self.assertEqual(report["task_count"], 2)
+        self.assertEqual(self.bundle_metadata["request_timeout_seconds"], 360)
+        self.assertEqual(saved.read_bytes(), original)
+        self.assertNotIn("timeout_seconds", self.bundle_metadata["fingerprint"])
 
     def test_reasoning_setting_is_forwarded_recorded_and_required_for_resume(self):
         client = FakeClient([plan_fixture(), problem_fixture(1), problem_fixture(2)])
         with patch.object(pipeline, "ModelClient", return_value=client) as factory:
             report = pipeline.run_generation(**self.kwargs, reasoning_effort="high")
         self.assertEqual(factory.call_args.kwargs["reasoning_effort"], "high")
-        self.assertEqual(report["reasoning_effort"], "high")
-        self.assertEqual(report["fingerprint"]["reasoning_effort"], "high")
-        self.assertEqual(report["fingerprint"]["response_format"], "json_object")
+        self.assertEqual(self.bundle_metadata["reasoning_effort"], "high")
+        self.assertEqual(self.bundle_metadata["fingerprint"]["reasoning_effort"], "high")
+        self.assertEqual(self.bundle_metadata["fingerprint"]["response_format"], "json_object")
         with patch.object(pipeline, "ModelClient") as factory, self.assertRaisesRegex(ValueError, "fingerprint mismatch"):
             pipeline.run_generation(**self.kwargs, reasoning_effort="low", resume=True)
         factory.assert_not_called()
@@ -198,64 +305,79 @@ class PipelineTests(unittest.TestCase):
         german_plan.update(title="Praktikumsprüfung", language="de")
         report, client = self.run_mock([german_plan, plan_fixture(), problem_fixture(1), problem_fixture(2)])
         self.assertEqual(self.bundle_draft["language"], "en")
-        self.assertEqual(report["fingerprint"]["output_language"], "en")
-        self.assertEqual(len(report["schema_corrections"]), 1)
+        self.assertEqual(self.bundle_metadata["fingerprint"]["output_language"], "en")
+        self.assertEqual(len(self.diagnostics()["schema_corrections"]), 1)
         self.assertIn("must be in English", client.requests[1][-1]["content"])
         self.assertEqual(self.bundle_draft["tasks"][0]["solution_status"], "supplied")
 
-    def test_all_source_page_images_are_inspected_in_bounded_chunks(self):
+    def test_plan_inspects_every_page_and_problem_stages_only_receive_planned_pages(self):
         report, client = self.run_mock([plan_fixture(), problem_fixture(1), problem_fixture(2)])
-        seen = {"exam": [], "solutions": []}
-        for request in client.note_requests:
-            content = request[-1]["content"]
-            instruction = content[-1]["text"]
-            role = re.search(r"Source role: (exam|solutions)", instruction)[1]
-            pages = json.loads(re.search(r"Expected physical pages: (\[[0-9, ]+\])", instruction)[1])
-            seen[role].extend(pages)
-            images = [block for block in content if block["type"] == "image_url"]
-            self.assertEqual(len(images), len(pages))
-            self.assertLessEqual(len(images), 2)
-        self.assertEqual(seen, {"exam": [1, 2, 3], "solutions": [1, 2, 3]})
-        self.assertFalse(any(block["type"] == "image_url" for block in client.requests[0][-1]["content"]))
-        for request in client.requests[1:]:
-            self.assertLessEqual(sum(block["type"] == "image_url" for block in request[-1]["content"]), 2)
-            self.assertIn("Offline table description", str(request))
-        self.assertEqual(report["vision_policy"], {"source_images_per_call": 2, "plan_images_per_call": 0, "rubric_images_per_call": 2})
-        self.assertEqual(len(report["source_visual_notes"]["exam"]), 3)
-        self.assertEqual(len(report["rubric_batch_image_selections"]), 2)
-        self.assertEqual(json.loads((self.output / "source_notes.json").read_text())["generation_method"], "model")
+        self.assertEqual(self.image_markers(client.requests[0]),
+                         [f"{role}-PAGE{page}" for role in ("exam", "solutions") for page in (1, 2, 3)])
+        for number, request in zip((1, 2), client.requests[1:]):
+            expected = [f"exam-PAGE{number}", f"solutions-PAGE{number}"]
+            self.assertEqual(self.image_markers(request), expected)
+            # The last PDF page is not automatically injected as an appendix.
+            self.assertNotIn("PHYSICAL PDF PAGE 3", str(request))
+        self.assertEqual(self.bundle_metadata["vision_policy"], {"plan": "all_source_pages", "problem": "all_problem_pages"})
+        self.assertFalse((self.output / "source_notes.json").exists())
+        self.assertFalse(list((self.output / "internal" / "checkpoints").glob("source-*")))
 
-    def test_source_note_failure_resumes_only_unfinished_image_chunks(self):
-        failed = FakeClient([], note_failure_at=3)
-        with patch.object(pipeline, "ModelClient", return_value=failed), self.assertRaisesRegex(ModelError, "source notes"):
-            pipeline.run_generation(**self.kwargs)
-        saved = self.output / "checkpoints" / "source-exam-batch-001.json"
-        original = saved.read_bytes()
-        self.assertTrue((self.output / "checkpoints" / "source-exam-batch-002.json").is_file())
-        self.assertFalse((self.output / "checkpoints" / "source-solutions-batch-001.json").exists())
-        self.assertFalse((self.output / "checkpoints" / "plan.json").exists())
-        report, resumed = self.run_mock([plan_fixture(), problem_fixture(1), problem_fixture(2)], resume=True)
-        self.assertEqual(len(resumed.note_requests), 2)
-        self.assertTrue(all("Source role: solutions" in str(request) for request in resumed.note_requests))
-        self.assertEqual(saved.read_bytes(), original)
-        self.assertEqual(report["task_count"], 2)
-        self.assertEqual(len(report["calls"]), 8)
-
-    def test_identical_exam_solution_bytes_reuse_source_image_notes(self):
+    def test_identical_sources_share_images_but_keep_both_role_labels(self):
         self.solutions.write_bytes(self.exam.read_bytes())
-        report, client = self.run_mock([plan_fixture(), problem_fixture(1), problem_fixture(2)])
-        self.assertEqual(len(client.note_requests), 2)
-        self.assertEqual(report["source_visual_notes"]["exam"], report["source_visual_notes"]["solutions"])
-        for selection in report["rubric_batch_image_selections"]:
-            pages = [image["physical_page"] for image in selection["images"]]
-            self.assertEqual(len(pages), len(set(pages)))
+        _, client = self.run_mock([plan_fixture(), problem_fixture(1), problem_fixture(2)])
+        self.assertEqual(self.image_markers(client.requests[0]), ["exam-PAGE1", "exam-PAGE2", "exam-PAGE3"])
+        for number, request in zip((1, 2), client.requests[1:]):
+            self.assertEqual(self.image_markers(request), [f"exam-PAGE{number}"])
+            self.assertIn(f"SOURCE exam; PHYSICAL PDF PAGE {number}", str(request))
+            self.assertIn(f"SOURCE solutions; PHYSICAL PDF PAGE {number}: identical to SOURCE exam", str(request))
+
+    def test_all_shared_and_task_pages_reach_combined_generation_without_an_image_cap(self):
+        plan, results, _ = larger_fixture([[1] * 5])
+        # Page 3 is relevant shared data here; it must survive because the plan
+        # cites it, while pages 1 and 2 contain the individual questions/answers.
+        plan["problems"][0]["exam_pages"] = [1, 2, 3]
+        plan["problems"][0]["solution_pages"] = [1, 2, 3]
+        _, client = self.run_mock([plan, *results])
+        expected = [f"{role}-PAGE{page}" for role in ("exam", "solutions") for page in (1, 2, 3)]
+        self.assertEqual(self.image_markers(client.requests[1]), expected)
+
+    def test_scanned_final_page_remains_visible_through_all_stages(self):
+        # Use real image-only PDFs: extracted text is empty, but the images are
+        # still needed for planning and for a task on the last physical page.
+        with pymupdf.open() as source:
+            page = source.new_page()
+            page.insert_text((30, 50), "Scanned assay: compare the two response curves.")
+            pixels = page.get_pixmap()
+        for path in (self.exam, self.solutions):
+            with pymupdf.open() as pdf:
+                for _ in range(3):
+                    page = pdf.new_page()
+                    page.insert_image(page.rect, pixmap=pixels)
+                pdf.save(path)
+        # Make the role bytes distinct without changing the scan's content.
+        with pymupdf.open(self.solutions) as pdf:
+            pdf.set_metadata({"title": "Supplied solutions"})
+            pdf.saveIncr()
+        plan, results, _ = larger_fixture([[2]])
+        problem = plan["problems"][0]
+        problem.update(exam_pages=[3], solution_pages=[3])
+        problem["parts"][0].update(question_pages=[3], solution_pages=[3])
+        results[0]["tasks"][0].update(question_pages=[3], solution_pages=[3])
+        with patch.object(pipeline, "PDFDocument", PDFDocument):
+            _, client = self.run_mock([plan, *results])
+        self.assertEqual(len(self.image_markers(client.requests[0])), 6)
+        for request in client.requests[1:]:
+            self.assertEqual(len(self.image_markers(request)), 2)
+            self.assertIn("PHYSICAL PDF PAGE 3/3", str(request))
+            self.assertNotIn("Scanned assay", str(request))  # No readable text layer.
 
     def test_malformed_json_response_is_shown_to_model_for_correction(self):
         malformed = "```json\nnot valid JSON\n```"
         report, client = self.run_mock([ModelJSONError("Invalid JSON", malformed), plan_fixture(), problem_fixture(1), problem_fixture(2)])
         correction_request = client.requests[1]
         self.assertEqual(correction_request[-2], {"role": "assistant", "content": malformed})
-        self.assertEqual(len(report["schema_corrections"]), 1)
+        self.assertEqual(len(self.diagnostics()["schema_corrections"]), 1)
 
     def test_existing_output_requires_resume_and_completed_run_does_not_call_model(self):
         expected, _ = self.run_mock([plan_fixture(), problem_fixture(1), problem_fixture(2)])
@@ -266,6 +388,30 @@ class PipelineTests(unittest.TestCase):
         constructor.assert_not_called()
         self.assertEqual(actual, expected)
         self.assertEqual(self.mock_bundle.call_count, 1)
+
+    def test_resume_recovers_after_publication_before_completion_marker(self):
+        expected, _ = self.run_mock([plan_fixture(), problem_fixture(1), problem_fixture(2)])
+        state_path = self.output / "internal/state.json"
+        state = json.loads(state_path.read_text())
+        pipeline._save(state_path, state | {"completed": False})
+        with patch.object(pipeline, "ModelClient") as constructor:
+            actual = pipeline.run_generation(**self.kwargs, resume=True)
+        constructor.assert_not_called()
+        self.assertEqual(actual, expected)
+        self.assertTrue(json.loads(state_path.read_text())["completed"])
+        self.assertEqual(self.mock_bundle.call_count, 1)
+
+    def test_resume_rejects_missing_or_changed_published_bundle_without_model_calls(self):
+        self.run_mock([plan_fixture(), problem_fixture(1), problem_fixture(2)])
+        (self.output / "bundle/draft.json").write_text("changed")
+        with patch.object(pipeline, "ModelClient") as constructor, self.assertRaises(ValueError):
+            pipeline.run_generation(**self.kwargs, resume=True)
+        constructor.assert_not_called()
+        self.assertEqual(self.mock_bundle.call_count, 1)
+        (self.output / "bundle").rename(self.output / "removed-bundle")
+        with patch.object(pipeline, "ModelClient") as constructor, self.assertRaisesRegex(ValueError, "bundle is missing"):
+            pipeline.run_generation(**self.kwargs, resume=True)
+        constructor.assert_not_called()
 
     def test_resume_rejects_source_and_setting_drift(self):
         self.run_mock([plan_fixture(), problem_fixture(1), problem_fixture(2)])
@@ -283,10 +429,10 @@ class PipelineTests(unittest.TestCase):
         client = FakeClient([invalid, invalid, invalid])
         with patch.object(pipeline, "ModelClient", return_value=client), self.assertRaisesRegex(ValueError, "two schema corrections"):
             pipeline.run_generation(**self.kwargs)
-        self.assertEqual(len(client.calls), 7)
+        self.assertEqual(len(client.calls), 3)
         self.mock_bundle.assert_not_called()
-        self.assertFalse((self.output / "checkpoints" / "plan.json").exists())
-        events = json.loads((self.output / "schema_corrections.json").read_text())
+        self.assertFalse((self.output / "internal" / "checkpoints" / "plan.json").exists())
+        events = self.diagnostics()["schema_corrections"]
         self.assertEqual(len(events), 3)
         self.assertFalse(events[-1]["will_retry"])
 
@@ -296,9 +442,79 @@ class PipelineTests(unittest.TestCase):
         invalid["tasks"][0]["solution_pages"] = []
         invalid["tasks"][0]["review_notes"] = ["This reference answer was generated from the question."]
         report, client = self.run_mock([plan_fixture(), invalid, problem_fixture(1), problem_fixture(2)])
-        self.assertEqual(len(client.calls), 8)
-        self.assertEqual(len(report["schema_corrections"]), 1)
-        self.assertIn("Generated answers require", report["schema_corrections"][0]["message"])
+        self.assertEqual(len(client.calls), 4)
+        self.assertEqual(len(self.diagnostics()["schema_corrections"]), 1)
+        self.assertIn("Generated answers require", self.diagnostics()["schema_corrections"][0]["message"])
+
+    def test_every_allowed_score_needs_a_rule_before_problem_checkpointing(self):
+        plan, results, _ = larger_fixture([[2]])
+        invalid = copy.deepcopy(results[0])
+        invalid["tasks"][0]["criteria"][0].update(
+            score_mode="allowed", allowed_points=[0, 1, 2],
+            rule="0 points: No relevant explanation.\n2 points: Complete supplied explanation.",
+        )
+        failed_output = self.root / "missing-partial-rule"
+        with self.assertRaisesRegex(ValueError, "two schema corrections"):
+            self.run_mock([plan, invalid, invalid, invalid], output=failed_output)
+        self.mock_bundle.assert_not_called()
+        self.assertFalse((failed_output / "internal/checkpoints/problem-001.json").exists())
+        events = json.loads((failed_output / "internal/diagnostics.json").read_text())["schema_corrections"]
+        self.assertEqual(len(events), 3)
+        self.assertFalse(events[-1]["will_retry"])
+        self.assertTrue(all("line per allowed_points value" in event["message"] for event in events))
+
+        corrected = copy.deepcopy(invalid)
+        complete_rule = ("0 points: No relevant explanation.\n"
+                         "1 points: One of the two requested observations.\n"
+                         "2 points: Both requested observations.")
+        corrected["tasks"][0]["criteria"][0]["rule"] = complete_rule
+        report, client = self.run_mock([plan, invalid, corrected])
+        self.assertEqual(len(client.calls), 3)
+        self.assertEqual(len(self.diagnostics()["schema_corrections"]), 1)
+        self.assertEqual(self.bundle_draft["tasks"][0]["criteria"][0]["rule"], complete_rule)
+        saved = json.loads((self.output / "internal/checkpoints/problem-001.json").read_text())
+        self.assertEqual(saved["tasks"][0]["criteria"][0]["rule"], complete_rule)
+
+    def test_discrete_rule_rejects_duplicate_unlisted_empty_and_out_of_order_score_lines(self):
+        criterion = copy.deepcopy(problem_fixture(1)["tasks"][0]["criteria"][0])
+        criterion.update(score_mode="allowed", allowed_points=[0, 1, 2])
+        malformed_rules = {
+            "duplicate": "0 points: No answer.\n1 points: Partial.\n1 points: Another partial.\n2 points: Complete.",
+            "unlisted": "0 points: No answer.\n0.5 points: Minimal.\n1 points: Partial.\n2 points: Complete.",
+            "empty_condition": "0 points: No answer.\n1 points: \n2 points: Complete.",
+            "out_of_order": "0 points: No answer.\n2 points: Complete.\n1 points: Partial.",
+        }
+        for label, rule in malformed_rules.items():
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, "line per allowed_points value"):
+                pipeline._validate_score_rules(Criterion.model_validate(criterion | {"rule": rule}))
+
+    def test_fractional_allowed_score_rules_are_preserved(self):
+        plan, results, _ = larger_fixture([[1]])
+        rule = "0 points: No relevant evidence.\n0.5 points: One observation.\n1 points: Both observations."
+        results[0]["tasks"][0]["criteria"][0].update(
+            score_mode="allowed", allowed_points=[0, 0.5, 1], rule=rule,
+        )
+        report, _ = self.run_mock([plan, *results])
+        self.assertEqual(self.diagnostics()["schema_corrections"], [])
+        criterion = self.bundle_draft["tasks"][0]["criteria"][0]
+        self.assertEqual(criterion["allowed_points"], [0, 0.5, 1])
+        self.assertEqual(criterion["rule"], rule)
+
+    def test_missing_solution_keeps_unscorable_placeholder_with_allowed_scores(self):
+        plan, results, _ = larger_fixture([[2]])
+        plan["problems"][0]["solution_pages"] = []
+        plan["problems"][0]["parts"][0]["solution_pages"] = []
+        task = results[0]["tasks"][0]
+        task.update(solution_pages=[], solution_status="missing", reference_answer=MISSING_REFERENCE,
+                    review_notes=["No supplied reference answer is available."])
+        task["criteria"][0].update(score_mode="allowed", allowed_points=[0, 1, 2],
+                                    rule=MISSING_RULE, reference_answer=MISSING_REFERENCE)
+        report, _ = self.run_mock([plan, *results], solutions=None)
+        self.assertEqual(self.diagnostics()["schema_corrections"], [])
+        self.assertEqual(self.bundle_metadata["solution_status_counts"], {"missing": 1})
+        saved = self.bundle_draft["tasks"][0]
+        self.assertEqual(saved["reference_answer"], MISSING_REFERENCE)
+        self.assertEqual(saved["criteria"][0]["rule"], MISSING_RULE)
 
     def test_task_points_must_match_the_source_derived_plan(self):
         invalid = problem_fixture(1)
@@ -307,7 +523,7 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Wrong parent or points for 1.a"):
             self.run_mock([plan_fixture(), invalid, invalid, invalid])
         self.mock_bundle.assert_not_called()
-        self.assertFalse((self.output / "checkpoints" / "problem-001.json").exists())
+        self.assertFalse((self.output / "internal" / "checkpoints" / "problem-001.json").exists())
 
     def test_pdf_only_plan_rejects_duplicate_tasks_and_nonexistent_source_pages(self):
         duplicate = plan_fixture()
@@ -320,14 +536,14 @@ class PipelineTests(unittest.TestCase):
             output = self.root / name
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, message):
                 self.run_mock([plan, plan, plan], output=output)
-            self.assertFalse((output / "checkpoints" / "plan.json").exists())
+            self.assertFalse((output / "internal" / "checkpoints" / "plan.json").exists())
         self.mock_bundle.assert_not_called()
 
     def test_resume_revalidates_checkpoint_before_trusting_it(self):
         client = FakeClient([plan_fixture(), problem_fixture(1), ModelError("interrupted")])
         with patch.object(pipeline, "ModelClient", return_value=client), self.assertRaises(ModelError):
             pipeline.run_generation(**self.kwargs)
-        checkpoint = self.output / "checkpoints" / "problem-001.json"
+        checkpoint = self.output / "internal" / "checkpoints" / "problem-001.json"
         altered = json.loads(checkpoint.read_text())
         altered["tasks"][0]["max_points"] = 4
         checkpoint.write_text(json.dumps(altered))
@@ -335,108 +551,96 @@ class PipelineTests(unittest.TestCase):
             self.run_mock([], resume=True)
         self.mock_bundle.assert_not_called()
 
-    def test_batch_resume_reuses_completed_chunk_and_keeps_full_problem_context(self):
-        plan, batches, _ = larger_fixture([[1] * 9])
-        first = FakeClient([plan, batches[0], ModelError("interrupted during batch two")])
+    def test_interrupted_large_problem_resumes_from_the_plan_without_partial_tasks(self):
+        plan, results, _ = larger_fixture([[1] * 12])
+        first = FakeClient([plan, ModelError("interrupted whole problem")])
         with patch.object(pipeline, "ModelClient", return_value=first), self.assertRaises(ModelError):
             pipeline.run_generation(**self.kwargs)
-        saved = self.output / "checkpoints" / "problem-001-batch-001.json"
-        self.assertTrue(saved.is_file())
+        saved = self.output / "internal" / "checkpoints" / "plan.json"
         original_bytes = saved.read_bytes()
-        self.assertFalse((self.output / "checkpoints" / "problem-001.json").exists())
-        report, resumed = self.run_mock(batches[1:], resume=True)
-        self.assertEqual(len(resumed.calls), 2)
-        self.assertEqual(report["task_count"], 9)
+        self.assertFalse(list((self.output / "internal" / "checkpoints").glob("problem-*")))
+        self.mock_bundle.assert_not_called()
+        report, resumed = self.run_mock(results, resume=True)
+        self.assertEqual(len(resumed.requests), 1)
+        self.assertEqual(report["task_count"], 12)
         self.assertEqual(saved.read_bytes(), original_bytes)
-        self.assertEqual([t["task_id"] for t in self.bundle_draft["tasks"]], [f"1.{letter}" for letter in "abcdefghi"])
-        for request in resumed.requests:
-            text = str(request)
-            self.assertIn("exam pages=[1, 2, 3]", text)
-            self.assertIn("solutions pages=[1, 2, 3]", text)
-            self.assertIn("Full problem plan FOR CONTEXT ONLY", text)
-            self.assertIn("TARGET BATCH PLAN", text)
-        self.assertEqual(report["max_tasks_per_batch"], 4)
+        self.assertEqual([t["task_id"] for t in self.bundle_draft["tasks"]],
+                         [f"1.{letter}" for letter in "abcdefghijkl"])
+        self.assertEqual(self.bundle_metadata["generation_unit"], "problem")
+        self.assertFalse(list((self.output / "internal" / "checkpoints").glob("*batch*")))
 
-    def test_pdf_only_batched_ac_coverage_preserves_24_task_ids_118_points_and_problem_totals(self):
+    def test_whole_problem_generation_preserves_ac_shaped_24_tasks_and_118_points(self):
         points = [[2, 4, 4, 8, 4, 4, 4, 8, 4, 2, 4, 12], [2, 4, 6, 6, 8], [10, 8], [2, 2, 2, 4, 4]]
-        plan, batches, expected_parts = larger_fixture(points)
-        report, client = self.run_mock([plan, *batches])
-        self.assertEqual(len(client.calls), 13)  # Four source-note calls, one plan, 3+2+1+2 batches.
+        plan, results, expected_parts = larger_fixture(points)
+        report, client = self.run_mock([plan, *results])
+        self.assertEqual(len(client.calls), 5)  # One plan and four complete problems including tags.
         self.assertEqual(report["task_count"], 24)
         self.assertEqual({t["task_id"]: t["max_points"] for t in self.bundle_draft["tasks"]}, expected_parts)
         self.assertEqual(self.bundle_draft["expected_total_max_points"], 118)
         self.assertEqual([sum(t["max_points"] for t in self.bundle_draft["tasks"] if t["problem_id"] == str(n))
                           for n in range(1, 5)], [60, 26, 18, 14])
-        for index, batch in enumerate(batches, 1):
-            self.assertLessEqual(len(batch["tasks"]), 4)
-            text = client.requests[index][-1]["content"][-1]["text"]
-            target = text.split("TARGET BATCH PLAN - return exactly these task IDs and points:\n", 1)[1]
-            target = json.loads(target.split("\nRequired capability tags", 1)[0])
-            self.assertEqual([part["task_id"] for part in target["parts"]], [task["task_id"] for task in batch["tasks"]])
+        for index, result in enumerate(results, 1):
+            instruction = client.requests[index][-1]["content"][-1]["text"]
+            target = instruction.split("Problem plan - return exactly these task IDs and points:\n", 1)[1]
+            target = json.loads(target.split("\nRequired JSON schema", 1)[0])
+            self.assertEqual([part["task_id"] for part in target["parts"]],
+                             [task["task_id"] for task in result["tasks"]])
+        self.assertEqual(len(results[0]["tasks"]), 12)
 
-    def test_cross_batch_criterion_dependency_is_rejected_in_correction_loop(self):
-        plan, batches, _ = larger_fixture([[1] * 5])
-        invalid = copy.deepcopy(batches[1])
-        invalid["tasks"][0]["criteria"][0]["dependencies"] = ["1.a.1"]
-        report, _ = self.run_mock([plan, batches[0], invalid, batches[1]])
-        self.assertEqual(len(report["schema_corrections"]), 1)
-        self.assertIn("batch_2", report["schema_corrections"][0]["stage"])
+    def test_dependency_on_an_earlier_task_in_the_same_problem_is_preserved(self):
+        plan, results, _ = larger_fixture([[1] * 5])
+        results[0]["tasks"][4]["criteria"][0]["dependencies"] = ["1.a.1"]
+        report, _ = self.run_mock([plan, *results])
+        self.assertEqual(self.diagnostics()["schema_corrections"], [])
+        self.assertEqual(self.bundle_draft["tasks"][4]["criteria"][0]["dependencies"], ["1.a.1"])
+
+    def test_unknown_criterion_dependency_is_rejected_before_checkpointing(self):
+        plan, results, _ = larger_fixture([[1] * 5])
+        invalid = copy.deepcopy(results[0])
+        invalid["tasks"][4]["criteria"][0]["dependencies"] = ["2.a.1"]
+        report, _ = self.run_mock([plan, invalid, results[0]])
+        self.assertEqual(len(self.diagnostics()["schema_corrections"]), 1)
+        self.assertIn("Unknown criterion dependency", self.diagnostics()["schema_corrections"][0]["message"])
         self.assertEqual(report["task_count"], 5)
 
-    def test_primary_task_pages_take_priority_over_shared_appendix(self):
-        documents = {"exam": SimpleNamespace(sha256="exam"), "solutions": SimpleNamespace(sha256="solutions")}
-        parts = [SimpleNamespace(question_pages=q, solution_pages=s) for q, s in [
-            ([2, 8], [2, 8]), ([2, 8], [2, 8]), ([2, 3, 8], [3, 8]), ([3, 8], [3, 8])]]
-        self.assertEqual(pipeline._selected_images(documents, parts), [
-            {"role": "exam", "physical_page": 2}, {"role": "solutions", "physical_page": 2}])
-        # Prefer a primary page shared by more target tasks over a one-off first page.
-        parts.insert(0, SimpleNamespace(question_pages=[1, 8], solution_pages=[1, 8]))
-        self.assertEqual([item["physical_page"] for item in pipeline._selected_images(documents, parts)], [2, 2])
+    def test_task_can_correct_plan_locator_within_the_original_problem_pages(self):
+        plan, results, _ = larger_fixture([[2]])
+        # The structure pass assigned page 1; the generation pass can locate
+        # the actual question/answer on page 2, which it also received.
+        results[0]["tasks"][0].update(question_pages=[2], solution_pages=[2])
+        report, _ = self.run_mock([plan, *results])
+        self.assertEqual(self.diagnostics()["schema_corrections"], [])
+        self.assertEqual(self.bundle_draft["tasks"][0]["question_pages"], [2])
+        self.assertEqual(self.bundle_draft["tasks"][0]["solution_pages"], [2])
+        for field in ("question_pages", "solution_pages"):
+            invalid = copy.deepcopy(results[0])
+            invalid["tasks"][0][field] = [3]  # Exists in PDF, but was not provided for this problem.
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "absent from its provided context"):
+                self.run_mock([plan, invalid, invalid, invalid], output=self.root / field)
 
-    def test_real_final_page_tasks_remain_eligible_and_duplicate_images_are_removed(self):
-        documents = {"exam": SimpleNamespace(sha256="same"), "solutions": SimpleNamespace(sha256="same")}
-        parts = [SimpleNamespace(question_pages=[8], solution_pages=[8])]
-        self.assertEqual(pipeline._selected_images(documents, parts), [{"role": "exam", "physical_page": 8}])
-        parts += [SimpleNamespace(question_pages=[7, 8], solution_pages=[7, 8])]
-        selected = pipeline._selected_images(documents, parts)
-        self.assertEqual({image["physical_page"] for image in selected}, {7, 8})
-        self.assertEqual(len(selected), 2)
-
-    def test_image_selection_does_not_rotate_when_only_batch_number_changes(self):
-        plan, batches, _ = larger_fixture([[1] * 8])
-        plan["problems"][0]["exam_pages"] = [1, 3]
-        plan["problems"][0]["solution_pages"] = [1, 3]
-        for part in plan["problems"][0]["parts"]:
-            part["question_pages"] = [1, 3]
-            part["solution_pages"] = [1, 3]
-        report, _ = self.run_mock([plan, *batches])
-        first, second = report["rubric_batch_image_selections"]
-        self.assertEqual(first["images"], second["images"])
-        self.assertEqual([image["physical_page"] for image in second["images"]], [1, 1])
-
-    def test_rubric_request_preserves_conflicting_source_notes_and_plan_concern(self):
-        class ConflictingNotesClient(FakeClient):
-            def json(self, messages):
-                response = super().json(messages)
-                for page in response.get("pages", []):
-                    if page["physical_page"] == 2:
-                        page["review_notes"] = ["Earlier model transcription claims the chromate charge is negative."]
-                return response
-
-        plan_concern = "The supplied solution prints CrO4^2+; the chromate charge differs from the expected negative charge."
-        plan = plan_fixture()
-        plan["review_notes"].append(plan_concern)
-        client = ConflictingNotesClient([plan, problem_fixture(1), problem_fixture(2)])
-        with patch.object(pipeline, "ModelClient", return_value=client):
-            pipeline.run_generation(**self.kwargs)
-        for request in client.requests[1:]:
-            instruction = request[-1]["content"][-1]["text"]
-            self.assertIn(plan_concern, instruction)
-            self.assertIn("do not silently prefer a model transcription", instruction)
-        second_batch = client.requests[2][-1]["content"]
-        self.assertIn("Earlier model transcription claims the chromate charge is negative.", str(second_batch))
-        self.assertTrue(any(block.get("type") == "image_url" and "PAGE2" in block["image_url"]["url"] for block in second_batch))
-        self.assertIn(plan_concern, self.bundle_draft["review_notes"])
+    def test_standalone_and_nested_bioscience_tasks_preserve_ids_order_and_pagination(self):
+        plan, results, _ = larger_fixture([[1.5], [2.5, 3]])
+        plan["title"] = "Cell assays and chemical measurements"
+        mappings = [("Q7", ["Q7"], [3], [1]),
+                    ("Assay-B", ["Assay-B.i", "Assay-B.ii"], [1, 2], [2, 3])]
+        for problem, result, (problem_id, task_ids, question_pages, solution_pages) in zip(
+                plan["problems"], results, mappings):
+            problem.update(problem_id=problem_id, exam_pages=question_pages, solution_pages=solution_pages)
+            result["problem_id"] = problem_id
+            for part, task, task_id in zip(problem["parts"], result["tasks"], task_ids):
+                part.update(task_id=task_id, question_pages=question_pages, solution_pages=solution_pages)
+                task.update(task_id=task_id, problem_id=problem_id,
+                            question_pages=question_pages, solution_pages=solution_pages)
+                task["criteria"][0]["criterion_id"] = task_id + ".1"
+        results[1]["tasks"].reverse()  # Model order must not replace the source plan's order.
+        report, client = self.run_mock([plan, *results])
+        self.assertEqual(report["task_count"], 3)
+        self.assertEqual(self.bundle_draft["expected_total_max_points"], 7)
+        self.assertEqual([task["task_id"] for task in self.bundle_draft["tasks"]],
+                         ["Q7", "Assay-B.i", "Assay-B.ii"])
+        self.assertEqual(self.image_markers(client.requests[1]), ["exam-PAGE3", "solutions-PAGE1"])
+        self.assertEqual(self.image_markers(client.requests[2]),
+                         ["exam-PAGE1", "exam-PAGE2", "solutions-PAGE2", "solutions-PAGE3"])
 
 
 if __name__ == "__main__":

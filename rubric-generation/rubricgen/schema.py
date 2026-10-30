@@ -14,7 +14,6 @@ ID = Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.()-]*$", max_length=
 Text = Annotated[str, Field(min_length=1)]
 Points = Annotated[float, Field(gt=0, le=10000)]
 Page = Annotated[int, Field(gt=0)]
-Coordinate = Annotated[float, Field(ge=0, le=1)]
 MISSING_REFERENCE = "MISSING - human reference required"
 MISSING_RULE = "UNSCORABLE - human reference answer and grading rule required."
 
@@ -100,13 +99,25 @@ class ExamPlan(Strict):
 
 class Criterion(Strict):
     criterion_id: ID
-    name: Annotated[str, Field(min_length=1, max_length=90)]
+    name: Annotated[str, Field(min_length=1, max_length=90, description=(
+        "Short, single-line PDF heading (at most 90 characters); put grading details in rule."
+    ))]
     max_points: Points
     rule: Text
     reference_answer: Text
-    score_mode: Literal["allowed", "step", "continuous"]
-    allowed_points: list[float] | None = None
-    score_step: Points | None = None
+    score_mode: Literal["allowed", "step", "continuous"] = Field(description=(
+        "Choose exactly one score policy. Prefer allowed for discrete exam points: list every "
+        "permitted score in allowed_points and omit score_step. For step, supply only score_step. "
+        "For continuous, omit both. The rule must use the same permitted scores."
+    ))
+    allowed_points: list[float] | None = Field(default=None, description=(
+        "For allowed mode only: ascending distinct scores including 0 and max_points; "
+        "omit or set null for step and continuous."
+    ))
+    score_step: Points | None = Field(default=None, description=(
+        "For step mode only: a positive increment dividing max_points exactly; "
+        "omit or set null for allowed and continuous. Never combine with allowed_points."
+    ))
     dependencies: list[ID] = Field(default_factory=list)
 
     @model_validator(mode="after")
@@ -131,28 +142,7 @@ class Criterion(Strict):
         return self
 
 
-class SourceFigure(Strict):
-    """A source image needed for scoring, optionally cropped to a page region."""
-    source: Literal["exam", "solutions"]
-    page: Page
-    bbox: Annotated[list[Coordinate], Field(min_length=4, max_length=4)] | None = Field(
-        default=None,
-        description="Normalized [left, top, right, bottom] on the displayed page; null keeps the whole page.",
-    )
-    caption: Text
-
-    @model_validator(mode="after")
-    def check(self):
-        if not self.caption.strip():
-            raise ValueError("A visual reference needs a nonempty English caption")
-        if self.bbox is not None:
-            left, top, right, bottom = self.bbox
-            if left >= right or top >= bottom:
-                raise ValueError("Visual reference bounds must have left < right and top < bottom")
-        return self
-
-
-class Task(Strict):
+class RubricTask(Strict):
     task_id: ID
     problem_id: ID
     title: Text
@@ -162,21 +152,11 @@ class Task(Strict):
     solution_pages: list[Page]
     solution_status: Literal["supplied", "generated", "mixed", "missing"]
     reference_answer: Text
-    tags: dict[str, bool | None]
-    tag_rationale: dict[str, str]
-    topics: list[str]
     criteria: list[Criterion] = Field(min_length=1)
     review_notes: list[str]
-    visual_references: list[SourceFigure] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def check(self):
-        if set(self.tags) != set(TAGS):
-            raise ValueError("tags must include every defined requirement tag, using null for uncertainty")
-        if set(self.tag_rationale) != set(TAGS) or any(not x.strip() for x in self.tag_rationale.values()):
-            raise ValueError("Every tag requires a nonempty evidence rationale")
-        if len(self.topics) != len(set(self.topics)) or set(self.topics) - set(TOPICS):
-            raise ValueError("Unknown or duplicate topic")
+    def check_rubric(self):
         if total(c.max_points for c in self.criteria) != total([self.max_points]):
             raise ValueError(f"{self.task_id}: criterion points do not sum to task points")
         if self.solution_status in ("supplied", "mixed") and not self.solution_pages:
@@ -191,19 +171,46 @@ class Task(Strict):
         return self
 
 
+class TaskTags(Strict):
+    task_id: ID
+    tags: dict[str, bool | None] = Field(description=(
+        "Include every defined capability key, each with true, false or null for uncertainty. "
+        "Do not omit false or uncertain tags."
+    ))
+    tag_rationale: dict[str, str] = Field(description=(
+        "Include every defined capability key with a short, nonempty evidence rationale, "
+        "including tags set to false or null. Every rationale must be a text string."
+    ))
+    topics: list[str]
+
+    @model_validator(mode="after")
+    def check_tags(self):
+        if set(self.tags) != set(TAGS):
+            raise ValueError("tags must include every defined requirement tag, using null for uncertainty")
+        if set(self.tag_rationale) != set(TAGS) or any(not x.strip() for x in self.tag_rationale.values()):
+            raise ValueError("Every tag requires a nonempty evidence rationale")
+        if len(self.topics) != len(set(self.topics)) or set(self.topics) - set(TOPICS):
+            raise ValueError("Unknown or duplicate topic")
+        return self
+
+
+class Task(RubricTask, TaskTags):
+    """One task's rubric content and capability labels, generated together."""
+
+
 class ProblemResult(Strict):
     problem_id: ID
     tasks: list[Task] = Field(min_length=1)
     review_notes: list[str]
 
 
-class Draft(Strict):
+class RubricDraft(Strict):
     schema_version: Literal[1] = 1
     exam_id: ID
     title: Text
     language: Text
     expected_total_max_points: Points
-    tasks: list[Task] = Field(min_length=1)
+    tasks: list[RubricTask] = Field(min_length=1)
     review_notes: list[str]
 
     @model_validator(mode="after")
@@ -214,6 +221,10 @@ class Draft(Strict):
         if total(t.max_points for t in self.tasks) != total([self.expected_total_max_points]):
             raise ValueError("Task points do not sum to exam total")
         return self
+
+
+class Draft(RubricDraft):
+    tasks: list[Task] = Field(min_length=1)
 
 
 def strict_json(text: str):
@@ -263,7 +274,8 @@ def validate_problem(result, plan, allow_generated):
     if set(t.task_id for t in result.tasks) != set(expected):
         raise ValueError("Model omitted or added task parts")
     for task in result.tasks:
-        if task.problem_id != plan.problem_id or total([task.max_points]) != total([expected[task.task_id].max_points]):
+        part = expected[task.task_id]
+        if task.problem_id != plan.problem_id or total([task.max_points]) != total([part.max_points]):
             raise ValueError(f"Wrong parent or points for {task.task_id}")
         if not set(task.question_pages) <= set(plan.exam_pages) or not set(task.solution_pages) <= set(plan.solution_pages):
             raise ValueError("Task cites pages absent from its provided context")
@@ -277,6 +289,3 @@ def validate_draft_sources(draft, exam_count, solution_count):
     for task in draft.tasks:
         validate_pages(task.question_pages, exam_count, task.task_id)
         validate_pages(task.solution_pages, solution_count, task.task_id)
-        for reference in task.visual_references:
-            count = exam_count if reference.source == "exam" else solution_count
-            validate_pages([reference.page], count, f"{task.task_id} visual reference ({reference.source})")

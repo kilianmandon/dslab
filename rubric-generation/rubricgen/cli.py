@@ -35,7 +35,7 @@ def _parser() -> argparse.ArgumentParser:
     generate.add_argument("--model", help="Exact model ID, or set SWISSAI_MODEL in this project's .env")
     generate.add_argument("--allow-generated-solutions", action="store_true", help="Explicitly allow model-proposed answers when supplied answers are missing")
     generate.add_argument("--dpi", type=int, default=120, help="Resolution of PDF page images sent to the model (default: 120)")
-    generate.add_argument("--timeout", type=float, default=180, help="Timeout in seconds per request (default: 180)")
+    generate.add_argument("--timeout", type=float, default=300, help="Timeout in seconds per request (default: 300)")
     generate.add_argument("--reasoning-effort", choices=("low", "medium", "high", "max", "default"), default="low",
                           help="Model reasoning effort (default: low); 'default' leaves it to the provider. Supported levels depend on the model.")
     generate.add_argument("--resume", action="store_true", help="Reuse validated checkpoints only when inputs, settings and implementation match")
@@ -96,7 +96,7 @@ def _render(args) -> dict:
     if solutions:
         sources["solutions"] = solutions
     return write_bundle(draft.model_dump(mode="json"), args.output, sources, args.toolkit,
-                        {"mode": "offline_render", "model_calls": 0,
+                        {"mode": "offline_render", "call_count": 0,
                          "draft_filename": args.draft.name, "draft_sha256": hashlib.sha256(draft_bytes).hexdigest()})
 
 

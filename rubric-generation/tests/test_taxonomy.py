@@ -68,6 +68,29 @@ class TaxonomyTests(unittest.TestCase):
         altered[1]["criteria"] = [None] * 100
         self.assertEqual(summarize_tasks(altered), result)
 
+    def test_mixed_chemistry_and_bioscience_topics_share_task_and_point_denominators(self):
+        tasks = [
+            {"task_id": "1.a", "max_points": 4, "tags": {"requires_calculations": True},
+             "topics": ["kinetics", "biochemistry", "data_analysis"]},
+            {"task_id": "2.a", "max_points": 6, "tags": {"requires_explanation": True},
+             "topics": ["microbiology", "biotechnology", "experimental_design"]},
+            {"task_id": "3.a", "max_points": 2, "tags": {"requires_calculations": True},
+             "topics": ["stoichiometry", "biochemistry"]},
+        ]
+        result = summarize_tasks(tasks)
+        self.assertEqual((result["total_tasks"], result["total_points"]), (3, 12))
+        biochemistry = result["topics"]["biochemistry"]
+        self.assertEqual(biochemistry["task_count"], 2)
+        self.assertEqual(biochemistry["points"], 6)
+        self.assertEqual(biochemistry["task_fraction_all_tasks"], 2 / 3)
+        self.assertEqual(biochemistry["points_fraction_all_points"], 0.5)
+        self.assertEqual(result["topics"]["kinetics"]["points"], 4)
+        self.assertEqual(result["topics"]["microbiology"]["points"], 6)
+        self.assertEqual(result["topics"]["stoichiometry"]["points"], 2)
+        self.assertEqual(result["topics"]["molecular_biology"]["task_count"], 0)
+        self.assertEqual(result["tags"]["requires_calculations"]["true_count"], 2)
+        self.assertGreater(sum(topic["points"] for topic in result["topics"].values()), 12)
+
     def test_empty_input_uses_null_for_undefined_fractions(self):
         result = summarize_tasks([])
         self.assertEqual(result["total_tasks"], 0)

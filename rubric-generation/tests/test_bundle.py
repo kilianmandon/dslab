@@ -3,6 +3,7 @@
 Set SCORING_TOOLKIT when testing a staged standalone checkout.
 """
 import copy
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -13,7 +14,7 @@ from pypdf import PdfReader
 from reportlab.pdfgen import canvas
 import pymupdf
 
-from rubricgen.bundle import write_bundle
+from rubricgen.bundle import read_bundle_report, write_bundle
 
 
 TOOLKIT = Path(os.environ.get("SCORING_TOOLKIT", Path(__file__).resolve().parents[2] / "command_line_scoring"))
@@ -45,8 +46,7 @@ class BundleTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.source = self.root / "source.pdf"
         pdf = canvas.Canvas(str(self.source))
-        # Source looks like a criterion. Rasterizing visual references must prevent
-        # it being mistaken for an additional generated criterion heading.
+        # A source heading must remain separate from generated rubric criteria.
         pdf.drawString(50, 750, "1.a.a - Original - 99 points:")
         pdf.drawString(50, 730, "Question and answer: 1 + 1 = 2")
         pdf.save()
@@ -66,24 +66,31 @@ class BundleTests(unittest.TestCase):
         self.assertNotIn("1.a.a - Original - 99 points:", text)
         self.assertNotIn("Source appendix:", text)
         self.assertEqual(report["rubric_pages"], 1)
-        self.assertEqual(report["visual_reference_count"], 0)
+        self.assertNotIn("visual_reference_count", report)
         self.assertIn("Reference answer origin: supplied", text)
         self.assertIn("Answer: 2", text)  # The rule's "Award 2" is a score, not the expected answer.
         self.assertNotIn("Task notes", text)
         self.assertNotIn("Task tags", text)
         self.assertNotIn("Diagnostic source note retained separately.", text)
-        self.assertIn("Diagnostic source note retained separately.", (output / "NOTES.txt").read_text())
+        saved_draft = json.loads((output / "draft.json").read_text())
+        self.assertIn("Diagnostic source note retained separately.", saved_draft["tasks"][0]["review_notes"])
         self.assertNotIn("Exam notes", text)
         self.assertNotIn("Synthetic demonstration only.", text)
-        self.assertIn("Synthetic demonstration only.", (output / "NOTES.txt").read_text())
-        self.assertEqual(json.loads((output / "draft.json").read_text())["review_notes"], simple_draft()["review_notes"])
+        self.assertEqual(saved_draft["review_notes"], simple_draft()["review_notes"])
         self.assertNotIn("UNREVIEWED", text)
         self.assertNotIn("NOT APPROVED", text)
         self.assertNotIn("human review", text)
         self.assertNotIn("review_status", report)
         self.assertNotIn("Not approved", json.dumps(report))
-        self.assertTrue((output / "NOTES.txt").is_file())
+        for obsolete in ("NOTES.txt", "generation_provenance.json", "validation_report.json"):
+            self.assertFalse((output / obsolete).exists())
         self.assertFalse((output / "REVIEW.txt").exists())
+        provenance = json.loads((output / "provenance.json").read_text())
+        self.assertEqual(provenance["validation"], report)
+        self.assertEqual(provenance["generation"], {"mode": "synthetic_test"})
+        self.assertIn("renderer_sha256", provenance)
+        self.assertNotIn("fingerprint_sha256", provenance)
+        self.assertEqual(read_bundle_report(output), report)
         summary = json.loads((output / "task_summary.json").read_text())
         self.assertEqual(summary["tags"]["requires_calculations"]["true_count"], 1)
         self.assertEqual(summary["tags"]["requires_image_input"]["false_count"], 1)
@@ -107,57 +114,118 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(items[1]["allowed_points"], [0, 2])
         self.assertEqual(items[1]["dependencies"], ["1.a.a"])
 
-    def test_selected_figure_crop_survives_and_shared_figure_is_not_repeated(self):
-        with pymupdf.open() as source:
-            page = source.new_page(width=200, height=100)
-            page.draw_rect(pymupdf.Rect(0, 0, 100, 100), color=None, fill=(1, 0, 0))
-            page.draw_rect(pymupdf.Rect(100, 0, 200, 100), color=None, fill=(0, 0, 1))
-            # Displayed top half is blue after a clockwise 270-degree rotation.
-            page.set_rotation(270)
-            source.save(self.source.with_name("figure.pdf"))
-        source = self.source.with_name("figure.pdf")
+    def test_visual_requirement_tags_do_not_embed_source_images(self):
+        source_path = self.root / "image-source.pdf"
+        with pymupdf.open(self.source) as source:
+            pixels = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 8, 8), False)
+            pixels.clear_with(64)
+            source[0].insert_image(pymupdf.Rect(50, 100, 150, 200), pixmap=pixels)
+            self.assertTrue(source[0].get_images())
+            source.save(source_path)
         draft = simple_draft()
         first = draft["tasks"][0]
-        first["visual_references"] = [{"source": "exam", "page": 1, "bbox": [0.0, 0.0, 1.0, 0.5], "caption": "Essential blue diagram."}]
+        for tag in ("requires_image_input", "requires_image_output", "requires_table_interpretation"):
+            first["tags"][tag] = True
         second = copy.deepcopy(first)
         second["task_id"] = "1.b"
         second["criteria"][0].update(criterion_id="1.b.a", name="Second criterion")
-        second["visual_references"][0]["source"] = "solutions"  # same PDF bytes
+        for tag in ("requires_image_input", "requires_image_output", "requires_table_interpretation"):
+            second["tags"][tag] = None
         draft["tasks"].append(second)
         draft["expected_total_max_points"] = 4
-        output = self.root / "figures"
-        report = write_bundle(draft, output, {"exam": source, "solutions": source}, TOOLKIT, {})
-        self.assertEqual(report["visual_reference_count"], 1)
+        output = self.root / "text-rubric"
+        report = write_bundle(draft, output, {"exam": source_path, "solutions": source_path}, TOOLKIT, {})
+        self.assertEqual(report["rubric_pages"], 1)
         with pymupdf.open(output / "Rubrics/rubric.pdf") as pdf:
+            self.assertTrue(all(not page.get_images() for page in pdf))
             text = "\n".join(page.get_text() for page in pdf)
-            self.assertIn("Essential blue diagram.", text)
-            self.assertIn("See Figure 1.", text)
-            xrefs = {image[0] for page in pdf for image in page.get_images()}
-            self.assertEqual(len(xrefs), 1)
-            pixels = pymupdf.Pixmap(pdf, xrefs.pop())
-            self.assertEqual(pixels.pixel(pixels.width // 2, pixels.height // 2), (0, 0, 255))
-            self.assertAlmostEqual(pixels.width / pixels.height, 1.0, places=2)
-        self.assertEqual((output / "Sources/exam.pdf").read_bytes(), source.read_bytes())
+            self.assertIn("exam PDF p. 1", text)
+            self.assertIn("solutions PDF p. 1", text)
+            self.assertNotIn("1.a.a - Original - 99 points:", text)
+            self.assertNotIn("Figure 1", text)
+        for role in ("exam", "solutions"):
+            self.assertEqual((output / "Sources" / f"{role}.pdf").read_bytes(), source_path.read_bytes())
+        provenance = json.loads((output / "provenance.json").read_text())
+        self.assertNotIn("visual_references", provenance)
 
-    def test_unknown_visual_need_preserves_cited_pages_once(self):
-        draft = simple_draft()
-        draft["tasks"][0]["tags"]["requires_image_input"] = None
-        output = self.root / "fallback"
-        report = write_bundle(draft, output, {"exam": self.source, "solutions": self.source}, TOOLKIT, {})
-        self.assertEqual(report["visual_reference_count"], 1)
-        text = "\n".join(page.extract_text() for page in PdfReader(output / "Rubrics/rubric.pdf").pages)
-        self.assertIn("Figure 1", text)
-        self.assertNotIn("1.a.a - Original - 99 points:", text)
-        figures = json.loads((output / "generation_provenance.json").read_text())["visual_references"]
-        self.assertIsNone(figures[0]["bbox"])
+    def test_provenance_keeps_summary_and_hashes_without_duplicate_debug_records(self):
+        output = self.root / "compact-provenance"
+        source_hash = hashlib.sha256(self.source.read_bytes()).hexdigest()
+        fingerprint = {
+            "sources": {"exam": {"sha256": source_hash}, "solutions": {"sha256": source_hash}},
+            "model": "mock-model", "dpi": 120, "allow_generated_solutions": False,
+            "exam_has_solutions": False, "output_language": "en",
+            "code_sha256": {"pipeline.py": "internal-code-fingerprint"},
+            "schemas_sha256": "internal-schema-fingerprint", "prompts_sha256": "internal-prompt-fingerprint",
+        }
+        metadata = {
+            "fingerprint": fingerprint, "generation_method": "model", "model": "mock-model",
+            "reasoning_effort": "low", "response_format": "json_object", "request_timeout_seconds": 300,
+            "call_count": 3, "correction_count": 1,
+            "calls": [{"message": "internal-request-history"}],
+            "schema_corrections": [{"message": "internal-correction-history"}],
+        }
+        report = write_bundle(simple_draft(), output, {"exam": self.source, "solutions": self.source}, TOOLKIT, metadata)
+        provenance = json.loads((output / "provenance.json").read_text())
+        canonical = json.dumps(fingerprint, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+        expected_digest = hashlib.sha256(canonical.encode()).hexdigest()
+        self.assertEqual(provenance["fingerprint_sha256"], expected_digest)
+        self.assertEqual(provenance["generation"]["model"], "mock-model")
+        self.assertEqual(provenance["generation"]["dpi"], 120)
+        self.assertEqual(provenance["generation"]["call_count"], 3)
+        self.assertEqual(provenance["generation"]["correction_count"], 1)
+        self.assertEqual(provenance["validation"], report)
+        self.assertTrue(all(set(check) == {"operation", "returncode"} for check in report["toolkit_checks"]))
+        self.assertNotIn("renderer_sha256", provenance)
+        self.assertNotIn("internal-", json.dumps(provenance))
+        self.assertNotIn("run", provenance)
+        self.assertNotIn("calls", report)
+        for role in ("exam", "solutions"):
+            self.assertEqual(provenance["sources"][role]["sha256"], source_hash)
+        expected_artifacts = {
+            "draft.json", "Rubrics/rubric.pdf", "rubric_manifest.json", "task_tags.json",
+            "task_summary.json", "task_summary.csv", "topic_summary.csv", "exam_config.json",
+            "Prompts/prompt.template.txt", "Prompts/prompt.txt",
+        }
+        self.assertEqual(set(provenance["artifacts"]), expected_artifacts)
+        for relative, digest in provenance["artifacts"].items():
+            self.assertEqual(digest, hashlib.sha256((output / relative).read_bytes()).hexdigest())
+        self.assertEqual(read_bundle_report(output, expected_digest), report)
+        with self.assertRaisesRegex(ValueError, "does not match the generation fingerprint"):
+            read_bundle_report(output, "different-fingerprint")
 
-    def test_invalid_visual_source_cannot_publish_output(self):
-        draft = simple_draft()
-        draft["tasks"][0]["visual_references"] = [{"source": "exam", "page": 2, "bbox": None, "caption": "Missing page"}]
-        output = self.root / "bad-figure"
-        with self.assertRaisesRegex(ValueError, "nonexistent exam figure page"):
-            write_bundle(draft, output, {"exam": self.source, "solutions": self.source}, TOOLKIT, {})
-        self.assertFalse(output.exists())
+    def test_published_bundle_verification_detects_changed_or_missing_artifacts(self):
+        output = self.root / "verify-publication"
+        report = write_bundle(simple_draft(), output, {"exam": self.source, "solutions": self.source}, TOOLKIT, {})
+        provenance = json.loads((output / "provenance.json").read_text())
+        paths = list(provenance["artifacts"]) + ["Sources/exam.pdf", "Sources/solutions.pdf"]
+        for relative in paths:
+            path = output / relative
+            original = path.read_bytes()
+            with self.subTest(artifact=relative):
+                try:
+                    path.write_bytes(original + b"modified")
+                    with self.assertRaisesRegex(ValueError, "missing or changed"):
+                        read_bundle_report(output)
+                finally:
+                    path.write_bytes(original)
+        missing = output / "rubric_manifest.json"
+        original = missing.read_bytes()
+        missing.unlink()
+        with self.assertRaisesRegex(ValueError, "missing or changed"):
+            read_bundle_report(output)
+        missing.write_bytes(original)
+        self.assertEqual(read_bundle_report(output), report)
+
+    def test_invalid_source_page_cannot_publish_output(self):
+        for role, key in (("exam", "question_pages"), ("solutions", "solution_pages")):
+            with self.subTest(source=role):
+                draft = simple_draft()
+                draft["tasks"][0][key] = [2]
+                output = self.root / f"bad-{role}-page"
+                with self.assertRaisesRegex(ValueError, f"nonexistent {role} PDF page"):
+                    write_bundle(draft, output, {"exam": self.source, "solutions": self.source}, TOOLKIT, {})
+                self.assertFalse(output.exists())
 
     def test_invalid_manifest_cannot_publish_output(self):
         draft = simple_draft()

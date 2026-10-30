@@ -127,7 +127,7 @@ def list_models() -> list[str]:
 
 
 class ModelClient:
-    def __init__(self, model: str, timeout: float = 180, max_tokens: int = 12000,
+    def __init__(self, model: str, timeout: float = 300, max_tokens: int = 12000,
                  reasoning_effort: str | None = "low"):
         _key()
         if not model or timeout <= 0 or max_tokens < 1:
@@ -146,6 +146,7 @@ class ModelClient:
         for attempt in range(2):
             started = time.monotonic()
             metadata = {"model": self.model, "attempt": attempt + 1,
+                        "timeout_seconds": self.timeout,
                         "reasoning_effort": self.reasoning_effort,
                         "response_format": {"type": "json_object"}}
             try:

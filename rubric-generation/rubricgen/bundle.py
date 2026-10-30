@@ -10,7 +10,6 @@ import ctypes
 from decimal import Decimal
 import hashlib
 import html
-import io
 import json
 import os
 from pathlib import Path
@@ -27,11 +26,17 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
-    Flowable, Image, KeepTogether, Paragraph, SimpleDocTemplate, Spacer,
+    Flowable, KeepTogether, Paragraph, SimpleDocTemplate, Spacer,
 )
 
-from .schema import SourceFigure
 from .taxonomy import summarize_tasks
+
+
+_ARTIFACT_PATHS = (
+    "draft.json", "Rubrics/rubric.pdf", "rubric_manifest.json", "task_tags.json",
+    "task_summary.json", "task_summary.csv", "topic_summary.csv", "exam_config.json",
+    "Prompts/prompt.template.txt", "Prompts/prompt.txt",
+)
 
 
 def _write_json(path: Path, value: Any) -> None:
@@ -90,7 +95,7 @@ class _Heading(Flowable):
         self.font_size = min(10.0, 10.0 * width / max(pdfmetrics.stringWidth(text, "RubricSans", 10), 1))
         if self.font_size < 7.0:
             raise ValueError(f"Criterion heading cannot fit on one line at 7pt; shorten its name: {text}")
-        self.width, self.height = width, 19
+        self.width, self.height = width, 16
         self.keepWithNext = True
 
     def draw(self):
@@ -99,40 +104,17 @@ class _Heading(Flowable):
         self.canv.drawString(0, 5, self.text)
 
 
-def _figure_specs(task: dict, source_records: dict[str, dict]) -> list[dict]:
-    """Use explicit figures; keep cited pages if a visual need is unresolved."""
-    figures = task.get("visual_references", [])
-    if not figures and any(task["tags"].get(tag) is not False for tag in (
-        "requires_image_input", "requires_image_output", "requires_table_interpretation",
-    )):
-        figures = [
-            {"source": role, "page": page, "bbox": None,
-             "caption": f"Source {role} page {page} for task {task['task_id']}."}
-            for role, key in (("exam", "question_pages"), ("solutions", "solution_pages"))
-            for page in task[key]
-        ]
-    result = []
-    for value in figures:
-        figure = SourceFigure.model_validate(value)
-        record = source_records.get(figure.source)
-        if record is None or figure.page > record["page_count"]:
-            raise ValueError(f"Task {task['task_id']} references nonexistent {figure.source} figure page {figure.page}")
-        result.append(figure.model_dump(mode="json"))
-    return result
-
-
-def _render_pdf(draft: dict, source_records: dict[str, dict], root: Path, manifest: dict) -> tuple[int, list[dict]]:
+def _render_pdf(draft: dict, source_records: dict[str, dict], root: Path, manifest: dict) -> int:
     glyphs = _register_fonts()
     styles = getSampleStyleSheet()
     for style in styles.byName.values():
         style.fontName = "RubricSans"
     styles.add(ParagraphStyle("RubricTitle", fontName="RubricSansBold", fontSize=15, leading=19, spaceAfter=6))
-    styles.add(ParagraphStyle("TaskTitle", fontName="RubricSansBold", fontSize=10, leading=13, spaceBefore=9, spaceAfter=4, keepWithNext=True))
-    styles.add(ParagraphStyle("SmallText", fontName="RubricSans", fontSize=8, leading=10, spaceAfter=3))
-    styles.add(ParagraphStyle("FigureCaption", fontName="RubricSans", fontSize=8, leading=10, spaceAfter=3))
+    styles.add(ParagraphStyle("TaskTitle", fontName="RubricSansBold", fontSize=10, leading=13, spaceBefore=8, spaceAfter=3, keepWithNext=True))
+    styles.add(ParagraphStyle("SmallText", fontName="RubricSans", fontSize=8, leading=10, spaceAfter=2))
     styles["BodyText"].fontSize = 9
-    styles["BodyText"].leading = 12
-    styles["BodyText"].spaceAfter = 4
+    styles["BodyText"].leading = 11
+    styles["BodyText"].spaceAfter = 3
 
     def escaped(value: Any) -> str:
         value = str(value).replace("\r\n", "\n").replace("\r", "\n").replace("\t", "    ")
@@ -144,7 +126,7 @@ def _render_pdf(draft: dict, source_records: dict[str, dict], root: Path, manife
     def para(value: Any, style: str = "BodyText") -> Paragraph:
         return Paragraph(escaped(value), styles[style])
 
-    width, height = A4
+    width, _ = A4
     content_width = width - 92
     document = SimpleDocTemplate(str(root / "Rubrics" / "rubric.pdf"), pagesize=A4,
                                  leftMargin=46, rightMargin=46, topMargin=49, bottomMargin=46,
@@ -152,9 +134,6 @@ def _render_pdf(draft: dict, source_records: dict[str, dict], root: Path, manife
                                  pageCompression=1, invariant=1)
     story = [para(draft["title"], "RubricTitle"),
              para(f"Scoring rubric | {len(draft['tasks'])} tasks | {len(manifest['items'])} criteria | {draft['expected_total_max_points']:g} points", "SmallText")]
-    # A source crop used by several tasks is included once and referenced by number.
-    figure_ids = {}
-    figure_records = []
     for task in draft["tasks"]:
         story.append(KeepTogether([para(f"{task['task_id']} — {task['title']}", "TaskTitle"),
                       para(f"{task['max_points']:g} points | Reference answer origin: {task['solution_status']}", "SmallText"),
@@ -171,31 +150,6 @@ def _render_pdf(draft: dict, source_records: dict[str, dict], root: Path, manife
                 references.append(f"{role} PDF p. {page}")
         if references:
             story.append(para("Source: " + "; ".join(references), "SmallText"))
-        for figure in _figure_specs(task, source_records):
-            record = source_records[figure["source"]]
-            bbox = figure["bbox"]
-            identity = (record["sha256"], figure["page"], tuple(bbox) if bbox is not None else (0.0, 0.0, 1.0, 1.0))
-            if identity in figure_ids:
-                story.append(para(f"See Figure {figure_ids[identity]}.", "SmallText"))
-                continue
-            number = len(figure_ids) + 1
-            figure_ids[identity] = number
-            figure_records.append({"figure": number, "task_id": task["task_id"], **figure})
-            with fitz.open(root / record["copy_path"]) as source:
-                page = source[figure["page"] - 1]
-                rect = page.rect
-                if bbox is not None:
-                    rect = fitz.Rect(rect.x0 + bbox[0] * rect.width, rect.y0 + bbox[1] * rect.height,
-                                     rect.x0 + bbox[2] * rect.width, rect.y0 + bbox[3] * rect.height)
-                scale = min(150 / 72, (4_000_000 / max(page.rect.width * page.rect.height, 1)) ** 0.5)
-                pixmap = page.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=rect, colorspace=fitz.csRGB, alpha=False)
-                # PNG keeps thin structure bonds and labels crisp. Rasterization
-                # also keeps source headings out of the toolkit's heading parser.
-                blob = pixmap.tobytes("png")
-                fit = min(1.0, content_width / rect.width, (height - 160) / rect.height)
-                picture = Image(io.BytesIO(blob), width=rect.width * fit, height=rect.height * fit, hAlign="LEFT")
-                caption = f"Figure {number} ({figure['source']} p. {figure['page']}): {figure['caption']}"
-                story.append(KeepTogether([para(caption, "FigureCaption"), picture, Spacer(1, 4)]))
         for criterion in task["criteria"]:
             name = " ".join(criterion["name"].split())
             points = format(Decimal(str(criterion["max_points"])), "f")
@@ -231,7 +185,7 @@ def _render_pdf(draft: dict, source_records: dict[str, dict], root: Path, manife
         canvas.restoreState()
 
     document.build(story, onFirstPage=page_decoration, onLaterPages=page_decoration)
-    return page_count, figure_records
+    return page_count
 
 
 def _summary_csv(root: Path, summary: dict) -> None:
@@ -267,11 +221,43 @@ def _publish_new(staging: Path, destination: Path) -> None:
     staging.rename(destination)
 
 
+def read_bundle_report(bundle: Path, fingerprint_sha256: str | None = None) -> dict:
+    """Verify a published bundle before returning its compact validation report."""
+    bundle = Path(bundle)
+    provenance = json.loads((bundle / "provenance.json").read_text(encoding="utf-8"))
+    if not isinstance(provenance, dict) or provenance.get("schema_version") != 1:
+        raise ValueError("Unsupported bundle provenance")
+    if fingerprint_sha256 is not None and provenance.get("fingerprint_sha256") != fingerprint_sha256:
+        raise ValueError("Bundle provenance does not match the generation fingerprint")
+    artifacts = provenance.get("artifacts")
+    sources = provenance.get("sources")
+    report = provenance.get("validation")
+    if (not isinstance(artifacts, dict) or set(artifacts) != set(_ARTIFACT_PATHS)
+            or not isinstance(sources, dict) or "exam" not in sources or not isinstance(report, dict)):
+        raise ValueError("Incomplete bundle provenance")
+
+    def verify(relative, digest):
+        if not isinstance(relative, str) or Path(relative).is_absolute() or ".." in Path(relative).parts:
+            raise ValueError("Bundle provenance contains an invalid artifact path")
+        path = bundle / relative
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Bundle artifact is missing or changed: {relative}")
+
+    for relative, digest in artifacts.items():
+        verify(relative, digest)
+    for source in sources.values():
+        if not isinstance(source, dict):
+            raise ValueError("Invalid source record in bundle provenance")
+        verify(source.get("copy_path"), source.get("sha256"))
+    return report
+
+
 def write_bundle(draft: dict, destination: Path, sources: dict[str, Path], toolkit_root: Path, run_metadata: dict) -> dict:
     """Write a rubric bundle; publish only after toolkit validation.
 
-    ``draft`` is validated by the caller. ``run_metadata`` must already be
-    sanitized (model ID, timings, request counts, etc.; never credentials).
+    ``draft`` is validated by the caller. ``run_metadata`` contains a generation
+    summary and optionally its internal fingerprint. Only summary settings and
+    a fingerprint digest enter provenance; request histories remain internal.
     Input bytes are copied once into the staging bundle and all subsequent
     rendering and recorded hashes use those same snapshots.
     """
@@ -329,7 +315,7 @@ def write_bundle(draft: dict, destination: Path, sources: dict[str, Path], toolk
         }
         _write_json(staging / "exam_config.json", config)
         shutil.copyfile(template, staging / "Prompts" / "prompt.template.txt")
-        pages, figures = _render_pdf(draft, records, staging, manifest)
+        pages = _render_pdf(draft, records, staging, manifest)
         env = os.environ.copy()
         env["PYTHONDONTWRITEBYTECODE"] = "1"
         checks = []
@@ -339,32 +325,35 @@ def write_bundle(draft: dict, destination: Path, sources: dict[str, Path], toolk
             output = (result.stdout + result.stderr).replace(str(staging), "OUTPUT")
             if result.returncode:
                 raise ValueError("Toolkit compatibility validation failed:\n" + output)
-            output = toolkit_validation_output(output)
-            checks.append({"operation": "prepare --check" if options else "prepare", "returncode": result.returncode, "output": output})
+            checks.append({"operation": "prepare --check" if options else "prepare", "returncode": result.returncode})
         rubric_data = (staging / "Rubrics" / "rubric.pdf").read_bytes()
         report = {"exam_id": draft["exam_id"],
                   "task_count": len(draft["tasks"]), "criterion_count": len(manifest["items"]),
                   "total_max_points": draft["expected_total_max_points"], "rubric_pages": pages,
-                  "visual_reference_count": len(figures),
                   "rubric_sha256": hashlib.sha256(rubric_data).hexdigest(), "toolkit_checks": checks}
-        _write_json(staging / "generation_provenance.json", {
-            "schema_version": 1, "exam_id": draft["exam_id"], "sources": records, "run": run_metadata,
-            "grading_policy_origin": "model-generated",
-            "visual_references": figures,
-            "rubric_sha256": report["rubric_sha256"], "toolkit_prepare_sha256": hashlib.sha256(prepare.read_bytes()).hexdigest(),
-            "prompt_template_sha256": hashlib.sha256(template.read_bytes()).hexdigest(),
-        })
-        _write_json(staging / "validation_report.json", report)
-        review = ["Rubric generation notes", "",
-                  f"{draft['title']} ({draft['exam_id']})", f"{len(draft['tasks'])} tasks; {len(manifest['items'])} criteria; {draft['expected_total_max_points']} points.", "",
-                  "Scoring-toolkit structural compatibility checks passed.",
-                  "Source page numbers are one-based positions in the original PDFs. Complete sources are copied into Sources/. Only selected visual references are included in the scoring PDF.",
-                  "Summary denominators are tasks (exam subparts), never criteria. Tags are multi-label, so counts may overlap. Unknown tags remain unknown. Point-weighted totals are reported separately.",
-                  "The separate draft.json is editable. Re-render into a new output folder after changes. Do not edit the generated prompt directly.", "", "Exam notes:", *["- " + note for note in draft["review_notes"]]]
-        for task in draft["tasks"]:
-            review.append(f"\nTask {task['task_id']} | solution origin: {task['solution_status']}")
-            review.extend("- " + note for note in task["review_notes"])
-        (staging / "NOTES.txt").write_text("\n".join(review) + "\n", encoding="utf-8")
+        fingerprint = run_metadata.get("fingerprint")
+        generation = {key: run_metadata[key] for key in (
+            "mode", "generation_method", "generated_at_utc", "model", "reasoning_effort",
+            "response_format", "request_timeout_seconds", "generation_unit", "tagging_unit",
+            "call_count", "correction_count", "draft_filename", "draft_sha256",
+        ) if key in run_metadata}
+        if fingerprint:
+            generation.update({key: fingerprint[key] for key in (
+                "dpi", "allow_generated_solutions", "exam_has_solutions", "output_language",
+            ) if key in fingerprint})
+        provenance = {
+            "schema_version": 1, "exam_id": draft["exam_id"], "sources": records,
+            "generation": generation,
+            "artifacts": {relative: hashlib.sha256((staging / relative).read_bytes()).hexdigest()
+                          for relative in _ARTIFACT_PATHS},
+            "validation": report,
+        }
+        if fingerprint:
+            canonical = json.dumps(fingerprint, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+            provenance["fingerprint_sha256"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+        else:
+            provenance["renderer_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+        _write_json(staging / "provenance.json", provenance)
         _publish_new(staging, destination)
         return report
     finally:
