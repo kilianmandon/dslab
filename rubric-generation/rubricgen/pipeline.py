@@ -271,7 +271,10 @@ def _generate(client, messages, model_type, validator, stage, events, save_diagn
             save_diagnostics()
             if attempt == 2:
                 raise ValueError(f"{stage} failed validation after two schema corrections: {error}") from error
-            _progress(f"{stage}: requesting schema correction {attempt + 1}/2")
+            from .cli import _error_message
+            label = "Exam outline" if stage == "exam_plan" else stage.replace("problem_", "Problem ", 1).replace("tags_", "Skills and topics for problem ", 1)
+            reason = _error_message(error).removeprefix("Rubric validation failed: ").split("; ", 1)[0].lstrip(": ").removeprefix("Value error, ")
+            _progress(f"{label}: asking the model to fix its response ({attempt + 1}/2). Reason: {reason[:300]}")
             if raw is not None:
                 try:
                     previous = _dump(raw)
@@ -416,25 +419,25 @@ def run_generation(*, exam: Path, solutions: Path | None, output: Path, model: s
         if plan_path.exists():
             plan = ExamPlan.model_validate(_load(plan_path))
             plan_validator(plan)
-            _progress("Exam structure: restored validated checkpoint")
+            _progress("Reusing the saved exam outline.")
         else:
-            _progress("Exam structure: reading all original source pages directly")
+            _progress("Reading the source pages to find questions and point values...")
             instruction = PLAN_PROMPT + "\nSupplied solution source available: " + str(solution_doc is not None)
             instruction += "\nRequired JSON schema:\n" + _dump(ExamPlan.model_json_schema())
             plan = _generate(client, [{"role": "system", "content": SYSTEM_PROMPT},
                                      {"role": "user", "content": _source_content(documents) + [{"type": "text", "text": instruction}]}],
                              ExamPlan, plan_validator, "exam_plan", events, save_diagnostics)
             _save(plan_path, plan.model_dump(mode="json"))
-            _progress(f"Exam structure: validated {len(plan.problems)} problems and {sum(len(p.parts) for p in plan.problems)} tasks")
+            _progress(f"Found {len(plan.problems)} problems with {sum(len(p.parts) for p in plan.problems)} question parts.")
         results = []
         for index, problem in enumerate(plan.problems, 1):
             result_path = checkpoint_dir / f"problem-{index:03d}.json"
             if result_path.exists():
                 result = RubricProblemResult.model_validate(_load(result_path))
                 problem_validator(result, problem)
-                _progress(f"Problem {problem.problem_id}: restored validated checkpoint")
+                _progress(f"Problem {problem.problem_id}: Reusing the saved rubric; parts and point totals checked.")
             else:
-                _progress(f"Problem {problem.problem_id}: generating all {len(problem.parts)} tasks from original pages")
+                _progress(f"Problem {problem.problem_id} ({index}/{len(plan.problems)}): Preparing grading rules and expected answers for {len(problem.parts)} question parts...")
                 instruction = PROBLEM_PROMPT
                 instruction += "\nModel-generated reference answers allowed: " + str(allow_generated)
                 instruction += "\nProblem plan - return exactly these task IDs and points:\n" + _dump(problem.model_dump(mode="json"))
@@ -445,14 +448,14 @@ def run_generation(*, exam: Path, solutions: Path | None, output: Path, model: s
                                    RubricProblemResult, lambda r: problem_validator(r, problem),
                                    f"problem_{problem.problem_id}", events, save_diagnostics)
                 _save(result_path, result.model_dump(mode="json"))
-                _progress(f"Problem {problem.problem_id}: validated {len(result.tasks)} tasks")
+                _progress(f"Problem {problem.problem_id}: Rubric received; {len(result.tasks)} question parts included and point totals match.")
             tags_path = checkpoint_dir / f"tags-{index:03d}.json"
             if tags_path.exists():
                 labels = ProblemTags.model_validate(_load(tags_path))
                 validate_problem_tags(labels, problem)
-                _progress(f"Problem {problem.problem_id}: restored validated task tags")
+                _progress(f"Problem {problem.problem_id}: Reusing the saved skills and topics; all parts included.")
             else:
-                _progress(f"Problem {problem.problem_id}: classifying {len(problem.parts)} tasks from original pages")
+                _progress(f"Problem {problem.problem_id}: Identifying required skills and subject topics for {len(problem.parts)} question parts...")
                 instruction = TAGGING_PROMPT
                 instruction += "\nRequired capability tags and definitions:\n" + _dump(TAGS)
                 instruction += "\nPermitted topics and definitions:\n" + _dump(TOPICS)
@@ -464,7 +467,7 @@ def run_generation(*, exam: Path, solutions: Path | None, output: Path, model: s
                                    ProblemTags, lambda r: validate_problem_tags(r, problem),
                                    f"tags_{problem.problem_id}", events, save_diagnostics)
                 _save(tags_path, labels.model_dump(mode="json"))
-                _progress(f"Problem {problem.problem_id}: validated task tags")
+                _progress(f"Problem {problem.problem_id}: Skills and topics received for {len(labels.tasks)} question parts.")
             # Both stages independently cover exactly the plan IDs. Join by ID,
             # never by response order, and keep the public draft format unchanged.
             labels_by_id = {task.task_id: task for task in labels.tasks}
@@ -501,11 +504,11 @@ def run_generation(*, exam: Path, solutions: Path | None, output: Path, model: s
             "request_max_output_tokens": max_output_tokens,
             "vision_policy": fingerprint["vision_policy"],
         }
-        _progress("Rendering rubric PDF and checking scoring-toolkit compatibility")
+        _progress("Creating the PDF, manifest, tags and summaries, then checking them with the scoring toolkit...")
         bundle_report = _write_bundle(draft.model_dump(mode="json"), output / "bundle", source_paths, toolkit_root, metadata)
         report = {**bundle_report, "bundle": str(output / "bundle")}
         _save(state_path, state | {"completed": True})
-        _progress("Rubric bundle complete")
+        _progress(f"Finished. Results saved to: {output / 'bundle'}")
         return report
     finally:
         save_diagnostics()
