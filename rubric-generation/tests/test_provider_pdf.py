@@ -34,12 +34,13 @@ class ProviderPdfTests(unittest.TestCase):
         with patch("openai.OpenAI") as factory:
             factory.return_value.chat.completions.create.return_value = Stream()
             request = {"operation": "chat", "model": "test", "messages": [], "max_tokens": 100,
-                       "timeout": 1, "reasoning_effort": "low"}
+                       "timeout": 1, "reasoning_effort": "xhigh"}
             _worker(connection, request)
             options = factory.return_value.chat.completions.create.call_args.kwargs
             self.assertTrue(options["stream"])
             self.assertEqual(options["response_format"], {"type": "json_object"})
-            self.assertEqual(options["reasoning_effort"], "low")
+            self.assertEqual(options["reasoning_effort"], "xhigh")
+            self.assertEqual(options["max_tokens"], 100)
             _worker(connection, {**request, "reasoning_effort": None})
             self.assertNotIn("reasoning_effort", factory.return_value.chat.completions.create.call_args.kwargs)
         self.assertEqual(connection.result["content"], '{"ok":true}')
@@ -52,18 +53,26 @@ class ProviderPdfTests(unittest.TestCase):
 
     @patch("rubricgen.provider._key", return_value="test-only")
     def test_reasoning_configuration_is_forwarded_and_recorded(self, key):
-        for effort in ("low", "medium", "high", "max", None):
+        for effort in ("low", "medium", "high", "max", "xhigh", None):
             with self.subTest(effort=effort):
-                client = ModelClient("test", reasoning_effort=effort)
+                client = ModelClient("test", reasoning_effort=effort, max_tokens=48000)
                 with patch("rubricgen.provider._bounded", return_value={"ok": True, "finish_reason": "stop", "content": '{"x":1}'}) as bounded:
                     self.assertEqual(client.json([]), {"x": 1})
                 self.assertEqual(bounded.call_args.args[0]["reasoning_effort"], effort)
                 self.assertEqual(client.calls[0]["reasoning_effort"], effort)
+                self.assertEqual(bounded.call_args.args[0]["max_tokens"], 48000)
+                self.assertEqual(client.calls[0]["max_tokens"], 48000)
                 self.assertEqual(client.calls[0]["response_format"], {"type": "json_object"})
                 self.assertNotIn("content", client.calls[0])
         self.assertEqual(ModelClient("test").reasoning_effort, "low")
         with self.assertRaisesRegex(ValueError, "Reasoning effort"):
             ModelClient("test", reasoning_effort="unsupported")
+
+    @patch("rubricgen.provider._key", return_value="test-only")
+    def test_output_allowance_must_be_a_positive_integer(self, key):
+        for limit in (0, -1, True, 1.5, "24000"):
+            with self.subTest(limit=limit), self.assertRaises(ValueError):
+                ModelClient("test", max_tokens=limit)
 
     def test_actual_process_deadline_stops_stalled_worker(self):
         before = {p.pid for p in multiprocessing.active_children()}
@@ -75,12 +84,18 @@ class ProviderPdfTests(unittest.TestCase):
 
     @patch("rubricgen.provider._key", return_value="test-only")
     def test_truncated_output_never_accepted(self, key):
-        client = ModelClient("test")
+        client = ModelClient("test", max_tokens=48000)
         with patch("rubricgen.provider._bounded", return_value={"ok": True, "finish_reason": "length", "content": '{"x":1}', "usage": None}) as bounded:
             with self.assertRaisesRegex(ModelError, "Incomplete model response"):
                 client.json([])
         bounded.assert_called_once()
+        self.assertEqual(bounded.call_args.args[0]["max_tokens"], 48000)
+        self.assertEqual(client.calls[0]["max_tokens"], 48000)
         self.assertNotIn("content", client.calls[0])
+        with patch("rubricgen.provider._bounded", side_effect=ModelError("deadline exceeded")):
+            with self.assertRaisesRegex(ModelError, "deadline"):
+                client.json([])
+        self.assertEqual(client.calls[-1]["max_tokens"], 48000)
 
     @patch("rubricgen.provider.time.sleep")
     @patch("rubricgen.provider._key", return_value="test-only")

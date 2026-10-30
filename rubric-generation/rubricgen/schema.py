@@ -195,13 +195,22 @@ class TaskTags(Strict):
 
 
 class Task(RubricTask, TaskTags):
-    """One task's rubric content and capability labels, generated together."""
+    """One task's independently generated rubric and capability labels."""
 
 
-class ProblemResult(Strict):
+class RubricProblemResult(Strict):
     problem_id: ID
-    tasks: list[Task] = Field(min_length=1)
+    tasks: list[RubricTask] = Field(min_length=1)
     review_notes: list[str]
+
+
+class ProblemTags(Strict):
+    problem_id: ID
+    tasks: list[TaskTags] = Field(min_length=1)
+
+
+class ProblemResult(RubricProblemResult):
+    tasks: list[Task] = Field(min_length=1)
 
 
 class RubricDraft(Strict):
@@ -283,6 +292,16 @@ def validate_problem(result, plan, allow_generated):
             raise ValueError("Generated answers require --allow-generated-solutions")
     # Enforce source order independently of the model's returned order.
     result.tasks.sort(key=lambda t: list(expected).index(t.task_id))
+
+
+def validate_problem_tags(result, plan):
+    if result.problem_id != plan.problem_id:
+        raise ValueError("Model returned a different problem ID for tags")
+    unique((t.task_id for t in result.tasks), "tag task IDs")
+    expected = [part.task_id for part in plan.parts]
+    if {task.task_id for task in result.tasks} != set(expected):
+        raise ValueError("Model omitted or added task parts in tags")
+    result.tasks.sort(key=lambda task: expected.index(task.task_id))
 
 
 def validate_draft_sources(draft, exam_count, solution_count):

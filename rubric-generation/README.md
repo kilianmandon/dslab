@@ -2,6 +2,12 @@
 
 Generate an **English rubric PDF**, a scoring-toolkit-compatible **rubric_manifest.json**, and **per-task capability tags and summaries** from chemistry or applied biosciences exam and solution PDFs.
 
+```bash
+.venv/bin/python generate_rubric.py generate --exam /path/to/exam.pdf --solutions /path/to/solutions.pdf --output runs/my-exam
+```
+
+Run this from `rubric-generation/`, with `SWISSAI_MODEL` configured as below. The workflow is automated, but the folder is not dependency-free: it needs the Python environment, PDF fonts, Swiss AI access and the scoring toolkit. It reads the sibling `command_line_scoring/` by default; use `--toolkit /path/to/command_line_scoring` for a toolkit stored elsewhere. It does not modify that toolkit. Successful generation means the files pass structural and toolkit checks, not that their scientific content or grading decisions have been certified.
+
 ## 1. Use the project in Ubuntu / WSL
 
 From the root of your `dslab` checkout, install the dependencies with Python 3.12 or newer and `uv`:
@@ -38,33 +44,32 @@ The included inputs in `examples/ac_practical_2023_w/inputs/` are the complete e
   --exam 'examples/ac_practical_2023_w/inputs/AC-Praktikum 2023 W.pdf' \
   --solutions 'examples/ac_practical_2023_w/inputs/AC-Praktikum 2023 W (Solution).pdf' \
   --model 'RCP-AIaaS/zai-org/GLM-5.3-Flash' \
-  --reasoning-effort low --timeout 300 \
+  --reasoning-effort low --timeout 600 --max-output-tokens 48000 \
   --output runs/ac-practical
 ```
 
 For another chemistry or applied biosciences exam, replace the two input paths with its exam and solution PDFs and choose a fresh output path. The generator extracts the task structure from those source pages.
 
-Use a new output directory for another run. To continue an interrupted run, repeat the command with `--resume`. Source hashes, model, generation settings and code must match; `--timeout` may be increased. A completed bundle is checked against its recorded hashes and returned without another model call. Existing output is never overwritten. Remove superseded runs after the replacement completes successfully.
+Use a new output directory for another run. To continue an interrupted run, repeat the command with `--resume`. Source hashes, model, generation settings and code must match; `--timeout` and `--max-output-tokens` may be increased. A completed bundle is checked against its recorded hashes and returned without another model call. Existing output is never overwritten. Remove superseded runs after the replacement completes successfully.
 
-Choose a vision-capable model. For models that do not accept the reasoning setting, use `--reasoning-effort default` to omit it.
+Choose a vision-capable model. Reasoning levels (`low`, `medium`, `high`, `max`, `xhigh`) depend on the selected model; they are forwarded unchanged. Use `--reasoning-effort default` to omit the setting.
 
 ## 4. How generation works
 
-1. Extract text and render page images, recording exact source hashes. Scanned pages are included even when they have no extractable text.
+1. Check the local PDF fonts, toolkit entry point, prompt template and toolkit startup before making model requests. Extract text and render page images, recording exact source hashes. Scanned pages are included even when they have no extractable text.
 2. Read **all original source pages in one planning request** to identify problems, scored tasks, printed points and the relevant question/solution pages. Check exact sums and page bounds. Planning extracts structure rather than reviewing the science.
-3. Generate **one complete problem per request**, including its rubric content, capability tags and topics, using every relevant original page's text and image. Shared context appears once; tasks within a problem can refer to each other's criteria. Include needed table values in the rubric itself. Keep expected results separate from concise grading rules. Classify the original question's requirements independently of the grading policy: shared introductory data alone are not a cross-task dependency. Verify task page locators against the originals and record corrections to the plan.
-4. Validate JSON, exact task and tag coverage, criterion/task/problem point totals, score policies, dependencies and source-page consistency. Generated discrete criteria must define exactly one labelled rule for each permitted score; an allowed partial score without a rule is rejected. This checks score coverage, not whether the prose conditions are scientifically correct or exhaustive. Invalid responses can receive up to two correction requests; failed or truncated output is never published.
-5. Use Python to render the compact PDF and derive the manifest, task tags and JSON/CSV summaries, then run both scoring-toolkit preparation and consistency checks before publishing the bundle.
+3. Generate **one complete problem's rubric per request**, using every relevant original page's text and image. This request contains only rubric instructions and a rubric-only schema. Shared context appears once; tasks within a problem can refer to each other's criteria. Include needed table values in the rubric itself. Keep expected results separate from concise grading rules. Verify task page locators against the originals and record corrections to the plan.
+4. Classify **the same problem's tasks in a separate request**, with a dedicated classification prompt and tags-only schema. The classifier reads the original text, images and task plan; it does not receive the generated rubric. It returns capability tags, short evidence rationales and topics for each task. Classify the original question's requirements: optional solution commentary adds no requirements, and shared introductory data alone are not a cross-task dependency.
+5. Validate each response before checkpointing it. Check exact task and tag coverage, criterion/task/problem point totals, score policies, dependencies and source-page consistency. Generated discrete criteria must define exactly one labelled rule for each permitted score; an allowed partial score without a rule is rejected. This checks score coverage, not whether the prose conditions are scientifically correct or exhaustive. Invalid responses can receive up to two correction requests for that stage; failed or truncated output is never published.
+6. Join the independently validated rubric and tags by task ID in Python, then render the compact PDF and derive the manifest, task tags and JSON/CSV summaries. Run both scoring-toolkit preparation and consistency checks before publishing the bundle.
 
-There is no model-generated transcription/visual-notes intermediary, repeated text-only planning pass, four-task batch limit, two-image selection heuristic, or automatic attachment of the final page to every problem. Identical exam/solution pages are sent only once per request with both source-role labels. Reference appendices are included where the plan identifies them as relevant.
+Rubric generation and classification have separate prompts, response contracts and checkpoints. If tagging fails, resume reuses the validated rubric and repeats only the missing classification work. Each stage reads the relevant original pages independently. An exam with N problems normally needs 1 + 2N model calls (nine for the included four-problem exam), plus any bounded retries/corrections. Joining by task ID, summaries, point accounting and rendering are deterministic Python work.
 
-Combining rubric content and tags avoids a second classification pass over the same source pages. Each problem is independently validated and checkpointed, so a failed request does not regenerate completed problems. An exam with N problems normally needs 1 + N model calls, plus any bounded retries/corrections. Summaries, point accounting and rendering are deterministic Python work.
+All stages use the same configured vision-capable model, JSON-object response mode and low reasoning effort by default. Requests are streamed and bounded by a separate worker-process deadline (`--timeout`, default 600 seconds). `--max-output-tokens` sets the positive token allowance per request (default 48000); reasoning tokens can count toward this allowance, depending on the model. One transient transport retry and up to two JSON/contract corrections are bounded; there is no automatic provider/model fallback. A missing completion marker or token-limit cutoff is an error, not a partial success. Images default to 120 dpi (`--dpi`, 60–180).
 
-All stages use the same configured vision-capable model, JSON-object response mode and low reasoning effort by default. Requests are streamed and bounded by a separate worker-process deadline (`--timeout`, default 300 seconds). One transient transport retry and up to two JSON/contract corrections are bounded; there is no automatic provider/model fallback. A missing completion marker or token-limit cutoff is an error, not a partial success. Images default to 120 dpi (`--dpi`, 60–180).
+The plan and each problem's rubric and tags are checkpointed separately. `--resume` revalidates checkpoints and requires matching source bytes, model, generation settings and implementation. The request deadline and token allowance are independent: `--timeout` and `--max-output-tokens` may be increased when resuming an interrupted run. Older workflows' interrupted runs cannot resume under changed code; completed `draft.json` files remain renderable. If rendering fails, the validated plan and problems remain checkpointed for resume; an existing bundle is never replaced. `internal/diagnostics.json` records calls and correction events together, including stage, image count, request deadline, actual token allowance, timings and token/character counts. Provenance records the final generation invocation's request allowance; diagnostics retain each call's allowance across resumes. Neither stores model reasoning text.
 
-The plan and each complete problem are checkpointed. `--resume` revalidates checkpoints and requires matching source bytes, model, generation settings and implementation. The transport deadline is independent: `--timeout` may be increased when resuming an interrupted run. Older workflows' interrupted runs cannot resume under changed code; completed `draft.json` files remain renderable. If rendering fails, the validated plan and problems remain checkpointed for resume; an existing bundle is never replaced. `internal/diagnostics.json` records calls and correction events together, including stage, image count, request deadline, timings and token/character counts. It does not store model reasoning text.
-
-The direct-page approach avoids information loss through model-written intermediate notes. It does not guarantee scientific correctness: local checks prove structural consistency, not that a model read every source fact correctly or that every grading rule is sound. Supplied-answer provenance and concrete source discrepancies remain visible in the draft and notes; scoring-relevant treatment belongs in the criterion rule. Necessary visuals must be represented faithfully in the rubric; source citations alone are insufficient because the scoring model cannot open `Sources/`. The editable `draft.json` is the source-review point: check requested outputs, supplied answers, partial-credit conditions and tags before using the rubric for grading, then use `render` after any corrections. Extra model review or higher reasoning effort can assist, but neither is a substitute for that comparison.
+The direct-page approach avoids information loss through model-written intermediate notes. It does not guarantee scientific correctness: local checks prove structural consistency, not that a model read every source fact correctly or that every grading rule is sound. Supplied-answer provenance and concrete source discrepancies remain visible in the draft and notes; scoring-relevant treatment belongs in the criterion rule. Necessary visuals must be represented faithfully in the rubric; source citations alone are insufficient because the scoring model cannot open `Sources/`. The command completes and publishes all outputs without manual editing. Source review is a separate quality decision before real grading: models can still invent extra requirements, misread an answer or assign incorrect tags. If a reviewer chooses to change content, edit `draft.json` and use the optional `render` command. Extra model review or higher reasoning effort can assist, but neither certifies correctness.
 
 Input files have a local safety limit of 60 pages and 50 MiB each; this is **not** a promise that every model supports that many page images or a very long problem in one request. Choose a model/context budget and timeout suitable for the exam, or split a larger exam into coherent sections. No pages or task parts are silently dropped to meet a limit.
 
@@ -77,9 +82,9 @@ runs/ac-practical/
   bundle/                       # The portable output to use and share
     Rubrics/rubric.pdf
     rubric_manifest.json
-    task_tags.json
-    task_summary.json
-    task_summary.csv
+    task_tags_and_topics.json
+    tag_and_topic_summary.json
+    tag_summary.csv
     topic_summary.csv
     draft.json                  # One editable source for this bundle
     provenance.json             # Sources, settings, hashes and validation results
@@ -93,14 +98,14 @@ runs/ac-practical/
   internal/                     # Only needed for resume and troubleshooting
     state.json                  # Input/settings fingerprint and completion marker
     diagnostics.json            # Model calls and schema correction events
-    checkpoints/                # Validated plan and complete problems
+    checkpoints/                # Validated plan, problem rubrics and task tags
 ```
 
 The scoring PDF follows a compact, continuous layout: a short heading, concise English questions, and criterion blocks with expected answers and scoring rules. It has no separate cover, forced page break for each task, or complete source appendix. Every condition that affects a score belongs in the criterion's rule. Source ambiguities and review notes remain in the editable `bundle/draft.json`; tags and summaries remain in their JSON/CSV files.
 
 `provenance.json` combines the useful provenance and validation information in one compact record. Detailed diagnostics and the implementation fingerprint are kept only under `internal/`; they are not repeated in the bundle. There are no separate run report, validation report, notes or editorial-review files. Source review is still necessary for grading quality, and any corrections belong in the draft before rendering.
 
-The saved AC practical bundle was compared with the original sources after generation. Its single `provenance.json` records the assistant review and correction summary; raw model results remain in `internal/checkpoints/`. These data corrections are specific to that output and are not AC-specific rules in the generator.
+The saved AC practical bundle is an unedited result of the `generate` command. Its draft is assembled directly from the accepted rubric and tagging checkpoints, and its other outputs are derived by Python. No manual content correction or separate rendering step was used. This example demonstrates complete automatic generation and toolkit compatibility; the scientific and grading limitations described above still apply.
 
 The toolkit uses the PDF, manifest, config and prompts. Tags/summaries serve analysis, the draft supports editing, and provenance supports traceability. The toolkit does not consume `internal/`; you may omit it when sharing a bundle, or delete it if resume and troubleshooting are no longer needed.
 
@@ -136,11 +141,11 @@ The definitions in `rubricgen/taxonomy.py` cover images, calculations, table int
 Each capability has a `true`, `false` or `null` value plus a rationale. Counts use task parts, never scoring criteria. Tags can overlap, so percentages need not sum to 100%. Unknowns remain separate from false values. Point-weighted statistics are reported separately from task counts. These describe task requirements, not model accuracy.
 
 ```bash
-.venv/bin/python plot_task_summary.py runs/ac-practical/bundle/task_summary.json \
+.venv/bin/python plot_task_summary.py runs/ac-practical/bundle/tag_and_topic_summary.json \
   --output runs/ac-practical/task-distribution.pdf
 ```
 
-Keep the model ID, source hashes and task denominator with exported statistics. Kilian's separate benchmark results can later join by task and criterion IDs.
+Keep the model ID, source hashes and task denominator with exported statistics.
 
 ## 8. Tests
 

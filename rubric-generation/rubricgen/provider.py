@@ -130,10 +130,10 @@ class ModelClient:
     def __init__(self, model: str, timeout: float = 300, max_tokens: int = 12000,
                  reasoning_effort: str | None = "low"):
         _key()
-        if not model or timeout <= 0 or max_tokens < 1:
+        if not model or timeout <= 0 or type(max_tokens) is not int or max_tokens < 1:
             raise ValueError("A model, positive timeout and positive token budget are required")
-        if reasoning_effort not in ("low", "medium", "high", "max", None):
-            raise ValueError("Reasoning effort must be low, medium, high, max or None")
+        if reasoning_effort not in ("low", "medium", "high", "max", "xhigh", None):
+            raise ValueError("Reasoning effort must be low, medium, high, max, xhigh or None")
         self.model, self.timeout, self.max_tokens = model, timeout, max_tokens
         self.reasoning_effort = reasoning_effort
         self.calls = []
@@ -146,7 +146,7 @@ class ModelClient:
         for attempt in range(2):
             started = time.monotonic()
             metadata = {"model": self.model, "attempt": attempt + 1,
-                        "timeout_seconds": self.timeout,
+                        "timeout_seconds": self.timeout, "max_tokens": self.max_tokens,
                         "reasoning_effort": self.reasoning_effort,
                         "response_format": {"type": "json_object"}}
             try:

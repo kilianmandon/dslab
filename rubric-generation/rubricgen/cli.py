@@ -35,8 +35,10 @@ def _parser() -> argparse.ArgumentParser:
     generate.add_argument("--model", help="Exact model ID, or set SWISSAI_MODEL in this project's .env")
     generate.add_argument("--allow-generated-solutions", action="store_true", help="Explicitly allow model-proposed answers when supplied answers are missing")
     generate.add_argument("--dpi", type=int, default=120, help="Resolution of PDF page images sent to the model (default: 120)")
-    generate.add_argument("--timeout", type=float, default=300, help="Timeout in seconds per request (default: 300)")
-    generate.add_argument("--reasoning-effort", choices=("low", "medium", "high", "max", "default"), default="low",
+    generate.add_argument("--timeout", type=float, default=600, help="Timeout in seconds per request (default: 600)")
+    generate.add_argument("--max-output-tokens", type=int, default=48000,
+                          help="Maximum generated tokens per request, including reasoning where applicable (default: 48000)")
+    generate.add_argument("--reasoning-effort", choices=("low", "medium", "high", "max", "xhigh", "default"), default="low",
                           help="Model reasoning effort (default: low); 'default' leaves it to the provider. Supported levels depend on the model.")
     generate.add_argument("--resume", action="store_true", help="Reuse validated checkpoints only when inputs, settings and implementation match")
 
@@ -136,6 +138,8 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError("Choose an exact model ID with --model or SWISSAI_MODEL. Run 'python generate_rubric.py models' to list available IDs.")
             if args.timeout <= 0:
                 raise ValueError("--timeout must be positive")
+            if args.max_output_tokens <= 0:
+                raise ValueError("--max-output-tokens must be positive")
             if not 60 <= args.dpi <= 180:
                 raise ValueError("--dpi must be between 60 and 180")
             from .pipeline import run_generation
@@ -143,6 +147,7 @@ def main(argv: list[str] | None = None) -> int:
                                     model=model.strip(), toolkit_root=args.toolkit,
                                     allow_generated=args.allow_generated_solutions,
                                     dpi=args.dpi, timeout=args.timeout, resume=args.resume,
+                                    max_output_tokens=args.max_output_tokens,
                                     exam_has_solutions=args.exam_has_solutions,
                                     reasoning_effort=None if args.reasoning_effort == "default" else args.reasoning_effort)
         elif args.command == "render":

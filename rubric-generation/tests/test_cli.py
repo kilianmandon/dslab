@@ -42,6 +42,29 @@ class CLITests(unittest.TestCase):
         self.assertTrue(args["allow_generated"])
         self.assertTrue(args["resume"])
         self.assertEqual(args["reasoning_effort"], "low")
+        self.assertEqual(args["timeout"], 600)
+        self.assertEqual(args["max_output_tokens"], 48000)
+
+    def test_generate_forwards_custom_output_allowance_and_xhigh(self):
+        pipeline = types.ModuleType("rubricgen.pipeline")
+        pipeline.run_generation = Mock(return_value={})
+        with patch.dict(sys.modules, {"rubricgen.pipeline": pipeline}), contextlib.redirect_stdout(io.StringIO()):
+            result = cli.main(["generate", "--exam", "exam.pdf", "--model", "vision-model",
+                               "--output", "run", "--max-output-tokens", "72000", "--reasoning-effort", "xhigh"])
+        self.assertEqual(result, 0)
+        args = pipeline.run_generation.call_args.kwargs
+        self.assertEqual(args["max_output_tokens"], 72000)
+        self.assertEqual(args["reasoning_effort"], "xhigh")
+
+    def test_generate_rejects_nonpositive_output_allowance_before_generation(self):
+        pipeline = types.ModuleType("rubricgen.pipeline")
+        pipeline.run_generation = Mock()
+        for limit in ("0", "-1"):
+            with self.subTest(limit=limit), patch.dict(sys.modules, {"rubricgen.pipeline": pipeline}), contextlib.redirect_stderr(io.StringIO()):
+                result = cli.main(["generate", "--exam", "exam.pdf", "--model", "vision-model",
+                                   "--output", "run", "--max-output-tokens", limit])
+            self.assertEqual(result, 1)
+        pipeline.run_generation.assert_not_called()
 
     def test_generate_accepts_exam_and_solutions_with_model_default_reasoning(self):
         pipeline = types.ModuleType("rubricgen.pipeline")

@@ -1,6 +1,6 @@
 """Export a presentation-friendly task distribution as a PDF.
 
-Usage: python plot_task_summary.py RUN/bundle/task_summary.json --output chart.pdf
+Usage: python plot_task_summary.py RUN/bundle/tag_and_topic_summary.json --output chart.pdf
 This is an offline reader. It never changes the source bundle or calls a model.
 """
 from __future__ import annotations
@@ -54,7 +54,7 @@ def _load(path: Path) -> tuple[dict, str]:
     data = path.read_bytes()
     summary = json.loads(data.decode("utf-8-sig"), object_pairs_hook=unique, parse_constant=nonfinite)
     if not isinstance(summary, dict) or summary.get("schema_version") != 1:
-        raise ValueError("Expected a version 1 task_summary.json object")
+        raise ValueError("Expected a version 1 tag_and_topic_summary.json object")
     count = summary.get("total_tasks")
     if type(count) is not int or count < 0:
         raise ValueError("total_tasks must be a nonnegative integer")
@@ -170,7 +170,7 @@ def render_summary(summary_path: Path, output: Path) -> dict:
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("summary", type=Path, help="Generated bundle/task_summary.json")
+    parser.add_argument("summary", type=Path, help="Generated bundle/tag_and_topic_summary.json")
     parser.add_argument("--output", type=Path, required=True, help="New PDF file; existing files are never overwritten")
     args = parser.parse_args(argv)
     try:

@@ -2,8 +2,9 @@ import copy
 import unittest
 
 from rubricgen.schema import (
-    Criterion, Draft, ProblemPlan, ProblemResult, Task, TaskTags,
+    Criterion, Draft, ProblemPlan, ProblemResult, ProblemTags, RubricProblemResult, Task, TaskTags,
     MISSING_REFERENCE, MISSING_RULE, validate_criteria, validate_draft_sources, validate_problem,
+    validate_problem_tags,
 )
 from rubricgen.taxonomy import TAGS
 
@@ -89,7 +90,7 @@ class SchemaTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Extra inputs are not permitted"):
                     Task.model_validate(self.supplied_task() | {field: value})
 
-    def test_problem_generation_requires_rubric_and_tags_in_the_final_task_shape(self):
+    def test_final_problem_contract_requires_rubric_and_tags_in_the_task_shape(self):
         original = self.supplied_task()
         problem = ProblemResult(problem_id="1", tasks=[original], review_notes=[])
         for field in ("tags", "tag_rationale", "topics"):
@@ -103,6 +104,45 @@ class SchemaTests(unittest.TestCase):
         final = Draft(exam_id="combined_test", title="Combined test", language="en", expected_total_max_points=2,
                       tasks=problem.tasks, review_notes=[])
         self.assertEqual(final.tasks[0].model_dump(mode="json"), Task.model_validate(original).model_dump(mode="json"))
+
+    def test_independent_generation_contracts_exclude_the_other_stages_fields(self):
+        original = self.supplied_task()
+        tag_fields = ("task_id", "tags", "tag_rationale", "topics")
+        rubric = {key: value for key, value in original.items() if key not in tag_fields[1:]}
+        labels = {key: original[key] for key in tag_fields}
+        result = RubricProblemResult(problem_id="1", tasks=[rubric], review_notes=[])
+        tags = ProblemTags(problem_id="1", tasks=[labels])
+        self.assertEqual(result.tasks[0].max_points, 2)
+        self.assertEqual(tags.tasks[0].task_id, "1.a")
+        for field in tag_fields[1:]:
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Extra inputs are not permitted"):
+                RubricProblemResult(problem_id="1", tasks=[rubric | {field: original[field]}], review_notes=[])
+        for field in ("criteria", "question", "reference_answer", "max_points", "question_pages"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Extra inputs are not permitted"):
+                ProblemTags(problem_id="1", tasks=[labels | {field: original[field]}])
+        plan = ProblemPlan(problem_id="1", title="Problem", max_points=2, exam_pages=[1], solution_pages=[1],
+                           parts=[dict(task_id="1.a", title="Part", max_points=2, question_pages=[1], solution_pages=[1])])
+        validate_problem(result, plan, allow_generated=False)
+        validate_problem_tags(tags, plan)
+
+    def test_problem_tags_require_exact_unique_ids_and_restore_source_order(self):
+        original = self.supplied_task()
+        labels = {key: original[key] for key in ("task_id", "tags", "tag_rationale", "topics")}
+        plan = ProblemPlan(problem_id="1", title="Problem", max_points=4, exam_pages=[1], solution_pages=[1],
+                           parts=[dict(task_id=task_id, title="Part", max_points=2,
+                                       question_pages=[1], solution_pages=[1]) for task_id in ("1.a", "1.b")])
+        valid = {"problem_id": "1", "tasks": [labels | {"task_id": "1.b"}, labels]}
+        tags = ProblemTags.model_validate(valid)
+        validate_problem_tags(tags, plan)
+        self.assertEqual([task.task_id for task in tags.tasks], ["1.a", "1.b"])
+        invalid = [valid | {"problem_id": "2"},
+                   valid | {"tasks": [labels]},
+                   valid | {"tasks": [labels, labels]},
+                   valid | {"tasks": [labels, labels | {"task_id": "unknown"}]},
+                   valid | {"tasks": valid["tasks"] + [labels | {"task_id": "extra"}]}]
+        for value in invalid:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                validate_problem_tags(ProblemTags.model_validate(value), plan)
 
     def test_tagging_requires_complete_registered_labels_and_text_rationales(self):
         original = self.supplied_task()

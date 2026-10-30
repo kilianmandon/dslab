@@ -33,8 +33,8 @@ from .taxonomy import summarize_tasks
 
 
 _ARTIFACT_PATHS = (
-    "draft.json", "Rubrics/rubric.pdf", "rubric_manifest.json", "task_tags.json",
-    "task_summary.json", "task_summary.csv", "topic_summary.csv", "exam_config.json",
+    "draft.json", "Rubrics/rubric.pdf", "rubric_manifest.json", "task_tags_and_topics.json",
+    "tag_and_topic_summary.json", "tag_summary.csv", "topic_summary.csv", "exam_config.json",
     "Prompts/prompt.template.txt", "Prompts/prompt.txt",
 )
 
@@ -85,6 +85,36 @@ def _register_fonts() -> dict[int, Any]:
             pdfmetrics.registerFont(TTFont(name, str(path)))
     pdfmetrics.registerFontFamily("RubricSans", normal="RubricSans", bold="RubricSansBold", italic="RubricSans", boldItalic="RubricSansBold")
     return pdfmetrics.getFont("RubricSans").face.charToGlyph
+
+
+def check_runtime(toolkit_root: Path) -> None:
+    """Check local rendering and toolkit requirements before model requests."""
+    toolkit_root = Path(toolkit_root).resolve()
+    prepare = toolkit_root / "prepare_exam.py"
+    template = toolkit_root / "examples" / "minimal_exam" / "Prompts" / "prompt.template.txt"
+    if not prepare.is_file():
+        raise ValueError(f"Scoring toolkit entry point is missing: {prepare}. Set --toolkit to the scoring toolkit directory.")
+    try:
+        template.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as error:
+        raise ValueError(f"Scoring toolkit prompt template is missing or unreadable: {template}. Restore the minimal exam template.") from error
+    try:
+        _register_fonts()
+    except Exception as error:
+        raise ValueError(f"PDF font setup failed: {error}") from error
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    try:
+        result = subprocess.run([sys.executable, "-B", str(prepare), "--help"],
+                                cwd=toolkit_root, env=env, capture_output=True, text=True,
+                                timeout=30, check=False)
+    except subprocess.TimeoutExpired as error:
+        raise ValueError(f"Scoring toolkit startup timed out after 30 seconds: {prepare}. Check its local runtime before generation.") from error
+    except OSError as error:
+        raise ValueError(f"Cannot start the scoring toolkit with {sys.executable}: {error}") from error
+    if result.returncode:
+        details = (result.stdout + result.stderr).strip()[-6000:]
+        raise ValueError(f"Scoring toolkit startup failed with {sys.executable}. Check its dependencies and platform support.\n{details}")
 
 
 class _Heading(Flowable):
@@ -192,7 +222,7 @@ def _summary_csv(root: Path, summary: dict) -> None:
     columns = ["tag", "total_tasks", "total_points", "true_count", "false_count", "unknown_count", "known_count",
                "true_fraction_all_tasks", "true_fraction_known_tasks", "true_points", "false_points", "unknown_points", "known_points",
                "true_points_fraction_all_points", "true_points_fraction_known_points"]
-    with (root / "task_summary.csv").open("w", encoding="utf-8-sig", newline="") as handle:
+    with (root / "tag_summary.csv").open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns)
         writer.writeheader()
         for tag, statistics in summary["tags"].items():
@@ -297,14 +327,14 @@ def write_bundle(draft: dict, destination: Path, sources: dict[str, Path], toolk
         manifest = _manifest(draft)
         _write_json(staging / "draft.json", draft)
         _write_json(staging / "rubric_manifest.json", manifest)
-        _write_json(staging / "task_tags.json", {
+        _write_json(staging / "task_tags_and_topics.json", {
             "schema_version": 1, "exam_id": draft["exam_id"], "unit_of_analysis": "exam_subpart",
             "tasks": [{key: task[key] for key in ("task_id", "problem_id", "title", "max_points", "question_pages", "solution_pages", "solution_status", "tags", "tag_rationale", "topics", "review_notes")} |
                       {"criterion_ids": [criterion["criterion_id"] for criterion in task["criteria"]]} for task in draft["tasks"]],
         })
         summary = summarize_tasks(draft["tasks"])
         summary.update(exam_id=draft["exam_id"])
-        _write_json(staging / "task_summary.json", summary)
+        _write_json(staging / "tag_and_topic_summary.json", summary)
         _summary_csv(staging, summary)
         config = {
             "schema_version": 1, "exam_id": draft["exam_id"], "exam_title": draft["title"], "approved_for_scoring": False,
@@ -334,7 +364,7 @@ def write_bundle(draft: dict, destination: Path, sources: dict[str, Path], toolk
         fingerprint = run_metadata.get("fingerprint")
         generation = {key: run_metadata[key] for key in (
             "mode", "generation_method", "generated_at_utc", "model", "reasoning_effort",
-            "response_format", "request_timeout_seconds", "generation_unit", "tagging_unit",
+            "response_format", "request_timeout_seconds", "request_max_output_tokens", "generation_unit", "tagging_unit", "tagging_method",
             "call_count", "correction_count", "draft_filename", "draft_sha256",
         ) if key in run_metadata}
         if fingerprint:

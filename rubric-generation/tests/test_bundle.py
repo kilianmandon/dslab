@@ -7,17 +7,76 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from pypdf import PdfReader
 from reportlab.pdfgen import canvas
 import pymupdf
 
-from rubricgen.bundle import read_bundle_report, write_bundle
+from rubricgen.bundle import check_runtime, read_bundle_report, write_bundle
 
 
 TOOLKIT = Path(os.environ.get("SCORING_TOOLKIT", Path(__file__).resolve().parents[2] / "command_line_scoring"))
+
+
+class RuntimeTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.prepare = self.root / "prepare_exam.py"
+        self.prepare.write_text("import argparse\nargparse.ArgumentParser().parse_args()\n")
+        self.template = self.root / "examples/minimal_exam/Prompts/prompt.template.txt"
+        self.template.parent.mkdir(parents=True)
+        self.template.write_text("Scoring prompt template.")
+
+    @unittest.skipUnless((TOOLKIT / "prepare_exam.py").is_file(), "Actual scoring toolkit is required")
+    def test_actual_runtime_can_start_without_generating_a_bundle(self):
+        check_runtime(TOOLKIT)
+
+    def test_missing_toolkit_or_template_fails_before_startup(self):
+        self.prepare.unlink()
+        with patch("rubricgen.bundle.subprocess.run") as run, self.assertRaisesRegex(ValueError, "entry point is missing"):
+            check_runtime(self.root)
+        run.assert_not_called()
+        self.prepare.write_text("import argparse\nargparse.ArgumentParser().parse_args()\n")
+        for contents in (None, b"\xff"):
+            if contents is None:
+                self.template.unlink()
+            else:
+                self.template.write_bytes(contents)
+            with self.subTest(contents=contents), patch("rubricgen.bundle.subprocess.run") as run:
+                with self.assertRaisesRegex(ValueError, "template is missing or unreadable"):
+                    check_runtime(self.root)
+                run.assert_not_called()
+
+    def test_missing_font_fails_before_toolkit_startup(self):
+        original_is_file = Path.is_file
+        with patch.object(Path, "is_file", autospec=True,
+                          side_effect=lambda path: False if path.name == "DejaVuSans.ttf" else original_is_file(path)):
+            with patch("rubricgen.bundle.subprocess.run") as run, self.assertRaisesRegex(ValueError, "Required Unicode PDF font is missing"):
+                check_runtime(self.root)
+            run.assert_not_called()
+
+    def test_toolkit_import_failure_reports_the_current_interpreter(self):
+        self.prepare.write_text("import deliberately_missing_rubric_runtime_dependency\n")
+        with self.assertRaisesRegex(ValueError, "startup failed") as caught:
+            check_runtime(self.root)
+        self.assertIn(sys.executable, str(caught.exception))
+        self.assertIn("deliberately_missing_rubric_runtime_dependency", str(caught.exception))
+        self.assertFalse(list(self.root.rglob("__pycache__")))
+
+    def test_toolkit_startup_is_read_only_and_bounded(self):
+        with patch("rubricgen.bundle.subprocess.run", side_effect=subprocess.TimeoutExpired("prepare_exam", 30)) as run:
+            with self.assertRaisesRegex(ValueError, "timed out after 30 seconds"):
+                check_runtime(self.root)
+        self.assertEqual(run.call_args.args[0], [sys.executable, "-B", str(self.prepare), "--help"])
+        self.assertEqual(run.call_args.kwargs["timeout"], 30)
+        self.assertEqual(run.call_args.kwargs["env"]["PYTHONDONTWRITEBYTECODE"], "1")
 
 
 def simple_draft():
@@ -91,7 +150,7 @@ class BundleTests(unittest.TestCase):
         self.assertIn("renderer_sha256", provenance)
         self.assertNotIn("fingerprint_sha256", provenance)
         self.assertEqual(read_bundle_report(output), report)
-        summary = json.loads((output / "task_summary.json").read_text())
+        summary = json.loads((output / "tag_and_topic_summary.json").read_text())
         self.assertEqual(summary["tags"]["requires_calculations"]["true_count"], 1)
         self.assertEqual(summary["tags"]["requires_image_input"]["false_count"], 1)
 
@@ -160,7 +219,8 @@ class BundleTests(unittest.TestCase):
         }
         metadata = {
             "fingerprint": fingerprint, "generation_method": "model", "model": "mock-model",
-            "reasoning_effort": "low", "response_format": "json_object", "request_timeout_seconds": 300,
+            "reasoning_effort": "low", "response_format": "json_object", "request_timeout_seconds": 600,
+            "request_max_output_tokens": 48000,
             "call_count": 3, "correction_count": 1,
             "calls": [{"message": "internal-request-history"}],
             "schema_corrections": [{"message": "internal-correction-history"}],
@@ -174,6 +234,8 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(provenance["generation"]["dpi"], 120)
         self.assertEqual(provenance["generation"]["call_count"], 3)
         self.assertEqual(provenance["generation"]["correction_count"], 1)
+        self.assertEqual(provenance["generation"]["request_timeout_seconds"], 600)
+        self.assertEqual(provenance["generation"]["request_max_output_tokens"], 48000)
         self.assertEqual(provenance["validation"], report)
         self.assertTrue(all(set(check) == {"operation", "returncode"} for check in report["toolkit_checks"]))
         self.assertNotIn("renderer_sha256", provenance)
@@ -183,8 +245,8 @@ class BundleTests(unittest.TestCase):
         for role in ("exam", "solutions"):
             self.assertEqual(provenance["sources"][role]["sha256"], source_hash)
         expected_artifacts = {
-            "draft.json", "Rubrics/rubric.pdf", "rubric_manifest.json", "task_tags.json",
-            "task_summary.json", "task_summary.csv", "topic_summary.csv", "exam_config.json",
+            "draft.json", "Rubrics/rubric.pdf", "rubric_manifest.json", "task_tags_and_topics.json",
+            "tag_and_topic_summary.json", "tag_summary.csv", "topic_summary.csv", "exam_config.json",
             "Prompts/prompt.template.txt", "Prompts/prompt.txt",
         }
         self.assertEqual(set(provenance["artifacts"]), expected_artifacts)
