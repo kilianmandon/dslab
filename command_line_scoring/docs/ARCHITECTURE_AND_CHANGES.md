@@ -16,7 +16,7 @@ This package adapts that source rather than presenting a different pedagogical s
 | Different file IDs/prefixes | `filename_pattern`, `identity_mode` | Duplicate handling, joins and downstream export expectations. |
 | Changed exam-level wording/language | Prompt template and notes | Regenerate prompt, new output directory for changed experiments. |
 | Scanned/non-extractable rubric | Explicit reviewed SHA256 mode | Human verifies criterion correspondence; geometry guard still applies. |
-| A different provider/authentication API | `score_exams.py` settings/upload/request adapter | File purpose, endpoint, schema, parameters, storage, cleanup, failures and live pilot. |
+| A different provider/authentication API | `score_exams.py` settings/request routing; `swiss_ai.py` for Swiss AI | Input representation, endpoint, schema, parameters, storage, cleanup, failures and live pilot. |
 | A different result schema | `exam_common.py`, scorer, prompt and compiler | Version all consumers; do not silently accept multiple incompatible meanings. |
 | A different human-review workflow | Process documentation and appropriately separated outputs | Blinding, provenance, source authority and final decision records. |
 
@@ -36,6 +36,8 @@ No filenames, manifests or totals from the real FKP exam are embedded in the gen
 
 **An optional direct OpenAI adapter is included.** The Azure path retains the established variables and `/openai/v1/` convention. Provider compatibility is checked against documented request patterns, not certified by live calls in this release.
 
+**Swiss AI uses the rubric generator's page-image approach.** `SCORING_PROVIDER=swissai` selects the same endpoint and `SWISSAI_*` settings, with the generator's `.env` as a fallback. The separate `swiss_ai.py` adapter renders the inspected PDF bytes into complete page images plus extracted text, then streams Chat Completions with JSON-object output and the schema in the prompt. The result passes through the existing validator, saving, resume and export code. The adapter and rendering configuration enter provenance. It requires no runtime import of the rubric generator. See [Operations](OPERATIONS.md) for configuration.
+
 **Review-reference mapping is generic and deliberately limited.** Literal configured IDs, numeric parenthesized part aliases, and explicit whole-problem phrases are mapped. Shorthand ranges are not expanded. The full reason and every actual flagged exam are retained, so the code never pretends to reconstruct a structured item-level flag from prose.
 
 **Inventory failures are fail-closed.** In the scorer, unknown PDF filenames and duplicate identity groups block the selected run before uploads, instead of silently ignoring an ambiguous exam. The compiler rejects invalid result inventories. An incomplete optional PDF inventory can be a warning for an interim export; `--require-complete` makes it a blocking condition.
@@ -44,7 +46,7 @@ No filenames, manifests or totals from the real FKP exam are embedded in the gen
 
 There is no learner model, autonomous tutor, learning-management-system integration, roster recognition, cover-sheet handwriting recognition, batch page splitter, web review interface, blind-rescoring packet generator, final-grade conversion or manual-score merge. It is not an installer for EthelFlow/EthelExam or an institutionally approved deployment service.
 
-Native Windows locking, distributed workers across hosts, stateful provider conversations, provider-hosted batch jobs, arbitrary "OpenAI-compatible" gateways, negative marking, optional-question selection rules, best-N-of-M totals and conditional rubric maxima are not implemented. A configured subset can be scored, but merging separately authoritative MC/other scores needs an explicit downstream design. Tests should be added when extending these boundaries.
+Native Windows locking, distributed workers across hosts, stateful provider conversations, provider-hosted batch jobs, arbitrary "OpenAI-compatible" gateways beyond the explicit Swiss AI adapter, negative marking, optional-question selection rules, best-N-of-M totals and conditional rubric maxima are not implemented. A configured subset can be scored, but merging separately authoritative MC/other scores needs an explicit downstream design. Tests should be added when extending these boundaries.
 
 ## Test boundary
 

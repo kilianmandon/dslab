@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Existing working environments need not be upgraded just to inspect this package. Its runtime dependencies are `openai`, `python-dotenv`, `pypdf` and `openpyxl`. `reportlab` is optional, for regenerating the invented example PDFs through `requirements-dev.txt`. There is no runtime requirement for OCR, a GPU, LaTeX, Poppler, pandas or a local model. The supplied dependency ranges are not an exact lock or proof of compatibility with every future release in those ranges.
+Existing working environments need not be upgraded just to inspect this package. Its runtime dependencies are `openai`, `python-dotenv`, `pypdf` and `openpyxl`, plus `pymupdf` for Swiss AI page rendering. The rubric generator's environment already supplies these dependencies. `reportlab` is optional, for regenerating the invented example PDFs through `requirements-dev.txt`. There is no runtime requirement for OCR, a GPU, LaTeX, Poppler, pandas or a local model. The supplied dependency ranges are not an exact lock or proof of compatibility with every future release in those ranges.
 
 After a successful pilot, record the exact local environment privately:
 
@@ -43,11 +43,36 @@ The Azure endpoint can be the resource root or end in `/openai/v1/`; other paths
 
 The optional direct OpenAI route is newly added, not evidence of a previous deployment. Set `SCORING_PROVIDER=openai`, `OPENAI_API_KEY`, `OPENAI_MODEL`, and the corresponding `OPENAI_REASONING_EFFORT`, `OPENAI_MAX_OUTPUT_TOKENS` and `OPENAI_TIMEOUT_SECONDS` variables. Its endpoint is fixed to the public API. Azure uses the configured deployment name, not an automatically substituted model. Neither route falls back to a different model or provider.
 
-The selected model/deployment must support the combination of PDF vision inputs, Responses, structured JSON and any specified reasoning/detail options. An empty reasoning-effort value omits that parameter. `SCORING_PDF_DETAIL` is omitted when blank; use `auto`, `low` or `high` only after checking support on the selected endpoint. Reasoning effort and PDF image detail are different controls. Neither repairs bad source geometry.
+For Azure/OpenAI, the selected model/deployment must support the combination of PDF vision inputs, Responses, structured JSON and any specified reasoning/detail options. An empty reasoning-effort value omits that parameter. `SCORING_PDF_DETAIL` is omitted when blank; use `auto`, `low` or `high` only after checking support on the selected endpoint. Reasoning effort and PDF image detail are different controls. Neither repairs bad source geometry.
 
 Vendor details were checked against the references in [REFERENCES.md](REFERENCES.md). Those documents can change. The implementation uses Files purpose `assistants` for Azure and `user_data` for direct OpenAI. The combined PDF byte cap is not a token/context cap; even files below it can exceed the model's available context or output budget.
 
-## Request and response lifecycle
+## Swiss AI configuration
+
+Set `SCORING_PROVIDER=swissai` to use `https://api.swissai.svc.cscs.ch/v1`, the same service as the rubric generator. The adapter uses these settings:
+
+```dotenv
+SCORING_PROVIDER=swissai
+SWISSAI_RESEARCH_API_KEY=REPLACE_ME
+SWISSAI_MODEL=RCP-AIaaS/zai-org/GLM-5.3-Flash
+SWISSAI_REASONING_EFFORT=low
+SWISSAI_MAX_OUTPUT_TOKENS=48000
+SWISSAI_TIMEOUT_SECONDS=600
+SWISSAI_PDF_DPI=120
+SCORING_MAX_RETRIES=2
+```
+
+The key is required; the other Swiss settings shown are defaults. Exported variables take precedence over the selected exam workspace's `.env`. Missing Swiss AI values fall back to `rubric-generation/.env` beside the toolkit directory, so the existing generator setup works without duplicating credentials. Do not put a placeholder key in the workspace `.env` when relying on fallback. The scorer remains independently usable with a workspace `.env` when the generator is absent. Local `--check` still reads no credentials.
+
+Choose a model that accepts images and JSON-object output. The model list can be inspected with `rubric-generation/.venv/bin/python rubric-generation/generate_rubric.py models` from the repository root. An empty `SWISSAI_REASONING_EFFORT` omits reasoning effort. `SWISSAI_PDF_DPI` accepts 60–180; image dimensions are also bounded by a four-million-pixel page limit. `SCORING_PDF_DETAIL` is for Azure/OpenAI PDF inputs and does not control Swiss rendering.
+
+`SWISSAI_TIMEOUT_SECONDS` bounds the network worker's complete request, including SDK retries and the streamed response, using a separate process as in the rubric generator. Local PDF rendering happens before that deadline starts. A timeout stops the worker and saves no partial grade; it does not automatically retry the entire grading request.
+
+The Swiss adapter renders every page of the complete rubric and submission from the same PDF bytes inspected by preflight, and pairs each image with extracted text and its physical page number. It does not locally OCR. It streams Chat Completions with JSON-object mode and includes the required schema in the prompt. The existing result validator checks criterion identifiers, names, point rules and review fields before anything is saved. Incomplete, refused or invalid responses fail; there is no provider/model fallback or automatic correction of grades. The complete pair still needs to fit the selected model's image, context and output limits.
+
+Swiss AI does not use the Files API: page images and text are sent within the request. Its page-rendering settings, adapter code and PyMuPDF version are recorded in provenance.
+
+## Azure/OpenAI request and response lifecycle
 
 The scorer validates the configuration, generated prompt, rubric, selected submission inventory, PDF geometry and existing results before its first paid request. It then uploads one rubric per process and one full submission per exam. It sends the exact inspected PDF bytes. There is no three-page or fixed-booklet-length assumption.
 

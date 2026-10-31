@@ -3,7 +3,7 @@
 
 Default layout: Rubrics/rubric.pdf, Prompts/prompt.txt, RawExams, evals.
 Paths are relative to exam_config.json, not to this script or the shell cwd.
-No OCR, PDF conversion or normalization is performed by this scorer.
+No OCR or normalization is performed. Swiss AI renders every PDF page locally.
 
 Run --check first. Live scoring requires approved_for_scoring=true. Existing
 scores are skipped ONLY when valid and matched to a provenance sidecar. Use a
@@ -12,6 +12,7 @@ The contract remains grades + exam-level human_review_recommended/reason.
 """
 from __future__ import annotations
 import argparse
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import hashlib
@@ -40,14 +41,25 @@ class Settings:
     retries: int
     pdf_detail: str
     api_key: str = field(repr=False)
+    pdf_dpi: int = 120
 
     def public_record(self) -> dict[str, Any]:
         # No API key, key hash, or raw .env text is recorded. Endpoint is hashed
         # because resource names may themselves be internal information.
-        return {"provider": self.provider, "endpoint_sha256": sha256(self.endpoint.encode()),
+        record = {"provider": self.provider, "endpoint_sha256": sha256(self.endpoint.encode()),
                 "deployment": self.deployment, "reasoning_effort": self.effort,
                 "max_output_tokens": self.max_tokens, "timeout_seconds": self.timeout,
                 "sdk_max_retries": self.retries, "pdf_detail": self.pdf_detail}
+        if self.provider == "swissai":
+            from swiss_ai import rendering_record
+            record.update(rendering_record(self.pdf_dpi))
+            adapter = Path(__file__).resolve().with_name("swiss_ai.py")
+            record["adapter_sha256"] = sha256(adapter.read_bytes())
+            try:
+                record["pymupdf_version"] = importlib.metadata.version("pymupdf")
+            except importlib.metadata.PackageNotFoundError:
+                record["pymupdf_version"] = "not-installed"
+        return record
 
 
 def required_env(key: str) -> str:
@@ -68,30 +80,47 @@ def azure_base_url(value: str) -> str:
 
 def settings(root: Path) -> Settings:
     try:
-        from dotenv import load_dotenv
+        from dotenv import dotenv_values, load_dotenv
     except ImportError as exc:
         raise ExamError("Install requirements.txt in your venv") from exc
     load_dotenv(root / ".env", override=False)
     provider = os.getenv("SCORING_PROVIDER", "azure").strip().lower()
-    if provider not in ("azure", "openai"):
-        raise ExamError("SCORING_PROVIDER must be azure or openai")
-    prefix = "AZURE_OPENAI" if provider == "azure" else "OPENAI"
-    key = required_env(prefix + "_API_KEY")
-    endpoint = azure_base_url(required_env("AZURE_OPENAI_ENDPOINT")) if provider == "azure" else "https://api.openai.com/v1/"
-    deployment = required_env("AZURE_OPENAI_DEPLOYMENT" if provider == "azure" else "OPENAI_MODEL")
-    effort = os.getenv(prefix + "_REASONING_EFFORT", "high").strip()
+    if provider not in ("azure", "openai", "swissai"):
+        raise ExamError("SCORING_PROVIDER must be azure, openai or swissai")
+    swiss = provider == "swissai"
+    if swiss:
+        # Reuse the existing generator credentials when this checkout has them.
+        # Only Swiss settings are fallback values; shell and exam values win.
+        fallback = Path(__file__).resolve().parents[1] / "rubric-generation" / ".env"
+        for name, value in dotenv_values(fallback).items():
+            if name.startswith("SWISSAI_") and value is not None:
+                os.environ.setdefault(name, value)
+    prefix = "SWISSAI" if swiss else "AZURE_OPENAI" if provider == "azure" else "OPENAI"
+    key = required_env("SWISSAI_RESEARCH_API_KEY" if swiss else prefix + "_API_KEY")
+    if swiss:
+        endpoint = "https://api.swissai.svc.cscs.ch/v1"
+        deployment = os.getenv("SWISSAI_MODEL", "RCP-AIaaS/zai-org/GLM-5.3-Flash").strip()
+        if not deployment:
+            raise ExamError("Configure SWISSAI_MODEL; an empty model cannot be used")
+    else:
+        endpoint = azure_base_url(required_env("AZURE_OPENAI_ENDPOINT")) if provider == "azure" else "https://api.openai.com/v1/"
+        deployment = required_env("AZURE_OPENAI_DEPLOYMENT" if provider == "azure" else "OPENAI_MODEL")
+    effort = os.getenv(prefix + "_REASONING_EFFORT", "low" if swiss else "high").strip()
     try:
-        max_tokens = int(os.getenv(prefix + "_MAX_OUTPUT_TOKENS", "30000"))
-        timeout = float(os.getenv(prefix + "_TIMEOUT_SECONDS", "900"))
+        max_tokens = int(os.getenv(prefix + "_MAX_OUTPUT_TOKENS", "48000" if swiss else "30000"))
+        timeout = float(os.getenv(prefix + "_TIMEOUT_SECONDS", "600" if swiss else "900"))
         retries = int(os.getenv("SCORING_MAX_RETRIES", "2"))
+        dpi = int(os.getenv("SWISSAI_PDF_DPI", "120")) if swiss else 120
     except ValueError as exc:
         raise ExamError("Invalid numeric token/timeout/retry setting") from exc
     if not max_tokens > 0 or not 0 < timeout <= 86400 or not 0 <= retries <= 10:
         raise ExamError("Positive token cap and finite timeout <=86400 required; retries must be in 0..10")
+    if swiss and not 60 <= dpi <= 180:
+        raise ExamError("SWISSAI_PDF_DPI must be in 60..180")
     detail = os.getenv("SCORING_PDF_DETAIL", "").strip().lower()
     if detail not in ("", "auto", "low", "high"):
         raise ExamError("SCORING_PDF_DETAIL must be blank, auto, low or high")
-    return Settings(provider, endpoint, deployment, effort, max_tokens, timeout, retries, detail, key)
+    return Settings(provider, endpoint, deployment, effort, max_tokens, timeout, retries, detail, key, dpi)
 
 
 def code_fingerprint() -> dict[str, str]:
@@ -290,7 +319,8 @@ def main(argv=None) -> int:
     (destination / ".locks").mkdir(exist_ok=True)
     print(f"Provider: {options.provider}; deployment: {options.deployment}; reasoning: {options.effort or 'omitted'}; output cap: {options.max_tokens}")
     failures = 0
-    client = OpenAI(api_key=options.api_key, base_url=options.endpoint, timeout=options.timeout, max_retries=options.retries)
+    client = (nullcontext() if options.provider == "swissai" else
+              OpenAI(api_key=options.api_key, base_url=options.endpoint, timeout=options.timeout, max_retries=options.retries))
     rubric_id = None
     with client:
         try:
@@ -314,16 +344,20 @@ def main(argv=None) -> int:
                             print(f"Skip {path.name}: another worker completed it")
                             continue
                         print(f"[{n}/{len(pending)}] Grade {path.name}", flush=True)
-                        if rubric_id is None:
-                            print(f"  Uploading rubric ({rubric.page_count} pages)", flush=True)
-                            rubric_id = upload_pdf(client, rubric, options)
-                        exam_id = None
-                        try:
-                            print(f"  Uploading student PDF ({exam.page_count} pages)", flush=True)
-                            exam_id = upload_pdf(client, exam, options)
-                            result, meta = call_model(client, config, options, prompt, rubric_id, exam_id)
-                        finally:
-                            delete_file(client, exam_id)
+                        if options.provider == "swissai":
+                            from swiss_ai import call_model as call_swiss_ai
+                            result, meta = call_swiss_ai(config, options, prompt, rubric, exam)
+                        else:
+                            if rubric_id is None:
+                                print(f"  Uploading rubric ({rubric.page_count} pages)", flush=True)
+                                rubric_id = upload_pdf(client, rubric, options)
+                            exam_id = None
+                            try:
+                                print(f"  Uploading student PDF ({exam.page_count} pages)", flush=True)
+                                exam_id = upload_pdf(client, exam, options)
+                                result, meta = call_model(client, config, options, prompt, rubric_id, exam_id)
+                            finally:
+                                delete_file(client, exam_id)
                         save_result(output, result, expected, meta)
                         print(f"  Wrote {output}", flush=True)
                         if result["human_review_recommended"]:

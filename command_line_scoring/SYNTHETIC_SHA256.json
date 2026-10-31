@@ -1,5 +1,5 @@
 {
-  ".env.example": "7b925b61e979d4d1f960a50b04373cd6e83ab13998d08d4c14b00948a3e1678e",
+  ".env.example": "9ac3ab01d145e07d6beabc17f92994fdf637f050772e6e7da0417807cd99ef9e",
   "examples/minimal_exam/exam_config.json": "6a98ccb53fb2a667a39e07f86b30a6b3c60e0b5a1b226195b97382466a42a01d",
   "examples/minimal_exam/rubric_manifest.json": "d5fc7ee5e9b419429e7427f7eab114a588d65ff5600a4dd32600ed5dc4c50c98",
   "examples/minimal_exam/Prompts/prompt.template.txt": "5f665341ef598f4022d94d7fd5715948ef5bdabb5df6f7b77d5d8abf714e7d23",

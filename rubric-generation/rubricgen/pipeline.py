@@ -64,7 +64,7 @@ supplied answer exists. This step extracts structure, not answers or scientific
 critiques. Keep review_notes limited to source identity and structural ambiguity.
 """
 
-# Used for tha actual grading content
+# Used for the actual grading content
 PROBLEM_PROMPT = """Generate the complete requested problem, with exactly one task
 per part in its plan. Preserve task IDs and points. Verify task page references
 against the originals; correct mistaken plan locators within the supplied problem

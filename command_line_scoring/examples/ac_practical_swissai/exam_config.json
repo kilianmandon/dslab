@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "exam_id": "AC-Praktikum_2023_W_9d51184d",
+  "exam_title": "Written Examination Practical Course 2022-FP (Schriftliche Kontrolle Praktikum 2022-FP)",
+  "approved_for_scoring": true,
+  "paths": {
+    "manifest": "rubric_manifest.json",
+    "rubric": "Rubrics/rubric.pdf",
+    "prompt_template": "Prompts/prompt.template.txt",
+    "prompt": "Prompts/prompt.txt",
+    "exams": "RawExams",
+    "evals": "evals"
+  },
+  "filename_pattern": "^(?:(?:exam|student)_?)?(?P<id>[0-9]+)$",
+  "identity_mode": "numeric",
+  "max_combined_pdf_bytes": 50000000,
+  "rubric_validation": {
+    "mode": "headings",
+    "approved_sha256": ""
+  },
+  "notes": "Synthetic GLM-generated submission for testing only. The PDF contains the original blank exam followed by GLM answer sheets; grade the appended answers, not the empty spaces in the original exam. The solver received only the blank exam, without the rubric or reference solution."
+}

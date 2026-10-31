@@ -22,3 +22,9 @@ compiled*/
 /examples/minimal_exam/RawExams/*
 !/examples/minimal_exam/RawExams/Exam001.pdf
 !/examples/minimal_exam/RawExams/Exam002.pdf
+# Keep the fixed AI-generated submission; new scoring outputs stay local.
+!/examples/ac_practical_swissai/RawExams/
+/examples/ac_practical_swissai/RawExams/*
+!/examples/ac_practical_swissai/RawExams/Exam001.pdf
+/examples/ac_practical_swissai/Prompts/prompt.txt
+/examples/ac_practical_swissai/.compile_ai_grades.lock

@@ -4,7 +4,7 @@
 
 Version 1.0.0 | Prepared 2 October 2026
 
-The exam-specific information lives in JSON and a prompt template, not in duplicated Python item lists. The familiar layout remains `Rubrics/rubric.pdf`, `Prompts/prompt.txt`, `RawExams/`, and `evals/`. The code reads one complete approved rubric and one complete student submission per model request. It does not locally OCR, transcribe, crop, split or resample those files.
+The exam-specific information lives in JSON and a prompt template, not in duplicated Python item lists. The familiar layout remains `Rubrics/rubric.pdf`, `Prompts/prompt.txt`, `RawExams/`, and `evals/`. The code reads one complete approved rubric and one complete student submission per model request. Azure/OpenAI receive the original PDFs. Swiss AI receives extracted text and rendered images of every page, using the rubric generator's approach. No local OCR is performed.
 
 **This package contains a placeholder-only `.env.example`. It does not contain `.env`, real student work, real scoring results, or the source exams/answer keys.** The three example PDFs and two example result JSON files are newly authored synthetic fixtures, explicitly labeled as such.
 
@@ -43,7 +43,8 @@ No credentials are read and no model is called by the demo or tests. Installing 
 | `prepare_exam.py` | Check the supplied rubric and build the exact scoring prompt from the template, notes, and manifest. No AI-based rubric or answer-key generation. |
 | `normalize_exam_pdfs.py` | Inspect and, when explicitly requested, normalize scan geometry into separate copies. Never overwrite originals. |
 | `pdf_inputs.py` | Read-only PDF guard used by preparation and scoring; distinguish page geometry from scan legibility. |
-| `score_exams.py` | Upload rubric then student PDF; request structured scores; validate; save results and provenance; clean up uploaded files on a best-effort basis. |
+| `score_exams.py` | Send rubric then student submission; request structured scores; validate; save results and provenance; clean up Azure/OpenAI uploads on a best-effort basis. |
+| `swiss_ai.py` | Render inspected PDF bytes and stream a Swiss AI Chat Completions request with JSON output. |
 | `compile_ai_grades.py` | Produce the historical score matrix and a separate human-review workbook/CSV, with summaries, explanations, and source hashes. No AI requests. |
 | `run_demo.py` | Demonstrate the local pipeline using only the invented example. |
 | `make_shareable_zip.py` | Build a new source archive from an explicit allowlist, not by recursively zipping an exam workspace. |
@@ -68,6 +69,19 @@ python compile_ai_grades.py --config workspaces/my_exam/exam_config.json --requi
 ```
 
 The example starts with `approved_for_scoring=false`. Real uploads are blocked until the local configuration is explicitly approved. This is an operator guard, not an institutional approval system.
+
+## Use Swiss AI with the rubric generator's setup
+
+Set `SCORING_PROVIDER=swissai`. The scorer uses `SWISSAI_RESEARCH_API_KEY` and `SWISSAI_MODEL`, with the same endpoint as the rubric generator. Exported shell variables take precedence over the exam workspace's `.env`; missing Swiss AI values fall back to the sibling `rubric-generation/.env`. No key needs to be copied when that file is already configured. A standalone toolkit can use the workspace `.env` instead.
+
+From the repository root, reuse the rubric generator's installed environment:
+
+```bash
+SCORING_PROVIDER=swissai rubric-generation/.venv/bin/python \
+  command_line_scoring/score_exams.py --config path/to/exam_config.json
+```
+
+Choose a vision-capable model. Defaults are `RCP-AIaaS/zai-org/GLM-5.3-Flash`, low reasoning effort, 48,000 output tokens, a 600-second request timeout and 120 dpi page images. See [Operations](docs/OPERATIONS.md) for settings.
 
 ## What is deliberately unchanged, and what is new?
 

@@ -1,5 +1,14 @@
 # Validation of this release
 
+## Swiss AI extension — 31 October 2026
+
+The extended suite passed **110 offline tests** in the existing rubric-generator
+environment, including all original provider regressions and ten Swiss adapter
+tests. Swiss coverage includes inspected PDF byte snapshots and page order,
+stream completion/refusal handling, score validation, provenance/resume, no
+Files API calls, worker deadlines and worker startup failure. The 43-file
+shareable archive check also passed.
+
 ## What was tested
 
 The shipped test suite exercises synthetic configurations and submissions, local result validation, PDF normalization and the read-only guard, prompt preparation, request construction against fake provider clients, upload cleanup, resume fingerprints, interruption handling, exports and release packaging.
