@@ -148,7 +148,7 @@ Convert the exam information into valid json. Your output should be a json objec
     with open(f'{out_dir}/info_extraction_format_thinking.txt', 'w') as f_thinking, open(f'{out_dir}/info_extraction_format_response.txt', 'w') as f_response:
         out = stream_query(client, query, model_id, thinking_stream=f_thinking, response_stream=f_response)
 
-    pattern = re.compile(r'(.*?)```(?:json)?\s*(.*?)\n?```$', re.DOTALL)
+    pattern = re.compile(r'(?:.*?)```(?:json)?\s*(.*?)\n?```$', re.DOTALL)
     m = pattern.match(out)
     if m:
         out = m.group(1)
@@ -157,7 +157,7 @@ Convert the exam information into valid json. Your output should be a json objec
 
     return info
 
-def solve_single_task(pdf_pages, task_info, task_idx, client, model_id, out_dir, timeout=240):
+def solve_single_task(pdf_pages, task_info, task_idx, client, model_id, out_dir, timeout=360):
     system_prompt = f"""
 You are an expert student taking a university chemistry exam.
 """
@@ -194,6 +194,13 @@ This section should only contain valid markdown (PyPandoc, XeLatex, $ as math de
     t0 = time.time()
     with open(thinking_file, 'w') as f_thinking, open(response_file, 'w') as f_response:
         out = stream_query(client, query, model_id, thinking_stream=f_thinking, response_stream=f_response, timeout=timeout, reasoning_effort='low')
+
+    if len(out)==0 or 'Time Limit Exceeded' in out:
+        print(f'Model did not finalize task {task_idx}, passing thinking trace to formatting model.')
+        with open(thinking_file, 'r') as f:
+            out = f'''
+=== Thinking Trace ===\n {f.read()}\n === End of Thinking Trace === \n\n
+=== Model Output (Potentially Missing or Incomplete) ===\n{out}\n === End of Model Output === \n\n'''
 
     thinking_file = f'{out_dir}/task_{task_idx:02d}_formatting_thinking.txt'
     response_file = f'{out_dir}/task_{task_idx:02d}_formatting_response.txt'
@@ -240,7 +247,7 @@ def solve_full_exam(exam_pdf, client, model_id, out_dir):
         )
 
 
-    task_results = [f'{task["task_name"]}:\n{result}' for task, result in zip(exam_info, task_results)]
+    task_results = [f'\n\n## {task["task_name"]}:\n{result}' for task, result in zip(exam_info, task_results)]
 
     full_results = '\n'.join(task_results)
 
