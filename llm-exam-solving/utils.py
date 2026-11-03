@@ -1,0 +1,103 @@
+
+from dataclasses import dataclass
+import json
+import threading
+import time
+from typing import Text
+
+from rich.live import Live
+
+
+@dataclass
+class RunConfig:
+    reasoning_effort: str = 'low'
+    use_task_splitting: bool = True
+    model: str = None
+    use_images: bool = False
+    use_coding: bool = False
+
+
+class RunLog:
+    def __init__(self, path, name, listeners=None):
+        self.listeners = list(listeners) if listeners else []
+        self.f = open(path, "a"); self.lock = threading.Lock()
+        self.name = name
+
+    def event(self, kind, **fields):
+        rec = {'ts': time.time(), 'kind': kind, **fields}
+        for listener in self.listeners:
+            try:
+                listener(rec)
+            except Exception as e:
+                print(f'[RunLog {self.name}] Listener Error: {e!r}')
+
+        with self.lock:
+            self.f.write(json.dumps(rec, default=str) + '\n'); self.f.flush()
+
+class ProgressChecker:
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.finished_runlogs = []
+        self.active = {}
+        self.finished = []
+
+    def subscribe_to_runlog(self, run_log: RunLog):
+        name = run_log.name
+        with self.lock:
+            self.active[name] = {'stages': {}, 'finished_stages': []}
+
+        def on_event(rec):
+            kind = rec['kind']
+            stage = rec.get('stage_name')
+            with self.lock:
+                if name not in self.active:
+                    return
+                stages = self.active[name]['stages']
+                finished_stages = self.active[name]['finished_stages']
+
+                if kind=='llm_call_progress' and stage is not None:
+                    stages[stage] = rec
+                elif kind=='llm_call' and stage is not None:
+                    stages.pop(stage, None)
+                    finished_stages.append(stage)
+                elif kind=='finished':
+                    self.active.pop(name)
+                    self.finished.append(name)
+            if kind=='finished':
+                run_log.listeners.remove(on_event)
+
+        run_log.listeners.append(on_event)
+
+    def overview(self):
+        now = time.time()
+        with self.lock:
+            lines = [f"=== {len(self.active)} active, {len(self.finished)} finished ==="]
+            for run, sub in sorted(self.active.items()):
+                stages = sub['stages']
+                finished_stages = sub['finished_stages']
+
+                lines.append(f'{run}:')
+                lines.append(f'    Finished stages: {finished_stages}')
+
+                if not stages:
+                    lines.append(f"    (no LLM call in progress)")
+                    continue
+                for stage, rec in sorted(stages.items()):
+                    lines.append(
+                        f"    {stage:<35} think={rec.get('think_chunks',0):>5} "
+                        f"resp={rec.get('response_chunks', 0):>5} "
+                        f"{rec.get('chunks_per_second', 0):>5.0f} ch/s "
+                        f"last update {now - rec['ts']:>4.0f}s ago"
+                    )
+
+        return "\n".join(lines)
+
+    def print_periodically(self, interval=3):
+        def loop():
+            while True:
+                time.sleep(interval)
+                print(self.overview(), flush=True)
+        threading.Thread(target=loop, daemon=True).start()
+
+    def live(self, refresh_per_second=1):
+        return Live(get_renderable=lambda: Text(self.overview()), refresh_per_second=refresh_per_second)

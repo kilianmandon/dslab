@@ -1,0 +1,125 @@
+from dataclasses import dataclass
+
+
+@dataclass
+class Prompt:
+    system: str
+    user: str
+    additional: dict[str|str] = None
+
+    def messages(self, user_content=None, **kwargs):
+        if user_content is not None:
+            user_content = user_content + [{"type": "text", "text": self.user.format(**kwargs)}]
+        else:
+            user_content = self.user.format(**kwargs)
+
+        return [
+            {"role": "system", "content": self.system},
+            {"role": "user", "content": user_content}
+        ]
+
+
+class Prompts:
+    TOC_EXTRACTION = Prompt(
+        system="You are extracting structural information from an exam.",
+        user="""List all top-level tasks and the pages they appear on.
+
+Definition Top-Level Task: A numbered task (e.g. 1, 2, ... or Aufgabe 1, ... or Task 1, ...). Lettered subparts (e.g. 1a), 1b), ...) should NOT be considered separate tasks.
+
+The "pages" attribute needs to contain all pages that contain information required for the task.
+The pages you select need to contain all information required for the task.
+Additionally, choose a name for each task. That name should allow an agent to find the task, and make it clear to a grader which task is being worked on. The name should include the task identifier (e.g. Task 1: ...)
+""")
+
+    TOC_FORMATTING = Prompt(
+        system="You reformat information on the structure of an exam into valid json. Do not introduce new information that is not in the prompt.",
+        user="""
+Convert the exam information into valid json. Your output should be a json object of this structure:
+```json
+[
+  {{
+      "task_name": "task_name_1",
+      "pages": [1, 2, 3]
+  }},
+  {{
+      "task_name": "task_name_2",
+      "pages": [3, 4]
+  }},
+  ...
+]
+```
+""")
+
+    SINGLE_TASK_SOLUTION_REASONING = Prompt(
+        system="You are an expert student taking a university chemistry exam.",
+        user="""
+Solve the task {task_name}. You must attempt all calculations. Do not only describe how to solve it  - solve it. Reason through the questions first. 
+""")
+
+
+    TASK_SOLUTION_FORMATTING = Prompt(
+        system="You extract final answers (including derivations) from exam solutions. You never correct or calculate anything.",
+        user="""
+Exam solutions that you should format:
+{solution}
+
+Do NOT correct or calculate anything, even if something is missing in the solution. Write down the final answers (including derivations) in this form:
+
+## Final answers
+Task XXX: 
+... solution for task XXX...
+Task YYY: 
+... solution for task YYY...
+...
+
+This section should only contain valid markdown (PyPandoc, XeLatex, $ as math delimiters).
+""")
+
+    SOLVE_AND_FORMAT_ONESHOT = Prompt(
+        system="You are an expert student taking a university chemistry exam.",
+        user="""
+Solve the task {task_name}. You must attempt all calculations. Do not only describe how to solve it  - solve it. Reason through the questions first. 
+
+After you solved the tasks, write down the final answers (including derivations) in this format:
+
+## Final answers
+Task XXX: 
+... solution for task XXX...
+Task YYY: 
+... solution for task YYY...
+...
+
+This section should only contain valid markdown (PyPandoc, XeLatex, $ as math delimiters). Correctly formatting the "## Final answers section" is a prerequisite for getting any points on the exam.
+""")
+
+
+    GENERIC_RETRY_LOOP = Prompt(
+        system="You are fixing LLM output so that it doesn't raise errors (such as compilation errors) when fed into a specified method.",
+        user="""
+I tried using your text for the following method:
+
+{method_description}
+
+All previous generated texts failed on the task with the errors shown above.
+Reason about the problem first. Then, regenerate the text to fix the error. 
+Your output should end on
+
+## Retry
+... your generated new text ...
+
+so that the new text leads to a succesful method call.
+""",
+    additional={
+        "retry_summary": """
+=== Text Used {i}     ===
+{text}
+=== End Text Used {i} ===
+=== Result of {i}     ===
+{error}
+=== End Result of {i} ===
+"""}
+
+    )
+
+
+PROMPTS = Prompts()
