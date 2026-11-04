@@ -10,11 +10,12 @@ from rich.live import Live
 
 @dataclass
 class RunConfig:
-    reasoning_effort: str = 'low'
+    # reasoning_effort: str = 'low' # this seems to be ignored by the models as far as i could tell anyway
     use_task_splitting: bool = True
     model: str = None
     use_images: bool = False
     use_coding: bool = False
+    max_tool_turns: int=7
 
 
 class RunLog:

@@ -4,14 +4,18 @@ from multiprocessing.pool import ThreadPool
 from pathlib import Path
 import re
 import tempfile
+import threading
 import traceback
 
 import pymupdf
 import pypandoc
 
+from code_execution import ALL_TOOLS, query_with_tool_calls_loop
 from prompts.prompts import PROMPTS
 from streaming_client import StreamingClient
 from utils import RunConfig, RunLog
+
+from playwright.sync_api import sync_playwright
 
 def preprocess_pdf(pdf_path, out_dir, dpi=130):
     out_dir = Path(out_dir)
@@ -60,7 +64,7 @@ def retry_loop(method, method_explanation, text, client: StreamingClient, config
 
         messages = PROMPTS.GENERIC_RETRY_LOOP.messages(user_content=output_history, method_description=method_explanation)
 
-        client_response = client.stream_query(config.model, messages, timeout=300, run_log=run_log, stage_name=f'{stage_name}_retry_{i+1}')
+        client_response = client.stream_query(config.model, messages, timeout=600, run_log=run_log, stage_name=f'{stage_name}_retry_{i+1}')
         answer = client_response.response
         text = answer.split('## Retry')[-1].strip()
 
@@ -97,18 +101,40 @@ def markdown_to_pdf(md_text, out_file):
         extra_args=['--pdf-engine=xelatex', '-V', 'geometry:margin=2cm',
                     f'--include-in-header={f.name}'],
     )
+
+_render_lock = threading.Lock()
+
+def markdown_to_pdf_chromium(md_text, out_file):
+    format_str = 'markdown+tex_math_single_backslash+lists_without_preceding_blankline+hard_line_breaks'
+    html = pypandoc.convert_text(
+        md_text, to='html5', format=format_str,
+        extra_args=['--standalone', '--mathjax', '--metadata', 'pagetitle=Solution']
+    )
+
+    with _render_lock, sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        page.set_content(html, wait_until='networkidle')
+        page.wait_for_function('window.MathJax?.startup?.promise')
+        page.evaluate('MathJax.startup.promise')
+        n_errors = page.locator('mjx-merror').count()
+        page.pdf(path=out_file, format='A4', margin={
+            'top': '2cm', 'bottom': '2cm', 'left': '2cm', 'right': '2cm'
+        })
+        browser.close()
+
+    return n_errors
     
 
 
 
 def toc_extraction(pdf_pages, client: StreamingClient, config: RunConfig, run_log: RunLog):
-    pdf_content = build_pdf_content(pdf_pages, use_images=False)
+    pdf_content = build_pdf_content(pdf_pages, use_images=config.use_images)
 
     messages = PROMPTS.TOC_EXTRACTION.messages(user_content=pdf_content)
     stage_name = 'toc_extraction'
 
-    client_response = client.stream_query(config.model, messages, stage_name=stage_name, run_log=run_log)
-
+    client_response = client.stream_query(config.model, messages, stage_name=stage_name, run_log=run_log, timeout=600)
     out = client_response.response
 
     return out
@@ -118,9 +144,28 @@ def toc_formatting(toc_raw: str, client: StreamingClient, config: RunConfig, run
     toc_content = [{"type": "text", "text": f"------ Exam Information ----\n{toc_raw}\n"}]
 
     messages = PROMPTS.TOC_FORMATTING.messages(user_content=toc_content)
-    client_response = client.stream_query(config.model, messages, run_log=run_log, stage_name='toc_formatting')
+    client_response = client.stream_query(config.model, messages, run_log=run_log, stage_name='toc_formatting', timeout=600)
 
-    return parse_json(client_response.response, client, config, run_log=run_log, stage_name='toc_formatting')
+    toc_json = parse_json(client_response.response, client, config, run_log=run_log, stage_name='toc_formatting')
+    run_log.event('log', stage_name='toc_result', toc=toc_json)
+
+    return toc_json
+
+def toc_extraction_and_formatting(pdf_pages, client: StreamingClient, config: RunConfig, run_log: RunLog):
+    pdf_content = build_pdf_content(pdf_pages, use_images=config.use_images)
+
+    messages = PROMPTS.TOC_EXTRACTION_AND_FORMATTING.messages(user_content=pdf_content)
+    stage_name = 'toc_extraction_formatting'
+
+    client_response = client.stream_query(config.model, messages, stage_name=stage_name, run_log=run_log, timeout=600)
+
+    toc_json = parse_json(client_response.response, client, config, run_log=run_log, stage_name='toc_formatting')
+
+    run_log.event('log', stage_name='toc_result', toc=toc_json)
+
+    return toc_json
+
+
     
 
 def solve(pages, task, task_idx: int, client: StreamingClient, config: RunConfig, run_log: RunLog):
@@ -129,22 +174,38 @@ def solve(pages, task, task_idx: int, client: StreamingClient, config: RunConfig
     task_pages = build_pdf_content(pages, use_images=config.use_images, pages_subset=task_page_numbers)
 
     messages = PROMPTS.SINGLE_TASK_SOLUTION_REASONING.messages(task_pages, task_name=task_name)
+    stage_name = f'task_solving_{task_idx:02d}'
 
-    client_response = client.stream_query(config.model, messages, timeout=360, run_log=run_log, stage_name=f'task_solving_{task_idx:02d}')
+    available_tools = []
+    if config.use_coding:
+        available_tools.append(ALL_TOOLS["run_python"])
 
-    out = client_response.response
+    if not available_tools:
+        client_response = client.stream_query(config.model, messages, timeout=1200, run_log=run_log, stage_name=stage_name)
+        out = client_response.response
 
-    if len(out)==0 or client_response.finish_reason=='timeout':
-        out = f'Thinking Trace:\n {client_response.thinking}\n\n Model output (might be missing or incomplete):\n {client_response.response}'
+        if client_response.finish_reason=='timeout':
+            raise TimeoutError('Task-solving llm call timed out.')
+    else:
+        out = query_with_tool_calls_loop(client, config.model, messages, config, available_tools, timeout=1200, run_log=run_log, stage_name=stage_name)
+
+    if len(out)==0:
+        raise RuntimeError('Task-solving generated empty output.')
 
     return out
 
 
 def format_answers(solution, task_idx: int, client: StreamingClient, config: RunConfig, run_log: RunLog):
     messages = PROMPTS.TASK_SOLUTION_FORMATTING.messages(solution=solution)
-    client_response = client.stream_query(config.model, messages, timeout=300, run_log=run_log, stage_name=f'solution_formatting_{task_idx:02d}')
+    client_response = client.stream_query(config.model, messages, timeout=1200, run_log=run_log, stage_name=f'solution_formatting_{task_idx:02d}')
 
-    out_results = client_response.response.split('## Final answers')[-1]
+    if client_response.finish_reason=='timeout':
+        raise TimeoutError('Task formatting llm call timed out.')
+
+    out_results = client_response.response.split('## Final answers')[-1].strip()
+
+    if len(out_results)==0:
+        raise RuntimeError('Task formatting generated empty output.')
 
     return out_results
 
@@ -153,7 +214,7 @@ def solve_and_format(pages, client: StreamingClient, config: RunConfig, run_log:
 
     messages = PROMPTS.SOLVE_AND_FORMAT_ONESHOT.messages(user_content=pages_content)
 
-    client_response = client.stream_query(config.model, messages, timeout=600, run_log=run_log, stage_name='solving_and_formatting')
+    client_response = client.stream_query(config.model, messages, timeout=1200, run_log=run_log, stage_name='solving_and_formatting')
 
     out_results = client_response.response.split('## Final answers')[-1]
     return out_results
@@ -170,7 +231,24 @@ def pdf_formatting(solution, out_file, task_idx, client: StreamingClient, config
     return retry_loop(pdf_formatting_callback, 'Markdown to PDF conversion with pypandoc.convert_text', solution, client, config, run_log=run_log, stage_name=stage_name)
 
 
-def merge_pdfs(single_pdfs, out_file):
+def pdf_formatting_chromium(solution, out_file, task_idx, client: StreamingClient, config: RunConfig, run_log: RunLog):
+    n_errors = markdown_to_pdf_chromium(solution, out_file)
+
+    if task_idx is not None:
+        stage_name = f'pdf_formatting_{task_idx:02d}'
+    else:
+        stage_name = 'pdf_formatting'
+
+    run_log.event('log', stage_name=stage_name, n_errors=n_errors)
+
+    return out_file
+
+
+def merge_pdfs(single_pdfs, out_file, run_log: RunLog):
+    if all(pdf is None for pdf in single_pdfs):
+        run_log.event('warn', stage_name='pdf_merging', message='Zero valid pdfs generated.')
+        return None
+
     out = pymupdf.open()
 
     for pdf in single_pdfs:
@@ -182,35 +260,34 @@ def merge_pdfs(single_pdfs, out_file):
 
 
 
-def basic_pipeline(exam_pdf):
-    pages = preprocess_pdf(exam_pdf)
-    solution = solve_and_format(pages)
-    pdf_out = pdf_formatting(solution)
+def basic_pipeline(pdf_path, out_dir, client, config, run_log):
+    pages = preprocess_pdf(pdf_path, out_dir)
+    solution = solve_and_format(pages, client, config, run_log)
+    pdf_out = pdf_formatting_chromium(solution, f'{out_dir}/final_solution.pdf', None, client, config, run_log)
 
     return pdf_out
 
 def split_tasks_pipeline(exam_pdf, out_dir, client: StreamingClient, config: RunConfig, run_log: RunLog):
     pages = preprocess_pdf(exam_pdf, f'{out_dir}/images')
 
-    toc_raw = toc_extraction(pages, client, config, run_log)
-    toc = toc_formatting(toc_raw, client, config, run_log)
+    toc = toc_extraction_and_formatting(pages, client, config, run_log)
 
     def solve_single(args):
         task_idx, task = args
         try:
             solution = solve(pages, task, task_idx, client, config, run_log)
             answers = format_answers(solution, task_idx, client, config, run_log)
-            pdf = pdf_formatting(answers, f'{out_dir}/subtask_pdfs/task_{task_idx:02d}.pdf', task_idx, client, config, run_log)
+            pdf = pdf_formatting_chromium(answers, f'{out_dir}/subtask_pdfs/task_{task_idx:02d}.pdf', task_idx, client, config, run_log)
             return pdf
 
         except Exception as e:
-            run_log.event(kind='task_failed', stage_name=f'task_solving_{task_idx:02d}', error=f'{e}')
+            run_log.event(kind='task_failed', stage_name=f'task_solving_{task_idx:02d}', error=f'{traceback.format_exc()}')
             return None
 
 
     with ThreadPool(5) as pool:
         single_pdfs = pool.map(solve_single, enumerate(toc))
 
-    pdf_out = merge_pdfs(single_pdfs, f'{out_dir}/final_solution.pdf')
+    pdf_out = merge_pdfs(single_pdfs, f'{out_dir}/final_solution.pdf', run_log)
 
     return pdf_out

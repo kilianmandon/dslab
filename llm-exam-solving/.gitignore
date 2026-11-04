@@ -8,6 +8,7 @@ wheels/
 
 .env
 out/
+out_old/
 
 # Virtual environments
 .venv

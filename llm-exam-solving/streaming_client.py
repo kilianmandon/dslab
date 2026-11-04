@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+import dataclasses
 import random
 import re
 import threading
@@ -28,8 +29,6 @@ class StreamingClient:
     def __init__(self, client):
         self.client = client
         self.rate_limiter = RateLimiter(max_concurrent=14, max_calls=12)
-        self.blocked_until = 0.0
-        self.block_lock = threading.Lock()
         self.stall_timeout = 120
 
     def _query_model(self, model, query, thinking_stream, response_stream, timeout, stage_name, run_log, **kwargs) -> CallResult:
@@ -90,15 +89,21 @@ class StreamingClient:
                 t = time.time()
 
                 t_last_token = t
-                if t_first_token is None:
-                    t_first_token = t
+
+                if chunk.usage is not None:
+                    usage = chunk.usage
 
                 if t-t0 > timeout:
                     finish_reason = 'timeout'
                     break
                 if not chunk.choices:
                     continue
-                delta = chunk.choices[0].delta
+
+                choice = chunk.choices[0]
+                if choice.finish_reason:
+                    finish_reason = choice.finish_reason
+                delta = choice.delta
+
                 thinking = getattr(delta, 'reasoning', None) or getattr(delta, 'reasoning_content', None)
                 if thinking:
                     emit(thinking, "")
@@ -106,8 +111,10 @@ class StreamingClient:
                 if delta.content:
                     emit(*splitter.feed(delta.content))
 
-                if chunk.usage is not None:
-                    usage = chunk.usage
+                if t_first_token is None and (thinking or delta.content):
+                    t_first_token = t
+
+                
 
                 if run_log and (t_last_token - t_last_progress_emit) > progress_interval:
 
@@ -157,7 +164,8 @@ class StreamingClient:
             run_log.event(
                 kind='llm_call',
                 stage_name=stage_name,
-                model_output=out,
+                query=query,
+                model_output=dataclasses.asdict(out),
             )
 
         return out
@@ -179,9 +187,6 @@ class StreamingClient:
     def stream_query(self, model, query, thinking_stream=None, response_stream=None, timeout=1e9, stage_name=None, run_log=None, max_attempts=8, **kwargs):
 
         for attempt in range(max_attempts):
-            wait = self.blocked_until - time.time()
-            if wait > 0:
-                time.sleep(wait+random.uniform(0, 5))
 
             try:
                 with self.rate_limiter:

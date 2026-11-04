@@ -38,11 +38,11 @@ Convert the exam information into valid json. Your output should be a json objec
 ```json
 [
   {{
-      "task_name": "task_name_1",
+      "task_name": "task_number_and_name_1",
       "pages": [1, 2, 3]
   }},
   {{
-      "task_name": "task_name_2",
+      "task_name": "task_number_and_name_2",
       "pages": [3, 4]
   }},
   ...
@@ -50,10 +50,38 @@ Convert the exam information into valid json. Your output should be a json objec
 ```
 """)
 
+    TOC_EXTRACTION_AND_FORMATTING = Prompt(
+        system="You are extracting structural information from an exam and create json output.",
+        user="""
+List all top-level tasks and the pages they appear on.
+
+Definition Top-Level Task: A numbered task (e.g. 1, 2, ... or Aufgabe 1, ... or Task 1, ...). Lettered subparts (e.g. 1a), 1b), ...) should NOT be considered separate tasks.
+
+The "pages" attribute needs to contain all pages that contain information required for the task.
+The pages you select need to contain all information required for the task.
+Additionally, choose a name for each task. That name should allow an agent to find the task, and make it clear to a grader which task is being worked on. The name should include the task identifier (e.g. Task 1: ...)
+
+Your output should end with a json object of this structure:
+```json
+[
+  {{
+      "task_name": "task_number_and_name_1",
+      "pages": [1, 2, 3]
+  }},
+  {{
+      "task_name": "task_number_and_name_2",
+      "pages": [3, 4]
+  }},
+  ...
+]
+```
+"""
+    )
+
     SINGLE_TASK_SOLUTION_REASONING = Prompt(
         system="You are an expert student taking a university chemistry exam.",
         user="""
-Solve the task {task_name}. You must attempt all calculations. Do not only describe how to solve it  - solve it. Reason through the questions first. 
+Solve the task {task_name}. Only solve this task! Other tasks may appear on the same page, ignore them. You must attempt all calculations. Do not only describe how to solve it  - solve it. Reason through the questions first. 
 """)
 
 
@@ -66,10 +94,15 @@ Exam solutions that you should format:
 Do NOT correct or calculate anything, even if something is missing in the solution. Write down the final answers (including derivations) in this form:
 
 ## Final answers
-Task XXX: 
-... solution for task XXX...
-Task YYY: 
-... solution for task YYY...
+
+task_number_and_name
+
+subtask_identifier: 
+solution
+
+subtask_identifier: 
+solution
+
 ...
 
 This section should only contain valid markdown (PyPandoc, XeLatex, $ as math delimiters).
@@ -78,18 +111,25 @@ This section should only contain valid markdown (PyPandoc, XeLatex, $ as math de
     SOLVE_AND_FORMAT_ONESHOT = Prompt(
         system="You are an expert student taking a university chemistry exam.",
         user="""
-Solve the task {task_name}. You must attempt all calculations. Do not only describe how to solve it  - solve it. Reason through the questions first. 
+Solve the provided exam. You must attempt all calculations. Do not only describe how to solve it  - solve it. Reason through the questions first. 
 
 After you solved the tasks, write down the final answers (including derivations) in this format:
 
 ## Final answers
-Task XXX: 
-... solution for task XXX...
-Task YYY: 
-... solution for task YYY...
+
+task_number_and_name_1
+
+subtask_identifier: 
+solution
+
+subtask_identifier: 
+solution
 ...
 
-This section should only contain valid markdown (PyPandoc, XeLatex, $ as math delimiters). Correctly formatting the "## Final answers section" is a prerequisite for getting any points on the exam.
+task_number_and_name_2
+...
+
+This section should only contain valid markdown (PyPandoc, XeLatex, $ as math delimiters). Correctly formatting the "## Final answers" is a prerequisite for getting any points on the exam.
 """)
 
 
