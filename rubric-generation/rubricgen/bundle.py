@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 from typing import Any
 
 import pymupdf as fitz
@@ -30,6 +31,9 @@ from reportlab.platypus import (
 )
 
 from .taxonomy import summarize_tasks
+from .pdf_lock import PDF_LOCK
+
+
 
 
 _ARTIFACT_PATHS = (
@@ -318,10 +322,11 @@ def write_bundle(draft: dict, destination: Path, sources: dict[str, Path], toolk
             expected_sha256 = run_metadata.get("fingerprint", {}).get("sources", {}).get(role, {}).get("sha256")
             if expected_sha256 is not None and snapshot_sha256 != expected_sha256:
                 raise ValueError(f"The {role} source changed since generation; its copied bytes differ from the model-input fingerprint. No bundle was published. Use the original source or start a new run.")
-            with fitz.open(stream=data, filetype="pdf") as pdf:
-                if pdf.needs_pass or not len(pdf):
-                    raise ValueError(f"Source is encrypted or contains no pages: {input_path.name}")
-                page_count = len(pdf)
+            with PDF_LOCK:
+                with fitz.open(stream=data, filetype="pdf") as pdf:
+                    if pdf.needs_pass or not len(pdf):
+                        raise ValueError(f"Source is encrypted or contains no pages: {input_path.name}")
+                    page_count = len(pdf)
             records[role] = {"original_filename": input_path.name, "copy_path": copy_path,
                              "sha256": snapshot_sha256, "bytes": len(data), "page_count": page_count}
         manifest = _manifest(draft)

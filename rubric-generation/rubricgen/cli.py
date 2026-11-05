@@ -8,10 +8,13 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import threading
+from .pdf_lock import PDF_LOCK
 
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TOOLKIT = PACKAGE_ROOT.parent / "command_line_scoring"
+
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -77,10 +80,11 @@ def _error_message(error: Exception) -> str:
 
 def _source_count(path: Path) -> int:
     import pymupdf
-    with pymupdf.open(path) as source:
-        if source.needs_pass or source.page_count < 1:
-            raise ValueError(f"Source PDF must be readable, unencrypted and nonempty: {path.name}")
-        return source.page_count
+    with PDF_LOCK:
+        with pymupdf.open(path) as source:
+            if source.needs_pass or source.page_count < 1:
+                raise ValueError(f"Source PDF must be readable, unencrypted and nonempty: {path.name}")
+            return source.page_count
 
 
 def _render(args) -> dict:

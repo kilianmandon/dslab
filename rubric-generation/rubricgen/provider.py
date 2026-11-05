@@ -9,8 +9,18 @@ import time
 from dotenv import load_dotenv
 
 from .schema import strict_json
+from .rate_limiter import RateLimiter
 
 BASE_URL = "https://api.swissai.svc.cscs.ch/v1"
+
+# Lives in the PARENT process and is shared by all threads (e.g. batch_processing.py).
+# It must not be used inside _worker: each spawned child re-imports this module and would
+# get its own, independent limiter.
+_LIMITER = RateLimiter(max_concurrent=14, max_calls=12)
+
+MAX_RATE_LIMIT_ATTEMPTS = 8      # 429 responses: wait (retry-after) and retry, up to this many requests
+TRANSIENT_RETRIES = 1            # 5xx / connection / stream without completion marker: retry once
+DEFAULT_RATE_LIMIT_WAIT = 15     # seconds, if the server sends no retry-after header
 
 
 class ModelError(RuntimeError):
@@ -31,8 +41,18 @@ def _key():
     return key
 
 
+def _retry_after(exc) -> float | None:
+    """Seconds from a retry-after header, if the SDK exception carries a response."""
+    try:
+        value = exc.response.headers.get("retry-after")
+        return float(value) if value else None
+    except Exception:
+        return None
+
+
 def _worker(connection, request):
-    """Runs in a child so a stalled network/stream cannot block the CLI forever."""
+    """Runs in a child so a stalled network/stream cannot block the CLI forever.
+    Rate limiting happens in the parent (see _LIMITER), not here."""
     telemetry = {"chunk_count": 0, "content_chars": 0, "reasoning_chars": 0,
                  "first_chunk_seconds": None}
     try:
@@ -76,7 +96,8 @@ def _worker(connection, request):
     except Exception as exc:
         status = getattr(exc, "status_code", None)
         message = str(exc) if isinstance(exc, ModelError) else "Swiss AI request failed"
-        connection.send({"ok": False, "error": message, "error_type": type(exc).__name__, "http_status": status, **telemetry})
+        connection.send({"ok": False, "error": message, "error_type": type(exc).__name__,
+                         "http_status": status, "retry_after": _retry_after(exc), **telemetry})
     finally:
         connection.close()
 
@@ -112,6 +133,13 @@ def _bounded(request, timeout, worker=None):
         child.close()
 
 
+def _limited(request, timeout):
+    """One request under the shared limiter. The slot is held for the whole request,
+    including streaming, so max_concurrent counts requests actually in flight."""
+    with _LIMITER:
+        return _bounded(request, timeout)
+
+
 def _require_ok(result):
     if not result["ok"]:
         status = result.get("http_status")
@@ -119,11 +147,34 @@ def _require_ok(result):
         raise ModelError(result["error"] + suffix)
 
 
+def _is_rate_limited(result) -> bool:
+    return not result["ok"] and (result.get("http_status") == 429 or result.get("error_type") == "RateLimitError")
+
+
+def _is_transient(result) -> bool:
+    return (
+        not result["ok"] and (result.get("http_status") in (500, 502, 503, 504)
+                              or result.get("error_type") in ("APIConnectionError", "APITimeoutError"))
+    ) or (result["ok"] and result.get("finish_reason") is None)
+
+
+def _wait_for_rate_limit(result) -> float:
+    """Block the shared limiter (all threads) for retry-after (+2 s) and return the wait."""
+    wait = result.get("retry_after") or DEFAULT_RATE_LIMIT_WAIT
+    _LIMITER.block_for(wait + 2)
+    return wait
+
+
 def list_models() -> list[str]:
     _key()
-    result = _bounded({"operation": "models", "timeout": 30}, 35)
-    _require_ok(result)
-    return result["models"]
+    for _ in range(MAX_RATE_LIMIT_ATTEMPTS):
+        result = _limited({"operation": "models", "timeout": 30}, 35)
+        if _is_rate_limited(result):
+            _wait_for_rate_limit(result)
+            continue
+        _require_ok(result)
+        return result["models"]
+    raise ModelError(f"Swiss AI still rate limited after {MAX_RATE_LIMIT_ATTEMPTS} attempts")
 
 
 class ModelClient:
@@ -142,26 +193,34 @@ class ModelClient:
         request = {"operation": "chat", "timeout": self.timeout, "model": self.model,
                    "max_tokens": self.max_tokens, "messages": messages,
                    "reasoning_effort": self.reasoning_effort}
-        # One bounded retry for transient availability failures; never switch providers/models.
-        for attempt in range(2):
+        # Rate limits (429) are waited out via the shared limiter and do not use up the single
+        # retry for transient availability failures. Never switch providers/models.
+        transient_retries_left = TRANSIENT_RETRIES
+        for attempt in range(MAX_RATE_LIMIT_ATTEMPTS):
             started = time.monotonic()
             metadata = {"model": self.model, "attempt": attempt + 1,
                         "timeout_seconds": self.timeout, "max_tokens": self.max_tokens,
                         "reasoning_effort": self.reasoning_effort,
                         "response_format": {"type": "json_object"}}
             try:
-                result = _bounded(request, self.timeout)
+                result = _limited(request, self.timeout)
             except ModelError:
-                self.calls.append({**metadata, "status": "deadline_or_worker_error", "elapsed_seconds": round(time.monotonic() - started, 3)})
+                self.calls.append({**metadata, "status": "deadline_or_worker_error",
+                                   "elapsed_seconds": round(time.monotonic() - started, 3)})
                 raise
-            self.calls.append({k: v for k, v in result.items() if k != "content"} | metadata)
-            transient = (
-                not result["ok"] and (result.get("http_status") in (429, 500, 502, 503, 504)
-                                      or result.get("error_type") in ("APIConnectionError", "APITimeoutError"))
-            ) or (result["ok"] and result.get("finish_reason") is None)
-            if transient and attempt == 0:
+            call = {k: v for k, v in result.items() if k != "content"} | metadata
+            self.calls.append(call)
+
+            if _is_rate_limited(result):
+                wait = _wait_for_rate_limit(result)
+                call["status"] = f"rate_limited_waited_{wait:g}s"
+                continue
+            if _is_transient(result) and transient_retries_left > 0:
+                transient_retries_left -= 1
+                call["status"] = "transient_retry"
                 time.sleep(2)
                 continue
+
             _require_ok(result)
             if result.get("finish_reason") is None:
                 raise ModelError("Incomplete model response: Swiss AI stream ended without a completion marker; no partial response accepted")
@@ -176,4 +235,4 @@ class ModelClient:
             if not isinstance(value, dict):
                 raise ValueError("Model JSON must be an object")
             return value
-        raise ModelError("Swiss AI retry budget exhausted")
+        raise ModelError(f"Swiss AI still rate limited after {MAX_RATE_LIMIT_ATTEMPTS} attempts")
