@@ -10,10 +10,10 @@ source rubric-generation/.venv/bin/activate
 export SCORING_PROVIDER=swissai
 export SWISSAI_MODEL=RCP-AIaaS/zai-org/GLM-5.3-Flash
 
-python experiments/ac-practicals/batch.py rubrics
+python experiments/batch.py rubrics --config experiments/ac-practicals/batch.config.json
 # Review the generated rubrics before scoring.
-python experiments/ac-practicals/batch.py score
-python experiments/ac-practicals/batch.py evaluate
+python experiments/batch.py score --config experiments/ac-practicals/batch.config.json
+python experiments/batch.py evaluate --config experiments/ac-practicals/batch.config.json
 ```
 
 Run the stages in order. Scoring uses the generated configurations directly;

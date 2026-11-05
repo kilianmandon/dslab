@@ -59,6 +59,66 @@ class InputTests(unittest.TestCase):
         self.assertEqual(loaded["tasks"][0]["source_exam_sha256"], digest(self.exam["source"]))
         self.assertNotEqual(loaded["coverage"][0]["submission_sha256"], loaded["tasks"][0]["source_exam_sha256"])
 
+    def test_sample_definition_only_needs_identity_model_and_result(self):
+        sample = self.sample["metadata"]
+        self.fixture.experiment["samples"] = [{
+            "sample_id": sample["sample_id"], "exam_id": sample["exam_id"],
+            "solver_model": sample["solver_model"], "result": sample["result"],
+        }]
+        loaded = self.load()
+        self.assertEqual(loaded["coverage"][0]["status"], "complete")
+        self.assertEqual(loaded["coverage"][0]["solver_settings"], {})
+
+    def test_optional_course_id_is_exam_metadata_and_reaches_task_scores(self):
+        self.assertIsNone(self.load()["exams"][0]["course_id"])
+        self.fixture.experiment["exams"][0]["course_id"] = "ac_praktikum"
+        loaded = self.load()
+        self.assertEqual(loaded["exams"][0]["course_id"], "ac_praktikum")
+        for key in ("tasks", "task_scores"):
+            self.assertTrue(all(row["course_id"] == "ac_praktikum" for row in loaded[key]))
+
+    def test_generation_metadata_is_independent_of_grading_status_and_grouping(self):
+        original = self.load()["coverage"][0]
+        self.assertIsNone(original["generation_status"])
+        self.assertIsNone(original["n_tasks_failed"])
+        self.sample["metadata"].update(generation_status="partial", n_tasks_failed=2)
+        loaded = self.load()
+        partial = loaded["coverage"][0]
+        self.assertEqual(partial["status"], "complete")
+        self.assertEqual(partial["solver_group"], original["solver_group"])
+        self.assertEqual(partial["generation_status"], "partial")
+        self.assertEqual(partial["n_tasks_failed"], 2)
+        self.assertTrue(all(row["generation_status"] == "partial" for row in loaded["task_scores"]))
+        self.sample["metadata"]["generation_status"] = "failed"
+        self.sample["result"].unlink()
+        failed = self.load()
+        self.assertEqual(failed["coverage"][0]["status"], "missing")
+        self.assertEqual(failed["coverage"][0]["generation_status"], "failed")
+        self.assertEqual(failed["coverage"][0]["solver_group"], original["solver_group"])
+        self.assertEqual(failed["task_scores"], [])
+
+    def test_invalid_generation_metadata_is_rejected(self):
+        for key, values in (("generation_status", (None, "", "finished", True, [])),
+                            ("n_tasks_failed", (None, -1, True, 1.5, "2"))):
+            for value in values:
+                with self.subTest(key=key, value=value):
+                    self.sample["metadata"][key] = value
+                    with self.assertRaisesRegex(ExamError, f"sample.{key}"):
+                        self.load()
+            del self.sample["metadata"][key]
+
+    def test_course_id_if_supplied_must_be_nonempty_text(self):
+        for value in (None, "", "   ", 123, []):
+            with self.subTest(value=value):
+                self.fixture.experiment["exams"][0]["course_id"] = value
+                with self.assertRaisesRegex(ExamError, "exam.course_id"):
+                    self.load()
+
+    def test_removed_sample_field_is_not_silently_used_or_ignored(self):
+        self.sample["metadata"]["strategy"] = "legacy"
+        with self.assertRaisesRegex(ExamError, "sample: required fields"):
+            self.load()
+
     def test_decimal_addition_preserves_point_totals(self):
         data = read_json(self.sample["result"])
         for criterion, score in zip(data["grades"], [0.1, 0.2, 0.3]):

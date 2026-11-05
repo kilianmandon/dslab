@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import html
 import json
 import subprocess
 import sys
@@ -80,6 +81,45 @@ class CLITests(unittest.TestCase):
         self.assertEqual(sentinel.read_text(), "Do not replace me.\n")
         self.assertEqual({p.name for p in self.output.iterdir()}, {"keep.txt"})
 
+    def test_course_metadata_and_summary_use_existing_output_files(self):
+        self.fixture.experiment["exams"][0]["course_id"] = "ac_praktikum"
+        self.fixture.write()
+        result = self.invoke()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual({p.name for p in self.output.iterdir()}, SCORED_OUTPUTS)
+        for filename in ("task_scores.csv", "exam_scores.csv"):
+            with (self.output / filename).open(newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertTrue(all(row["course_id"] == "ac_praktikum" for row in rows))
+        with (self.output / "summary.csv").open(newline="") as stream:
+            row = next(row for row in csv.DictReader(stream) if row["category_id"] == "course:ac_praktikum")
+        self.assertEqual(float(row["mean_score_fraction"]), 0.625)
+        self.assertIn("Course: ac_praktikum", (self.output / "report.md").read_text())
+
+    def test_generation_outcomes_and_settings_remain_visible_in_existing_outputs(self):
+        self.sample["metadata"].update(solver_settings={"use_coding": False},
+                                        generation_status="partial", n_tasks_failed=1)
+        failed = self.fixture.add_sample("EXAM_A", "failed-2", [0, 0, 0],
+                                         solver_settings={"use_coding": True})
+        failed["metadata"].update(generation_status="failed", n_tasks_failed=2)
+        failed["result"].unlink()
+        self.fixture.write()
+        result = self.invoke()
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        coverage = self.assert_artifact_hashes(SCORED_OUTPUTS)["samples"]
+        self.assertEqual([(row["generation_status"], row["status"]) for row in coverage],
+                         [("partial", "complete"), ("failed", "missing")])
+        with (self.output / "task_scores.csv").open(newline="") as stream:
+            scores = list(csv.DictReader(stream))
+        self.assertTrue(all(row["generation_status"] == "partial" and row["n_tasks_failed"] == "1"
+                            for row in scores))
+        report = html.unescape((self.output / "report.md").read_text())
+        self.assertIn("Generation status: 0 ok; 1 partial; 1 failed; 0 unrecorded.", report)
+        self.assertIn('"use_coding": false', report)
+        self.assertIn('"use_coding": true', report)
+        self.assertIn("A partial answer can have a complete grade", report)
+        self.assertIn("failed-2", report)
+
     def test_missing_result_publishes_coverage_and_returns_two(self):
         self.sample["result"].unlink()
         result = self.invoke()
@@ -148,7 +188,7 @@ class LocalPilotTests(unittest.TestCase):
                 "exams": [{"exam_id": exam_id, "bundle": str(bundle),
                            "scoring_config": str(scoring / "exam_config.json")}],
                 "samples": [{"sample_id": "pilot-1", "exam_id": exam_id, "solver_model": "unknown",
-                             "strategy": "unknown", "result": str(scoring / "evals/Exam001.json")}],
+                             "result": str(scoring / "evals/Exam001.json")}],
             })
             loaded = load_experiment(path)
             report = build_report(loaded)
@@ -175,13 +215,18 @@ class DemoTests(unittest.TestCase):
             experiment = json.loads((output / "evaluation.config.json").read_text())
             self.assertEqual(len(experiment["exams"]), 2)
             self.assertEqual(len(experiment["samples"]), 5)
+            self.assertEqual({sample["solver_model"] for sample in experiment["samples"]},
+                             {"solver-a", "solver-b"})
+            self.assertTrue(all("strategy" not in sample for sample in experiment["samples"]))
             summary_path = output / "report/summary.csv"
             with summary_path.open(newline="") as stream:
-                overall = {row["strategy"]: row for row in csv.DictReader(stream) if row["category_id"] == "overall"}
-            self.assertEqual(float(overall["single-shot"]["mean_score_fraction"]), 0.375)
-            self.assertEqual(float(overall["split-by-task"]["mean_score_fraction"]), 0.75)
-            self.assertEqual(int(overall["single-shot"]["completed_samples"]), 3)
-            self.assertEqual(int(overall["split-by-task"]["completed_samples"]), 2)
+                rows = csv.DictReader(stream)
+                self.assertNotIn("strategy", rows.fieldnames)
+                overall = {row["solver_model"]: row for row in rows if row["category_id"] == "overall"}
+            self.assertEqual(float(overall["solver-a"]["mean_score_fraction"]), 0.375)
+            self.assertEqual(float(overall["solver-b"]["mean_score_fraction"]), 0.75)
+            self.assertEqual(int(overall["solver-a"]["completed_samples"]), 3)
+            self.assertEqual(int(overall["solver-b"]["completed_samples"]), 2)
             previous = digest(summary_path)
             repeated = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=30)
             self.assertEqual(repeated.returncode, 1, repeated.stdout + repeated.stderr)

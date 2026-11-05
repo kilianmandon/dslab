@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import csv
 from datetime import datetime, timezone
 import hashlib
@@ -21,17 +21,17 @@ from .inputs import load_experiment
 from .report import build_report
 
 
-SAMPLE_COLUMNS = ["sample_id", "exam_id", "solver_model", "strategy", "solver_settings",
+SAMPLE_COLUMNS = ["sample_id", "exam_id", "solver_model", "solver_settings", "generation_status", "n_tasks_failed",
                   "solver_group", "grader_model", "reported_grader_model", "grading_conditions"]
-GROUP_COLUMNS = ["solver_model", "strategy", "solver_settings", "solver_group",
+GROUP_COLUMNS = ["solver_model", "solver_settings", "solver_group",
                  "grader_model", "reported_grader_model", "grading_conditions"]
 COUNT_COLUMNS = ["expected_samples", "completed_samples", "missing_samples",
                  "invalid_samples", "other_grader_samples"]
 TABLES = {
-    "task_scores.csv": ("task_scores", SAMPLE_COLUMNS + ["task_id", "awarded_points", "max_points",
+    "task_scores.csv": ("task_scores", SAMPLE_COLUMNS + ["course_id", "task_id", "awarded_points", "max_points",
         "score_fraction", "human_review_recommended", "rubric_sha256", "manifest_sha256", "tags_sha256",
         "result_path", "provenance_path"]),
-    "exam_scores.csv": ("exam_scores", GROUP_COLUMNS + ["exam_id", "category_id", "task_count",
+    "exam_scores.csv": ("exam_scores", GROUP_COLUMNS + ["exam_id", "course_id", "category_id", "task_count",
         "unknown_task_count", "max_points", *COUNT_COLUMNS, "mean_score_fraction", "sample_sd", "complete"]),
     "summary.csv": ("summary", GROUP_COLUMNS + ["category_id", "eligible_exams", "scored_exams",
         "eligible_exam_ids", "scored_exam_ids", *COUNT_COLUMNS, "mean_score_fraction", "complete",
@@ -74,23 +74,44 @@ def render_markdown(report):
     counts = Counter(row["status"] for row in report["coverage"])
     lines = [f"# Evaluation: {_md(report['experiment_id'])}", "",
              f"{len(report['tasks'])} tasks across {len(report['exams'])} exams. "
-             f"Expected samples: {len(report['coverage'])}; complete: {counts['complete']}; "
+             f"Expected samples: {len(report['coverage'])}; graded: {counts['complete']}; "
              f"missing: {counts['missing']}; invalid: {counts['invalid']}.", "",
              "Scores summarize saved grader decisions; they do not independently establish answer quality.", "",
              "Within each exam/sample, category scores are awarded points divided by eligible maximum points. "
              "Samples are averaged within an exam; corpus scores average the available exam means equally. "
              "Missing results are never assigned zero. Empty categories are N/A. "
-             "Categories overlap and describe task requirements, not isolated capabilities.", ""]
+             "Capability and topic categories overlap and describe task requirements, not isolated capabilities.", ""]
+    if any(exam.get("course_id") for exam in report["exams"]):
+        lines += ["Course categories average the available exam means within each course equally. "
+                  "Overall scores still weight exams equally, so courses with more exams contribute more.", ""]
     if not report["coverage"]:
         lines += ["This is an index-only report. No solution samples were requested.", ""]
     else:
-        lines += ["## Overall scores", "", "| Solver | Strategy | Grader | Group | Exam coverage | Sample coverage | Mean | Complete |",
-                  "|---|---|---|---|---|---|---|---|"]
+        generation = Counter(row.get("generation_status") or "unrecorded" for row in report["coverage"])
+        lines += ["## Solver groups and generation outcomes", "",
+                  f"Generation status: {generation['ok']} ok; {generation['partial']} partial; "
+                  f"{generation['failed']} failed; {generation['unrecorded']} unrecorded.", "",
+                  "Generation outcomes are supplied by the solver, independently of grading coverage. "
+                  "A partial answer can have a complete grade. Missing grades are excluded from means; "
+                  "partial answers with valid grades remain included. Complete below refers to grading coverage.", "",
+                  "| Solver | Settings | Solver group | OK | Partial | Failed | Unrecorded |",
+                  "|---|---|---|---|---|---|---|"]
+        groups = defaultdict(list)
+        for sample in report["coverage"]:
+            groups[sample["solver_group"]].append(sample)
+        for group, samples in sorted(groups.items()):
+            outcomes = Counter(sample.get("generation_status") or "unrecorded" for sample in samples)
+            values = [samples[0]["solver_model"], json.dumps(samples[0]["solver_settings"], sort_keys=True),
+                      group[:8], *(outcomes[key] for key in ("ok", "partial", "failed", "unrecorded"))]
+            lines.append("| " + " | ".join(map(_md, values)) + " |")
+        lines.append("")
+        lines += ["## Overall scores", "", "| Solver | Grader | Group | Exam coverage | Sample coverage | Mean | Complete |",
+                  "|---|---|---|---|---|---|---|"]
         for row in report["summary"]:
             if row["category_id"] != "overall":
                 continue
             group = f"{row['solver_group'][:8]}/{(row['grading_conditions'] or 'unknown')[:8]}"
-            lines.append("| " + " | ".join(map(_md, [row["solver_model"], row["strategy"],
+            lines.append("| " + " | ".join(map(_md, [row["solver_model"],
                 row["grader_model"] or "unknown", group,
                 f"{row['scored_exams']}/{row['eligible_exams']}",
                 f"{row['completed_samples']}/{row['expected_samples']}",
@@ -100,7 +121,7 @@ def render_markdown(report):
                   "settings and hashes. Samples with other grading conditions count separately toward coverage.", ""]
         names = {row["category_id"]: row["label"] for row in report["categories"]}
         lines += ["## Category scores", "",
-                  "| Solver / strategy | Group | Category | Exams | Samples | Mean | Complete |",
+                  "| Solver | Group | Category | Exams | Samples | Mean | Complete |",
                   "|---|---|---|---|---|---|---|"]
         for row in report["summary"]:
             if row["category_id"] == "overall":
@@ -109,7 +130,7 @@ def render_markdown(report):
                     "tag:requires_image_input", "tag:requires_image_output"):
                 continue
             group = f"{row['solver_group'][:8]}/{(row['grading_conditions'] or 'unknown')[:8]}"
-            values = [f"{row['solver_model']} / {row['strategy']}", group, names[row["category_id"]],
+            values = [row["solver_model"], group, names[row["category_id"]],
                       f"{row['scored_exams']}/{row['eligible_exams']}",
                       f"{row['completed_samples']}/{row['expected_samples']}",
                       _percent(row["mean_score_fraction"]),
@@ -129,7 +150,7 @@ def render_markdown(report):
     output_names.append("provenance.json")
     lines += [f"Unknown task/tag assignments: {unknown}. Unknowns are excluded from positive tag selections "
               "and retained in task_categories.json and per-exam/category counts.", "",
-              "The expected sample inventory, including completion status and errors, is retained in "
+              "The expected sample inventory, including generation outcomes, grading status and errors, is retained in "
               "provenance.json under samples.", "",
               "Artifacts: " + ", ".join(output_names) + ".", ""]
     return "\n".join(lines).encode("utf-8")

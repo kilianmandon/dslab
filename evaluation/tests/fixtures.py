@@ -111,7 +111,7 @@ class ExperimentFixture:
         return record
 
     def add_sample(self, exam_id: str, sample_id: str, scores, *, solver_model="solver-a",
-                   strategy="single-shot", grader_model="grader-a",
+                   grader_model="grader-a",
                    solver_settings=None) -> dict:
         exam = self.exams[exam_id]
         number = len(self.samples) + 1
@@ -141,7 +141,7 @@ class ExperimentFixture:
             "response": {"reported_model": grader_model, "elapsed_seconds": 0},
         })
         sample = {"sample_id": sample_id, "exam_id": exam_id, "solver_model": solver_model,
-                  "strategy": strategy, "result": str(result_path.relative_to(self.root))}
+                  "result": str(result_path.relative_to(self.root))}
         if solver_settings is not None:
             sample["solver_settings"] = copy.deepcopy(solver_settings)
         self.experiment["samples"].append(sample)

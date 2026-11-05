@@ -274,6 +274,13 @@ def parse_args(argv=None):
 def main(argv=None) -> int:
     args = parse_args(argv)
     config = load_config(args.config)
+    # The generator writes this exact rule when no reference answer is available.
+    missing_rules = [item.label for item in config.items if item.notes.strip() ==
+                     "UNSCORABLE - human reference answer and grading rule required."]
+    if missing_rules:
+        raise ExamError("Rubric has UNSCORABLE missing-reference placeholders: " +
+                        ", ".join(missing_rules) +
+                        ". Supply reference answers and regenerate the rubric before scoring.")
     rubric = validate_rubric(config)
     prompt = config.file("prompt").read_text(encoding="utf-8-sig")
     if prompt != generated_prompt(config):

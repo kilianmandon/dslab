@@ -268,6 +268,28 @@ class PrepareAndPDFTests(Workspace):
             with self.assertRaisesRegex(common.ExamError,'approved_for_scoring'):
                 quiet(scorer.main,['--config',str(self.path)])
 
+    def test_missing_reference_placeholders_block_check_and_live_scoring(self):
+        raw = copy.deepcopy(self.config.raw)
+        raw['approved_for_scoring'] = True
+        self.save_config(raw)
+        manifest = copy.deepcopy(self.config.manifest)
+        manifest['items'][0]['notes'] = 'UNSCORABLE - human reference answer and grading rule required.'
+        self.save_manifest(manifest)
+        with patch.object(scorer, 'settings', side_effect=AssertionError('credentials accessed')), \
+                patch.object(scorer, 'validate_rubric', side_effect=AssertionError('past placeholder check')):
+            for flags in ([], ['--check']):
+                with self.subTest(flags=flags):
+                    with self.assertRaisesRegex(common.ExamError, 'UNSCORABLE.*1.a.a'):
+                        quiet(scorer.main, ['--config', str(self.path), *flags])
+
+    def test_unscorable_word_in_authored_notes_is_not_a_placeholder(self):
+        manifest = copy.deepcopy(self.config.manifest)
+        manifest['items'][0]['notes'] = 'Award one point for A; a blank response is unscorable and receives zero.'
+        self.save_manifest(manifest)
+        quiet(prepare.main, ['--config', str(self.path), '--overwrite'])
+        with patch.object(scorer, 'settings', side_effect=AssertionError('credentials accessed')):
+            self.assertEqual(quiet(scorer.main, ['--config', str(self.path), '--check']), 0)
+
 
 class FakeClient:
     def __init__(self, result, status='completed'):

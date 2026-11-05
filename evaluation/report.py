@@ -31,6 +31,10 @@ def _hash(value):
 def _definitions(tasks):
     definitions = [{"category_id": "overall", "label": "All tasks", "kind": "overall",
                     "key": None, "description": "Every indexed task."}]
+    for course_id in sorted({task["course_id"] for task in tasks if task.get("course_id")}):
+        definitions.append({"category_id": f"course:{course_id}", "label": f"Course: {course_id}",
+                            "kind": "course", "key": course_id,
+                            "description": f"All tasks in exams assigned to course {course_id}."})
     for kind, labels in (("tag", TAGS), ("topic", TOPICS)):
         for key, description in labels.items():
             label = key.removeprefix("requires_").replace("_", " ").capitalize()
@@ -43,6 +47,7 @@ def _definitions(tasks):
             member = {"exam_id": task["exam_id"], "task_id": task["task_id"]}
             kind, key = category["kind"], category["key"]
             if (kind == "overall" or
+                    (kind == "course" and task.get("course_id") == key) or
                     (kind == "tag" and task["tags"].get(key) is True) or
                     (kind == "topic" and key in task["topics"])):
                 category["members"].append(member)
@@ -59,6 +64,7 @@ def build_report(loaded: dict) -> dict:
     completed samples with other graders. This makes incomplete comparisons visible.
     """
     tasks = loaded["tasks"]
+    course_by_exam = {exam["exam_id"]: exam.get("course_id") for exam in loaded["exams"]}
     lookup = {(t["exam_id"], t["task_id"]): t for t in tasks}
     categories = _definitions(tasks)
     selections = {}
@@ -83,8 +89,9 @@ def build_report(loaded: dict) -> dict:
         scores_by_sample[score["sample_id"]][score["task_id"]] = score
     category_scores = []
     fractions = {}
-    metadata_keys = ("sample_id", "exam_id", "solver_model", "strategy",
+    metadata_keys = ("sample_id", "exam_id", "solver_model",
                      "solver_settings", "solver_group", "grader_model", "grading_conditions",
+                     "generation_status", "n_tasks_failed",
                      "reported_grader_model", "result_path", "provenance_path", "human_review_recommended")
     for sample in loaded["coverage"]:
         if sample["status"] != "complete":
@@ -97,7 +104,7 @@ def build_report(loaded: dict) -> dict:
             maximum = Decimal(str(selection["max_points"]))
             fraction = float(awarded / maximum) if maximum else None
             row = {key: sample.get(key) for key in metadata_keys}
-            row.update(category_id=category_id,
+            row.update(category_id=category_id, course_id=course_by_exam[sample["exam_id"]],
                        **{k: v for k, v in selection.items() if k != "task_ids"},
                        awarded_points=numeric(awarded), score_fraction=fraction)
             category_scores.append(row)
@@ -116,7 +123,7 @@ def build_report(loaded: dict) -> dict:
             representative = next((r for r in samples if r["status"] == "complete" and
                                    r["grading_conditions"] == condition), samples[0])
             group = {key: representative.get(key) for key in
-                     ("solver_model", "strategy", "solver_settings", "solver_group")}
+                     ("solver_model", "solver_settings", "solver_group")}
             group.update(grading_conditions=condition,
                          grader_model=representative.get("grader_model") if condition else None,
                          reported_grader_model=representative.get("reported_grader_model") if condition else None)
@@ -139,7 +146,8 @@ def build_report(loaded: dict) -> dict:
                     selection = selections[(exam_id, category_id)]
                     values = [fractions[(r["sample_id"], category_id)] for r in completed]
                     values = [v for v in values if v is not None]
-                    row = dict(group, exam_id=exam_id, category_id=category_id, **counts,
+                    row = dict(group, exam_id=exam_id, course_id=course_by_exam[exam_id],
+                               category_id=category_id, **counts,
                                **{k: v for k, v in selection.items() if k != "task_ids"},
                                mean_score_fraction=_mean(values),
                                sample_sd=stdev(values) if len(values) > 1 else None,
