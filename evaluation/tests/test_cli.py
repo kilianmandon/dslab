@@ -1,0 +1,192 @@
+"""Invoke the public CLI without credentials, network access, or optional packages."""
+from __future__ import annotations
+
+import csv
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from evaluation.tests.fixtures import ExperimentFixture, digest
+
+
+ROOT = Path(__file__).resolve().parents[2]
+SCORED_OUTPUTS = {"task_categories.json", "task_scores.csv", "exam_scores.csv",
+                  "summary.csv", "provenance.json", "report.md"}
+INDEX_OUTPUTS = {"task_categories.json", "provenance.json", "report.md"}
+
+
+class CLITests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.fixture = ExperimentFixture(self.root / "inputs")
+        self.fixture.add_exam("EXAM_A")
+        self.sample = self.fixture.add_sample("EXAM_A", "sample-1", [1.25, 0.25, 1])
+        self.experiment = self.fixture.write()
+        self.output = self.root / "report"
+
+    def invoke(self, *extra):
+        return subprocess.run([sys.executable, "-B", "-m", "evaluation",
+                               "--config", str(self.experiment), "--output", str(self.output), *extra],
+                              cwd=ROOT, capture_output=True, text=True, timeout=30)
+
+    def assert_artifact_hashes(self, expected):
+        provenance = json.loads((self.output / "provenance.json").read_text())
+        self.assertEqual(set(provenance["artifacts"]), expected - {"provenance.json"})
+        for name, expected_hash in provenance["artifacts"].items():
+            self.assertEqual(digest(self.output / name), expected_hash, name)
+        return provenance
+
+    def test_complete_report_contains_all_documented_outputs(self):
+        result = self.invoke()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual({p.name for p in self.output.iterdir()}, SCORED_OUTPUTS)
+        index = json.loads((self.output / "task_categories.json").read_text())
+        tasks = index["tasks"]
+        self.assertEqual(len(tasks), 2)
+        categories = {row["category_id"]: row for row in index["categories"]}
+        self.assertEqual(categories["overall"]["members"],
+                         [{"exam_id": "EXAM_A", "task_id": task["task_id"]} for task in tasks])
+        for filename in ("exam_scores.csv", "summary.csv"):
+            with (self.output / filename).open(newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            overall = next(row for row in rows if row["category_id"] == "overall")
+            self.assertEqual(float(overall["mean_score_fraction"]), 0.625)
+            self.assertEqual(int(overall["completed_samples"]), 1)
+        provenance = self.assert_artifact_hashes(SCORED_OUTPUTS)
+        self.assertEqual(provenance["samples"][0]["sample_id"], "sample-1")
+        self.assertNotIn("runs", provenance)
+        for filename in ("datasets.json", "tasks.jsonl", "category_scores.csv", "coverage.csv"):
+            self.assertFalse((self.output / filename).exists())
+        with (self.output / "task_scores.csv").open(newline="") as stream:
+            reader = csv.DictReader(stream)
+            self.assertEqual(reader.fieldnames.count("sample_id"), 1)
+            self.assertNotIn("run_id", reader.fieldnames)
+            scores = list(reader)
+        self.assertEqual(len(scores), 2)
+        self.assertEqual(sum(float(row["awarded_points"]) for row in scores), 2.5)
+        self.assertIn("62.5", (self.output / "report.md").read_text())
+
+    def test_existing_output_is_preserved(self):
+        self.output.mkdir()
+        sentinel = self.output / "keep.txt"
+        sentinel.write_text("Do not replace me.\n")
+        result = self.invoke()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(sentinel.read_text(), "Do not replace me.\n")
+        self.assertEqual({p.name for p in self.output.iterdir()}, {"keep.txt"})
+
+    def test_missing_result_publishes_coverage_and_returns_two(self):
+        self.sample["result"].unlink()
+        result = self.invoke()
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertEqual({p.name for p in self.output.iterdir()}, SCORED_OUTPUTS)
+        coverage = self.assert_artifact_hashes(SCORED_OUTPUTS)["samples"]
+        self.assertEqual(coverage[0]["status"], "missing")
+        with (self.output / "task_scores.csv").open(newline="") as stream:
+            self.assertEqual(list(csv.DictReader(stream)), [])
+        with (self.output / "summary.csv").open(newline="") as stream:
+            overall = next(row for row in csv.DictReader(stream) if row["category_id"] == "overall")
+        self.assertEqual(overall["mean_score_fraction"], "")
+        self.assertEqual(int(overall["expected_samples"]), 1)
+        self.assertEqual(int(overall["missing_samples"]), 1)
+        report = (self.output / "report.md").read_text()
+        self.assertIn("sample-1", report)
+        self.assertIn("missing", report)
+        self.assertIn(coverage[0]["error"], report)
+
+    def test_invalid_result_publishes_coverage_and_returns_two(self):
+        self.sample["provenance"].unlink()
+        result = self.invoke()
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        coverage = self.assert_artifact_hashes(SCORED_OUTPUTS)["samples"]
+        self.assertEqual(coverage[0]["status"], "invalid")
+        report = (self.output / "report.md").read_text()
+        self.assertIn("sample-1", report)
+        self.assertIn("invalid", report)
+
+    def test_fatal_manifest_error_does_not_publish_output(self):
+        self.fixture.experiment["samples"][0]["exam_id"] = "NO_SUCH_EXAM"
+        self.fixture.write()
+        result = self.invoke()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_index_only_command_publishes_categories_without_scores(self):
+        self.fixture.experiment["samples"] = []
+        self.fixture.write()
+        result = self.invoke()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual({p.name for p in self.output.iterdir()}, INDEX_OUTPUTS)
+        index = json.loads((self.output / "task_categories.json").read_text())
+        self.assertEqual(len(index["tasks"]), 2)
+        self.assertTrue(index["categories"])
+        self.assertEqual(self.assert_artifact_hashes(INDEX_OUTPUTS)["samples"], [])
+
+
+class LocalPilotTests(unittest.TestCase):
+    @unittest.skipUnless((ROOT / "rubric-generation/runs/ac-practical/bundle/provenance.json").is_file()
+                         and (ROOT / "command_line_scoring/examples/ac_practical_swissai/evals/Exam001.json").is_file()
+                         and (ROOT / "command_line_scoring/examples/ac_practical_swissai/evals/.provenance/Exam001.json").is_file(),
+                         "Optional ignored AC pilot artifacts are not present")
+    def test_existing_ac_pilot_reproduces_known_stored_score_totals(self):
+        from evaluation.inputs import load_experiment
+        from evaluation.report import build_report
+        from evaluation.tests.fixtures import write_json
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "ac-pilot.config.json"
+            bundle = ROOT / "rubric-generation/runs/ac-practical/bundle"
+            scoring = ROOT / "command_line_scoring/examples/ac_practical_swissai"
+            exam_id = json.loads((bundle / "task_tags_and_topics.json").read_text())["exam_id"]
+            write_json(path, {
+                "schema_version": 1, "experiment_id": "local-ac-pilot",
+                "exams": [{"exam_id": exam_id, "bundle": str(bundle),
+                           "scoring_config": str(scoring / "exam_config.json")}],
+                "samples": [{"sample_id": "pilot-1", "exam_id": exam_id, "solver_model": "unknown",
+                             "strategy": "unknown", "result": str(scoring / "evals/Exam001.json")}],
+            })
+            loaded = load_experiment(path)
+            report = build_report(loaded)
+            self.assertEqual(len(loaded["tasks"]), 24)
+            self.assertEqual(sum(len(t["criterion_ids"]) for t in loaded["tasks"]), 53)
+            self.assertEqual(loaded["coverage"][0]["status"], "complete")
+            categories = {row["category_id"]: row for row in report["category_scores"]}
+            self.assertEqual(categories["overall"]["awarded_points"], 114)
+            self.assertEqual(categories["overall"]["max_points"], 118)
+            self.assertEqual(categories["tag:requires_calculations"]["awarded_points"], 52)
+            self.assertEqual(categories["tag:requires_calculations"]["max_points"], 52)
+            self.assertEqual(categories["tag:requires_explanation"]["awarded_points"], 44)
+            self.assertEqual(categories["tag:requires_explanation"]["max_points"], 48)
+            self.assertIsNone(categories["tag:requires_image_input"]["score_fraction"])
+
+
+class DemoTests(unittest.TestCase):
+    def test_demo_creates_two_exam_five_sample_experiment_and_refuses_overwrite(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "demo"
+            command = [sys.executable, "-B", "-m", "evaluation.demo", "--output", str(output)]
+            result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            experiment = json.loads((output / "evaluation.config.json").read_text())
+            self.assertEqual(len(experiment["exams"]), 2)
+            self.assertEqual(len(experiment["samples"]), 5)
+            summary_path = output / "report/summary.csv"
+            with summary_path.open(newline="") as stream:
+                overall = {row["strategy"]: row for row in csv.DictReader(stream) if row["category_id"] == "overall"}
+            self.assertEqual(float(overall["single-shot"]["mean_score_fraction"]), 0.375)
+            self.assertEqual(float(overall["split-by-task"]["mean_score_fraction"]), 0.75)
+            self.assertEqual(int(overall["single-shot"]["completed_samples"]), 3)
+            self.assertEqual(int(overall["split-by-task"]["completed_samples"]), 2)
+            previous = digest(summary_path)
+            repeated = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=30)
+            self.assertEqual(repeated.returncode, 1, repeated.stdout + repeated.stderr)
+            self.assertEqual(digest(summary_path), previous)
+
+
+if __name__ == "__main__":
+    unittest.main()

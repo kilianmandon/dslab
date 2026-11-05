@@ -1,0 +1,207 @@
+"""Command-line reporting; no inference, credentials, or PDF rendering."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import csv
+from datetime import datetime, timezone
+import hashlib
+import html
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+
+from command_line_scoring.exam_common import ExamError
+from . import __version__
+from .inputs import load_experiment
+from .report import build_report
+
+
+SAMPLE_COLUMNS = ["sample_id", "exam_id", "solver_model", "strategy", "solver_settings",
+                  "solver_group", "grader_model", "reported_grader_model", "grading_conditions"]
+GROUP_COLUMNS = ["solver_model", "strategy", "solver_settings", "solver_group",
+                 "grader_model", "reported_grader_model", "grading_conditions"]
+COUNT_COLUMNS = ["expected_samples", "completed_samples", "missing_samples",
+                 "invalid_samples", "other_grader_samples"]
+TABLES = {
+    "task_scores.csv": ("task_scores", SAMPLE_COLUMNS + ["task_id", "awarded_points", "max_points",
+        "score_fraction", "human_review_recommended", "rubric_sha256", "manifest_sha256", "tags_sha256",
+        "result_path", "provenance_path"]),
+    "exam_scores.csv": ("exam_scores", GROUP_COLUMNS + ["exam_id", "category_id", "task_count",
+        "unknown_task_count", "max_points", *COUNT_COLUMNS, "mean_score_fraction", "sample_sd", "complete"]),
+    "summary.csv": ("summary", GROUP_COLUMNS + ["category_id", "eligible_exams", "scored_exams",
+        "eligible_exam_ids", "scored_exam_ids", *COUNT_COLUMNS, "mean_score_fraction", "complete",
+        "comparison_set_id"]),
+}
+
+
+def _json(value):
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+
+
+def _csv_value(value):
+    if value is None:
+        return ""
+    if isinstance(value, (dict, list)):
+        return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False)
+    if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
+        return "'" + value
+    return value
+
+
+def _csv(rows, columns):
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
+    writer.writeheader()
+    for row in rows:
+        writer.writerow({key: _csv_value(row.get(key)) for key in columns})
+    return stream.getvalue().encode("utf-8")
+
+
+def _md(value):
+    return html.escape(str(value)).replace("\\", "\\\\").replace("|", "\\|").replace("\n", " ").replace("\r", " ")
+
+
+def _percent(value):
+    return "N/A" if value is None else f"{100 * value:.2f}%"
+
+
+def render_markdown(report):
+    counts = Counter(row["status"] for row in report["coverage"])
+    lines = [f"# Evaluation: {_md(report['experiment_id'])}", "",
+             f"{len(report['tasks'])} tasks across {len(report['exams'])} exams. "
+             f"Expected samples: {len(report['coverage'])}; complete: {counts['complete']}; "
+             f"missing: {counts['missing']}; invalid: {counts['invalid']}.", "",
+             "Scores summarize saved grader decisions; they do not independently establish answer quality.", "",
+             "Within each exam/sample, category scores are awarded points divided by eligible maximum points. "
+             "Samples are averaged within an exam; corpus scores average the available exam means equally. "
+             "Missing results are never assigned zero. Empty categories are N/A. "
+             "Categories overlap and describe task requirements, not isolated capabilities.", ""]
+    if not report["coverage"]:
+        lines += ["This is an index-only report. No solution samples were requested.", ""]
+    else:
+        lines += ["## Overall scores", "", "| Solver | Strategy | Grader | Group | Exam coverage | Sample coverage | Mean | Complete |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for row in report["summary"]:
+            if row["category_id"] != "overall":
+                continue
+            group = f"{row['solver_group'][:8]}/{(row['grading_conditions'] or 'unknown')[:8]}"
+            lines.append("| " + " | ".join(map(_md, [row["solver_model"], row["strategy"],
+                row["grader_model"] or "unknown", group,
+                f"{row['scored_exams']}/{row['eligible_exams']}",
+                f"{row['completed_samples']}/{row['expected_samples']}",
+                _percent(row["mean_score_fraction"]), "yes" if row["complete"] else "no"])) + " |")
+        lines += ["", "Incomplete means describe only available results. Compare complete rows with matching "
+                  "comparison_set_id values and compatible grading conditions; the CSVs retain exact exam IDs, "
+                  "settings and hashes. Samples with other grading conditions count separately toward coverage.", ""]
+        names = {row["category_id"]: row["label"] for row in report["categories"]}
+        lines += ["## Category scores", "",
+                  "| Solver / strategy | Group | Category | Exams | Samples | Mean | Complete |",
+                  "|---|---|---|---|---|---|---|"]
+        for row in report["summary"]:
+            if row["category_id"] == "overall":
+                continue
+            if not row["eligible_exams"] and row["category_id"] not in (
+                    "tag:requires_image_input", "tag:requires_image_output"):
+                continue
+            group = f"{row['solver_group'][:8]}/{(row['grading_conditions'] or 'unknown')[:8]}"
+            values = [f"{row['solver_model']} / {row['strategy']}", group, names[row["category_id"]],
+                      f"{row['scored_exams']}/{row['eligible_exams']}",
+                      f"{row['completed_samples']}/{row['expected_samples']}",
+                      _percent(row["mean_score_fraction"]),
+                      "N/A" if not row["eligible_exams"] else "yes" if row["complete"] else "no"]
+            lines.append("| " + " | ".join(map(_md, values)) + " |")
+        lines.append("")
+    if counts["missing"] or counts["invalid"]:
+        lines += ["## Unavailable samples", "", "| Sample | Status | Reason |", "|---|---|---|"]
+        for row in report["coverage"]:
+            if row["status"] != "complete":
+                lines.append("| " + " | ".join(_md(row[key]) for key in ("sample_id", "status", "error")) + " |")
+        lines.append("")
+    unknown = sum(len(c["unknown_members"]) for c in report["categories"])
+    output_names = ["task_categories.json"]
+    if report["coverage"]:
+        output_names.extend(TABLES)
+    output_names.append("provenance.json")
+    lines += [f"Unknown task/tag assignments: {unknown}. Unknowns are excluded from positive tag selections "
+              "and retained in task_categories.json and per-exam/category counts.", "",
+              "The expected sample inventory, including completion status and errors, is retained in "
+              "provenance.json under samples.", "",
+              "Artifacts: " + ", ".join(output_names) + ".", ""]
+    return "\n".join(lines).encode("utf-8")
+
+
+def write_report(report: dict, destination: Path) -> None:
+    """Publish a new directory; never replace an existing report or input file."""
+    destination = destination.absolute()
+    if destination.exists() or destination.is_symlink():
+        raise ExamError(f"Output already exists: {destination}; choose a new directory")
+    artifacts = {
+        "task_categories.json": _json({"schema_version": 1, "unit_of_analysis": "exam_subpart",
+                                      "multilabel": True, "tasks": report["tasks"],
+                                      "categories": report["categories"]}),
+        "report.md": render_markdown(report),
+    }
+    if report["coverage"]:
+        for filename, (key, columns) in TABLES.items():
+            artifacts[filename] = _csv(report[key], columns)
+    root = Path(__file__).resolve().parent
+    code = list(root.glob("*.py")) + [root.parent / "command_line_scoring/exam_common.py",
+                                      root.parent / "rubric-generation/rubricgen/taxonomy.py"]
+    provenance = {
+        "schema_version": 1, "evaluation_version": __version__, "experiment_id": report["experiment_id"],
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "python_version": sys.version.split()[0], "config_path": report["config_path"], "inputs": report["inputs"],
+        "exams": report["exams"], "samples": report["coverage"],
+        "source_code_sha256": {str(p.relative_to(root.parent)): hashlib.sha256(p.read_bytes()).hexdigest()
+                               for p in sorted(code)},
+        "aggregation": {"within_exam_sample": "sum_awarded_points / sum_eligible_max_points",
+                        "within_exam": "equal_sample_mean", "across_exams": "equal_exam_mean",
+                        "sample_sd": "sample standard deviation (n-1), null when n<2",
+                        "missing_results": "excluded_from_means_and_reported_in_coverage",
+                        "empty_categories": "null", "unknown_tags": "excluded_and_counted",
+                        "different_grading_conditions": "separate_groups"},
+        "artifacts": {name: hashlib.sha256(data).hexdigest() for name, data in artifacts.items()},
+    }
+    artifacts["provenance.json"] = _json(provenance)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix=f".{destination.name}.", dir=destination.parent))
+    reserved = False
+    try:
+        for name, data in artifacts.items():
+            (stage / name).write_bytes(data)
+        # Exclusive reservation prevents another invocation from replacing a
+        # report at the same destination. Rename publishes all files together.
+        destination.mkdir()
+        reserved = True
+        os.replace(stage, destination)
+        reserved = False
+    finally:
+        if stage.exists():
+            shutil.rmtree(stage)
+        if reserved:
+            destination.rmdir()
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Index rubric tasks and evaluate saved grades entirely offline.")
+    parser.add_argument("--config", required=True, type=Path, help="Evaluation configuration JSON; paths resolve relative to it")
+    parser.add_argument("--output", required=True, type=Path, help="New output directory; existing paths are never replaced")
+    args = parser.parse_args(argv)
+    try:
+        if args.output.exists() or args.output.is_symlink():
+            raise ExamError(f"Output already exists: {args.output}; choose a new directory")
+        report = build_report(load_experiment(args.config))
+        write_report(report, args.output)
+        counts = Counter(row["status"] for row in report["coverage"])
+        print(f"Indexed {len(report['tasks'])} tasks across {len(report['exams'])} exams.")
+        print(f"Samples: {counts['complete']} complete, {counts['missing']} missing, {counts['invalid']} invalid.")
+        print(f"Report: {args.output.absolute() / 'report.md'}")
+        return 2 if counts["missing"] or counts["invalid"] else 0
+    except (ExamError, OSError, UnicodeError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1

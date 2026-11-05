@@ -397,6 +397,70 @@ class ScorerTests(Workspace):
         self.assertEqual(set(client.deleted),{'file-synthetic-1','file-synthetic-2'})
         self.assertTrue(scorer.provenance_path(self.out).exists())
 
+    def test_external_submissions_with_filename_ids_and_resume(self):
+        raw = copy.deepcopy(self.config.raw)
+        raw['approved_for_scoring'] = True
+        self.save_config(raw)
+        before = {p.relative_to(self.root): p.read_bytes() for p in self.root.rglob('*') if p.is_file()}
+        source = Path(self.temp.name) / 'samples'
+        source.mkdir()
+        for stem in ('qwen27b_01', 'apertus70b_01'):
+            shutil.copyfile(self.exam.path, source / f'{stem}.pdf')
+        destination = Path(self.temp.name) / 'scores'
+        args = ['--config', str(self.path), '--input-dir', 'samples', '--output-dir', 'scores',
+                '--id-from-filename', '--student', 'qwen27b_01']
+        client = FakeClient(self.result)
+        previous_cwd = Path.cwd()
+        try:
+            os.chdir(self.temp.name)
+            with patch.dict(sys.modules, {'openai': SimpleNamespace(OpenAI=lambda **kwargs: client)}), \
+                    patch.object(scorer, 'settings', return_value=self.options):
+                self.assertEqual(quiet(scorer.main, args), 0)
+                self.assertEqual(quiet(scorer.main, args), 0)
+            with patch.object(scorer, 'settings', side_effect=AssertionError('credentials accessed')):
+                self.assertEqual(quiet(scorer.main, args + ['--check']), 0)
+        finally:
+            os.chdir(previous_cwd)
+        self.assertEqual(len(client.requests), 1)
+        self.assertEqual([p.name for p in destination.glob('*.json')], ['qwen27b_01.json'])
+        record = common.load_json(destination / '.provenance/qwen27b_01.json')['fingerprint']
+        self.assertEqual(record['config_sha256'], common.sha256(before[Path('exam_config.json')]))
+        self.assertEqual(record['exam_filename'], 'qwen27b_01.pdf')
+        self.assertEqual(record['runtime'], {'input_dir': str(source), 'output_dir': str(destination),
+                                             'id_from_filename': True})
+        self.assertEqual(before, {p.relative_to(self.root): p.read_bytes() for p in self.root.rglob('*') if p.is_file()})
+
+    def test_filename_ids_still_reject_ambiguous_submissions(self):
+        source = Path(self.temp.name) / 'samples'
+        source.mkdir()
+        for name in ('qwen_01.pdf', 'QWEN_01.pdf'):
+            shutil.copyfile(self.exam.path, source / name)
+        with patch.object(scorer, 'settings', side_effect=AssertionError('credentials accessed')):
+            with self.assertRaisesRegex(common.ExamError, 'Duplicate exam identity'):
+                quiet(scorer.main, ['--config', str(self.path), '--input-dir', str(source),
+                                    '--id-from-filename', '--check'])
+
+    def test_external_input_preflight_checks_every_submission(self):
+        source = Path(self.temp.name) / 'samples'
+        source.mkdir()
+        shutil.copyfile(self.exam.path, source / 'qwen_01.pdf')
+        (source / 'qwen_02.pdf').write_bytes(b'not a PDF')
+        with patch.object(scorer, 'settings', side_effect=AssertionError('credentials accessed')):
+            with self.assertRaisesRegex(common.ExamError, 'Preflight failed before any API calls'):
+                quiet(scorer.main, ['--config', str(self.path), '--input-dir', str(source),
+                                    '--id-from-filename', '--check'])
+
+    def test_changed_or_removed_runtime_blocks_resume(self):
+        expected = {**self.fingerprint, 'runtime': {'input_dir': str(self.exam.path.parent),
+                     'output_dir': str(self.out.parent), 'id_from_filename': True}}
+        scorer.save_result(self.out, self.result, expected, {})
+        changed = copy.deepcopy(expected)
+        changed['runtime']['id_from_filename'] = False
+        for other in (changed, self.fingerprint):
+            with self.subTest(runtime=other.get('runtime')):
+                with self.assertRaisesRegex(common.ExamError, 'changed runtime'):
+                    scorer.existing_status(self.out, self.config, other)
+
     def test_failed_response_cleans_up_both_uploaded_files(self):
         raw=copy.deepcopy(self.config.raw);raw['approved_for_scoring']=True
         self.save_config(raw)

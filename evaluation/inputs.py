@@ -1,0 +1,360 @@
+"""Validate historical grading artifacts and join criterion scores to tasks.
+
+No credentials, model clients, PDF rendering, or inference are involved. Missing
+and invalid samples remain coverage records; malformed experiment definitions
+and inconsistent rubric bundles fail before a report can be generated.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+import re
+from typing import Any
+
+from .shared import (
+    TAGS, Config, ExamError, canonical_json, exact_sum, load_config, number,
+    numeric, object_hash, sha256, strict_loads, summarize_tasks, text, validate_result,
+)
+
+
+def _fields(value: Any, required: set[str], optional: set[str], label: str) -> dict:
+    if not isinstance(value, dict) or not required <= value.keys() or value.keys() - required - optional:
+        raise ExamError(f"{label}: required fields {sorted(required)}, optional fields {sorted(optional)}")
+    return value
+
+
+def _digest(value: Any, label: str) -> str:
+    if not isinstance(value, str) or re.fullmatch(r"[0-9a-f]{64}", value) is None:
+        raise ExamError(f"{label}: expected a SHA256 hex digest")
+    return value
+
+
+def _version(value: dict, label: str) -> None:
+    if type(value.get("schema_version")) is not int or value["schema_version"] != 1:
+        raise ExamError(f"{label}: unsupported schema_version")
+
+
+def _path(base: Path, value: Any, label: str) -> Path:
+    return (base / text(value, label)).resolve()
+
+
+class _Snapshots:
+    def __init__(self) -> None:
+        self.records: dict[str, dict] = {}
+
+    def read(self, path: Path) -> bytes:
+        path = path.resolve()
+        try:
+            data = path.read_bytes()
+        except FileNotFoundError:
+            self.records[str(path)] = {"path": str(path), "sha256": None, "status": "missing"}
+            raise
+        record = {"path": str(path), "sha256": sha256(data), "status": "present"}
+        previous = self.records.get(str(path))
+        if previous is not None and previous != record:
+            raise ExamError(f"Input changed while loading experiment: {path}")
+        self.records[str(path)] = record
+        return data
+
+    def json(self, path: Path) -> Any:
+        value = strict_loads(self.read(path).decode("utf-8-sig"))
+        # JSON exponents such as 1e999 can overflow to inf without using a
+        # forbidden NaN/Infinity literal. Never carry those into report output.
+        try:
+            canonical_json(value)
+        except ValueError as exc:
+            raise ExamError(f"Nonfinite value in JSON input: {path}") from exc
+        return value
+
+    def checked(self, path: Path, expected: Any, label: str) -> bytes:
+        data = self.read(path)
+        if sha256(data) != _digest(expected, label):
+            raise ExamError(f"{label}: SHA256 mismatch for {path}")
+        return data
+
+
+def _config(path: Path, snapshots: _Snapshots) -> Config:
+    raw = snapshots.read(path)
+    config = load_config(path)
+    if sha256(raw) != config.config_sha256:
+        raise ExamError(f"Scoring config changed while loading: {path}")
+    snapshots.checked(config.file("manifest"), config.manifest_sha256, "scoring manifest")
+    return config
+
+
+def _source(provenance: dict, role: str, *, required: bool = False) -> dict | None:
+    sources = provenance.get("sources")
+    if not isinstance(sources, dict):
+        raise ExamError("Bundle provenance needs sources")
+    record = sources.get(role)
+    if record is None and not required:
+        return None
+    if not isinstance(record, dict):
+        raise ExamError(f"Bundle provenance needs sources.{role}")
+    _digest(record.get("sha256"), f"sources.{role}.sha256")
+    if type(record.get("page_count")) is not int or record["page_count"] <= 0:
+        raise ExamError(f"sources.{role}.page_count must be a positive integer")
+    return record
+
+
+def _verify_source(bundle: Path, role: str, source: dict | None, snapshots: _Snapshots) -> str:
+    if source is None:
+        return "not_supplied"
+    relative = Path(text(source.get("copy_path", f"Sources/{role}.pdf"), "source copy_path"))
+    path = (bundle / relative).resolve()
+    if relative.is_absolute() or ".." in relative.parts or not path.is_relative_to(bundle):
+        raise ExamError(f"Source copy_path must remain inside its bundle: {relative}")
+    try:
+        snapshots.checked(path, source["sha256"], f"source {role}")
+    except FileNotFoundError:
+        return "unavailable"
+    return "verified"
+
+
+def _load_exam(entry: dict, base: Path, snapshots: _Snapshots) -> tuple[dict, Config, list[dict]]:
+    _fields(entry, {"exam_id", "bundle", "scoring_config"}, set(), "exam")
+    exam_id = text(entry["exam_id"], "exam_id")
+    bundle = _path(base, entry["bundle"], "bundle")
+    config = _config(_path(base, entry["scoring_config"], "scoring_config"), snapshots)
+    provenance = snapshots.json(bundle / "provenance.json")
+    if not isinstance(provenance, dict):
+        raise ExamError("Bundle provenance must be an object")
+    _version(provenance, "bundle provenance")
+    if provenance.get("exam_id") != exam_id or config.raw["exam_id"] != exam_id:
+        raise ExamError(f"{exam_id}: exam_id differs between experiment, bundle, and scoring config")
+    artifacts = provenance.get("artifacts")
+    if not isinstance(artifacts, dict):
+        raise ExamError(f"{exam_id}: bundle provenance needs artifacts")
+    for name in ("rubric_manifest.json", "Rubrics/rubric.pdf", "task_tags_and_topics.json"):
+        snapshots.checked(bundle / name, artifacts.get(name), f"bundle {name}")
+    if config.manifest_sha256 != artifacts["rubric_manifest.json"]:
+        raise ExamError(f"{exam_id}: scoring manifest differs from tagged bundle manifest")
+    snapshots.checked(config.file("rubric"), artifacts["Rubrics/rubric.pdf"], "scoring rubric")
+    tag_file = snapshots.json(bundle / "task_tags_and_topics.json")
+    _fields(tag_file, {"schema_version", "exam_id", "unit_of_analysis", "tasks"}, set(), "task tags")
+    _version(tag_file, "task tags")
+    if tag_file["exam_id"] != exam_id or tag_file["unit_of_analysis"] != "exam_subpart":
+        raise ExamError(f"{exam_id}: task-tag exam identity or unit differs")
+    try:
+        summarize_tasks(tag_file["tasks"])
+    except (ValueError, TypeError) as exc:
+        raise ExamError(f"{exam_id}: invalid task tags: {exc}") from exc
+    source_exam = _source(provenance, "exam", required=True)
+    source_solution = _source(provenance, "solutions")
+    metadata = {
+        "exam_id": exam_id, "exam_title": config.raw["exam_title"],
+        "bundle_path": str(bundle), "scoring_config_path": str(config.path),
+        "rubric_sha256": artifacts["Rubrics/rubric.pdf"],
+        "manifest_sha256": config.manifest_sha256,
+        "tags_sha256": artifacts["task_tags_and_topics.json"],
+        "source_exam_sha256": source_exam["sha256"],
+        "source_solutions_sha256": source_solution["sha256"] if source_solution else None,
+        "source_verification": {
+            "exam": _verify_source(bundle, "exam", source_exam, snapshots),
+            "solutions": _verify_source(bundle, "solutions", source_solution, snapshots),
+        },
+    }
+    by_id = {item.label: item for item in config.items}
+    seen: set[str] = set()
+    tasks = []
+    for task in tag_file["tasks"]:
+        for key in ("task_id", "problem_id", "title"):
+            text(task.get(key), f"task.{key}")
+        ids = task.get("criterion_ids")
+        if not isinstance(ids, list) or not ids or any(not isinstance(x, str) for x in ids):
+            raise ExamError(f"{task['task_id']}: criterion_ids must be a nonempty list of strings")
+        for criterion in ids:
+            if criterion not in by_id or criterion in seen:
+                raise ExamError(f"{task['task_id']}: unknown or duplicate criterion mapping: {criterion}")
+            item = by_id[criterion]
+            if item.part != task["task_id"] or item.problem != task["problem_id"]:
+                raise ExamError(f"{criterion}: task/problem mapping differs from manifest")
+            seen.add(criterion)
+        if exact_sum(by_id[c].maximum for c in ids) != number(task["max_points"], "task.max_points"):
+            raise ExamError(f"{task['task_id']}: criterion maxima differ from task maximum")
+        for key, source in (("question_pages", source_exam), ("solution_pages", source_solution or source_exam)):
+            pages = task.get(key, [])
+            if not isinstance(pages, list) or any(type(p) is not int or p < 1 for p in pages):
+                raise ExamError(f"{task['task_id']}: {key} must contain positive integer page numbers")
+            if len(set(pages)) != len(pages) or (source and any(p > source["page_count"] for p in pages)):
+                raise ExamError(f"{task['task_id']}: duplicate or out-of-bounds {key}")
+        tasks.append({**task, **metadata, "tags": {key: task.get("tags", {}).get(key) for key in TAGS},
+                      "topics": task.get("topics", []), "question_pages": task.get("question_pages", []),
+                      "solution_pages": task.get("solution_pages", [])})
+    if seen != by_id.keys():
+        raise ExamError(f"{exam_id}: criterion mappings do not cover the complete manifest")
+    return metadata, config, tasks
+
+
+def _sample_metadata(entry: dict, base: Path, known_exams: set[str]) -> dict:
+    required = {"sample_id", "exam_id", "solver_model", "strategy", "result"}
+    _fields(entry, required, {"solver_settings", "provenance"}, "sample")
+    for key in required - {"result"}:
+        text(entry[key], f"sample.{key}")
+    if entry["exam_id"] not in known_exams:
+        raise ExamError(f"Unknown exam_id in sample {entry['sample_id']}: {entry['exam_id']}")
+    settings = entry.get("solver_settings", {})
+    if not isinstance(settings, dict):
+        raise ExamError("solver_settings must be an object")
+    # Also reject nonfinite numeric values accepted as overflow by JSON parsing.
+    try:
+        canonical_json(settings)
+    except ValueError as exc:
+        raise ExamError(f"Invalid solver_settings: {exc}") from exc
+    result = _path(base, entry["result"], "result")
+    provenance = (_path(base, entry["provenance"], "provenance") if "provenance" in entry
+                  else result.parent / ".provenance" / result.name)
+    grouping = {key: entry[key] for key in ("solver_model", "strategy")}
+    grouping["solver_settings"] = settings
+    return {key: entry[key] for key in ("sample_id", "exam_id", "solver_model", "strategy")} | {
+        "solver_settings": settings, "solver_group": object_hash(grouping),
+        "grader_model": None, "grading_conditions": None,
+        "result_path": str(result), "provenance_path": str(provenance),
+    }
+
+
+def _score_sample(sample: dict, config: Config, tasks: list[dict], snapshots: _Snapshots) -> tuple[dict, list[dict]]:
+    coverage = {**sample, "status": "invalid", "error": "", "result_sha256": None,
+                "submission_sha256": None, "prompt_sha256": None, "human_review_recommended": None,
+                "reported_grader_model": None}
+    result_path = Path(sample["result_path"])
+    try:
+        raw = snapshots.read(result_path)
+    except FileNotFoundError:
+        coverage.update(status="missing", error=f"Result file is missing: {result_path}")
+        return coverage, []
+    except OSError as exc:
+        coverage["error"] = str(exc)
+        return coverage, []
+    coverage["result_sha256"] = sha256(raw)
+    try:
+        result = validate_result(strict_loads(raw.decode("utf-8-sig")), config, ordered=False)
+        sidecar = snapshots.json(Path(sample["provenance_path"]))
+        if not isinstance(sidecar, dict):
+            raise ExamError("Scoring provenance must be an object")
+        _version(sidecar, "scoring provenance")
+        if sidecar.get("result_sha256") != coverage["result_sha256"]:
+            raise ExamError("Result SHA256 differs from scoring provenance")
+        fingerprint = sidecar.get("fingerprint")
+        if not isinstance(fingerprint, dict):
+            raise ExamError("Scoring provenance needs fingerprint")
+        expected = {"exam_id": sample["exam_id"], "config_sha256": config.config_sha256,
+                    "manifest_sha256": config.manifest_sha256, "rubric_sha256": tasks[0]["rubric_sha256"]}
+        for key, value in expected.items():
+            if fingerprint.get(key) != value:
+                raise ExamError(f"Scoring provenance {key} differs from supplied inputs")
+        coverage["submission_sha256"] = _digest(fingerprint.get("exam_sha256"), "submission SHA256")
+        coverage["prompt_sha256"] = _digest(fingerprint.get("prompt_sha256"), "prompt SHA256")
+        request = fingerprint.get("request")
+        if not isinstance(request, dict):
+            raise ExamError("Scoring provenance needs request settings")
+        coverage["grader_model"] = text(request.get("deployment"), "grader deployment")
+        response = sidecar.get("response", {})
+        if not isinstance(response, dict):
+            raise ExamError("Scoring provenance response must be an object when present")
+        reported = response.get("reported_model")
+        if reported is not None:
+            coverage["reported_grader_model"] = text(reported, "reported grader model")
+        conditions = {"request": request, "reported_model": reported}
+        for key in ("source_code_sha256", "library_versions"):
+            value = fingerprint.get(key)
+            if not isinstance(value, dict) or not value:
+                raise ExamError(f"Scoring provenance needs nonempty {key}")
+            for name, version in value.items():
+                text(name, key)
+                (_digest if key == "source_code_sha256" else text)(version, key)
+            conditions[key] = value
+        conditions["toolkit_version"] = text(fingerprint.get("toolkit_version"), "toolkit_version")
+        coverage["grading_conditions"] = object_hash(conditions)
+        coverage["grading_settings"] = conditions
+        prompt = config.file("prompt")
+        if prompt.exists():
+            snapshots.checked(prompt, coverage["prompt_sha256"], "scoring prompt")
+        filename = fingerprint.get("exam_filename")
+        submission_dir = config.file("exams")
+        if "runtime" in fingerprint:
+            runtime = _fields(fingerprint["runtime"], {"input_dir", "output_dir", "id_from_filename"},
+                              set(), "scoring runtime")
+            for key in ("input_dir", "output_dir"):
+                directory = Path(text(runtime[key], f"runtime.{key}"))
+                if not directory.is_absolute() or ".." in directory.parts:
+                    raise ExamError(f"runtime.{key} must be an absolute path without '..'")
+            if type(runtime["id_from_filename"]) is not bool:
+                raise ExamError("runtime.id_from_filename must be a boolean")
+            if filename is None:
+                raise ExamError("Scoring runtime needs a submission filename")
+            submission_dir = Path(runtime["input_dir"])
+        if filename is not None:
+            if not isinstance(filename, str) or Path(filename).name != filename or filename in (".", ".."):
+                raise ExamError("Invalid submission filename in scoring provenance")
+            submission = submission_dir / filename
+            if submission.exists():
+                snapshots.checked(submission, coverage["submission_sha256"], "scored submission")
+        awarded = {g["rubric_item"]: number(g["awarded_points"], "awarded_points") for g in result["grades"]}
+        coverage.update(status="complete", human_review_recommended=result["human_review_recommended"])
+        scores = []
+        for task in tasks:
+            points = exact_sum(awarded[c] for c in task["criterion_ids"])
+            maximum = number(task["max_points"], "task.max_points")
+            scores.append({**sample, "grader_model": coverage["grader_model"],
+                           "reported_grader_model": coverage["reported_grader_model"],
+                           "grading_conditions": coverage["grading_conditions"],
+                           **{key: task[key] for key in ("rubric_sha256", "manifest_sha256", "tags_sha256")},
+                           "task_id": task["task_id"], "awarded_points": numeric(points),
+                           "max_points": numeric(maximum), "score_fraction": float(points / maximum),
+                           "human_review_recommended": result["human_review_recommended"]})
+        return coverage, scores
+    except (ExamError, OSError, UnicodeError, ValueError, TypeError) as exc:
+        coverage["error"] = str(exc)
+        return coverage, []
+
+
+def load_experiment(path: Path) -> dict:
+    """Load an experiment configuration; paths resolve relative to its JSON file."""
+    path = Path(path).resolve()
+    snapshots = _Snapshots()
+    try:
+        experiment = snapshots.json(path)
+        _fields(experiment, {"schema_version", "experiment_id", "exams", "samples"}, set(), "experiment")
+        _version(experiment, "experiment")
+        experiment_id = text(experiment["experiment_id"], "experiment_id")
+        if not isinstance(experiment["exams"], list) or not experiment["exams"]:
+            raise ExamError("exams must be a nonempty list")
+        if not isinstance(experiment["samples"], list):
+            raise ExamError("samples must be a list (empty is allowed for indexing)")
+        exams, configs, all_tasks, tasks_by_exam = [], {}, [], {}
+        for entry in experiment["exams"]:
+            metadata, config, tasks = _load_exam(entry, path.parent, snapshots)
+            exam_id = metadata["exam_id"]
+            if exam_id in configs:
+                raise ExamError(f"Duplicate exam_id: {exam_id}")
+            exams.append(metadata)
+            configs[exam_id], tasks_by_exam[exam_id] = config, tasks
+            all_tasks.extend(tasks)
+        samples, seen_ids, seen_paths = [], set(), set()
+        for entry in experiment["samples"]:
+            sample = _sample_metadata(entry, path.parent, set(configs))
+            if sample["sample_id"] in seen_ids:
+                raise ExamError(f"Duplicate sample_id: {sample['sample_id']}; IDs must be unique across the experiment")
+            if sample["result_path"] in seen_paths:
+                raise ExamError(f"Duplicate result path for sample {sample['sample_id']}: {sample['result_path']}")
+            seen_ids.add(sample["sample_id"])
+            seen_paths.add(sample["result_path"])
+            samples.append(sample)
+        coverage, task_scores, prompts = [], [], {}
+        for sample in samples:
+            record, scores = _score_sample(sample, configs[sample["exam_id"]], tasks_by_exam[sample["exam_id"]], snapshots)
+            if record["status"] == "complete":
+                group = (record["exam_id"], record["grading_conditions"])
+                previous = prompts.setdefault(group, record["prompt_sha256"])
+                if previous != record["prompt_sha256"]:
+                    raise ExamError("Different grading prompts would be compared within one exam and grading condition; "
+                                    "split prompt variants into separate experiments")
+            coverage.append(record)
+            task_scores.extend(scores)
+        return {"experiment_id": experiment_id, "config_path": str(path), "tasks": all_tasks,
+                "task_scores": task_scores, "coverage": coverage, "exams": exams, "samples": samples,
+                "inputs": [snapshots.records[key] for key in sorted(snapshots.records)]}
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError) as exc:
+        if isinstance(exc, ExamError):
+            raise
+        raise ExamError(f"Cannot load experiment {path}: {exc}") from exc

@@ -13,7 +13,7 @@ The contract remains grades + exam-level human_review_recommended/reason.
 from __future__ import annotations
 import argparse
 from contextlib import nullcontext
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 import hashlib
 import importlib.metadata
@@ -140,7 +140,7 @@ def library_versions() -> dict[str, str]:
 
 
 def fingerprint(config: Config, rubric: PDFInput, prompt: str, exam: PDFInput,
-                request: dict[str, Any] | None) -> dict[str, Any]:
+                request: dict[str, Any] | None, runtime: dict[str, Any] | None = None) -> dict[str, Any]:
     result = {"toolkit_version": VERSION, "exam_id": config.raw["exam_id"],
               "config_sha256": config.config_sha256, "manifest_sha256": config.manifest_sha256,
               "rubric_sha256": rubric.sha256, "prompt_sha256": sha256(prompt.encode("utf-8")),
@@ -148,6 +148,8 @@ def fingerprint(config: Config, rubric: PDFInput, prompt: str, exam: PDFInput,
               "source_code_sha256": code_fingerprint(), "library_versions": library_versions()}
     if request is not None:
         result["request"] = request
+    if runtime is not None:
+        result["runtime"] = runtime
     return result
 
 
@@ -177,6 +179,8 @@ def existing_status(output: Path, config: Config, expected: dict[str, Any]) -> s
     actual = record.get("fingerprint")
     if not isinstance(actual, dict):
         raise ExamError(f"{sidecar}: missing input fingerprint")
+    if actual.get("runtime") != expected.get("runtime"):
+        raise ExamError(f"{output.name}: changed runtime; use a fresh --output-dir")
     for key, value in expected.items():
         if actual.get(key) != value:
             raise ExamError(f"{output.name}: changed {key}; use a fresh --output-dir")
@@ -257,7 +261,9 @@ def parse_args(argv=None):
     group = p.add_mutually_exclusive_group()
     group.add_argument("--exam", help="Exact PDF filename, including extension")
     group.add_argument("--student", help="Exact id group, preserving leading zeros")
+    p.add_argument("--input-dir", type=Path, help="Override submissions directory; relative to shell cwd")
     p.add_argument("--output-dir", type=Path, help="Override evals directory; relative to shell cwd")
+    p.add_argument("--id-from-filename", action="store_true", help="Use each full filename stem as a text identifier")
     p.add_argument("--version", action="version", version=VERSION)
     args = p.parse_args(argv)
     if args.exam is not None and (Path(args.exam).name != args.exam or not args.exam.lower().endswith(".pdf")):
@@ -272,14 +278,22 @@ def main(argv=None) -> int:
     prompt = config.file("prompt").read_text(encoding="utf-8-sig")
     if prompt != generated_prompt(config):
         raise ExamError("Prompt is stale or edited. Update the template/manifest/notes, then run prepare_exam.py --overwrite")
-    exams = discover(config, config.file("exams"), ".pdf")
+    source = args.input_dir.resolve() if args.input_dir else config.file("exams")
+    # Only discovery/selection use this override; the bundle and its hash stay unchanged.
+    identities = (replace(config, raw={**config.raw, "identity_mode": "text",
+                                      "filename_pattern": r"^(?P<id>.+)$"})
+                  if args.id_from_filename else config)
+    exams = discover(identities, source, ".pdf")
     if args.exam:
         exams = [p for p in exams if p.name == args.exam]
     elif args.student:
-        exams = [p for p in exams if config.identity(p.stem)[0] == args.student]
+        exams = [p for p in exams if identities.identity(p.stem)[0] == args.student]
     if not exams:
         raise ExamError("No matching unambiguous exam PDFs")
     destination = args.output_dir.resolve() if args.output_dir else config.file("evals")
+    runtime = ({"input_dir": str(source), "output_dir": str(destination),
+                "id_from_filename": args.id_from_filename}
+               if args.input_dir or args.output_dir or args.id_from_filename else None)
     if destination.is_symlink() or (destination.exists() and not destination.is_dir()):
         raise ExamError("Output directory is not an ordinary directory")
     if not args.check and not config.raw["approved_for_scoring"]:
@@ -287,13 +301,13 @@ def main(argv=None) -> int:
     options = None if args.check else settings(config.root)
     request_record = options.public_record() if options else None
     print(f"{VERSION}: {config.raw['exam_id']}, {len(config.items)} criteria, {config.total} points")
-    print(f"Input: {config.file('exams')}; output: {destination}")
+    print(f"Input: {source}; output: {destination}")
     snapshots, pending, errors = {}, [], []
     for path in exams:
         try:
             exam = read_pdf(path, byte_limit=config.raw["max_combined_pdf_bytes"])
             check_pair(exam, rubric, config)
-            expected = fingerprint(config, rubric, prompt, exam, request_record)
+            expected = fingerprint(config, rubric, prompt, exam, request_record, runtime)
             snapshots[path.name] = expected
             status = existing_status(destination / (path.stem + ".json"), config, expected)
             print(f"  {path.name}: {status}; {exam.page_count} pages; simple-scan bounds checked on {exam.simple_scan_pages}")
