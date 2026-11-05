@@ -1,0 +1,342 @@
+{
+  "title": "Written Practical Examination 2022-FP (Chemistry)",
+  "language": "en",
+  "expected_total_max_points": 118.0,
+  "problems": [
+    {
+      "problem_id": "1",
+      "title": "Swimming pool water quality: identifying the waterworks (Mohr chloride titration, complexometric calcium determination, salting the pool, qualitative ion tests)",
+      "max_points": 60.0,
+      "exam_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "solution_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "parts": [
+        {
+          "task_id": "1.a",
+          "title": "Write the reaction equation for the determination of chloride anions by Mohr precipitation titration",
+          "max_points": 2.0,
+          "question_pages": [
+            1
+          ],
+          "solution_pages": [
+            1
+          ]
+        },
+        {
+          "task_id": "1.b",
+          "title": "What is the endpoint detection based on? Write the reaction equation (formation of brown silver chromate)",
+          "max_points": 4.0,
+          "question_pages": [
+            1
+          ],
+          "solution_pages": [
+            1
+          ]
+        },
+        {
+          "task_id": "1.c",
+          "title": "Calculate the solubility product of AgCl (4.7E-4 g dissolving in 250 mL water; M_Ag = 107.87 g/mol, M_Cl = 35.45 g/mol)",
+          "max_points": 4.0,
+          "question_pages": [
+            1
+          ],
+          "solution_pages": [
+            1
+          ]
+        },
+        {
+          "task_id": "1.d",
+          "title": "Silver chromate (K_L = 4E-12) and silver dichromate (K_L = 2E-7): write the precipitation equilibrium reactions and calculate the molar solubilities (mol/L)",
+          "max_points": 8.0,
+          "question_pages": [
+            2
+          ],
+          "solution_pages": [
+            2
+          ]
+        },
+        {
+          "task_id": "1.e",
+          "title": "Influence of pH on the chromate/dichromate equilibrium and conclusions for the chloride determination; write the chromate/dichromate equilibrium (no new calculations needed)",
+          "max_points": 4.0,
+          "question_pages": [
+            2
+          ],
+          "solution_pages": [
+            2
+          ]
+        },
+        {
+          "task_id": "1.f",
+          "title": "Mass concentration of chloride in mg/L from three titrations (0.01 mol/L AgNO3, 100 mL samples; consumptions 40.4, 41.5, 40.9 mL)",
+          "max_points": 4.0,
+          "question_pages": [
+            2
+          ],
+          "solution_pages": [
+            2
+          ]
+        },
+        {
+          "task_id": "1.g",
+          "title": "Why is calcium normally determined indirectly by adding a defined excess of MgEDTA and then titrating the released Mg ions?",
+          "max_points": 4.0,
+          "question_pages": [
+            2
+          ],
+          "solution_pages": [
+            3
+          ]
+        },
+        {
+          "task_id": "1.h",
+          "title": "Are complexometric titrations (reactions of H2EDTA and HInd) influenced by pH? Justify with equations",
+          "max_points": 8.0,
+          "question_pages": [
+            3
+          ],
+          "solution_pages": [
+            3
+          ]
+        },
+        {
+          "task_id": "1.i",
+          "title": "Mass concentration of calcium in mg/L from three titrations (0.01 mol/L Na2EDTA, 100 mL samples; consumptions 27.9, 28.4, 28.0 mL; M_Ca = 40.08 g/mol)",
+          "max_points": 4.0,
+          "question_pages": [
+            3
+          ],
+          "solution_pages": [
+            3
+          ]
+        },
+        {
+          "task_id": "1.j",
+          "title": "From which waterworks was the water delivered?",
+          "max_points": 2.0,
+          "question_pages": [
+            3
+          ],
+          "solution_pages": [
+            3
+          ]
+        },
+        {
+          "task_id": "1.k",
+          "title": "Cost to raise the chloride mass fraction in the pool water to 1% by adding table salt (pool 5 x 6 m2, fill height 1.6 m, density 1 g/cm3, salt 6 CHF/kg; assume 20 mg chloride per 100 mL bath water)",
+          "max_points": 4.0,
+          "question_pages": [
+            3
+          ],
+          "solution_pages": [
+            4
+          ]
+        },
+        {
+          "task_id": "1.l",
+          "title": "Give a qualitative detection reaction for each ion: Ca2+, Mg2+, Na+, K+, Cl- and NO3-",
+          "max_points": 12.0,
+          "question_pages": [
+            4
+          ],
+          "solution_pages": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "problem_id": "2",
+      "title": "Hydrangeas and aluminium ions: protolysis, pH of an alum solution, solubility of aluminium hydroxide, amphoteric behaviour",
+      "max_points": 26.0,
+      "exam_pages": [
+        4,
+        5
+      ],
+      "solution_pages": [
+        4,
+        5,
+        6
+      ],
+      "parts": [
+        {
+          "task_id": "2.a",
+          "title": "Give the protolysis equation explaining why the alum (KAl(SO4)2 . 12H2O) solution is acidic (6-fold hydrated Al ions)",
+          "max_points": 2.0,
+          "question_pages": [
+            4
+          ],
+          "solution_pages": [
+            5
+          ]
+        },
+        {
+          "task_id": "2.b",
+          "title": "Determine the pH of a solution of 40 g alum in 10 dm3 water (pKS(Al3+ aq) = 4.85)",
+          "max_points": 4.0,
+          "question_pages": [
+            4
+          ],
+          "solution_pages": [
+            5
+          ]
+        },
+        {
+          "task_id": "2.c",
+          "title": "In a saturated Al(OH)3 solution [OH-] = 7.4E-9: calculate the pH, the Al3+ concentration and the solubility product of aluminium hydroxide",
+          "max_points": 6.0,
+          "question_pages": [
+            5
+          ],
+          "solution_pages": [
+            5
+          ]
+        },
+        {
+          "task_id": "2.d",
+          "title": "Calculate the Al3+ concentration at pH 6.5 and 3.5; compare with the value from 2c regarding why hydrangeas bloom blue only in acidic soil",
+          "max_points": 6.0,
+          "question_pages": [
+            5
+          ],
+          "solution_pages": [
+            5
+          ]
+        },
+        {
+          "task_id": "2.e",
+          "title": "Describe the amphoteric behaviour of Al(OH)3 (aluminate formation with strong bases, dissolution in acid) with equations; name for substances acting as both acid and base; term for this property",
+          "max_points": 8.0,
+          "question_pages": [
+            5
+          ],
+          "solution_pages": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "problem_id": "3",
+      "title": "Redox equations in acidic medium and electrolysis vs galvanic cell",
+      "max_points": 18.0,
+      "exam_pages": [
+        6
+      ],
+      "solution_pages": [
+        6
+      ],
+      "parts": [
+        {
+          "task_id": "3.a",
+          "title": "Complete the five redox reaction equations in acidic medium (Cr2O7^2-/H2S, Cu/NO3-, NO/NO3-, Zn/NO3-, PbO2/I-)",
+          "max_points": 10.0,
+          "question_pages": [
+            6
+          ],
+          "solution_pages": [
+            6
+          ]
+        },
+        {
+          "task_id": "3.b",
+          "title": "State the difference between an electrolysis and a galvanic cell",
+          "max_points": 8.0,
+          "question_pages": [
+            6
+          ],
+          "solution_pages": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "problem_id": "4",
+      "title": "Gout: solubility equilibria of sodium urate and uric acid in serum and urine",
+      "max_points": 14.0,
+      "exam_pages": [
+        6,
+        7
+      ],
+      "solution_pages": [
+        7
+      ],
+      "parts": [
+        {
+          "task_id": "4.a",
+          "title": "Calculate the solubility product K_L of sodium urate at 37°C (8.0 mmol dissolves in 1.0 L water), neglecting protolysis of urate",
+          "max_points": 2.0,
+          "question_pages": [
+            6
+          ],
+          "solution_pages": [
+            7
+          ]
+        },
+        {
+          "task_id": "4.b",
+          "title": "Calculate the maximum urate concentration in serum (pH 7.4, c(Na+) = 130 mmol/L) before sodium urate precipitates",
+          "max_points": 2.0,
+          "question_pages": [
+            7
+          ],
+          "solution_pages": [
+            7
+          ]
+        },
+        {
+          "task_id": "4.c",
+          "title": "State qualitatively how K_L depends on temperature (equation)",
+          "max_points": 2.0,
+          "question_pages": [
+            7
+          ],
+          "solution_pages": [
+            7
+          ]
+        },
+        {
+          "task_id": "4.d",
+          "title": "Show by calculation that, if no sodium urate precipitates (urate concentration from 4b), uric acid also does not precipitate (solubility 0.5 mmol/L at 37°C, pH determined only by HUr and Ur-)",
+          "max_points": 4.0,
+          "question_pages": [
+            7
+          ],
+          "solution_pages": [
+            7
+          ]
+        },
+        {
+          "task_id": "4.e",
+          "title": "Calculate the urine pH at which uric acid stones can form for a patient with a total uric acid + urate concentration of 2.0 mmol/L",
+          "max_points": 4.0,
+          "question_pages": [
+            7
+          ],
+          "solution_pages": [
+            7
+          ]
+        }
+      ]
+    }
+  ],
+  "review_notes": [
+    "Source title (original language): 'Schriftliche Kontrolle Praktikum 2022-FP' (exam and solutions documents, page 1 of each). Translated as 'Written Practical Examination 2022-FP'.",
+    "Verified point totals: Problem 1 = 60 (12 subparts), Problem 2 = 26, Problem 3 = 18, Problem 4 = 14; sum = 118, matching the printed exam header table and grade-scale total (118 points).",
+    "Grade scale (page 8 of both PDFs) and the periodic table on page 8 are unscored reference/grading material and are excluded from the task list.",
+    "Notation as printed: task 1c uses 'AgCI' (capital I) in the question text; this is read as AgCl. Solution 1c uses the subscript label 'K_Ag2 CrO4' also in the Ag2Cr2O7 block, an apparent label inconsistency preserved as printed.",
+    "The 1g solution page shows a garbled inequality line ('βMgEDTA ... ≪ 1'); the rendered image shows it clearly as beta_MgEDTA << beta_MEDTA, which is used here.",
+    "Task 1k states its assumed chloride value (20 mg/100 mL) 'does not correspond to the result of c)'; as printed, it likely refers to the result of 1f; ambiguity in the printed cross-reference preserved without correction.",
+    "Exam pagination differs from solution pagination; per-task page mappings list the physical pages of each document separately (question_pages for the exam PDF, solution_pages for the solutions PDF)."
+  ]
+}

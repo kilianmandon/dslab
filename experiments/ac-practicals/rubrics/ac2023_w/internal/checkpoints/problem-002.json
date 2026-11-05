@@ -1,0 +1,311 @@
+{
+  "problem_id": "2",
+  "tasks": [
+    {
+      "task_id": "2.a",
+      "problem_id": "2",
+      "title": "Protolysis equation for the acidic alum solution",
+      "question": "Shared problem data: Hydrangeas normally flowering pink or white turn blue in acidic soil (pH < 6) by taking up aluminium ions. For this, the plant can be watered several times with a solution made by dissolving 40 to 50 g of alum (KAl(SO4)2 . 12H2O) (sold as 'Hydrangea Blue') in 10 dm3 of water. Molar masses: M(Al) = 26.98 g/mol, M(K) = 39.10 g/mol, M(S) = 32.06 g/mol, M(O) = 16.00 g/mol, M(H) = 1.008 g/mol.\n\nTask 2.a: Give the equation for the protolysis that makes this solution react acidic. (Hint: 6-fold hydrated Al ions are present.)",
+      "max_points": 2.0,
+      "question_pages": [
+        4
+      ],
+      "solution_pages": [
+        5
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Al(H2O)6^3+ + H2O <-> [Al(H2O)5(OH)]^2+ + H3O+, with c0 - x for the hydrated ion and x each for the products.",
+      "criteria": [
+        {
+          "criterion_id": "2.a.1",
+          "name": "Correct protolysis equation",
+          "max_points": 2.0,
+          "rule": "0 points: No equation, or an equation that does not show a hydrated Al3+ ion donating a proton to water.\n1 point: Correct species but unbalanced, wrong charges, or missing H3O+ / water as reactant.\n2 points: Correct balanced equation Al(H2O)6^3+ + H2O <-> [Al(H2O)5(OH)]^2+ + H3O+ (equivalent notation accepted).",
+          "reference_answer": "Al(H2O)6^3+ + H2O <-> [Al(H2O)5(OH)]^2+ + H3O+",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "2.b",
+      "problem_id": "2",
+      "title": "pH of the 40 g alum in 10 dm3 solution",
+      "question": "Determine the pH value of a solution of 40 g alum (KAl(SO4)2 . 12H2O) in 10 dm3 of water. (pKS(Al3+ aq) = 4.85; molar masses and context in 'Shared problem data' of task 2.a.)",
+      "max_points": 4.0,
+      "question_pages": [
+        4
+      ],
+      "solution_pages": [
+        5
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "4 g/dm3 KAl(SO4)2 . 12H2O (M = 474.4 g/mol) -> c0 = 8.43E-3 mol/dm3 Al3+. KS = x^2/(c0 - x); 10^-4.85 = x^2/(8.43E-3 - x); x^2 + x*1.41E-5 - 1.19E-7 = 0; x01 = 3.38E-4 (x02 = -3.52E-4 rejected); pH = -lg(3.38E-4) = 3.47.",
+      "criteria": [
+        {
+          "criterion_id": "2.b.1",
+          "name": "Initial concentration c0 of Al3+",
+          "max_points": 1.0,
+          "rule": "0 points: No or incorrect concentration calculation.\n1 point: c0 = 4 g/dm3 / 474.4 g/mol = 8.43E-3 mol/dm3 (consistent rounding accepted).",
+          "reference_answer": "c0 = 8.43E-3 mol/dm3 Al3+",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.b.2",
+          "name": "Equilibrium equation and solution for x",
+          "max_points": 2.0,
+          "rule": "0 points: No or wholly incorrect equilibrium setup.\n1 point: Correct equation KS = x^2/(c0 - x) with 10^-4.85, but the quadratic is not solved or solved incorrectly.\n2 points: Correct equation and x = 3.38E-4 mol/dm3 (positive root; negative root rejected); follow-through from a wrong c0 accepted if the method is correct.",
+          "reference_answer": "10^-4.85 = x^2/(8.43E-3 - x) gives x = 3.38E-4 mol/dm3",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.b.3",
+          "name": "Final pH value",
+          "max_points": 1.0,
+          "rule": "0 points: No or incorrect pH.\n1 point: pH = -lg(3.38E-4) = 3.47; follow-through from the student's own x accepted without re-penalizing an earlier error.",
+          "reference_answer": "pH = 3.47",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0
+          ],
+          "score_step": null,
+          "dependencies": [
+            "2.b.2"
+          ]
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "2.c",
+      "problem_id": "2",
+      "title": "pH, Al3+ concentration and solubility product of Al(OH)3",
+      "question": "In a saturated aluminium hydroxide solution (Al(OH)3) the hydroxide ion concentration is [OH-] = 7.4E-9. Calculate the pH value of the solution, the concentration of Al3+ ions, and the solubility product of aluminium hydroxide!",
+      "max_points": 6.0,
+      "question_pages": [
+        5
+      ],
+      "solution_pages": [
+        5
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "pKW = pOH + pH = 14 = 8.13 + pH, so pH = 5.87. [Al3+] + 3[OH-] <-> Al(OH)3; KL = [Al3+][OH-]^3; [Al3+] = 1/3 [OH-] = 2.47E-9. KL = 1/3 * 7.4E-9 * (7.4E-9)^3 = 1E-33.",
+      "criteria": [
+        {
+          "criterion_id": "2.c.1",
+          "name": "pH of the saturated solution",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect pH.\n1 point: Correct method pOH = -lg(7.4E-9) = 8.13 but pH not completed or wrong.\n2 points: pH = 14 - 8.13 = 5.87 (consistent rounding accepted).",
+          "reference_answer": "pH = 5.87",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.c.2",
+          "name": "Al3+ concentration",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect concentration.\n1 point: Correct stoichiometric relation [Al3+] = (1/3)[OH-] but arithmetic error.\n2 points: [Al3+] = 2.47E-9 mol/dm3 (consistent rounding accepted).",
+          "reference_answer": "[Al3+] = 1/3 [OH-] = 2.47E-9 mol/dm3",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.c.3",
+          "name": "Solubility product KL",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect KL.\n1 point: Correct expression KL = [Al3+][OH-]^3 but wrong numerical value.\n2 points: KL = (1/3 * 7.4E-9) * (7.4E-9)^3 = 1E-33 (order of magnitude 10^-33; consistent rounding accepted).",
+          "reference_answer": "KL = 1E-33",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "2.d",
+      "problem_id": "2",
+      "title": "Al3+ solubility at pH 6.5 and 3.5 and comparison",
+      "question": "Calculate the concentration of Al3+ ions at the pH values 6.5 and 3.5! Compare the Al3+ concentrations at pH 6.5, pH 3.5 and the pH found in 2c with respect to the statement that hydrangeas bear blue flowers only in acidic soil. (Use KL from 2c or the value KL = 1E-33.)",
+      "max_points": 6.0,
+      "question_pages": [
+        5
+      ],
+      "solution_pages": [
+        5
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "pH 6.5: pOH = 7.5, [OH-] = 10^-7.5 = 3.16E-8; KL = [Al3+][OH-]^3 -> [Al3+] = 1E-33/(3.16E-8)^3 = 3.16E-11. pH 3.5: pOH = 10.5, [OH-] = 10^-10.5 = 3.16E-11; [Al3+] = 1E-33/(3.16E-11)^3 = 3.16E-2. Summary: pH 3.5 -> [Al3+] = 3.16E-2; pH 5.87 -> [Al3+] = 2.47E-9; pH 6.5 -> [Al3+] = 3.16E-11. The watering solution has pH = 3.47 and [Al3+] = 8.43E-3; Al3+ should stay dissolved and is a comparatively high concentration at a pH still tolerable for the plant. At higher pH values the concentration of aluminium ions remaining in solution is very small.",
+      "criteria": [
+        {
+          "criterion_id": "2.d.1",
+          "name": "Al3+ at pH 6.5",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect calculation.\n1 point: Correct method ([OH-] = 3.16E-8, KL = [Al3+][OH-]^3) but wrong numerical result.\n2 points: [Al3+] = 3.16E-11 mol/dm3; follow-through from the student's own KL accepted.",
+          "reference_answer": "[Al3+] = 3.16E-11 mol/dm3",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.d.2",
+          "name": "Al3+ at pH 3.5",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect calculation.\n1 point: Correct method ([OH-] = 3.16E-11) but wrong numerical result.\n2 points: [Al3+] = 3.16E-2 mol/dm3; follow-through from the student's own KL accepted.",
+          "reference_answer": "[Al3+] = 3.16E-2 mol/dm3",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.d.3",
+          "name": "Comparison and conclusion",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect comparison.\n1 point: Concentrations listed/ordered correctly but the link to blue flowering in acidic soil is missing or wrong.\n2 points: Correct comparison showing [Al3+] in solution drops steeply with increasing pH (e.g. 3.16E-2 at pH 3.5 vs 2.47E-9 at pH 5.87 vs 3.16E-11 at pH 6.5) and the conclusion that only at acidic pH does enough Al3+ stay dissolved for the plant to take up, matching the blue-flower statement.",
+          "reference_answer": "At pH 3.5 (like the watering solution, pH 3.47, [Al3+] = 8.43E-3) comparatively high Al3+ concentrations remain dissolved at a pH the plant still tolerates; at higher pH values (5.87; 6.5) the dissolved Al3+ concentration is only very small.",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "2.e",
+      "problem_id": "2",
+      "title": "Amphoteric behaviour of aluminium hydroxide",
+      "question": "Aluminium hydroxide (Al(OH)3) reacts with strong bases forming aluminate ([Al(OH)4]-) and dissolves again; like other metal hydroxides, however, it dissolves in acid. Describe this behaviour with chemical equations! What are substances called that can react both as acids and as bases? What is the property of reacting both with acids (as a base) and with bases (as an acid) called?",
+      "max_points": 8.0,
+      "question_pages": [
+        5
+      ],
+      "solution_pages": [
+        6
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "In acids: Al(OH)3 + 3 H+ <-> Al3+ + 3 H2O. In bases: Al(OH)3 + OH- <-> [Al(OH)4]- (aluminate). Substances with this property (reacting both as acid and as base/lauge) are called Ampholytes; the property itself is called amphoteric.",
+      "criteria": [
+        {
+          "criterion_id": "2.e.1",
+          "name": "Dissolution equation in acid",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect equation.\n1 point: Correct species but unbalanced or wrong charges.\n2 points: Al(OH)3 + 3 H+ <-> Al3+ + 3 H2O (equivalent notation accepted).",
+          "reference_answer": "Al(OH)3 + 3 H+ <-> Al3+ + 3 H2O",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.e.2",
+          "name": "Aluminate formation equation in base",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect equation.\n1 point: Correct species but unbalanced or wrong charges.\n2 points: Al(OH)3 + OH- <-> [Al(OH)4]- (equivalent notation accepted).",
+          "reference_answer": "Al(OH)3 + OH- <-> [Al(OH)4]- (aluminate)",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.e.3",
+          "name": "Name for such substances",
+          "max_points": 2.0,
+          "rule": "0 points: Missing or wrong term.\n2 points: Ampholytes.",
+          "reference_answer": "Ampholytes",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.e.4",
+          "name": "Term for the property",
+          "max_points": 2.0,
+          "rule": "0 points: Missing or wrong term.\n2 points: Amphoteric (amphoter).",
+          "reference_answer": "Amphoteric",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    }
+  ],
+  "review_notes": [
+    "Source wording: task 1l (qualitative detection reactions, 12 points) and the preceding cost task 1k belong to a different problem and are not part of this plan; problem 2 starts at task 2 (Hydrangeas) on exam page 4.",
+    "Solution page 5 (2b): the extracted text shows '4 g/dm3' where the image prints 4 g/dm3 KAl(SO4)2 . 12H2O; this matches 40 g in 10 dm3 and was used as printed. The quadratic root x02 = -3.52E-4 is the rejected negative root.",
+    "Solution page 5 (2c): the supplied key writes '[Al3+] + 3[OH-] <-> Al(OH)3' as the precipitation relation; retained as printed. KL = 1/3 * 7.4E-9 * (7.4E-9)^3 = 1E-33 checks numerically (1.34E-33, order 10^-33).",
+    "2.d pH 3.5: KL/[OH-]^3 = 1E-33/(3.16E-11)^3 = 3.16E-2 verifies the supplied value; no discrepancy found.",
+    "Solution page 6 (2e): the image prints '[Al(OH)4]-' (single opening bracket); extraction shows a doubled bracket; treated as a typographical artifact, no scoring impact.",
+    "In 2.e the supplied solution text on page 6 shows '(Aluminates).' in the extraction while the image shows '(Aluminate)'; equivalent, no scoring impact."
+  ]
+}

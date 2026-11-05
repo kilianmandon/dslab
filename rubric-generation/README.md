@@ -109,6 +109,8 @@ The saved AC practical bundle is an unedited result of the `generate` command. I
 
 The toolkit uses the PDF, manifest, config and prompts. Tags/summaries serve analysis, the draft supports editing, and provenance supports traceability. The toolkit does not consume `internal/`; you may omit it when sharing a bundle, or delete it if resume and troubleshooting are no longer needed.
 
+Newly generated or re-rendered bundles set `approved_for_scoring=true` so the scorer can use them directly. This enables scoring; it does not certify the generated content. Existing bundles are unchanged.
+
 The scoring PDF contains generated text and source-page citations. Complete original PDFs are copied into `Sources/` for provenance. The toolkit sends the rubric and student submission to the scoring model; the separate source files stay local.
 
 Each manifest entry describes a **scoring criterion**. Tags describe **task parts**, such as `1.a`, and list their criterion IDs. The PDF's criterion headings match the manifest exactly. Source hashes and a compact generation summary are saved in provenance. The toolkit checks structural consistency between the config, PDF, manifest and generated prompt. This command generates materials; it does not run exam scoring.
@@ -146,6 +148,11 @@ Each capability has a `true`, `false` or `null` value plus a rationale. Counts u
 ```
 
 Keep the model ID, source hashes and task denominator with exported statistics.
+
+To combine these task labels with saved grading results, use the repository's
+[offline evaluation tool](../evaluation/README.md). It builds a cross-exam task
+index and category membership, then reports task/category scores with sample and
+exam coverage. It reuses this bundle's criterion mappings and makes no model calls.
 
 ## 8. Tests
 

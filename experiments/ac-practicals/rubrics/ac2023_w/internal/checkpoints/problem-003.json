@@ -1,0 +1,161 @@
+{
+  "problem_id": "3",
+  "tasks": [
+    {
+      "task_id": "3.a",
+      "problem_id": "3",
+      "title": "Complete five redox equations in acidic medium",
+      "question": "The following reactions take place in acidic medium. Complete the reaction equations by adding stoichiometric coefficients and the missing species (H+, H2O) so that each equation is balanced in atoms and charge:\n1) Cr2O7^2- + H2S -> Cr3+ + S\n2) Cu + NO3- -> Cu2+ + NO\n3) NO + NO3- -> N2O4\n4) Zn + NO3- -> Zn2+ + NH4+\n5) PbO2 + I- -> PbI2 + I2",
+      "max_points": 10.0,
+      "question_pages": [
+        6
+      ],
+      "solution_pages": [
+        6
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "1) Cr2O7^2- + 3 H2S + 8 H+ -> 2 Cr3+ + 3 S + 7 H2O\n2) 3 Cu + 2 NO3- + 8 H+ -> 3 Cu2+ + 2 NO + 4 H2O\n3) 2 NO + 4 NO3- + 4 H+ -> 3 N2O4 + 2 H2O\n4) 4 Zn + NO3- + 10 H+ -> 4 Zn2+ + NH4+ + 3 H2O\n5) PbO2 + 4 I- + 4 H+ -> PbI2 + I2 + 2 H2O",
+      "criteria": [
+        {
+          "criterion_id": "3.a.1",
+          "name": "Dichromate + H2S equation",
+          "max_points": 2.0,
+          "rule": "0 points: Missing or wholly incorrect equation.\n1 point: Correct redox balancing approach (correct electron transfer, H+ and H2O attempted) but incomplete or one balancing error.\n2 points: Equation balanced in atoms and charge; consistent notation accepted.",
+          "reference_answer": "Cr2O7^2- + 3 H2S + 8 H+ -> 2 Cr3+ + 3 S + 7 H2O",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "3.a.2",
+          "name": "Copper + nitrate equation",
+          "max_points": 2.0,
+          "rule": "0 points: Missing or wholly incorrect equation.\n1 point: Correct redox balancing approach but incomplete or one balancing error.\n2 points: Equation balanced in atoms and charge; consistent notation accepted.",
+          "reference_answer": "3 Cu + 2 NO3- + 8 H+ -> 3 Cu2+ + 2 NO + 4 H2O",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "3.a.3",
+          "name": "NO + nitrate equation",
+          "max_points": 2.0,
+          "rule": "0 points: Missing or wholly incorrect equation.\n1 point: Correct redox balancing approach but incomplete or one balancing error.\n2 points: Equation balanced in atoms and charge; consistent notation accepted.",
+          "reference_answer": "2 NO + 4 NO3- + 4 H+ -> 3 N2O4 + 2 H2O",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "3.a.4",
+          "name": "Zinc + nitrate equation",
+          "max_points": 2.0,
+          "rule": "0 points: Missing or wholly incorrect equation.\n1 point: Correct redox balancing approach but incomplete or one balancing error.\n2 points: Equation balanced in atoms and charge; consistent notation accepted.",
+          "reference_answer": "4 Zn + NO3- + 10 H+ -> 4 Zn2+ + NH4+ + 3 H2O",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "3.a.5",
+          "name": "Lead dioxide + iodide equation",
+          "max_points": 2.0,
+          "rule": "0 points: Missing or wholly incorrect equation.\n1 point: Correct redox balancing approach but incomplete or one balancing error.\n2 points: Equation balanced in atoms and charge; consistent notation accepted.",
+          "reference_answer": "PbO2 + 4 I- + 4 H+ -> PbI2 + I2 + 2 H2O",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": [
+        "Exam source on physical page 6; the plan locator (page 6) is correct.",
+        "Original German heading: '3a) Die folgenden Reaktionen finden im saurem Milieu statt. Vervollständigen Sie die Reaktionsgleichungen!' (10 Punkte), translated into English."
+      ]
+    },
+    {
+      "task_id": "3.b",
+      "problem_id": "3",
+      "title": "Electrolysis vs galvanic cell",
+      "question": "State the difference between an electrolysis and a galvanic cell.",
+      "max_points": 8.0,
+      "question_pages": [
+        6
+      ],
+      "solution_pages": [
+        6
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Galvanic cell: consists of two different electrodes (metals, but also nonmetals) in an electrolyte solution. The difference in the redox potentials of these electrodes causes release or uptake of electrons and thus the formation of ions. The electrodes become charged to different extents with electrons; a voltage difference arises between the electrodes that can be used to perform work (current generation). During battery discharge, chemical energy is converted into electrical energy; the processes occur spontaneously.\nElectrolysis: setup is in principle the same, but the reverse processes take place: electrical energy is converted into chemical energy; the redox reactions occurring are forced (non-spontaneous).",
+      "criteria": [
+        {
+          "criterion_id": "3.b.1",
+          "name": "Galvanic cell description",
+          "max_points": 4.0,
+          "rule": "0 points: No correct statement about the galvanic cell.\n1 points: Only a minor correct fragment (e.g. only the two-electrode setup or only that it generates current), or one significant conceptual error.\n2 points: Partially correct: two different electrodes in an electrolyte with electron flow due to potential difference, but energy conversion and spontaneity both missing or wrong.\n3 points: Mostly correct: electrode setup and potential-difference-driven electron flow correct, plus either the chemical-to-electrical energy conversion or spontaneity, but not both.\n4 points: Complete: two different electrodes in electrolyte solution, redox potential difference causes electron transfer and voltage, chemical energy converted to electrical energy, processes run spontaneously.",
+          "reference_answer": "Two different electrodes (metals or nonmetals) in an electrolyte solution; the difference in redox potentials causes electron release/uptake and ion formation; the resulting voltage between the electrodes can perform work (current generation); during discharge chemical energy is converted into electrical energy; the processes run spontaneously.",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "3.b.2",
+          "name": "Electrolysis as reverse process",
+          "max_points": 4.0,
+          "rule": "0 points: No correct statement about electrolysis or the difference.\n1 points: Only a minor correct fragment (e.g. only that electrical energy is involved), or one significant conceptual error.\n2 points: States that the setup is in principle the same as a galvanic cell but with reverse processes, without either key difference correct.\n3 points: States one key difference correctly (electrical energy converted to chemical energy, or redox reactions are forced/non-spontaneous) but not both.\n4 points: States both key differences: electrical energy is converted into chemical energy and the redox reactions are forced (non-spontaneous), i.e. the reverse of the galvanic cell with the setup in principle the same.",
+          "reference_answer": "Setup is in principle the same, but the reverse processes take place: electrical energy is converted into chemical energy, and the redox reactions occurring are forced (non-spontaneous).",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": [
+        "Original German question: '3b) Nennen Sie den Unterschied zwischen einer Elektrolyse und einem galvanischen Element!' (8 Punkte), translated into English.",
+        "Solution prose on physical page 6 of the solutions; translation preserves its content."
+      ]
+    }
+  ],
+  "review_notes": [
+    "All content from physical PDF page 6 of the exam and page 6 of the solutions (one-based physical pages).",
+    "Task 4a (gout, solubility product K_L, 2 points) appears on this exam page but belongs to problem 4 and is not part of the supplied plan for problem 3; it is therefore omitted here.",
+    "Point allocations preserved: 3a = 10 points, 3b = 8 points, total 18 points as in the plan."
+  ]
+}

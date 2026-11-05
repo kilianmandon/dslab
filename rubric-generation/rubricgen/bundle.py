@@ -336,8 +336,9 @@ def write_bundle(draft: dict, destination: Path, sources: dict[str, Path], toolk
         summary.update(exam_id=draft["exam_id"])
         _write_json(staging / "tag_and_topic_summary.json", summary)
         _summary_csv(staging, summary)
+        # Enable the direct scoring handoff; this is not scientific certification.
         config = {
-            "schema_version": 1, "exam_id": draft["exam_id"], "exam_title": draft["title"], "approved_for_scoring": False,
+            "schema_version": 1, "exam_id": draft["exam_id"], "exam_title": draft["title"], "approved_for_scoring": True,
             "paths": {"manifest": "rubric_manifest.json", "rubric": "Rubrics/rubric.pdf", "prompt_template": "Prompts/prompt.template.txt", "prompt": "Prompts/prompt.txt", "exams": "RawExams", "evals": "evals"},
             "filename_pattern": r"^(?:(?:exam|student)_?)?(?P<id>[0-9]+)$", "identity_mode": "numeric",
             "max_combined_pdf_bytes": 50_000_000, "rubric_validation": {"mode": "headings", "approved_sha256": ""},

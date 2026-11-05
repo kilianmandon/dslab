@@ -1,0 +1,328 @@
+{
+  "grades": [
+    {
+      "rubric_item": "1.a.1",
+      "rubric_name": "Balanced decomposition equation",
+      "max_points": 3,
+      "awarded_points": 1,
+      "explanation": "Answer sheet p.1: NH4NO3(s) -> N2(g) + 2 H2O(g) shows correct reactant/product species but is unbalanced (O2 missing), so 1 point."
+    },
+    {
+      "rubric_item": "1.a.2",
+      "rubric_name": "Oxidation numbers above elements",
+      "max_points": 1,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.1: only 'N: -3, H: +1, O: -2' given; N(+5) in nitrate and 0 on N2/O2 missing, numbers not placed above products."
+    },
+    {
+      "rubric_item": "1.b.1",
+      "rubric_name": "Correct reaction-type name",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.1: answer 'Redoxreaktionen' is not synproportionation/comproportionation."
+    },
+    {
+      "rubric_item": "1.c.1",
+      "rubric_name": "Gas volume increase explanation",
+      "max_points": 2,
+      "awarded_points": 1,
+      "explanation": "Answer sheet p.1: fast gas release producing high pressure is correct qualitatively, but no molar relationship (2 mol -> 7 mol gas) given."
+    },
+    {
+      "rubric_item": "1.d.1",
+      "rubric_name": "Released oxygen burns diesel, exothermic",
+      "max_points": 2,
+      "awarded_points": 1,
+      "explanation": "Answer sheet p.1: diesel as additional fuel with exothermic combustion and increased gas amount present; the released oxygen from AN burning the diesel is not stated."
+    },
+    {
+      "rubric_item": "1.e.1",
+      "rubric_name": "Balanced combustion equation",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Answer sheet p.1: 2 C10H22 + 31 O2 -> 20 CO2 + 22 H2O correctly balanced."
+    },
+    {
+      "rubric_item": "1.f.1",
+      "rubric_name": "Moles of NH4NO3 and O2",
+      "max_points": 3,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.1: marked 'ausgeschlossene Teilaufgabe, nicht bearbeitet'; no work found."
+    },
+    {
+      "rubric_item": "1.f.2",
+      "rubric_name": "Moles and mass of decane",
+      "max_points": 3,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.1: not attempted (excluded by student); no work found."
+    },
+    {
+      "rubric_item": "1.g.1",
+      "rubric_name": "Mass fraction calculation",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.1: not attempted; no work found."
+    },
+    {
+      "rubric_item": "1.g.2",
+      "rubric_name": "Agreement with 6 % statement",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.1: not attempted; no comparison made."
+    },
+    {
+      "rubric_item": "1.h.1",
+      "rubric_name": "Neglect of nitrate basicity justified",
+      "max_points": 1,
+      "awarded_points": 0,
+      "explanation": "No response to 1h found on any answer sheet."
+    },
+    {
+      "rubric_item": "1.h.2",
+      "rubric_name": "pH value calculation",
+      "max_points": 3,
+      "awarded_points": 0,
+      "explanation": "No response to 1h found on any answer sheet."
+    },
+    {
+      "rubric_item": "1.i.1",
+      "rubric_name": "NaOH release of NH3",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "No response to 1i found on any answer sheet."
+    },
+    {
+      "rubric_item": "1.i.2",
+      "rubric_name": "HCl white smoke confirmation",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "No response to 1i found on any answer sheet."
+    },
+    {
+      "rubric_item": "1.j.1",
+      "rubric_name": "Intermediate NO and formation equation",
+      "max_points": 3,
+      "awarded_points": 0,
+      "explanation": "No response to 1j found on any answer sheet."
+    },
+    {
+      "rubric_item": "1.j.2",
+      "rubric_name": "Name of the nitrate test",
+      "max_points": 1,
+      "awarded_points": 0,
+      "explanation": "No response to 1j found on any answer sheet."
+    },
+    {
+      "rubric_item": "2.a.1",
+      "rubric_name": "Weak-acid formula pH = 1/2(pKs - log c0)",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.1: no weak-acid approximation or formula shown; only pH \u2248 2.4 stated."
+    },
+    {
+      "rubric_item": "2.a.2",
+      "rubric_name": "Numerical result pH = 3.38",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.1: pH \u2248 2.4 is incorrect (correct 3.38)."
+    },
+    {
+      "rubric_item": "2.b.1",
+      "rubric_name": "Henderson-Hasselbalch half-equivalence pH = pKs = 4.76",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Answer sheet p.1: HH equation with [A-]/[HA] = 0.005/0.005 and pH = 4.76 correct."
+    },
+    {
+      "rubric_item": "2.c.1",
+      "rubric_name": "Equivalence point = pH of potassium acetate solution",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Answer sheet p.2: equivalence point identified as CH3COONa solution with acetate acting as base (pKb given)."
+    },
+    {
+      "rubric_item": "2.c.2",
+      "rubric_name": "Kb relation and pKb = 9.24",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.2: no Kb = [HA][OH-]/[A-] expression; instead pOH = pKb + log[A-] used, which is wrong."
+    },
+    {
+      "rubric_item": "2.c.3",
+      "rubric_name": "pOH formula with [A-]0",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.2: pOH = pKb + log[CH3COO-] is not the required pOH = 1/2(pKb - log[A-]0)."
+    },
+    {
+      "rubric_item": "2.c.4",
+      "rubric_name": "Volume doubling and final pH = 8.23",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.2: final pH = 6.051 is wrong despite 0.005 M and doubled volume being used."
+    },
+    {
+      "rubric_item": "2.d.1",
+      "rubric_name": "Phenolphthalein selected",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.2: Lackmus (litmus) chosen instead of phenolphthalein."
+    },
+    {
+      "rubric_item": "2.e.1",
+      "rubric_name": "Sigmoidal curve sketch, pH vs KOH equivalents",
+      "max_points": 2,
+      "awarded_points": 1,
+      "explanation": "Answer sheet p.2: only a verbal description of the curve (buffer region, steep rise, leveling); no drawn sketch with labeled axes."
+    },
+    {
+      "rubric_item": "2.e.2",
+      "rubric_name": "Inflection points pH 4.76 and 8.23, indicator range marked",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.2: only one correct inflection point (4.76; second given as 6.05) and the wrong indicator's range (litmus 5-8) stated."
+    },
+    {
+      "rubric_item": "2.f.1",
+      "rubric_name": "pH = pKs = 4.76",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Answer sheet p.2: pH = pKS = 4.76 correct."
+    },
+    {
+      "rubric_item": "2.g.1",
+      "rubric_name": "pH of 0.01 M HCl",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Answer sheet p.2: pH = 2 correct."
+    },
+    {
+      "rubric_item": "2.g.2",
+      "rubric_name": "pH of 0.1 M NaOH",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Answer sheet p.2: pH = 13 correct."
+    },
+    {
+      "rubric_item": "2.g.3",
+      "rubric_name": "pH of 10^-8 M HCl including water autoprotolysis",
+      "max_points": 4,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.2: pH \u2248 8 given, water autoprotolysis ignored."
+    },
+    {
+      "rubric_item": "2.g.4",
+      "rubric_name": "pH of 10^-8 M NaOH including water autoprotolysis",
+      "max_points": 4,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.2: pH = 8 given (both attempts), autoprotolysis ignored."
+    },
+    {
+      "rubric_item": "2.g2.1",
+      "rubric_name": "Answer: no, pH is not always 7",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Answer sheet p.3: states pH is not always 7 because Kw is temperature-dependent."
+    },
+    {
+      "rubric_item": "2.g2.2",
+      "rubric_name": "Justifying equation \u0394rG0 = -RT lnK",
+      "max_points": 2,
+      "awarded_points": 1,
+      "explanation": "Answer sheet p.3: equation pH = 1/2(pKw - log[H3O+]) given and connected to Kw temperature dependence, but no \u0394rG0 = -RT lnK or van't Hoff-type relation."
+    },
+    {
+      "rubric_item": "2.g3.1",
+      "rubric_name": "Ligand deprotonation equation",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "No response to the [Fe(OH2)6](NO3)3 question found on any answer sheet."
+    },
+    {
+      "rubric_item": "2.h.1",
+      "rubric_name": "Boric acid equation H3BO3 + H2O -> B(OH)4- + H+",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.3: H3BO3 + H2O -> H3O+ + H2BO3- treats boric acid as a Br\u00f8nsted acid without the B(OH)4- product, which the rubric marks as wrong."
+    },
+    {
+      "rubric_item": "2.f2.1",
+      "rubric_name": "Definition and derivation of Kw",
+      "max_points": 2,
+      "awarded_points": 1,
+      "explanation": "Answer sheet p.2: Kw = [H3O+][OH-] stated with autoprotolysis equation, but the derivation K = [H3O+][OH-]/[H2O]^2 and Kw = K*[H2O]^2 is missing."
+    },
+    {
+      "rubric_item": "3.a.1",
+      "rubric_name": "AgCl molar solubility and mass per 100 mL",
+      "max_points": 3,
+      "awarded_points": 2,
+      "explanation": "Answer sheet p.3: square-root method correct (1.34e-5 mol/L), but mass computed as 0.019 g instead of ~1.9e-4 g (arithmetic/unit error), and Ksp value 1.8e-10 used instead of given 2e-10."
+    },
+    {
+      "rubric_item": "3.a.2",
+      "rubric_name": "Ag2CrO4 solubility with stoichiometric factor 4",
+      "max_points": 3,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.3: only 'Ag2CrO4 ist deutlich weniger l\u00f6slich'; no Ksp expression, no stoichiometric factor, no calculation."
+    },
+    {
+      "rubric_item": "3.a.3",
+      "rubric_name": "Conclusion: Ag2CrO4 more soluble",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.3: concludes AgCl is better soluble, which is wrong."
+    },
+    {
+      "rubric_item": "3.b.1",
+      "rubric_name": "Common-ion Cl- concentration \u2248 1 mol/L",
+      "max_points": 1,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.3: uses [Cl-] \u2248 0.1 mol (never divided by 0.1 L to give 1 mol/L); concentration incorrect."
+    },
+    {
+      "rubric_item": "3.b.2",
+      "rubric_name": "Dissolved AgCl mass",
+      "max_points": 3,
+      "awarded_points": 1,
+      "explanation": "Answer sheet p.3: correct Ksp approach and gram conversion performed, but [Ag+] = 1.8e-11 mol/L is wrong due to the [Cl-] error (and Ksp 1.8e-10 instead of 2e-10)."
+    },
+    {
+      "rubric_item": "3.c.1",
+      "rubric_name": "Mole balance and excess CN-",
+      "max_points": 2,
+      "awarded_points": 1,
+      "explanation": "Answer sheet p.3: n(Ag+) = 0.05 mol and n(CN-) = 0.20 mol correct, but no consumption balance; excess CN- not determined (0.20 mol carried forward)."
+    },
+    {
+      "rubric_item": "3.c.2",
+      "rubric_name": "Equilibrium concentrations of CN- and complex",
+      "max_points": 3,
+      "awarded_points": 1,
+      "explanation": "Answer sheet p.3-4: dilution to 1.5 L correct, but [CN-] = 0.1333 M (should be 0.067) and complex concentration 0.0333 M not identified as the complex concentration; both equilibrium concentrations wrong."
+    },
+    {
+      "rubric_item": "3.c.3",
+      "rubric_name": "K_D expression and c(Ag+) result",
+      "max_points": 3,
+      "awarded_points": 0,
+      "explanation": "Answer sheet p.3-4: K_D written as c(Ag+)\u00b7c(CN-)\u00b2 = K_D without the complex denominator (wrong expression); result 1.0e-17 mol/L incorrect."
+    },
+    {
+      "rubric_item": "3.d.1",
+      "rubric_name": "Nernst equation setup",
+      "max_points": 3,
+      "awarded_points": 2,
+      "explanation": "Answer sheet p.4: E = E\u00b0 - (RT/nF)\u00b7ln a(Ag+) has the wrong sign convention for the Ag+/Ag reduction potential."
+    },
+    {
+      "rubric_item": "3.d.2",
+      "rubric_name": "Numerical potential value",
+      "max_points": 5,
+      "awarded_points": 1,
+      "explanation": "Answer sheet p.4: evaluation attempted but no correct numerical potential (E \u2248 0.80 V claimed); wrong value and no valid ln evaluation."
+    }
+  ],
+  "human_review_recommended": false,
+  "human_review_reason": ""
+}

@@ -1,0 +1,535 @@
+{
+  "problem_id": "1",
+  "tasks": [
+    {
+      "task_id": "1.a",
+      "problem_id": "1",
+      "title": "Mohr titration chloride equation",
+      "question": "Shared problem data (used by all subtasks): A family filled a swimming pool with water delivered by one of four waterworks; the printed test reports give mass concentrations in mg/L as: Ca2+: 74.6 / 112 / 114 / 95.7; Mg2+: 12.9 / 14.5 / 10.8 / 9.91; Na+: 29.7 / 67.7 / 19.7 / 16.6; K+: 3.54 / 4.87 / 3.16 / 2.87; NH4+: 0.18 / 0.03 / 0.12 / 0.07; Cl-: 144 / 146 / 45 / 21; NO3-: 1.2 / 2.0 / 2.3 / 2.0; NO2-: 0.08 / <0.02 / 0.03 / 0.02; PO4^3-: 0.22 / <0.06 / 0.09 / 0.10 (Works 1-4). The chloride mass concentration is first determined by Mohr precipitation titration. Question: Formulate the reaction equation for the determination of chloride anions by this method.",
+      "max_points": 2.0,
+      "question_pages": [
+        1
+      ],
+      "solution_pages": [
+        1
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Ag+ + Cl- -> AgCl",
+      "criteria": [
+        {
+          "criterion_id": "1.a.1",
+          "name": "Correct precipitation equation",
+          "max_points": 2.0,
+          "rule": "0 points: No equation or an incorrect equation.\n2 points: Correct equation Ag+ + Cl- -> AgCl (equilibrium arrow accepted).",
+          "reference_answer": "Ag+ + Cl- -> AgCl",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.b",
+      "problem_id": "1",
+      "title": "Endpoint detection in Mohr titration",
+      "question": "What is the endpoint detection based on? Formulate the reaction equation.",
+      "max_points": 4.0,
+      "question_pages": [
+        1
+      ],
+      "solution_pages": [
+        1
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "The endpoint detection is based on the formation of brown-coloured silver chromate, which forms from unused (excess) silver cations and the added potassium chromate solution. 2 Ag+ + CrO4^2- -> Ag2CrO4",
+      "criteria": [
+        {
+          "criterion_id": "1.b.1",
+          "name": "Endpoint principle (brown silver chromate)",
+          "max_points": 2.0,
+          "rule": "0 points: No correct statement of the principle.\n2 points: Endpoint based on formation of brown-coloured silver chromate from excess Ag+ ions and added chromate solution.",
+          "reference_answer": "Formation of brown silver chromate from excess Ag+ cations and the added potassium chromate solution.",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.b.2",
+          "name": "Silver chromate formation equation",
+          "max_points": 2.0,
+          "rule": "0 points: No equation or incorrect equation.\n2 points: Correct equation 2 Ag+ + CrO4^2- -> Ag2CrO4 (equilibrium arrow accepted).",
+          "reference_answer": "2 Ag+ + CrO4^2- -> Ag2CrO4",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.c",
+      "problem_id": "1",
+      "title": "Solubility product of AgCl",
+      "question": "In 250 mL water, 4.7E-4 g AgCl dissolve. Calculate the solubility product. M_Ag = 107.87 g/mol; M_Cl = 35.45 g/mol",
+      "max_points": 4.0,
+      "question_pages": [
+        1
+      ],
+      "solution_pages": [
+        1
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "4.7E-4 g AgCl / 250 mL -> 1.88E-3 g/L; 1.88E-3 g mol / 143.32 g l = 1.31E-5 mol/L -> [AgCl] = [Ag+]; K_L = [Ag+][Cl-] = [Ag+]^2 = [Cl-]^2 = 1.72E-10",
+      "criteria": [
+        {
+          "criterion_id": "1.c.1",
+          "name": "Concentration conversion to mol/L",
+          "max_points": 2.0,
+          "rule": "0 points: No correct conversion.\n2 points: Correct conversion 4.7E-4 g/250 mL -> 1.88E-3 g/L -> c = 1.31E-5 mol/L (M_AgCl = 143.32 g/mol); consistent rounding accepted.",
+          "reference_answer": "4.7E-4 g / 250 mL = 1.88E-3 g/L = 1.31E-5 mol/L",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.c.2",
+          "name": "K_L value",
+          "max_points": 2.0,
+          "rule": "0 points: Incorrect or missing K_L.\n2 points: K_L = [Ag+]^2 = (1.31E-5)^2 = 1.72E-10; follow-through on an earlier conversion error accepted; consistent rounding accepted.",
+          "reference_answer": "K_L = [Ag+][Cl-] = [Ag+]^2 = [Cl-]^2 = 1.72E-10",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.d",
+      "problem_id": "1",
+      "title": "Molar solubilities of silver chromate and dichromate",
+      "question": "The solubility product of silver chromate at 25 degrees C is K_L Ag2CrO4 = 4E-12 and that of silver dichromate K_L Ag2Cr2O7 = 2E-7. Write the equilibrium reaction of the precipitation and calculate the molar solubilities (how many mol dissolve in one litre (mol/L)).",
+      "max_points": 8.0,
+      "question_pages": [
+        2
+      ],
+      "solution_pages": [
+        2
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Ag2CrO4 <=> 2 Ag+ + CrO4^2-; K_L Ag2CrO4 = [Ag+]^2 * [CrO4^2-]; L_Ag2CrO4 = [CrO4^2-] = 1/2 [Ag+]; K_L = (2L)^2 * L = 4L^3; L = (K_L/4)^(1/3) = 1E-4 mol/L. Ag2Cr2O7 <=> 2 Ag+ + Cr2O7^2-; K_L Ag2Cr2O7 = [Ag+]^2 * [Cr2O7^2-]; analogously K_L = 4L^3; L = (K_L/4)^(1/3) = 3.68E-3 mol/L",
+      "criteria": [
+        {
+          "criterion_id": "1.d.1",
+          "name": "Silver chromate equilibrium and solubility",
+          "max_points": 4.0,
+          "rule": "0 points: No correct equilibrium or solubility.\n2 points: Correct equilibrium Ag2CrO4 <=> 2 Ag+ + CrO4^2- with K_L expression, but solubility missing or wrong.\n4 points: Correct equilibrium, K_L = 4L^3, and L = 1E-4 mol/L (third root of K_L/4); consistent rounding accepted.",
+          "reference_answer": "Ag2CrO4 <=> 2 Ag+ + CrO4^2-; K_L = [Ag+]^2 [CrO4^2-] = 4L^3; L = (K_L/4)^(1/3) = 1E-4 mol/L",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0,
+            4.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.d.2",
+          "name": "Silver dichromate equilibrium and solubility",
+          "max_points": 4.0,
+          "rule": "0 points: No correct equilibrium or solubility.\n2 points: Correct equilibrium Ag2Cr2O7 <=> 2 Ag+ + Cr2O7^2- with K_L expression, but solubility missing or wrong.\n4 points: Correct equilibrium, K_L = 4L^3, and L = 3.68E-3 mol/L; consistent rounding accepted.",
+          "reference_answer": "Ag2Cr2O7 <=> 2 Ag+ + Cr2O7^2-; K_L = [Ag+]^2 [Cr2O7^2-] = 4L^3; L = (K_L/4)^(1/3) = 3.68E-3 mol/L",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0,
+            4.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": [
+        "The printed solution mislabels two intermediate expressions: it writes 'L_Ag2 CrO4 = [Cr2O7^2-] = 1/2 [Ag+]' and 'K_L Ag2 CrO4 = (2 L_Ag2 Cr2O7)^2 * L_Ag2 Cr2O7' in the dichromate part; these are notation slips for L_Ag2Cr2O7 and K_L Ag2Cr2O7; the final values and treatment are unaffected."
+      ]
+    },
+    {
+      "task_id": "1.e",
+      "problem_id": "1",
+      "title": "pH influence on chromate/dichromate equilibrium",
+      "question": "How does the pH value influence the equilibrium between chromate and dichromate, and what conclusions do you draw for carrying out the chloride determination? Write the chromate/dichromate equilibrium and discuss, on the basis of your previous calculations, the influence of the pH value (no new calculations needed).",
+      "max_points": 4.0,
+      "question_pages": [
+        2
+      ],
+      "solution_pages": [
+        2
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "2 CrO4^2- + 2 H+ <=> Cr2O7^2- + H2O. At low (acidic) pH values the chromate exists as dichromate because of the chromate-dichromate equilibrium. However, silver dichromate, unlike silver chromate, has a larger solubility product (better solubility), so the consumption of silver nitrate solution is then determined too high.",
+      "criteria": [
+        {
+          "criterion_id": "1.e.1",
+          "name": "Chromate/dichromate equilibrium equation",
+          "max_points": 1.0,
+          "rule": "0 points: Missing or incorrect equation.\n1 point: Correct equation 2 CrO4^2- + 2 H+ <=> Cr2O7^2- + H2O (equilibrium arrow accepted).",
+          "reference_answer": "2 CrO4^2- + 2 H+ <=> Cr2O7^2- + H2O",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.e.2",
+          "name": "pH effect and conclusion for titration",
+          "max_points": 3.0,
+          "rule": "0 points: No correct discussion.\n1 point: Correctly states chromate shifts to dichromate at acidic pH, but no consequence for the titration.\n3 points: Full discussion: in acidic solution chromate exists as dichromate; silver dichromate is more soluble (larger K_L) than silver chromate, so the silver nitrate consumption is determined too high (i.e. titration must not be carried out in strongly acidic solution).",
+          "reference_answer": "At low (acidic) pH chromate is present as dichromate; silver dichromate is more soluble (larger K_L), so the AgNO3 consumption is determined too high.",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            3.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.f",
+      "problem_id": "1",
+      "title": "Chloride mass concentration from titrations",
+      "question": "Three samples of the swimming pool water were titrated; the consumptions of a 0.01 mol/L silver nitrate solution for a sample volume of 100 mL water each were: Sample 1: 40.4 mL, Sample 2: 41.5 mL, Sample 3: 40.9 mL. How large is the mass concentration of chloride in mg/L?",
+      "max_points": 4.0,
+      "question_pages": [
+        2
+      ],
+      "solution_pages": [
+        2
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Average consumption V = 40.93 mL. m(Cl-)/1000 mL water = 10 * [AgNO3] * V * M_Cl = 10 * 0.01 mol/L * 40.93 L/1000 * 35.45 g/mol = 0.14510 g/L -> 145.10 mg Cl-/L",
+      "criteria": [
+        {
+          "criterion_id": "1.f.1",
+          "name": "Average titration volume",
+          "max_points": 1.0,
+          "rule": "0 points: Missing or wrong average.\n1 point: Correct average (40.4 + 41.5 + 40.9)/3 = 40.93 mL.",
+          "reference_answer": "V = 40.93 mL",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.f.2",
+          "name": "Chloride mass concentration result",
+          "max_points": 3.0,
+          "rule": "0 points: Missing or wrong result with no valid method.\n1 point: Correct method m(Cl-) = 10 * [AgNO3] * V * M_Cl but a new arithmetic error.\n3 points: Correct method and result 0.14510 g/L = 145.10 mg Cl-/L; consistent rounding and follow-through from the student's own average accepted.",
+          "reference_answer": "m(Cl-) = 10 * 0.01 mol/L * 0.04093 L * 35.45 g/mol = 0.14510 g/L = 145.10 mg/L",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            3.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.g",
+      "problem_id": "1",
+      "title": "Indirect calcium determination via MgEDTA",
+      "question": "The calcium content is determined by complexometric titration with Na2EDTA against murexide as indicator. Why is the calcium determination normally carried out indirectly, i.e. by adding a defined excess of MgEDTA and then titrating the released Mg ions?",
+      "max_points": 4.0,
+      "question_pages": [
+        2
+      ],
+      "solution_pages": [
+        3
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Ca2+ ions form a kinetically inert metal aquo complex in water in which the equilibria establish only slowly, so in a ligand substitution reaction with complexon no drop-accurate colour change can be observed. One reacts the metal salt solution with an MgEDTA excess and titrates the magnesium ions released from the MgEDTA complex with a complexon solution, obtaining a sharp colour change. The prerequisite is that beta_MgEDTA << beta_MEDTA holds.",
+      "criteria": [
+        {
+          "criterion_id": "1.g.1",
+          "name": "Kinetically inert Ca aquo complex explanation",
+          "max_points": 4.0,
+          "rule": "0 points: No relevant correct explanation.\n2 points: Identifies the kinetically inert Ca2+ aquo complex / slow equilibration causing no sharp, drop-accurate colour change, but the remedy (MgEDTA excess giving sharp endpoint via released Mg2+ titration) is missing or vague.\n4 points: Complete explanation including kinetically inert Ca aquo complex, slow ligand substitution, indirect titration of released Mg2+ with sharp colour change, and condition beta_MgEDTA << beta_MEDTA.",
+          "reference_answer": "Ca2+ forms a kinetically inert aquo complex (slow ligand substitution, no sharp endpoint); adding excess MgEDTA allows titration of released Mg2+ with a sharp colour change; requires beta_MgEDTA << beta_MEDTA.",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0,
+            4.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.h",
+      "problem_id": "1",
+      "title": "pH dependence of complexometric titrations",
+      "question": "Are complexometric titrations (reactions of H2EDTA and HInd) influenced by the pH value? Justify your statement with equations.",
+      "max_points": 8.0,
+      "question_pages": [
+        3
+      ],
+      "solution_pages": [
+        3
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Yes, both the H2EDTA/MEDTA equilibrium is pH-dependent (often compensated by high complex formation constants) and the equilibrium for formation of the metal-indicator complex is pH-dependent. The indicator is an indicator acid and changes colour from the indicator acid to the deprotonated form, so the observed colours strongly depend on pH. Equations: M(aq)^2+ + H2EDTA <=> MEDTA + 2 H+; HInd <=> Ind- + H+; Maq + HInd <=> MInd + H+; MInd+ + EDTA^2- + H+ <=> MEDTA + HInd (pH = buffer). The substitution reactions are strongly pH-dependent via the coupled equilibria; complexometric titrations must therefore be carried out with pH control (buffer).",
+      "criteria": [
+        {
+          "criterion_id": "1.h.1",
+          "name": "Yes, with justification via equations",
+          "max_points": 8.0,
+          "rule": "0 points: No correct answer.\n2 points: Correct 'yes' statement but no or essentially wrong justification.\n4 points: Correct 'yes' with partial justification (either the H2EDTA/MEDTA equilibrium or the metal-indicator acid equilibrium with at least one correct supporting equation).\n8 points: Correct 'yes' with complete justification: pH-dependent H2EDTA/MEDTA equilibrium, pH-dependent indicator acid equilibrium HInd <=> Ind- + H+, the substitution equilibria (M^2+ + H2EDTA <=> MEDTA + 2 H+; MInd + EDTA <=> MEDTA + HInd), and the conclusion that titrations must be run in buffered solution.",
+          "reference_answer": "Yes; both H2EDTA/MEDTA and metal-indicator complex formation equilibria are pH-dependent (indicator is an indicator acid); see the four supplied equations; titrations must be pH-controlled (buffered).",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0,
+            4.0,
+            8.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.i",
+      "problem_id": "1",
+      "title": "Calcium mass concentration from EDTA titrations",
+      "question": "In total three samples were titrated and the following consumptions of a 0.01 mol/L Na2EDTA solution for a sample volume of 100 mL water each were determined: Sample 1: 27.9 mL, Sample 2: 28.4 mL, Sample 3: 28.0 mL. How large is the mass concentration of calcium in mg/L? M_Ca = 40.08 g/mol",
+      "max_points": 4.0,
+      "question_pages": [
+        3
+      ],
+      "solution_pages": [
+        3
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Average consumption V = 28.10 mL. m(Ca2+)/1000 mL water = 10 * [Na2EDTA] * V * M_Ca = 10 * 0.01 mol/L * 28.10 L/1000 * 40.08 g/mol = 0.11262 g/L -> 112.62 mg/L",
+      "criteria": [
+        {
+          "criterion_id": "1.i.1",
+          "name": "Average titration volume",
+          "max_points": 1.0,
+          "rule": "0 points: Missing or wrong average.\n1 point: Correct average (27.9 + 28.4 + 28.0)/3 = 28.10 mL.",
+          "reference_answer": "V = 28.10 mL",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.i.2",
+          "name": "Calcium mass concentration result",
+          "max_points": 3.0,
+          "rule": "0 points: Missing or wrong result with no valid method.\n1 point: Correct method m(Ca) = 10 * [Na2EDTA] * V * M_Ca but a new arithmetic error.\n3 points: Correct method and result 0.11262 g/L = 112.62 mg/L; consistent rounding and follow-through from the student's own average accepted.",
+          "reference_answer": "m(Ca2+) = 10 * 0.01 mol/L * 0.02810 L * 40.08 g/mol = 0.11262 g/L = 112.62 mg/L",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            3.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.j",
+      "problem_id": "1",
+      "title": "Identifying the supplying waterworks",
+      "question": "From which waterworks was the water delivered? (Use the waterworks table in the shared problem data and the titration results from tasks 1.f and 1.i.)",
+      "max_points": 2.0,
+      "question_pages": [
+        3
+      ],
+      "solution_pages": [
+        3
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "The water must come from Works 2 (Work 2).",
+      "criteria": [
+        {
+          "criterion_id": "1.j.1",
+          "name": "Correct waterworks identified",
+          "max_points": 2.0,
+          "rule": "0 points: Wrong or missing waterworks.\n2 points: Work 2 identified (measured Cl- about 145 mg/L and Ca about 112.6 mg/L match Work 2: Cl- 146, Ca 112 mg/L); a justified assignment based on the student's own consistent results from 1.f/1.i is accepted.",
+          "reference_answer": "The water must come from Work 2.",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.k",
+      "problem_id": "1",
+      "title": "Cost of salting the pool to 1% chloride",
+      "question": "Salty baths are said to be very healthy and the family wants to raise the mass fraction of chloride in the pool water to 1%. One kilogram of pure table salt costs about 6 CHF. The pool has a base area of 5 x 6 m^2 and the fill height is 1.6 m; the density of the delivered water is 1 g/cm^3. How expensive would it be to achieve the desired mass fraction of chloride by adding table salt? M_Na = 23 g/mol. (Assume a chloride content of 20 mg per 100 mL bath water; this figure does not correspond to the result of 1.f.)",
+      "max_points": 4.0,
+      "question_pages": [
+        3
+      ],
+      "solution_pages": [
+        4
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Pool size: 5 m x 6 m x 1.6 m = 48 m^3 = 48000 L with a mass of 48000 kg. Present chloride: 20 mg per 100 mL -> 0.2 g/L, so 48000 L contain 0.2 g/L * 48000 L = 9.6 kg chloride. Add x kg sodium chloride; x kg NaCl contain x * 35.45/58.45 kg Cl-; total solution mass (48000 + x) kg. Setting [x * 35.45/58.45 + 9.6] kg = 0.01 * (48000 + x) kg: 0.6065x = 480 + 0.01x - 9.6, x = 470.4/0.5965 = 788.6 kg salt required; price about 4732 CHF.",
+      "criteria": [
+        {
+          "criterion_id": "1.k.1",
+          "name": "Pool volume/mass and initial chloride",
+          "max_points": 1.0,
+          "rule": "0 points: Missing or wrong.\n1 point: Correct pool volume 48 m^3 = 48000 kg (density 1 g/cm^3) and initial chloride 0.2 g/L * 48000 L = 9.6 kg.",
+          "reference_answer": "48000 L / 48000 kg; initial Cl- = 9.6 kg",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.k.2",
+          "name": "Salt mass equation and solution",
+          "max_points": 2.0,
+          "rule": "0 points: No correct mass balance.\n1 point: Correct mass balance set-up (Cl- from x kg NaCl = x*35.45/58.45; condition 1% of total mass 48000 + x) but wrong or no solution.\n2 points: Correct set-up and solution x = 788.6 kg; follow-through from the student's own earlier values accepted.",
+          "reference_answer": "x * 35.45/58.45 + 9.6 = 0.01 * (48000 + x); x = 788.6 kg",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.k.3",
+          "name": "Cost calculation",
+          "max_points": 1.0,
+          "rule": "0 points: Missing or wrong cost.\n1 point: Correct cost 788.6 kg * 6 CHF/kg = about 4732 CHF; follow-through from the student's own salt mass accepted.",
+          "reference_answer": "About 4732 CHF",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.l",
+      "problem_id": "1",
+      "title": "Qualitative detection reactions for six ions",
+      "question": "The pool water contains the ions Ca2+, Mg2+, Na+, K+, NH4+, Cl-, NO3-, NO2- and PO4^3- listed in the waterworks table plus unlisted traces of other ions; ammonium, nitrite and phosphate are present only in traces. Give a qualitative detection reaction for each of the ions Ca2+, Mg2+, Na+, K+, Cl- and NO3-.",
+      "max_points": 12.0,
+      "question_pages": [
+        4
+      ],
+      "solution_pages": [
+        4
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Ca2+: Ca2+ + C2O4^2- -> CaC2O4 (precipitate). Mg2+: Mg2+ + NaH2PO4 + NH3 + OH- -> MgNH4PO4 (precipitate, crystalline form) + Na+ + H2O. Na+: Na+ by flame colouring (hand spectroscope). K+: K+ + HClO4 -> KClO4 (precipitate, crystalline form) + H+. Cl-: Ag+ + Cl- -> AgCl (precipitate; NH3 solution dissolves (I-), (NH4)2CO3 solution (Br-)). NO3-: Fe2+ + NO3- + 4 H+ -> 3 Fe3+ + NO + 2 H2O; [Fe(H2O)6]^2+ + NO -> [Fe(H2O)5NO]^2+ + H2O (ring test).",
+      "criteria": [
+        {
+          "criterion_id": "1.l.1",
+          "name": "Detection reactions Ca2+, Mg2+, Na+",
+          "max_points": 6.0,
+          "rule": "0 points: No ion receives a chemically valid detection reaction with equation or clear principle.\n2 points: One of Ca2+, Mg2+, Na+ receives a valid detection reaction (e.g. Ca2+ oxalate precipitation, Mg2+ magnesium ammonium phosphate precipitation, Na+ flame colouring / hand spectroscope).\n4 points: Two of the three ions receive valid detection reactions.\n6 points: All three ions (Ca2+, Mg2+, Na+) receive valid detection reactions with equation or clear principle.",
+          "reference_answer": "Ca2+: Ca2+ + C2O4^2- -> CaC2O4; Mg2+: Mg2+ + NaH2PO4 + NH3 + OH- -> MgNH4PO4 + Na+ + H2O; Na+: flame colouring (hand spectroscope)",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0,
+            4.0,
+            6.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.l.2",
+          "name": "Detection reactions K+, Cl-, NO3-",
+          "max_points": 6.0,
+          "rule": "0 points: No ion receives a chemically valid detection reaction with equation or clear principle.\n2 points: One of K+, Cl-, NO3- receives a valid detection reaction (e.g. K+ perchlorate precipitation, Cl- AgCl precipitation, NO3- ring test with Fe2+).\n4 points: Two of the three ions receive valid detection reactions.\n6 points: All three ions (K+, Cl-, NO3-) receive valid detection reactions with equation or clear principle.",
+          "reference_answer": "K+: K+ + HClO4 -> KClO4; Cl-: Ag+ + Cl- -> AgCl; NO3-: Fe2+ + NO3- + 4 H+ -> 3 Fe3+ + NO + 2 H2O, [Fe(H2O)6]^2+ + NO -> [Fe(H2O)5NO]^2+ + H2O (ring test)",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0,
+            4.0,
+            6.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    }
+  ],
+  "review_notes": [
+    "Original exam title (page 1): 'Schriftliche Kontrolle Praktikum 2022-FP'; translated here as 'Written Examination Practical Course 2022-FP'.",
+    "Task 1.d printed solution contains notation slips (L_Ag2CrO4 / K_L Ag2CrO4 labels used where L_Ag2Cr2O7 / K_L Ag2Cr2O7 are meant); final values 1E-4 mol/L and 3.68E-3 mol/L are unaffected; see task-level review note.",
+    "All question and solution page references in the plan were verified against the source PDFs and are correct; no locator corrections were needed."
+  ]
+}

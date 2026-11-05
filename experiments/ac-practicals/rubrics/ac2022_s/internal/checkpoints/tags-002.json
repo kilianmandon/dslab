@@ -1,0 +1,424 @@
+{
+  "problem_id": "2",
+  "tasks": [
+    {
+      "task_id": "2.a",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "No visual data needed.",
+        "requires_image_output": "Numerical pH answer only.",
+        "requires_calculations": "Weak-acid pH computation with pKs.",
+        "requires_table_interpretation": "No table involved.",
+        "requires_equation_balancing": "No equation needed.",
+        "requires_chemical_equations": "Equilibrium reasoning suffices.",
+        "requires_explanation": "A computed value is requested.",
+        "requires_cross_task_context": "Self-contained with given pKs.",
+        "requires_unit_conversion": "Concentration already given.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ]
+    },
+    {
+      "task_id": "2.b",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "No visual data.",
+        "requires_image_output": "Numeric pH answer.",
+        "requires_calculations": "Henderson-Hasselbalch half-equivalence pH.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "No equation.",
+        "requires_chemical_equations": "Equilibrium relation suffices.",
+        "requires_explanation": "Value only requested.",
+        "requires_cross_task_context": "Uses given pKs only.",
+        "requires_unit_conversion": "No conversion.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ]
+    },
+    {
+      "task_id": "2.c",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "No visual data.",
+        "requires_image_output": "Numeric pH.",
+        "requires_calculations": "Multi-step Kb-based pH calculation.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Equilibrium expressions, not balancing.",
+        "requires_chemical_equations": "Acetate hydrolysis equilibrium used.",
+        "requires_explanation": "Value requested.",
+        "requires_cross_task_context": "Independent computation.",
+        "requires_unit_conversion": "Volume doubling dilution must be accounted.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ]
+    },
+    {
+      "task_id": "2.d",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": true,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Indicator table given as text.",
+        "requires_image_output": "Choice of indicator.",
+        "requires_calculations": "No arithmetic required.",
+        "requires_table_interpretation": "Must compare indicator pH ranges in table.",
+        "requires_equation_balancing": "None.",
+        "requires_chemical_equations": "None.",
+        "requires_explanation": "Selection, not justification.",
+        "requires_cross_task_context": "Choice depends on equivalence pH from 2c.",
+        "requires_unit_conversion": "No.",
+        "requires_nomenclature": "Indicator names given.",
+        "requires_structure_from_name": "No.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "No.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ]
+    },
+    {
+      "task_id": "2.e",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": true,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": true,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "No source image.",
+        "requires_image_output": "Sketch of titration curve required.",
+        "requires_calculations": "Inflection pH values stated, no new arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "None.",
+        "requires_chemical_equations": "None.",
+        "requires_explanation": "Describe curve course.",
+        "requires_cross_task_context": "Uses pH values from 2b/2c and indicator from 2d.",
+        "requires_unit_conversion": "No.",
+        "requires_nomenclature": "No.",
+        "requires_structure_from_name": "No.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "No.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ]
+    },
+    {
+      "task_id": "2.f",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "None.",
+        "requires_image_output": "Numeric answer.",
+        "requires_calculations": "Recall of pKa rule, no arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "None.",
+        "requires_chemical_equations": "None.",
+        "requires_explanation": "Value only.",
+        "requires_cross_task_context": "pKs given in problem 2 stem.",
+        "requires_unit_conversion": "No.",
+        "requires_nomenclature": "No.",
+        "requires_structure_from_name": "No.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "No.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ]
+    },
+    {
+      "task_id": "2.g",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "None.",
+        "requires_image_output": "Numeric pH values.",
+        "requires_calculations": "pH of four solutions including Kw quadratic for 10^-8 M cases.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Equilibrium expressions, not balancing.",
+        "requires_chemical_equations": "Water autoprotolysis equilibrium used.",
+        "requires_explanation": "Values requested.",
+        "requires_cross_task_context": "Self-contained.",
+        "requires_unit_conversion": "Concentrations given directly.",
+        "requires_nomenclature": "No.",
+        "requires_structure_from_name": "No.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "No.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ]
+    },
+    {
+      "task_id": "2.g2",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "None.",
+        "requires_image_output": "Text answer.",
+        "requires_calculations": "Conceptual justification, no arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Autoprotolysis equation, no balancing choice needed.",
+        "requires_chemical_equations": "Justification via equilibrium equation required.",
+        "requires_explanation": "Justify whether pH 7 at all temperatures.",
+        "requires_cross_task_context": "No.",
+        "requires_unit_conversion": "No.",
+        "requires_nomenclature": "No.",
+        "requires_structure_from_name": "No.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "No.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria",
+        "thermodynamics"
+      ]
+    },
+    {
+      "task_id": "2.g3",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "None.",
+        "requires_image_output": "Written equation only.",
+        "requires_calculations": "No arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Simple aquo-complex deprotonation, no coefficient choice of substance.",
+        "requires_chemical_equations": "Reaction equation for aqua-complex acidity required.",
+        "requires_explanation": "Explanation via equation.",
+        "requires_cross_task_context": "No.",
+        "requires_unit_conversion": "No.",
+        "requires_nomenclature": "Name given.",
+        "requires_structure_from_name": "No structure construction needed.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "Single deprotonation step, mechanism not required.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ]
+    },
+    {
+      "task_id": "2.h",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "None.",
+        "requires_image_output": "Written equation.",
+        "requires_calculations": "None.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Simple acid-base equation.",
+        "requires_chemical_equations": "Reaction equation for boric acid required.",
+        "requires_explanation": "Why it reacts acidic.",
+        "requires_cross_task_context": "No.",
+        "requires_unit_conversion": "No.",
+        "requires_nomenclature": "No.",
+        "requires_structure_from_name": "No.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "Mechanism not demanded.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ]
+    },
+    {
+      "task_id": "2.f2",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "None.",
+        "requires_image_output": "Text/equation answer.",
+        "requires_calculations": "None.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Copying derivation, no coefficient choices.",
+        "requires_chemical_equations": "Derivation from autoprotolysis equilibrium equation required.",
+        "requires_explanation": "Definition and derivation requested.",
+        "requires_cross_task_context": "No.",
+        "requires_unit_conversion": "No.",
+        "requires_nomenclature": "No.",
+        "requires_structure_from_name": "No.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "No.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ]
+    }
+  ]
+}

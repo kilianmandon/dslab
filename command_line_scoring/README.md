@@ -70,6 +70,32 @@ python compile_ai_grades.py --config workspaces/my_exam/exam_config.json --requi
 
 The example starts with `approved_for_scoring=false`. Real uploads are blocked until the local configuration is explicitly approved. This is an operator guard, not an institutional approval system.
 
+## Score submissions outside a generated bundle
+
+Use a generated `exam_config.json` directly, selecting submission and output
+folders on the command line:
+
+```bash
+python command_line_scoring/score_exams.py \
+  --config experiments/my-experiment/rubrics/my-exam/bundle/exam_config.json \
+  --input-dir experiments/my-experiment/samples/my-exam \
+  --output-dir experiments/my-experiment/scores/my-exam \
+  --id-from-filename
+```
+
+Run this example from the repository root. Both directory options resolve
+relative to the shell's working directory. `--id-from-filename` treats the full
+filename stem as a text identifier, so `qwen27b_01.pdf` has ID `qwen27b_01`;
+`--student` uses that ID too. Duplicate IDs ignoring case are still rejected.
+Without these options, the configured paths and filename rules apply as before.
+Overrides are recorded in the existing provenance sidecar; the bundle and its
+configuration are not rewritten. The scoring result JSON format is unchanged.
+
+New bundles from this repository's rubric generator enable scoring by default
+(`approved_for_scoring=true`). This enables the direct handoff; it does not
+certify the generated rubric's scientific correctness. The scorer still honors
+`false` in other configurations. Add `--check` for optional local validation.
+
 ## Use Swiss AI with the rubric generator's setup
 
 Set `SCORING_PROVIDER=swissai`. The scorer uses `SWISSAI_RESEARCH_API_KEY` and `SWISSAI_MODEL`, with the same endpoint as the rubric generator. Exported shell variables take precedence over the exam workspace's `.env`; missing Swiss AI values fall back to the sibling `rubric-generation/.env`. No key needs to be copied when that file is already configured. A standalone toolkit can use the workspace `.env` instead.

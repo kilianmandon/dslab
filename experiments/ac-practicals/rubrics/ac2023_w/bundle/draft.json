@@ -1,0 +1,2061 @@
+{
+  "schema_version": 1,
+  "exam_id": "AC-Praktikum_2023_W_9d51184d",
+  "title": "Written Practical Examination 2022-FP (Chemistry)",
+  "language": "en",
+  "expected_total_max_points": 118.0,
+  "tasks": [
+    {
+      "task_id": "1.a",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question; table data not needed for the equation.",
+        "requires_image_output": "Answer is a written equation only.",
+        "requires_calculations": "No numerical work required.",
+        "requires_table_interpretation": "Table of waterworks data not needed here.",
+        "requires_equation_balancing": "Student must formulate balanced AgCl precipitation equation.",
+        "requires_chemical_equations": "Requires writing the Mohr precipitation reaction.",
+        "requires_explanation": "Only an equation is requested.",
+        "requires_cross_task_context": "Standalone formulation of the titration reaction.",
+        "requires_unit_conversion": "No units involved.",
+        "requires_nomenclature": "No naming required.",
+        "requires_structure_from_name": "No structures requested.",
+        "requires_name_from_structure": "No structures given.",
+        "requires_reaction_mechanism": "No elementary steps needed.",
+        "requires_stereochemistry": "No spatial reasoning."
+      },
+      "topics": [
+        "precipitation_titration"
+      ],
+      "problem_id": "1",
+      "title": "Mohr titration chloride equation",
+      "question": "Shared problem data (used by all subtasks): A family filled a swimming pool with water delivered by one of four waterworks; the printed test reports give mass concentrations in mg/L as: Ca2+: 74.6 / 112 / 114 / 95.7; Mg2+: 12.9 / 14.5 / 10.8 / 9.91; Na+: 29.7 / 67.7 / 19.7 / 16.6; K+: 3.54 / 4.87 / 3.16 / 2.87; NH4+: 0.18 / 0.03 / 0.12 / 0.07; Cl-: 144 / 146 / 45 / 21; NO3-: 1.2 / 2.0 / 2.3 / 2.0; NO2-: 0.08 / <0.02 / 0.03 / 0.02; PO4^3-: 0.22 / <0.06 / 0.09 / 0.10 (Works 1-4). The chloride mass concentration is first determined by Mohr precipitation titration. Question: Formulate the reaction equation for the determination of chloride anions by this method.",
+      "max_points": 2.0,
+      "question_pages": [
+        1
+      ],
+      "solution_pages": [
+        1
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Ag+ + Cl- -> AgCl",
+      "criteria": [
+        {
+          "criterion_id": "1.a.1",
+          "name": "Correct precipitation equation",
+          "max_points": 2.0,
+          "rule": "0 points: No equation or an incorrect equation.\n2 points: Correct equation Ag+ + Cl- -> AgCl (equilibrium arrow accepted).",
+          "reference_answer": "Ag+ + Cl- -> AgCl",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.b",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Written equation suffices.",
+        "requires_calculations": "No numerical work.",
+        "requires_table_interpretation": "No table needed.",
+        "requires_equation_balancing": "Balanced silver chromate formation equation required.",
+        "requires_chemical_equations": "Requires endpoint reaction equation.",
+        "requires_explanation": "Must explain what the endpoint detection is based on.",
+        "requires_cross_task_context": "Based on Mohr method introduction only.",
+        "requires_unit_conversion": "No units.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism steps.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "precipitation_titration"
+      ],
+      "problem_id": "1",
+      "title": "Endpoint detection in Mohr titration",
+      "question": "What is the endpoint detection based on? Formulate the reaction equation.",
+      "max_points": 4.0,
+      "question_pages": [
+        1
+      ],
+      "solution_pages": [
+        1
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "The endpoint detection is based on the formation of brown-coloured silver chromate, which forms from unused (excess) silver cations and the added potassium chromate solution. 2 Ag+ + CrO4^2- -> Ag2CrO4",
+      "criteria": [
+        {
+          "criterion_id": "1.b.1",
+          "name": "Endpoint principle (brown silver chromate)",
+          "max_points": 2.0,
+          "rule": "0 points: No correct statement of the principle.\n2 points: Endpoint based on formation of brown-coloured silver chromate from excess Ag+ ions and added chromate solution.",
+          "reference_answer": "Formation of brown silver chromate from excess Ag+ cations and the added potassium chromate solution.",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.b.2",
+          "name": "Silver chromate formation equation",
+          "max_points": 2.0,
+          "rule": "0 points: No equation or incorrect equation.\n2 points: Correct equation 2 Ag+ + CrO4^2- -> Ag2CrO4 (equilibrium arrow accepted).",
+          "reference_answer": "2 Ag+ + CrO4^2- -> Ag2CrO4",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.c",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Numerical answer only.",
+        "requires_calculations": "Requires computing molar solubility and K_L from mass data.",
+        "requires_table_interpretation": "No table needed.",
+        "requires_equation_balancing": "No balancing required.",
+        "requires_chemical_equations": "No equation requested.",
+        "requires_explanation": "Only a calculation.",
+        "requires_cross_task_context": "Self-contained data given.",
+        "requires_unit_conversion": "Grams in 250 mL must be converted to mol/L.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "solubility_equilibria",
+        "stoichiometry"
+      ],
+      "problem_id": "1",
+      "title": "Solubility product of AgCl",
+      "question": "In 250 mL water, 4.7E-4 g AgCl dissolve. Calculate the solubility product. M_Ag = 107.87 g/mol; M_Cl = 35.45 g/mol",
+      "max_points": 4.0,
+      "question_pages": [
+        1
+      ],
+      "solution_pages": [
+        1
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "4.7E-4 g AgCl / 250 mL -> 1.88E-3 g/L; 1.88E-3 g mol / 143.32 g l = 1.31E-5 mol/L -> [AgCl] = [Ag+]; K_L = [Ag+][Cl-] = [Ag+]^2 = [Cl-]^2 = 1.72E-10",
+      "criteria": [
+        {
+          "criterion_id": "1.c.1",
+          "name": "Concentration conversion to mol/L",
+          "max_points": 2.0,
+          "rule": "0 points: No correct conversion.\n2 points: Correct conversion 4.7E-4 g/250 mL -> 1.88E-3 g/L -> c = 1.31E-5 mol/L (M_AgCl = 143.32 g/mol); consistent rounding accepted.",
+          "reference_answer": "4.7E-4 g / 250 mL = 1.88E-3 g/L = 1.31E-5 mol/L",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.c.2",
+          "name": "K_L value",
+          "max_points": 2.0,
+          "rule": "0 points: Incorrect or missing K_L.\n2 points: K_L = [Ag+]^2 = (1.31E-5)^2 = 1.72E-10; follow-through on an earlier conversion error accepted; consistent rounding accepted.",
+          "reference_answer": "K_L = [Ag+][Cl-] = [Ag+]^2 = [Cl-]^2 = 1.72E-10",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.d",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Equations and numbers only.",
+        "requires_calculations": "Molar solubilities must be computed from K_L values.",
+        "requires_table_interpretation": "No table needed.",
+        "requires_equation_balancing": "Dissolution equilibria with correct stoichiometry required.",
+        "requires_chemical_equations": "Precipitation/dissolution equilibrium equations requested.",
+        "requires_explanation": "No qualitative discussion requested.",
+        "requires_cross_task_context": "K_L values given in the task itself.",
+        "requires_unit_conversion": "No unit changes.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "solubility_equilibria",
+        "precipitation_titration"
+      ],
+      "problem_id": "1",
+      "title": "Molar solubilities of silver chromate and dichromate",
+      "question": "The solubility product of silver chromate at 25 degrees C is K_L Ag2CrO4 = 4E-12 and that of silver dichromate K_L Ag2Cr2O7 = 2E-7. Write the equilibrium reaction of the precipitation and calculate the molar solubilities (how many mol dissolve in one litre (mol/L)).",
+      "max_points": 8.0,
+      "question_pages": [
+        2
+      ],
+      "solution_pages": [
+        2
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Ag2CrO4 <=> 2 Ag+ + CrO4^2-; K_L Ag2CrO4 = [Ag+]^2 * [CrO4^2-]; L_Ag2CrO4 = [CrO4^2-] = 1/2 [Ag+]; K_L = (2L)^2 * L = 4L^3; L = (K_L/4)^(1/3) = 1E-4 mol/L. Ag2Cr2O7 <=> 2 Ag+ + Cr2O7^2-; K_L Ag2Cr2O7 = [Ag+]^2 * [Cr2O7^2-]; analogously K_L = 4L^3; L = (K_L/4)^(1/3) = 3.68E-3 mol/L",
+      "criteria": [
+        {
+          "criterion_id": "1.d.1",
+          "name": "Silver chromate equilibrium and solubility",
+          "max_points": 4.0,
+          "rule": "0 points: No correct equilibrium or solubility.\n2 points: Correct equilibrium Ag2CrO4 <=> 2 Ag+ + CrO4^2- with K_L expression, but solubility missing or wrong.\n4 points: Correct equilibrium, K_L = 4L^3, and L = 1E-4 mol/L (third root of K_L/4); consistent rounding accepted.",
+          "reference_answer": "Ag2CrO4 <=> 2 Ag+ + CrO4^2-; K_L = [Ag+]^2 [CrO4^2-] = 4L^3; L = (K_L/4)^(1/3) = 1E-4 mol/L",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0,
+            4.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.d.2",
+          "name": "Silver dichromate equilibrium and solubility",
+          "max_points": 4.0,
+          "rule": "0 points: No correct equilibrium or solubility.\n2 points: Correct equilibrium Ag2Cr2O7 <=> 2 Ag+ + Cr2O7^2- with K_L expression, but solubility missing or wrong.\n4 points: Correct equilibrium, K_L = 4L^3, and L = 3.68E-3 mol/L; consistent rounding accepted.",
+          "reference_answer": "Ag2Cr2O7 <=> 2 Ag+ + Cr2O7^2-; K_L = [Ag+]^2 [Cr2O7^2-] = 4L^3; L = (K_L/4)^(1/3) = 3.68E-3 mol/L",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0,
+            4.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": [
+        "The printed solution mislabels two intermediate expressions: it writes 'L_Ag2 CrO4 = [Cr2O7^2-] = 1/2 [Ag+]' and 'K_L Ag2 CrO4 = (2 L_Ag2 Cr2O7)^2 * L_Ag2 Cr2O7' in the dichromate part; these are notation slips for L_Ag2Cr2O7 and K_L Ag2Cr2O7; the final values and treatment are unaffected."
+      ]
+    },
+    {
+      "task_id": "1.e",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Equation and discussion only.",
+        "requires_calculations": "Explicitly no new calculations needed.",
+        "requires_table_interpretation": "No table needed.",
+        "requires_equation_balancing": "Chromate/dichromate equilibrium must be written balanced.",
+        "requires_chemical_equations": "Requires the chromate/dichromate equilibrium equation.",
+        "requires_explanation": "Requires discussion of pH influence and conclusions.",
+        "requires_cross_task_context": "Must use solubility results from 1d in the discussion.",
+        "requires_unit_conversion": "No units.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism steps.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "solubility_equilibria",
+        "acid_base_equilibria",
+        "precipitation_titration"
+      ],
+      "problem_id": "1",
+      "title": "pH influence on chromate/dichromate equilibrium",
+      "question": "How does the pH value influence the equilibrium between chromate and dichromate, and what conclusions do you draw for carrying out the chloride determination? Write the chromate/dichromate equilibrium and discuss, on the basis of your previous calculations, the influence of the pH value (no new calculations needed).",
+      "max_points": 4.0,
+      "question_pages": [
+        2
+      ],
+      "solution_pages": [
+        2
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "2 CrO4^2- + 2 H+ <=> Cr2O7^2- + H2O. At low (acidic) pH values the chromate exists as dichromate because of the chromate-dichromate equilibrium. However, silver dichromate, unlike silver chromate, has a larger solubility product (better solubility), so the consumption of silver nitrate solution is then determined too high.",
+      "criteria": [
+        {
+          "criterion_id": "1.e.1",
+          "name": "Chromate/dichromate equilibrium equation",
+          "max_points": 1.0,
+          "rule": "0 points: Missing or incorrect equation.\n1 point: Correct equation 2 CrO4^2- + 2 H+ <=> Cr2O7^2- + H2O (equilibrium arrow accepted).",
+          "reference_answer": "2 CrO4^2- + 2 H+ <=> Cr2O7^2- + H2O",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.e.2",
+          "name": "pH effect and conclusion for titration",
+          "max_points": 3.0,
+          "rule": "0 points: No correct discussion.\n1 point: Correctly states chromate shifts to dichromate at acidic pH, but no consequence for the titration.\n3 points: Full discussion: in acidic solution chromate exists as dichromate; silver dichromate is more soluble (larger K_L) than silver chromate, so the silver nitrate consumption is determined too high (i.e. titration must not be carried out in strongly acidic solution).",
+          "reference_answer": "At low (acidic) pH chromate is present as dichromate; silver dichromate is more soluble (larger K_L), so the AgNO3 consumption is determined too high.",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            3.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.f",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only data.",
+        "requires_image_output": "Numerical answer only.",
+        "requires_calculations": "Titration volumes must be averaged and converted to mass concentration.",
+        "requires_table_interpretation": "Only a short list of volumes, not a table.",
+        "requires_equation_balancing": "No balancing needed.",
+        "requires_chemical_equations": "No equation requested.",
+        "requires_explanation": "Only calculation.",
+        "requires_cross_task_context": "Titration data supplied in the task itself.",
+        "requires_unit_conversion": "mol/L titrant to mg/L chloride via molar mass and sample volume.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "precipitation_titration",
+        "stoichiometry"
+      ],
+      "problem_id": "1",
+      "title": "Chloride mass concentration from titrations",
+      "question": "Three samples of the swimming pool water were titrated; the consumptions of a 0.01 mol/L silver nitrate solution for a sample volume of 100 mL water each were: Sample 1: 40.4 mL, Sample 2: 41.5 mL, Sample 3: 40.9 mL. How large is the mass concentration of chloride in mg/L?",
+      "max_points": 4.0,
+      "question_pages": [
+        2
+      ],
+      "solution_pages": [
+        2
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Average consumption V = 40.93 mL. m(Cl-)/1000 mL water = 10 * [AgNO3] * V * M_Cl = 10 * 0.01 mol/L * 40.93 L/1000 * 35.45 g/mol = 0.14510 g/L -> 145.10 mg Cl-/L",
+      "criteria": [
+        {
+          "criterion_id": "1.f.1",
+          "name": "Average titration volume",
+          "max_points": 1.0,
+          "rule": "0 points: Missing or wrong average.\n1 point: Correct average (40.4 + 41.5 + 40.9)/3 = 40.93 mL.",
+          "reference_answer": "V = 40.93 mL",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.f.2",
+          "name": "Chloride mass concentration result",
+          "max_points": 3.0,
+          "rule": "0 points: Missing or wrong result with no valid method.\n1 point: Correct method m(Cl-) = 10 * [AgNO3] * V * M_Cl but a new arithmetic error.\n3 points: Correct method and result 0.14510 g/L = 145.10 mg Cl-/L; consistent rounding and follow-through from the student's own average accepted.",
+          "reference_answer": "m(Cl-) = 10 * 0.01 mol/L * 0.04093 L * 35.45 g/mol = 0.14510 g/L = 145.10 mg/L",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            3.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.g",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Text answer only.",
+        "requires_calculations": "No calculation requested.",
+        "requires_table_interpretation": "No table needed.",
+        "requires_equation_balancing": "No equation requested.",
+        "requires_chemical_equations": "Question asks only for reasoning, no equation required.",
+        "requires_explanation": "Asks why indirect determination is used; conceptual justification.",
+        "requires_cross_task_context": "Based on the given Ca determination setup only.",
+        "requires_unit_conversion": "No units.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism drawing.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "complexometric_titration"
+      ],
+      "problem_id": "1",
+      "title": "Indirect calcium determination via MgEDTA",
+      "question": "The calcium content is determined by complexometric titration with Na2EDTA against murexide as indicator. Why is the calcium determination normally carried out indirectly, i.e. by adding a defined excess of MgEDTA and then titrating the released Mg ions?",
+      "max_points": 4.0,
+      "question_pages": [
+        2
+      ],
+      "solution_pages": [
+        3
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Ca2+ ions form a kinetically inert metal aquo complex in water in which the equilibria establish only slowly, so in a ligand substitution reaction with complexon no drop-accurate colour change can be observed. One reacts the metal salt solution with an MgEDTA excess and titrates the magnesium ions released from the MgEDTA complex with a complexon solution, obtaining a sharp colour change. The prerequisite is that beta_MgEDTA << beta_MEDTA holds.",
+      "criteria": [
+        {
+          "criterion_id": "1.g.1",
+          "name": "Kinetically inert Ca aquo complex explanation",
+          "max_points": 4.0,
+          "rule": "0 points: No relevant correct explanation.\n2 points: Identifies the kinetically inert Ca2+ aquo complex / slow equilibration causing no sharp, drop-accurate colour change, but the remedy (MgEDTA excess giving sharp endpoint via released Mg2+ titration) is missing or vague.\n4 points: Complete explanation including kinetically inert Ca aquo complex, slow ligand substitution, indirect titration of released Mg2+ with sharp colour change, and condition beta_MgEDTA << beta_MEDTA.",
+          "reference_answer": "Ca2+ forms a kinetically inert aquo complex (slow ligand substitution, no sharp endpoint); adding excess MgEDTA allows titration of released Mg2+ with a sharp colour change; requires beta_MgEDTA << beta_MEDTA.",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0,
+            4.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.h",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Equations and text only.",
+        "requires_calculations": "No numerical work.",
+        "requires_table_interpretation": "No table needed.",
+        "requires_equation_balancing": "Justifying equations for H2EDTA and HInd must be balanced.",
+        "requires_chemical_equations": "Requires writing equilibrium equations for EDTA and indicator.",
+        "requires_explanation": "Requires reasoned answer on pH dependence.",
+        "requires_cross_task_context": "Self-contained question.",
+        "requires_unit_conversion": "No units.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "Equilibria, not elementary mechanisms.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "complexometric_titration",
+        "acid_base_equilibria"
+      ],
+      "problem_id": "1",
+      "title": "pH dependence of complexometric titrations",
+      "question": "Are complexometric titrations (reactions of H2EDTA and HInd) influenced by the pH value? Justify your statement with equations.",
+      "max_points": 8.0,
+      "question_pages": [
+        3
+      ],
+      "solution_pages": [
+        3
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Yes, both the H2EDTA/MEDTA equilibrium is pH-dependent (often compensated by high complex formation constants) and the equilibrium for formation of the metal-indicator complex is pH-dependent. The indicator is an indicator acid and changes colour from the indicator acid to the deprotonated form, so the observed colours strongly depend on pH. Equations: M(aq)^2+ + H2EDTA <=> MEDTA + 2 H+; HInd <=> Ind- + H+; Maq + HInd <=> MInd + H+; MInd+ + EDTA^2- + H+ <=> MEDTA + HInd (pH = buffer). The substitution reactions are strongly pH-dependent via the coupled equilibria; complexometric titrations must therefore be carried out with pH control (buffer).",
+      "criteria": [
+        {
+          "criterion_id": "1.h.1",
+          "name": "Yes, with justification via equations",
+          "max_points": 8.0,
+          "rule": "0 points: No correct answer.\n2 points: Correct 'yes' statement but no or essentially wrong justification.\n4 points: Correct 'yes' with partial justification (either the H2EDTA/MEDTA equilibrium or the metal-indicator acid equilibrium with at least one correct supporting equation).\n8 points: Correct 'yes' with complete justification: pH-dependent H2EDTA/MEDTA equilibrium, pH-dependent indicator acid equilibrium HInd <=> Ind- + H+, the substitution equilibria (M^2+ + H2EDTA <=> MEDTA + 2 H+; MInd + EDTA <=> MEDTA + HInd), and the conclusion that titrations must be run in buffered solution.",
+          "reference_answer": "Yes; both H2EDTA/MEDTA and metal-indicator complex formation equilibria are pH-dependent (indicator is an indicator acid); see the four supplied equations; titrations must be pH-controlled (buffered).",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0,
+            4.0,
+            8.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.i",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only data.",
+        "requires_image_output": "Numerical answer only.",
+        "requires_calculations": "Average titrant volume converted to calcium mass concentration.",
+        "requires_table_interpretation": "Only a list of volumes, not a table.",
+        "requires_equation_balancing": "No balancing.",
+        "requires_chemical_equations": "No equation requested.",
+        "requires_explanation": "Only calculation.",
+        "requires_cross_task_context": "Titration data given in the task itself.",
+        "requires_unit_conversion": "mol/L to mg/L via molar mass and sample volume.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "complexometric_titration",
+        "stoichiometry"
+      ],
+      "problem_id": "1",
+      "title": "Calcium mass concentration from EDTA titrations",
+      "question": "In total three samples were titrated and the following consumptions of a 0.01 mol/L Na2EDTA solution for a sample volume of 100 mL water each were determined: Sample 1: 27.9 mL, Sample 2: 28.4 mL, Sample 3: 28.0 mL. How large is the mass concentration of calcium in mg/L? M_Ca = 40.08 g/mol",
+      "max_points": 4.0,
+      "question_pages": [
+        3
+      ],
+      "solution_pages": [
+        3
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Average consumption V = 28.10 mL. m(Ca2+)/1000 mL water = 10 * [Na2EDTA] * V * M_Ca = 10 * 0.01 mol/L * 28.10 L/1000 * 40.08 g/mol = 0.11262 g/L -> 112.62 mg/L",
+      "criteria": [
+        {
+          "criterion_id": "1.i.1",
+          "name": "Average titration volume",
+          "max_points": 1.0,
+          "rule": "0 points: Missing or wrong average.\n1 point: Correct average (27.9 + 28.4 + 28.0)/3 = 28.10 mL.",
+          "reference_answer": "V = 28.10 mL",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.i.2",
+          "name": "Calcium mass concentration result",
+          "max_points": 3.0,
+          "rule": "0 points: Missing or wrong result with no valid method.\n1 point: Correct method m(Ca) = 10 * [Na2EDTA] * V * M_Ca but a new arithmetic error.\n3 points: Correct method and result 0.11262 g/L = 112.62 mg/L; consistent rounding and follow-through from the student's own average accepted.",
+          "reference_answer": "m(Ca2+) = 10 * 0.01 mol/L * 0.02810 L * 40.08 g/mol = 0.11262 g/L = 112.62 mg/L",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            3.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.j",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": true,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Table is given as text.",
+        "requires_image_output": "Short identification answer.",
+        "requires_calculations": "Identification from prior results, no new arithmetic.",
+        "requires_table_interpretation": "Must compare measured concentrations with waterworks table values.",
+        "requires_equation_balancing": "No balancing.",
+        "requires_chemical_equations": "No equation.",
+        "requires_explanation": "Only naming the waterworks required.",
+        "requires_cross_task_context": "Depends on chloride and calcium results from 1f and 1i.",
+        "requires_unit_conversion": "No unit work.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "data_analysis"
+      ],
+      "problem_id": "1",
+      "title": "Identifying the supplying waterworks",
+      "question": "From which waterworks was the water delivered? (Use the waterworks table in the shared problem data and the titration results from tasks 1.f and 1.i.)",
+      "max_points": 2.0,
+      "question_pages": [
+        3
+      ],
+      "solution_pages": [
+        3
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "The water must come from Works 2 (Work 2).",
+      "criteria": [
+        {
+          "criterion_id": "1.j.1",
+          "name": "Correct waterworks identified",
+          "max_points": 2.0,
+          "rule": "0 points: Wrong or missing waterworks.\n2 points: Work 2 identified (measured Cl- about 145 mg/L and Ca about 112.6 mg/L match Work 2: Cl- 146, Ca 112 mg/L); a justified assignment based on the student's own consistent results from 1.f/1.i is accepted.",
+          "reference_answer": "The water must come from Work 2.",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.k",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Numerical answer only.",
+        "requires_calculations": "Pool volume, salt mass fraction equation and cost must be computed.",
+        "requires_table_interpretation": "Waterworks table not needed (given chloride value).",
+        "requires_equation_balancing": "No balancing.",
+        "requires_chemical_equations": "No equation.",
+        "requires_explanation": "Only calculation.",
+        "requires_cross_task_context": "Chloride value given explicitly, not from earlier result.",
+        "requires_unit_conversion": "m to L, mg/100 mL to mass fraction, NaCl to Cl mass.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "stoichiometry"
+      ],
+      "problem_id": "1",
+      "title": "Cost of salting the pool to 1% chloride",
+      "question": "Salty baths are said to be very healthy and the family wants to raise the mass fraction of chloride in the pool water to 1%. One kilogram of pure table salt costs about 6 CHF. The pool has a base area of 5 x 6 m^2 and the fill height is 1.6 m; the density of the delivered water is 1 g/cm^3. How expensive would it be to achieve the desired mass fraction of chloride by adding table salt? M_Na = 23 g/mol. (Assume a chloride content of 20 mg per 100 mL bath water; this figure does not correspond to the result of 1.f.)",
+      "max_points": 4.0,
+      "question_pages": [
+        3
+      ],
+      "solution_pages": [
+        4
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Pool size: 5 m x 6 m x 1.6 m = 48 m^3 = 48000 L with a mass of 48000 kg. Present chloride: 20 mg per 100 mL -> 0.2 g/L, so 48000 L contain 0.2 g/L * 48000 L = 9.6 kg chloride. Add x kg sodium chloride; x kg NaCl contain x * 35.45/58.45 kg Cl-; total solution mass (48000 + x) kg. Setting [x * 35.45/58.45 + 9.6] kg = 0.01 * (48000 + x) kg: 0.6065x = 480 + 0.01x - 9.6, x = 470.4/0.5965 = 788.6 kg salt required; price about 4732 CHF.",
+      "criteria": [
+        {
+          "criterion_id": "1.k.1",
+          "name": "Pool volume/mass and initial chloride",
+          "max_points": 1.0,
+          "rule": "0 points: Missing or wrong.\n1 point: Correct pool volume 48 m^3 = 48000 kg (density 1 g/cm^3) and initial chloride 0.2 g/L * 48000 L = 9.6 kg.",
+          "reference_answer": "48000 L / 48000 kg; initial Cl- = 9.6 kg",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.k.2",
+          "name": "Salt mass equation and solution",
+          "max_points": 2.0,
+          "rule": "0 points: No correct mass balance.\n1 point: Correct mass balance set-up (Cl- from x kg NaCl = x*35.45/58.45; condition 1% of total mass 48000 + x) but wrong or no solution.\n2 points: Correct set-up and solution x = 788.6 kg; follow-through from the student's own earlier values accepted.",
+          "reference_answer": "x * 35.45/58.45 + 9.6 = 0.01 * (48000 + x); x = 788.6 kg",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.k.3",
+          "name": "Cost calculation",
+          "max_points": 1.0,
+          "rule": "0 points: Missing or wrong cost.\n1 point: Correct cost 788.6 kg * 6 CHF/kg = about 4732 CHF; follow-through from the student's own salt mass accepted.",
+          "reference_answer": "About 4732 CHF",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "1.l",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Written equations suffice.",
+        "requires_calculations": "No numerical work.",
+        "requires_table_interpretation": "Ion list given in text, not a table to analyze.",
+        "requires_equation_balancing": "Detection reactions must be formulated with balanced coefficients.",
+        "requires_chemical_equations": "Requires writing qualitative test reaction equations for six ions.",
+        "requires_explanation": "Only reactions requested, not explanations.",
+        "requires_cross_task_context": "Standalone ion list given in text.",
+        "requires_unit_conversion": "No units.",
+        "requires_nomenclature": "No naming rules applied.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "Detection reactions, not mechanisms.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "qualitative_ion_detection",
+        "redox"
+      ],
+      "problem_id": "1",
+      "title": "Qualitative detection reactions for six ions",
+      "question": "The pool water contains the ions Ca2+, Mg2+, Na+, K+, NH4+, Cl-, NO3-, NO2- and PO4^3- listed in the waterworks table plus unlisted traces of other ions; ammonium, nitrite and phosphate are present only in traces. Give a qualitative detection reaction for each of the ions Ca2+, Mg2+, Na+, K+, Cl- and NO3-.",
+      "max_points": 12.0,
+      "question_pages": [
+        4
+      ],
+      "solution_pages": [
+        4
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Ca2+: Ca2+ + C2O4^2- -> CaC2O4 (precipitate). Mg2+: Mg2+ + NaH2PO4 + NH3 + OH- -> MgNH4PO4 (precipitate, crystalline form) + Na+ + H2O. Na+: Na+ by flame colouring (hand spectroscope). K+: K+ + HClO4 -> KClO4 (precipitate, crystalline form) + H+. Cl-: Ag+ + Cl- -> AgCl (precipitate; NH3 solution dissolves (I-), (NH4)2CO3 solution (Br-)). NO3-: Fe2+ + NO3- + 4 H+ -> 3 Fe3+ + NO + 2 H2O; [Fe(H2O)6]^2+ + NO -> [Fe(H2O)5NO]^2+ + H2O (ring test).",
+      "criteria": [
+        {
+          "criterion_id": "1.l.1",
+          "name": "Detection reactions Ca2+, Mg2+, Na+",
+          "max_points": 6.0,
+          "rule": "0 points: No ion receives a chemically valid detection reaction with equation or clear principle.\n2 points: One of Ca2+, Mg2+, Na+ receives a valid detection reaction (e.g. Ca2+ oxalate precipitation, Mg2+ magnesium ammonium phosphate precipitation, Na+ flame colouring / hand spectroscope).\n4 points: Two of the three ions receive valid detection reactions.\n6 points: All three ions (Ca2+, Mg2+, Na+) receive valid detection reactions with equation or clear principle.",
+          "reference_answer": "Ca2+: Ca2+ + C2O4^2- -> CaC2O4; Mg2+: Mg2+ + NaH2PO4 + NH3 + OH- -> MgNH4PO4 + Na+ + H2O; Na+: flame colouring (hand spectroscope)",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0,
+            4.0,
+            6.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "1.l.2",
+          "name": "Detection reactions K+, Cl-, NO3-",
+          "max_points": 6.0,
+          "rule": "0 points: No ion receives a chemically valid detection reaction with equation or clear principle.\n2 points: One of K+, Cl-, NO3- receives a valid detection reaction (e.g. K+ perchlorate precipitation, Cl- AgCl precipitation, NO3- ring test with Fe2+).\n4 points: Two of the three ions receive valid detection reactions.\n6 points: All three ions (K+, Cl-, NO3-) receive valid detection reactions with equation or clear principle.",
+          "reference_answer": "K+: K+ + HClO4 -> KClO4; Cl-: Ag+ + Cl- -> AgCl; NO3-: Fe2+ + NO3- + 4 H+ -> 3 Fe3+ + NO + 2 H2O, [Fe(H2O)6]^2+ + NO -> [Fe(H2O)5NO]^2+ + H2O (ring test)",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0,
+            4.0,
+            6.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "2.a",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Question is text-only.",
+        "requires_image_output": "Answer is a written equation.",
+        "requires_calculations": "No numerical work requested.",
+        "requires_table_interpretation": "No table involved.",
+        "requires_equation_balancing": "Student must formulate a balanced protolysis equation for hexaaqua Al(III).",
+        "requires_chemical_equations": "Core requirement is an equilibrium/protolysis equation.",
+        "requires_explanation": "Only the equation is requested, not prose.",
+        "requires_cross_task_context": "Self-contained with molar masses given.",
+        "requires_unit_conversion": "No conversion needed.",
+        "requires_nomenclature": "No naming required.",
+        "requires_structure_from_name": "No structure drawing.",
+        "requires_name_from_structure": "No naming from structure.",
+        "requires_reaction_mechanism": "No elementary-step analysis.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ],
+      "problem_id": "2",
+      "title": "Protolysis equation for the acidic alum solution",
+      "question": "Shared problem data: Hydrangeas normally flowering pink or white turn blue in acidic soil (pH < 6) by taking up aluminium ions. For this, the plant can be watered several times with a solution made by dissolving 40 to 50 g of alum (KAl(SO4)2 . 12H2O) (sold as 'Hydrangea Blue') in 10 dm3 of water. Molar masses: M(Al) = 26.98 g/mol, M(K) = 39.10 g/mol, M(S) = 32.06 g/mol, M(O) = 16.00 g/mol, M(H) = 1.008 g/mol.\n\nTask 2.a: Give the equation for the protolysis that makes this solution react acidic. (Hint: 6-fold hydrated Al ions are present.)",
+      "max_points": 2.0,
+      "question_pages": [
+        4
+      ],
+      "solution_pages": [
+        5
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Al(H2O)6^3+ + H2O <-> [Al(H2O)5(OH)]^2+ + H3O+, with c0 - x for the hydrated ion and x each for the products.",
+      "criteria": [
+        {
+          "criterion_id": "2.a.1",
+          "name": "Correct protolysis equation",
+          "max_points": 2.0,
+          "rule": "0 points: No equation, or an equation that does not show a hydrated Al3+ ion donating a proton to water.\n1 point: Correct species but unbalanced, wrong charges, or missing H3O+ / water as reactant.\n2 points: Correct balanced equation Al(H2O)6^3+ + H2O <-> [Al(H2O)5(OH)]^2+ + H3O+ (equivalent notation accepted).",
+          "reference_answer": "Al(H2O)6^3+ + H2O <-> [Al(H2O)5(OH)]^2+ + H3O+",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "2.b",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Numerical answer suffices.",
+        "requires_calculations": "Requires solving quadratic equilibrium expression for pH.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Equation from 2a is reused, not re-balanced.",
+        "requires_chemical_equations": "Uses the Ka expression of hydrated Al3+.",
+        "requires_explanation": "Only a pH value is requested.",
+        "requires_cross_task_context": "Depends on the protolysis equation from 2a.",
+        "requires_unit_conversion": "Mass of alum must be converted to molar concentration (g to mol/L).",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "acid_base_equilibria",
+        "stoichiometry"
+      ],
+      "problem_id": "2",
+      "title": "pH of the 40 g alum in 10 dm3 solution",
+      "question": "Determine the pH value of a solution of 40 g alum (KAl(SO4)2 . 12H2O) in 10 dm3 of water. (pKS(Al3+ aq) = 4.85; molar masses and context in 'Shared problem data' of task 2.a.)",
+      "max_points": 4.0,
+      "question_pages": [
+        4
+      ],
+      "solution_pages": [
+        5
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "4 g/dm3 KAl(SO4)2 . 12H2O (M = 474.4 g/mol) -> c0 = 8.43E-3 mol/dm3 Al3+. KS = x^2/(c0 - x); 10^-4.85 = x^2/(8.43E-3 - x); x^2 + x*1.41E-5 - 1.19E-7 = 0; x01 = 3.38E-4 (x02 = -3.52E-4 rejected); pH = -lg(3.38E-4) = 3.47.",
+      "criteria": [
+        {
+          "criterion_id": "2.b.1",
+          "name": "Initial concentration c0 of Al3+",
+          "max_points": 1.0,
+          "rule": "0 points: No or incorrect concentration calculation.\n1 point: c0 = 4 g/dm3 / 474.4 g/mol = 8.43E-3 mol/dm3 (consistent rounding accepted).",
+          "reference_answer": "c0 = 8.43E-3 mol/dm3 Al3+",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.b.2",
+          "name": "Equilibrium equation and solution for x",
+          "max_points": 2.0,
+          "rule": "0 points: No or wholly incorrect equilibrium setup.\n1 point: Correct equation KS = x^2/(c0 - x) with 10^-4.85, but the quadratic is not solved or solved incorrectly.\n2 points: Correct equation and x = 3.38E-4 mol/dm3 (positive root; negative root rejected); follow-through from a wrong c0 accepted if the method is correct.",
+          "reference_answer": "10^-4.85 = x^2/(8.43E-3 - x) gives x = 3.38E-4 mol/dm3",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.b.3",
+          "name": "Final pH value",
+          "max_points": 1.0,
+          "rule": "0 points: No or incorrect pH.\n1 point: pH = -lg(3.38E-4) = 3.47; follow-through from the student's own x accepted without re-penalizing an earlier error.",
+          "reference_answer": "pH = 3.47",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0
+          ],
+          "score_step": null,
+          "dependencies": [
+            "2.b.2"
+          ]
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "2.c",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Numerical results only.",
+        "requires_calculations": "Compute pH, [Al3+] and KL from given [OH-].",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Dissolution equation concept, no balancing task.",
+        "requires_chemical_equations": "Requires solubility equilibrium expression Al(OH)3.",
+        "requires_explanation": "Values only, no justification requested.",
+        "requires_cross_task_context": "Self-contained with given [OH-].",
+        "requires_unit_conversion": "pOH/pH conversion from concentration scales.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "solubility_equilibria",
+        "acid_base_equilibria"
+      ],
+      "problem_id": "2",
+      "title": "pH, Al3+ concentration and solubility product of Al(OH)3",
+      "question": "In a saturated aluminium hydroxide solution (Al(OH)3) the hydroxide ion concentration is [OH-] = 7.4E-9. Calculate the pH value of the solution, the concentration of Al3+ ions, and the solubility product of aluminium hydroxide!",
+      "max_points": 6.0,
+      "question_pages": [
+        5
+      ],
+      "solution_pages": [
+        5
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "pKW = pOH + pH = 14 = 8.13 + pH, so pH = 5.87. [Al3+] + 3[OH-] <-> Al(OH)3; KL = [Al3+][OH-]^3; [Al3+] = 1/3 [OH-] = 2.47E-9. KL = 1/3 * 7.4E-9 * (7.4E-9)^3 = 1E-33.",
+      "criteria": [
+        {
+          "criterion_id": "2.c.1",
+          "name": "pH of the saturated solution",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect pH.\n1 point: Correct method pOH = -lg(7.4E-9) = 8.13 but pH not completed or wrong.\n2 points: pH = 14 - 8.13 = 5.87 (consistent rounding accepted).",
+          "reference_answer": "pH = 5.87",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.c.2",
+          "name": "Al3+ concentration",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect concentration.\n1 point: Correct stoichiometric relation [Al3+] = (1/3)[OH-] but arithmetic error.\n2 points: [Al3+] = 2.47E-9 mol/dm3 (consistent rounding accepted).",
+          "reference_answer": "[Al3+] = 1/3 [OH-] = 2.47E-9 mol/dm3",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.c.3",
+          "name": "Solubility product KL",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect KL.\n1 point: Correct expression KL = [Al3+][OH-]^3 but wrong numerical value.\n2 points: KL = (1/3 * 7.4E-9) * (7.4E-9)^3 = 1E-33 (order of magnitude 10^-33; consistent rounding accepted).",
+          "reference_answer": "KL = 1E-33",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "2.d",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Numeric and verbal answer.",
+        "requires_calculations": "Calculate [Al3+] at two pH values via KL.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "No balancing required.",
+        "requires_chemical_equations": "Uses the solubility equilibrium expression.",
+        "requires_explanation": "Explicit comparison regarding blue blooms in acidic soil requested.",
+        "requires_cross_task_context": "Must use KL value from part 2c.",
+        "requires_unit_conversion": "pH to [OH-] conversion.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "solubility_equilibria",
+        "acid_base_equilibria"
+      ],
+      "problem_id": "2",
+      "title": "Al3+ solubility at pH 6.5 and 3.5 and comparison",
+      "question": "Calculate the concentration of Al3+ ions at the pH values 6.5 and 3.5! Compare the Al3+ concentrations at pH 6.5, pH 3.5 and the pH found in 2c with respect to the statement that hydrangeas bear blue flowers only in acidic soil. (Use KL from 2c or the value KL = 1E-33.)",
+      "max_points": 6.0,
+      "question_pages": [
+        5
+      ],
+      "solution_pages": [
+        5
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "pH 6.5: pOH = 7.5, [OH-] = 10^-7.5 = 3.16E-8; KL = [Al3+][OH-]^3 -> [Al3+] = 1E-33/(3.16E-8)^3 = 3.16E-11. pH 3.5: pOH = 10.5, [OH-] = 10^-10.5 = 3.16E-11; [Al3+] = 1E-33/(3.16E-11)^3 = 3.16E-2. Summary: pH 3.5 -> [Al3+] = 3.16E-2; pH 5.87 -> [Al3+] = 2.47E-9; pH 6.5 -> [Al3+] = 3.16E-11. The watering solution has pH = 3.47 and [Al3+] = 8.43E-3; Al3+ should stay dissolved and is a comparatively high concentration at a pH still tolerable for the plant. At higher pH values the concentration of aluminium ions remaining in solution is very small.",
+      "criteria": [
+        {
+          "criterion_id": "2.d.1",
+          "name": "Al3+ at pH 6.5",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect calculation.\n1 point: Correct method ([OH-] = 3.16E-8, KL = [Al3+][OH-]^3) but wrong numerical result.\n2 points: [Al3+] = 3.16E-11 mol/dm3; follow-through from the student's own KL accepted.",
+          "reference_answer": "[Al3+] = 3.16E-11 mol/dm3",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.d.2",
+          "name": "Al3+ at pH 3.5",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect calculation.\n1 point: Correct method ([OH-] = 3.16E-11) but wrong numerical result.\n2 points: [Al3+] = 3.16E-2 mol/dm3; follow-through from the student's own KL accepted.",
+          "reference_answer": "[Al3+] = 3.16E-2 mol/dm3",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.d.3",
+          "name": "Comparison and conclusion",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect comparison.\n1 point: Concentrations listed/ordered correctly but the link to blue flowering in acidic soil is missing or wrong.\n2 points: Correct comparison showing [Al3+] in solution drops steeply with increasing pH (e.g. 3.16E-2 at pH 3.5 vs 2.47E-9 at pH 5.87 vs 3.16E-11 at pH 6.5) and the conclusion that only at acidic pH does enough Al3+ stay dissolved for the plant to take up, matching the blue-flower statement.",
+          "reference_answer": "At pH 3.5 (like the watering solution, pH 3.47, [Al3+] = 8.43E-3) comparatively high Al3+ concentrations remain dissolved at a pH the plant still tolerates; at higher pH values (5.87; 6.5) the dissolved Al3+ concentration is only very small.",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "2.e",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": true,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Written equations suffice.",
+        "requires_calculations": "No numerical work.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Student must write balanced equations for Al(OH)3 with acid and base.",
+        "requires_chemical_equations": "Core requirement is the two reaction equations.",
+        "requires_explanation": "Question asks to describe the behaviour and the concepts.",
+        "requires_cross_task_context": "Self-contained description given in question.",
+        "requires_unit_conversion": "Not applicable.",
+        "requires_nomenclature": "Student must supply terms 'amphoter' and 'Ampholyte'.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "No elementary steps required.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "acid_base_equilibria",
+        "solubility_equilibria"
+      ],
+      "problem_id": "2",
+      "title": "Amphoteric behaviour of aluminium hydroxide",
+      "question": "Aluminium hydroxide (Al(OH)3) reacts with strong bases forming aluminate ([Al(OH)4]-) and dissolves again; like other metal hydroxides, however, it dissolves in acid. Describe this behaviour with chemical equations! What are substances called that can react both as acids and as bases? What is the property of reacting both with acids (as a base) and with bases (as an acid) called?",
+      "max_points": 8.0,
+      "question_pages": [
+        5
+      ],
+      "solution_pages": [
+        6
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "In acids: Al(OH)3 + 3 H+ <-> Al3+ + 3 H2O. In bases: Al(OH)3 + OH- <-> [Al(OH)4]- (aluminate). Substances with this property (reacting both as acid and as base/lauge) are called Ampholytes; the property itself is called amphoteric.",
+      "criteria": [
+        {
+          "criterion_id": "2.e.1",
+          "name": "Dissolution equation in acid",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect equation.\n1 point: Correct species but unbalanced or wrong charges.\n2 points: Al(OH)3 + 3 H+ <-> Al3+ + 3 H2O (equivalent notation accepted).",
+          "reference_answer": "Al(OH)3 + 3 H+ <-> Al3+ + 3 H2O",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.e.2",
+          "name": "Aluminate formation equation in base",
+          "max_points": 2.0,
+          "rule": "0 points: No or incorrect equation.\n1 point: Correct species but unbalanced or wrong charges.\n2 points: Al(OH)3 + OH- <-> [Al(OH)4]- (equivalent notation accepted).",
+          "reference_answer": "Al(OH)3 + OH- <-> [Al(OH)4]- (aluminate)",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.e.3",
+          "name": "Name for such substances",
+          "max_points": 2.0,
+          "rule": "0 points: Missing or wrong term.\n2 points: Ampholytes.",
+          "reference_answer": "Ampholytes",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "2.e.4",
+          "name": "Term for the property",
+          "max_points": 2.0,
+          "rule": "0 points: Missing or wrong term.\n2 points: Amphoteric (amphoter).",
+          "reference_answer": "Amphoteric",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "3.a",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "All data given as text equations; no visual interpretation needed.",
+        "requires_image_output": "Answer is written balanced equations, no drawing.",
+        "requires_calculations": "Balancing redox equations is symbolic, not numerical arithmetic.",
+        "requires_table_interpretation": "No table present.",
+        "requires_equation_balancing": "Students must add coefficients, H+ and H2O to balance five redox equations.",
+        "requires_chemical_equations": "Task is completing redox reaction equations in acidic medium.",
+        "requires_explanation": "Only equations requested, no conceptual justification.",
+        "requires_cross_task_context": "Each equation independent; no other subpart result needed.",
+        "requires_unit_conversion": "No units or conversions involved.",
+        "requires_nomenclature": "No naming of compounds required.",
+        "requires_structure_from_name": "No structures to construct.",
+        "requires_name_from_structure": "No structures given to name.",
+        "requires_reaction_mechanism": "No elementary steps or electron-pushing required.",
+        "requires_stereochemistry": "No spatial reasoning involved."
+      },
+      "topics": [
+        "redox",
+        "electrochemistry"
+      ],
+      "problem_id": "3",
+      "title": "Complete five redox equations in acidic medium",
+      "question": "The following reactions take place in acidic medium. Complete the reaction equations by adding stoichiometric coefficients and the missing species (H+, H2O) so that each equation is balanced in atoms and charge:\n1) Cr2O7^2- + H2S -> Cr3+ + S\n2) Cu + NO3- -> Cu2+ + NO\n3) NO + NO3- -> N2O4\n4) Zn + NO3- -> Zn2+ + NH4+\n5) PbO2 + I- -> PbI2 + I2",
+      "max_points": 10.0,
+      "question_pages": [
+        6
+      ],
+      "solution_pages": [
+        6
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "1) Cr2O7^2- + 3 H2S + 8 H+ -> 2 Cr3+ + 3 S + 7 H2O\n2) 3 Cu + 2 NO3- + 8 H+ -> 3 Cu2+ + 2 NO + 4 H2O\n3) 2 NO + 4 NO3- + 4 H+ -> 3 N2O4 + 2 H2O\n4) 4 Zn + NO3- + 10 H+ -> 4 Zn2+ + NH4+ + 3 H2O\n5) PbO2 + 4 I- + 4 H+ -> PbI2 + I2 + 2 H2O",
+      "criteria": [
+        {
+          "criterion_id": "3.a.1",
+          "name": "Dichromate + H2S equation",
+          "max_points": 2.0,
+          "rule": "0 points: Missing or wholly incorrect equation.\n1 point: Correct redox balancing approach (correct electron transfer, H+ and H2O attempted) but incomplete or one balancing error.\n2 points: Equation balanced in atoms and charge; consistent notation accepted.",
+          "reference_answer": "Cr2O7^2- + 3 H2S + 8 H+ -> 2 Cr3+ + 3 S + 7 H2O",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "3.a.2",
+          "name": "Copper + nitrate equation",
+          "max_points": 2.0,
+          "rule": "0 points: Missing or wholly incorrect equation.\n1 point: Correct redox balancing approach but incomplete or one balancing error.\n2 points: Equation balanced in atoms and charge; consistent notation accepted.",
+          "reference_answer": "3 Cu + 2 NO3- + 8 H+ -> 3 Cu2+ + 2 NO + 4 H2O",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "3.a.3",
+          "name": "NO + nitrate equation",
+          "max_points": 2.0,
+          "rule": "0 points: Missing or wholly incorrect equation.\n1 point: Correct redox balancing approach but incomplete or one balancing error.\n2 points: Equation balanced in atoms and charge; consistent notation accepted.",
+          "reference_answer": "2 NO + 4 NO3- + 4 H+ -> 3 N2O4 + 2 H2O",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "3.a.4",
+          "name": "Zinc + nitrate equation",
+          "max_points": 2.0,
+          "rule": "0 points: Missing or wholly incorrect equation.\n1 point: Correct redox balancing approach but incomplete or one balancing error.\n2 points: Equation balanced in atoms and charge; consistent notation accepted.",
+          "reference_answer": "4 Zn + NO3- + 10 H+ -> 4 Zn2+ + NH4+ + 3 H2O",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "3.a.5",
+          "name": "Lead dioxide + iodide equation",
+          "max_points": 2.0,
+          "rule": "0 points: Missing or wholly incorrect equation.\n1 point: Correct redox balancing approach but incomplete or one balancing error.\n2 points: Equation balanced in atoms and charge; consistent notation accepted.",
+          "reference_answer": "PbO2 + 4 I- + 4 H+ -> PbI2 + I2 + 2 H2O",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": [
+        "Exam source on physical page 6; the plan locator (page 6) is correct.",
+        "Original German heading: '3a) Die folgenden Reaktionen finden im saurem Milieu statt. Vervollständigen Sie die Reaktionsgleichungen!' (10 Punkte), translated into English."
+      ]
+    },
+    {
+      "task_id": "3.b",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Purely conceptual text question.",
+        "requires_image_output": "Textual answer suffices.",
+        "requires_calculations": "No numbers involved.",
+        "requires_table_interpretation": "No table present.",
+        "requires_equation_balancing": "No equations to balance.",
+        "requires_chemical_equations": "No reaction equation required.",
+        "requires_explanation": "Requires qualitative conceptual comparison of electrolysis vs galvanic cell.",
+        "requires_cross_task_context": "Standalone conceptual question.",
+        "requires_unit_conversion": "No units involved.",
+        "requires_nomenclature": "No naming rules applied.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanistic steps required.",
+        "requires_stereochemistry": "Not applicable."
+      },
+      "topics": [
+        "electrochemistry"
+      ],
+      "problem_id": "3",
+      "title": "Electrolysis vs galvanic cell",
+      "question": "State the difference between an electrolysis and a galvanic cell.",
+      "max_points": 8.0,
+      "question_pages": [
+        6
+      ],
+      "solution_pages": [
+        6
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "Galvanic cell: consists of two different electrodes (metals, but also nonmetals) in an electrolyte solution. The difference in the redox potentials of these electrodes causes release or uptake of electrons and thus the formation of ions. The electrodes become charged to different extents with electrons; a voltage difference arises between the electrodes that can be used to perform work (current generation). During battery discharge, chemical energy is converted into electrical energy; the processes occur spontaneously.\nElectrolysis: setup is in principle the same, but the reverse processes take place: electrical energy is converted into chemical energy; the redox reactions occurring are forced (non-spontaneous).",
+      "criteria": [
+        {
+          "criterion_id": "3.b.1",
+          "name": "Galvanic cell description",
+          "max_points": 4.0,
+          "rule": "0 points: No correct statement about the galvanic cell.\n1 points: Only a minor correct fragment (e.g. only the two-electrode setup or only that it generates current), or one significant conceptual error.\n2 points: Partially correct: two different electrodes in an electrolyte with electron flow due to potential difference, but energy conversion and spontaneity both missing or wrong.\n3 points: Mostly correct: electrode setup and potential-difference-driven electron flow correct, plus either the chemical-to-electrical energy conversion or spontaneity, but not both.\n4 points: Complete: two different electrodes in electrolyte solution, redox potential difference causes electron transfer and voltage, chemical energy converted to electrical energy, processes run spontaneously.",
+          "reference_answer": "Two different electrodes (metals or nonmetals) in an electrolyte solution; the difference in redox potentials causes electron release/uptake and ion formation; the resulting voltage between the electrodes can perform work (current generation); during discharge chemical energy is converted into electrical energy; the processes run spontaneously.",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "3.b.2",
+          "name": "Electrolysis as reverse process",
+          "max_points": 4.0,
+          "rule": "0 points: No correct statement about electrolysis or the difference.\n1 points: Only a minor correct fragment (e.g. only that electrical energy is involved), or one significant conceptual error.\n2 points: States that the setup is in principle the same as a galvanic cell but with reverse processes, without either key difference correct.\n3 points: States one key difference correctly (electrical energy converted to chemical energy, or redox reactions are forced/non-spontaneous) but not both.\n4 points: States both key differences: electrical energy is converted into chemical energy and the redox reactions are forced (non-spontaneous), i.e. the reverse of the galvanic cell with the setup in principle the same.",
+          "reference_answer": "Setup is in principle the same, but the reverse processes take place: electrical energy is converted into chemical energy, and the redox reactions occurring are forced (non-spontaneous).",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": [
+        "Original German question: '3b) Nennen Sie den Unterschied zwischen einer Elektrolyse und einem galvanischen Element!' (8 Punkte), translated into English.",
+        "Solution prose on physical page 6 of the solutions; translation preserves its content."
+      ]
+    },
+    {
+      "task_id": "4.a",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "All data given in text; no visual information needed.",
+        "requires_image_output": "Answer is a numerical K_L value, not a drawing.",
+        "requires_calculations": "K_L = c(Na+)·c(Ur-) computed from 8.0 mmol/L solubility.",
+        "requires_table_interpretation": "No table involved.",
+        "requires_equation_balancing": "Dissolution equation is 1:1; no balancing asked.",
+        "requires_chemical_equations": "Uses the NaUr dissolution equilibrium given in the intro.",
+        "requires_explanation": "Only a calculation is requested.",
+        "requires_cross_task_context": "Only shared intro data used, not another subpart.",
+        "requires_unit_conversion": "mmol per liter must be converted to mol/L before squaring.",
+        "requires_nomenclature": "No naming required.",
+        "requires_structure_from_name": "No structure construction.",
+        "requires_name_from_structure": "No structure given.",
+        "requires_reaction_mechanism": "No mechanism involved.",
+        "requires_stereochemistry": "No spatial reasoning."
+      },
+      "topics": [
+        "solubility_equilibria"
+      ],
+      "problem_id": "4",
+      "title": "Solubility product of sodium urate",
+      "question": "Shared problem data: Gout is associated with hyperuricemia, an excessively high concentration of uric acid (HUr) and urate (Ur-) in the blood. Arthritis is caused by sodium urate crystals in joint fluid. The relevant equilibria are: HUr + H2O <=> Ur- + H3O+ with pKS = 5.4 at 37°C, and Ur- + Na+ -> NaUr (precipitate). At 37°C, 8.0 mmol of sodium urate dissolve in 1.0 L of water. Question: Calculate the solubility product K_L of sodium urate at 37°C. Neglect protolysis of the urate.",
+      "max_points": 2.0,
+      "question_pages": [
+        6
+      ],
+      "solution_pages": [
+        7
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "K_L = (8*10^-3)^2 = 6.4*10^-5",
+      "criteria": [
+        {
+          "criterion_id": "4.a.1",
+          "name": "K_L value",
+          "max_points": 2.0,
+          "rule": "0 points: No relevant correct answer.\n2 points: K_L = 6.4*10^-5 (from (8.0*10^-3)^2); consistent rounding or equivalent notation accepted.",
+          "reference_answer": "K_L = (8*10^-3)^2 = 6.4*10^-5",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "4.b",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only data (Na+ concentration, K_L from intro solubility).",
+        "requires_image_output": "Numerical concentration answer.",
+        "requires_calculations": "c(Ur-) = K_L / c(Na+) requires division.",
+        "requires_table_interpretation": "No table present.",
+        "requires_equation_balancing": "No equation balancing required.",
+        "requires_chemical_equations": "Applies the NaUr solubility equilibrium.",
+        "requires_explanation": "Only a computed value is requested.",
+        "requires_cross_task_context": "Uses K_L concept from intro, not a result of another subpart.",
+        "requires_unit_conversion": "130 mmol/L Na+ converted to 0.130 mol/L.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "Not involved.",
+        "requires_stereochemistry": "Not involved."
+      },
+      "topics": [
+        "solubility_equilibria"
+      ],
+      "problem_id": "4",
+      "title": "Maximum urate concentration in serum",
+      "question": "In serum (pH = 7.4; 37°C) the concentration is c(Na+) = 130 mmol/L. Calculate the maximum allowable urate concentration in serum at which sodium urate still does not precipitate. (Use K_L from 4a.)",
+      "max_points": 2.0,
+      "question_pages": [
+        7
+      ],
+      "solution_pages": [
+        7
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "c(Na+) = 0.130 mol/L -> c(Ur-) = 6.4*10^-5 / 0.130 mol/L = 4.9*10^-4 mol/L",
+      "criteria": [
+        {
+          "criterion_id": "4.b.1",
+          "name": "Maximum urate concentration",
+          "max_points": 2.0,
+          "rule": "0 points: No relevant correct answer.\n2 points: c(Ur-) = 4.9*10^-4 mol/L (from K_L / 0.130 mol/L); consistent rounding and follow-through from an incorrect 4a K_L accepted once.",
+          "reference_answer": "c(Na+) = 0.130 mol/L -> c(Ur-) = 6.4*10^-5 / 0.130 mol/L = 4.9*10^-4 mol/L",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": [
+            "4.a.1"
+          ]
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "4.c",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "No visual data needed.",
+        "requires_image_output": "Answer is a written equation and statement.",
+        "requires_calculations": "Qualitative relationship, no numerical evaluation.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "No balancing of a reaction.",
+        "requires_chemical_equations": "Equation ΔG°/RT = -lnK_L to be written/interpreted.",
+        "requires_explanation": "Qualitative dependence of K_L on T and link to colder extremities requested.",
+        "requires_cross_task_context": "Standalone thermodynamic reasoning.",
+        "requires_unit_conversion": "No conversions.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "Not applicable.",
+        "requires_name_from_structure": "Not applicable.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "Not applicable."
+      },
+      "topics": [
+        "thermodynamics",
+        "solubility_equilibria"
+      ],
+      "problem_id": "4",
+      "title": "Temperature dependence of K_L",
+      "question": "The solubility product depends strongly on temperature. It is known that the first gout pain usually occurs in the joints of the toes and fingers. State qualitatively how K_L depends on temperature (give an equation).",
+      "max_points": 2.0,
+      "question_pages": [
+        7
+      ],
+      "solution_pages": [
+        7
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "ΔG0/RT = -ln K_L -> 1/T ~ pK_L -> T ~ K_L. With decreasing temperature K_L becomes smaller. Since temperatures in the extremities are lower, sodium urate precipitates there first.",
+      "criteria": [
+        {
+          "criterion_id": "4.c.1",
+          "name": "Equation and qualitative T dependence",
+          "max_points": 2.0,
+          "rule": "0 points: No relevant correct equation or dependency.\n2 points: Correct relationship (e.g. ΔG°/RT = -ln K_L, van't Hoff type) plus the statement that K_L decreases with decreasing temperature (so NaUr precipitates first in the colder extremities).",
+          "reference_answer": "ΔG0/RT = -ln K_L -> 1/T ~ pK_L -> T ~ K_L; with decreasing temperature K_L becomes smaller, so sodium urate precipitates first in the extremities.",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        }
+      ],
+      "review_notes": [
+        "The printed solution equation is typographically garbled in the source ('ΔG0 RT 1 =-lnK L → pK L → T ∼ KL RT T'); the intended relationship ΔG°/RT = -ln K_L is credited, and the literal printed expression is retained here."
+      ]
+    },
+    {
+      "task_id": "4.d",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Everything supplied as text and equations.",
+        "requires_image_output": "Written calculation suffices.",
+        "requires_calculations": "Henderson-Hasselbalch computation with concentrations and powers of ten.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Equilibrium given; no balancing.",
+        "requires_chemical_equations": "Uses HUr/Ur- protolysis equilibrium and HH equation.",
+        "requires_explanation": "Must 'show' the conclusion by comparing computed HUr with its solubility.",
+        "requires_cross_task_context": "Requires the maximal urate concentration from 4b.",
+        "requires_unit_conversion": "mmol/L vs mol/L comparisons and log conversion.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "Not involved.",
+        "requires_stereochemistry": "Not involved."
+      },
+      "topics": [
+        "acid_base_equilibria",
+        "solubility_equilibria"
+      ],
+      "problem_id": "4",
+      "title": "No uric acid precipitation in serum",
+      "question": "The solubility of uric acid at 37°C is 0.5 mmol per liter of water. Assuming no sodium urate precipitates in the serum, show by calculation that, at this Ur- concentration, uric acid also does not precipitate, i.e. that arthritis is not caused solely by uric acid precipitation. Assume the pH value is determined only by HUr and Ur-. (Serum pH = 7.4; use the maximum urate concentration from 4b.)",
+      "max_points": 4.0,
+      "question_pages": [
+        7
+      ],
+      "solution_pages": [
+        7
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "pH = pK + lg(c(Ur-)/c(HUr)); pH = 7.4 -> 7.4 = 5.4 + lg(c(Ur-)/c(HUr)) (1) [2 points]. If no NaUr precipitates, c(Ur-) <= 4.9*10^-4 mol/L (see b), so by (1) lg(c(Ur-)/c(HUr)) = 2 or c(Ur-)/c(HUr) = 10^2 [2 points]. -> c(HUr) <= 4.9*10^-6 mol/L < solubility of HUr in water (5*10^-4 mol/L = 0.5 mmol/L).",
+      "criteria": [
+        {
+          "criterion_id": "4.d.1",
+          "name": "Henderson-Hasselbalch setup at pH 7.4",
+          "max_points": 2.0,
+          "rule": "0 points: No relevant correct equation.\n2 points: Correct Henderson-Hasselbalch equation pH = pKS + lg(c(Ur-)/c(HUr)) applied with pH = 7.4 and pKS = 5.4, i.e. 7.4 = 5.4 + lg(c(Ur-)/c(HUr)).",
+          "reference_answer": "pH = pK + lg(c(Ur-)/c(HUr)); 7.4 = 5.4 + lg(c(Ur-)/c(HUr)) (1)",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "4.d.2",
+          "name": "Uric acid below its solubility",
+          "max_points": 2.0,
+          "rule": "0 points: No relevant correct calculation or comparison.\n2 points: With c(Ur-) <= 4.9*10^-4 mol/L (from 4b), ratio c(Ur-)/c(HUr) = 10^2, giving c(HUr) <= 4.9*10^-6 mol/L < 5*10^-4 mol/L solubility; follow-through from an earlier incorrect c(Ur-) accepted once.",
+          "reference_answer": "lg(c(Ur-)/c(HUr)) = 2 or c(Ur-)/c(HUr) = 10^2 -> c(HUr) <= 4.9*10^-6 mol/L < solubility of HUr in water (5*10^-4 mol/L, i.e. 0.5 mmol/L).",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": [
+            "4.d.1",
+            "4.b.1"
+          ]
+        }
+      ],
+      "review_notes": []
+    },
+    {
+      "task_id": "4.e",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "All quantities in text; no images.",
+        "requires_image_output": "Numerical pH answer.",
+        "requires_calculations": "pH computed via Henderson-Hasselbalch from solubility and total concentration.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "No balancing required.",
+        "requires_chemical_equations": "Uses HUr/Ur- equilibrium and precipitation condition.",
+        "requires_explanation": "Only a pH value is requested; no justification demanded.",
+        "requires_cross_task_context": "Uses intro pKs and given solubility, not other subparts' results.",
+        "requires_unit_conversion": "mmol/L values converted to mol/L in the log term.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "Not applicable.",
+        "requires_name_from_structure": "Not applicable.",
+        "requires_reaction_mechanism": "Not involved.",
+        "requires_stereochemistry": "Not involved."
+      },
+      "topics": [
+        "acid_base_equilibria",
+        "solubility_equilibria"
+      ],
+      "problem_id": "4",
+      "title": "Urine pH for uric acid stone formation",
+      "question": "In gout patients, kidney stones consisting of uric acid crystals are often found. The cause is a high total concentration of uric acid and urate in these patients' urine and the (normal) low pH of urine (pH = 5 to 6). Calculate the pH value of the urine at which uric acid stones can form in the urine of a patient whose total concentration of uric acid and urate is 2.0 mmol/L. (Uric acid solubility at 37°C: 0.5 mmol/L; pKS = 5.4.)",
+      "max_points": 4.0,
+      "question_pages": [
+        7
+      ],
+      "solution_pages": [
+        7
+      ],
+      "solution_status": "supplied",
+      "reference_answer": "pH = 5.4 + lg(c(Ur-)/c(HUr)); c(HUr) + c(Ur-) = 2*10^-3 mol/L, c(HUr) >= 0.5*10^-3 mol/L [2 points]. -> pH <= 5.4 + lg(1.5*10^-3 / 0.5*10^-3); pH ≈ 5.9 [2 points].",
+      "criteria": [
+        {
+          "criterion_id": "4.e.1",
+          "name": "Setup with solubility limit",
+          "max_points": 2.0,
+          "rule": "0 points: No relevant correct setup.\n2 points: Correct Henderson-Hasselbalch setup with the mass balance c(HUr) + c(Ur-) = 2*10^-3 mol/L and the condition c(HUr) >= 0.5*10^-3 mol/L (uric acid solubility).",
+          "reference_answer": "pH = 5.4 + lg(c(Ur-)/c(HUr)); c(HUr) + c(Ur-) = 2*10^-3 mol/L; c(HUr) >= 0.5*10^-3 mol/L",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": []
+        },
+        {
+          "criterion_id": "4.e.2",
+          "name": "pH threshold value",
+          "max_points": 2.0,
+          "rule": "0 points: No relevant correct result.\n2 points: pH <= 5.4 + lg(1.5*10^-3 / 0.5*10^-3), i.e. pH ≈ 5.9; consistent rounding and follow-through from an earlier error accepted once.",
+          "reference_answer": "pH <= 5.4 + lg(1.5*10^-3 / 0.5*10^-3); pH ≈ 5.9",
+          "score_mode": "allowed",
+          "allowed_points": [
+            0.0,
+            2.0
+          ],
+          "score_step": null,
+          "dependencies": [
+            "4.e.1"
+          ]
+        }
+      ],
+      "review_notes": []
+    }
+  ],
+  "review_notes": [
+    "Source title (original language): 'Schriftliche Kontrolle Praktikum 2022-FP' (exam and solutions documents, page 1 of each). Translated as 'Written Practical Examination 2022-FP'.",
+    "Verified point totals: Problem 1 = 60 (12 subparts), Problem 2 = 26, Problem 3 = 18, Problem 4 = 14; sum = 118, matching the printed exam header table and grade-scale total (118 points).",
+    "Grade scale (page 8 of both PDFs) and the periodic table on page 8 are unscored reference/grading material and are excluded from the task list.",
+    "Notation as printed: task 1c uses 'AgCI' (capital I) in the question text; this is read as AgCl. Solution 1c uses the subscript label 'K_Ag2 CrO4' also in the Ag2Cr2O7 block, an apparent label inconsistency preserved as printed.",
+    "The 1g solution page shows a garbled inequality line ('βMgEDTA ... ≪ 1'); the rendered image shows it clearly as beta_MgEDTA << beta_MEDTA, which is used here.",
+    "Task 1k states its assumed chloride value (20 mg/100 mL) 'does not correspond to the result of c)'; as printed, it likely refers to the result of 1f; ambiguity in the printed cross-reference preserved without correction.",
+    "Exam pagination differs from solution pagination; per-task page mappings list the physical pages of each document separately (question_pages for the exam PDF, solution_pages for the solutions PDF).",
+    "Problem 1: Original exam title (page 1): 'Schriftliche Kontrolle Praktikum 2022-FP'; translated here as 'Written Examination Practical Course 2022-FP'.",
+    "Problem 1: Task 1.d printed solution contains notation slips (L_Ag2CrO4 / K_L Ag2CrO4 labels used where L_Ag2Cr2O7 / K_L Ag2Cr2O7 are meant); final values 1E-4 mol/L and 3.68E-3 mol/L are unaffected; see task-level review note.",
+    "Problem 1: All question and solution page references in the plan were verified against the source PDFs and are correct; no locator corrections were needed.",
+    "Problem 2: Source wording: task 1l (qualitative detection reactions, 12 points) and the preceding cost task 1k belong to a different problem and are not part of this plan; problem 2 starts at task 2 (Hydrangeas) on exam page 4.",
+    "Problem 2: Solution page 5 (2b): the extracted text shows '4 g/dm3' where the image prints 4 g/dm3 KAl(SO4)2 . 12H2O; this matches 40 g in 10 dm3 and was used as printed. The quadratic root x02 = -3.52E-4 is the rejected negative root.",
+    "Problem 2: Solution page 5 (2c): the supplied key writes '[Al3+] + 3[OH-] <-> Al(OH)3' as the precipitation relation; retained as printed. KL = 1/3 * 7.4E-9 * (7.4E-9)^3 = 1E-33 checks numerically (1.34E-33, order 10^-33).",
+    "Problem 2: 2.d pH 3.5: KL/[OH-]^3 = 1E-33/(3.16E-11)^3 = 3.16E-2 verifies the supplied value; no discrepancy found.",
+    "Problem 2: Solution page 6 (2e): the image prints '[Al(OH)4]-' (single opening bracket); extraction shows a doubled bracket; treated as a typographical artifact, no scoring impact.",
+    "Problem 2: In 2.e the supplied solution text on page 6 shows '(Aluminates).' in the extraction while the image shows '(Aluminate)'; equivalent, no scoring impact.",
+    "Problem 3: All content from physical PDF page 6 of the exam and page 6 of the solutions (one-based physical pages).",
+    "Problem 3: Task 4a (gout, solubility product K_L, 2 points) appears on this exam page but belongs to problem 4 and is not part of the supplied plan for problem 3; it is therefore omitted here.",
+    "Problem 3: Point allocations preserved: 3a = 10 points, 3b = 8 points, total 18 points as in the plan.",
+    "Problem 4: Task 4.a is the first task of the problem; shared problem data (gout context, equilibria, solubility) is placed there as required.",
+    "Problem 4: The 4c solution equation is printed in a typographically garbled form in the source ('ΔG0/RT = -ln K_L → 1/T ~ pK_L → T ~ K_L'); it is preserved as printed and interpreted as the van't Hoff relationship ΔG°/RT = -ln K_L, i.e. K_L decreases with decreasing temperature. No correction is applied; grading accepts the intended qualitative dependency.",
+    "Problem 4: Page locators in the plan match the physical PDF pages (exam pages 6 and 7, solution page 7); no corrections needed.",
+    "Problem 4: Questions 3a and 3b on exam page 6 belong to a different problem and are not part of this plan."
+  ]
+}

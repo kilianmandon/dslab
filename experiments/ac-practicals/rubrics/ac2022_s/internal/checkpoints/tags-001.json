@@ -1,0 +1,388 @@
+{
+  "problem_id": "1",
+  "tasks": [
+    {
+      "task_id": "1.a",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Only a written equation needed.",
+        "requires_calculations": "No numerical computation.",
+        "requires_table_interpretation": "No table involved.",
+        "requires_equation_balancing": "Decomposition equation coefficients must be derived.",
+        "requires_chemical_equations": "Writing decomposition reaction with oxidation numbers.",
+        "requires_explanation": "Just writing equation, not explaining.",
+        "requires_cross_task_context": "Self-contained.",
+        "requires_unit_conversion": "No unit changes.",
+        "requires_nomenclature": "No naming rules.",
+        "requires_structure_from_name": "No structure drawing.",
+        "requires_name_from_structure": "No naming required.",
+        "requires_reaction_mechanism": "No elementary steps asked.",
+        "requires_stereochemistry": "No spatial reasoning."
+      },
+      "topics": [
+        "redox",
+        "stoichiometry"
+      ]
+    },
+    {
+      "task_id": "1.b",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Term answer only.",
+        "requires_calculations": "No arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "No equation.",
+        "requires_chemical_equations": "Only recalling a concept name.",
+        "requires_explanation": "Naming a concept suffices.",
+        "requires_cross_task_context": "Refers to the reaction classified in 1a.",
+        "requires_unit_conversion": "None.",
+        "requires_nomenclature": "Recalling a term, not naming rules.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "redox"
+      ]
+    },
+    {
+      "task_id": "1.c",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Verbal answer.",
+        "requires_calculations": "Qualitative gas-mole argument.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Not required.",
+        "requires_chemical_equations": "Conceptual, not equation.",
+        "requires_explanation": "Explains explosive power via gas volume increase.",
+        "requires_cross_task_context": "General reasoning from prompt, not another answer.",
+        "requires_unit_conversion": "None.",
+        "requires_nomenclature": "None.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "thermodynamics"
+      ]
+    },
+    {
+      "task_id": "1.d",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Verbal answer.",
+        "requires_calculations": "No arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "None.",
+        "requires_chemical_equations": "Conceptual explanation only.",
+        "requires_explanation": "Must explain role of released oxygen burning fuel.",
+        "requires_cross_task_context": "Uses shared prompt, not another subpart's result.",
+        "requires_unit_conversion": "None.",
+        "requires_nomenclature": "None.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "thermodynamics"
+      ]
+    },
+    {
+      "task_id": "1.e",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Written equation only.",
+        "requires_calculations": "Balancing not arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Combustion equation must be balanced.",
+        "requires_chemical_equations": "Writing combustion reaction.",
+        "requires_explanation": "No explanation asked.",
+        "requires_cross_task_context": "Self-contained.",
+        "requires_unit_conversion": "None.",
+        "requires_nomenclature": "None.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "organic_reactions",
+        "stoichiometry"
+      ]
+    },
+    {
+      "task_id": "1.f",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Numeric answer.",
+        "requires_calculations": "Mole-to-mass stoichiometric computation.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Uses already-given equations.",
+        "requires_chemical_equations": "Interprets stoichiometry of earlier equations.",
+        "requires_explanation": "No explanation required.",
+        "requires_cross_task_context": "Relies on equations from 1a and 1e.",
+        "requires_unit_conversion": "Grams to moles, same unit system, no scale conversion.",
+        "requires_nomenclature": "None.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "stoichiometry"
+      ]
+    },
+    {
+      "task_id": "1.g",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Numeric comparison.",
+        "requires_calculations": "Mass fraction percentage calculation.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "None.",
+        "requires_chemical_equations": "No equation.",
+        "requires_explanation": "Judging agreement with stated 6% is a short comparison.",
+        "requires_cross_task_context": "Uses mass from 1f and stated 6% composition.",
+        "requires_unit_conversion": "Mass to mass fraction percentage.",
+        "requires_nomenclature": "None.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "stoichiometry"
+      ]
+    },
+    {
+      "task_id": "1.h",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Numeric pH value.",
+        "requires_calculations": "pH computation from weak acid formula.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "None.",
+        "requires_chemical_equations": "Conceptual equilibrium knowledge, no equation required.",
+        "requires_explanation": "Calculation task.",
+        "requires_cross_task_context": "Self-contained.",
+        "requires_unit_conversion": "None beyond concentration use.",
+        "requires_nomenclature": "None.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ]
+    },
+    {
+      "task_id": "1.i",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Described procedure, no drawing.",
+        "requires_calculations": "No arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "None.",
+        "requires_chemical_equations": "Qualitative test description.",
+        "requires_explanation": "Describe detection procedure for ammonium salts.",
+        "requires_cross_task_context": "Self-contained.",
+        "requires_unit_conversion": "None.",
+        "requires_nomenclature": "None.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "qualitative_ion_detection"
+      ]
+    },
+    {
+      "task_id": "1.j",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Written equation and name.",
+        "requires_calculations": "No arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Redox equation for NO formation must be balanced.",
+        "requires_chemical_equations": "Writing formation equation of NO.",
+        "requires_explanation": "Identify molecule and name the test; no justification requested.",
+        "requires_cross_task_context": "Self-contained.",
+        "requires_unit_conversion": "None.",
+        "requires_nomenclature": "Recalling name of known test, not naming rules.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "Intermediate identified but steps not asked.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "qualitative_ion_detection",
+        "redox"
+      ]
+    }
+  ]
+}

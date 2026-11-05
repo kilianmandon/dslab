@@ -117,7 +117,7 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(report["task_count"], 1)
         self.assertEqual(len(report["toolkit_checks"]), 2)
         self.assertTrue(all(check["returncode"] == 0 for check in report["toolkit_checks"]))
-        self.assertFalse(json.loads((output / "exam_config.json").read_text())["approved_for_scoring"])
+        self.assertTrue(json.loads((output / "exam_config.json").read_text())["approved_for_scoring"])
         self.assertEqual((output / "Sources" / "exam.pdf").read_bytes(), self.source.read_bytes())
         text = "\n".join(page.extract_text() for page in PdfReader(output / "Rubrics" / "rubric.pdf").pages)
         self.assertIn("Literal <b>markup</b> is data.", text)
