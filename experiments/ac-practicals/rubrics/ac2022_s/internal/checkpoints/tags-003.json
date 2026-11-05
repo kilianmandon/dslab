@@ -1,0 +1,161 @@
+{
+  "problem_id": "3",
+  "tasks": [
+    {
+      "task_id": "3.a",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Only printed text data, no figures needed.",
+        "requires_image_output": "Answer is numeric comparison and mass values.",
+        "requires_calculations": "Requires computing molar solubilities from Ksp and grams per 100 mL.",
+        "requires_table_interpretation": "No table involved.",
+        "requires_equation_balancing": "Dissolution stoichiometry given, no balancing required.",
+        "requires_chemical_equations": "Must set up dissolution equilibria and Ksp expressions.",
+        "requires_explanation": "Must justify which salt is more soluble by comparison.",
+        "requires_cross_task_context": "Self-contained Ksp data given in the question.",
+        "requires_unit_conversion": "Converts mol/L to g per 100 mL using molar masses.",
+        "requires_nomenclature": "Formula names already given.",
+        "requires_structure_from_name": "No structures involved.",
+        "requires_name_from_structure": "No naming required.",
+        "requires_reaction_mechanism": "No mechanism steps.",
+        "requires_stereochemistry": "No spatial reasoning."
+      },
+      "topics": [
+        "solubility_equilibria",
+        "stoichiometry"
+      ]
+    },
+    {
+      "task_id": "3.b",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Purely textual numeric task.",
+        "requires_image_output": "Numeric answer suffices.",
+        "requires_calculations": "Common-ion Ksp calculation yields Ag+ concentration and mass.",
+        "requires_table_interpretation": "No table present.",
+        "requires_equation_balancing": "Dissolution equation implicit, no balancing task.",
+        "requires_chemical_equations": "Uses Ksp expression for AgCl dissolution equilibrium.",
+        "requires_explanation": "Only a numerical mass is requested.",
+        "requires_cross_task_context": "Builds on the AgCl solution from 3a ('obige AgCl-Lösung').",
+        "requires_unit_conversion": "Converts concentration to grams in 100 mL.",
+        "requires_nomenclature": "Formulas given.",
+        "requires_structure_from_name": "Not applicable.",
+        "requires_name_from_structure": "Not applicable.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "Not applicable."
+      },
+      "topics": [
+        "solubility_equilibria",
+        "stoichiometry"
+      ]
+    },
+    {
+      "task_id": "3.c",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "All data given as text.",
+        "requires_image_output": "Numeric concentration answer.",
+        "requires_calculations": "Stoichiometric mixing plus KD-based equilibrium computation of [Ag+].",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Complex stoichiometry 1:2 given, no balancing.",
+        "requires_chemical_equations": "Interprets complex dissociation equilibrium KD expression.",
+        "requires_explanation": "Only a value is requested.",
+        "requires_cross_task_context": "Independent mixing data fully stated in the question.",
+        "requires_unit_conversion": "Combines volumes and molarities to equilibrium concentrations.",
+        "requires_nomenclature": "Complex formula given.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No naming.",
+        "requires_reaction_mechanism": "No elementary steps.",
+        "requires_stereochemistry": "Not applicable."
+      },
+      "topics": [
+        "solubility_equilibria",
+        "stoichiometry"
+      ]
+    },
+    {
+      "task_id": "3.d",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only data with constants.",
+        "requires_image_output": "Numeric potential value.",
+        "requires_calculations": "Nernst equation evaluation with R, F, T.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Half-reaction implied, no balancing task.",
+        "requires_chemical_equations": "Uses Ag+/Ag redox couple in Nernst equation.",
+        "requires_explanation": "Only the potential value is requested.",
+        "requires_cross_task_context": "Requires c(Ag+) from solution 3c, with fallback value offered.",
+        "requires_unit_conversion": "Constants already in consistent units; no conversion needed.",
+        "requires_nomenclature": "Not applicable.",
+        "requires_structure_from_name": "Not applicable.",
+        "requires_name_from_structure": "Not applicable.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "Not applicable."
+      },
+      "topics": [
+        "electrochemistry",
+        "redox"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+﻿tag,total_tasks,total_points,true_count,false_count,unknown_count,known_count,true_fraction_all_tasks,true_fraction_known_tasks,true_points,false_points,unknown_points,known_points,true_points_fraction_all_points,true_points_fraction_known_points
+requires_image_input,25,106,0,25,0,25,0.0,0.0,0,106,0,106,0.0,0.0
+requires_image_output,25,106,1,24,0,25,0.04,0.04,4,102,0,106,0.03773584905660377,0.03773584905660377
+requires_calculations,25,106,11,14,0,25,0.44,0.44,68,38,0,106,0.6415094339622641,0.6415094339622641
+requires_table_interpretation,25,106,1,24,0,25,0.04,0.04,2,104,0,106,0.018867924528301886,0.018867924528301886
+requires_equation_balancing,25,106,3,22,0,25,0.12,0.12,10,96,0,106,0.09433962264150944,0.09433962264150944
+requires_chemical_equations,25,106,13,12,0,25,0.52,0.52,68,38,0,106,0.6415094339622641,0.6415094339622641
+requires_explanation,25,106,8,17,0,25,0.32,0.32,28,78,0,106,0.2641509433962264,0.2641509433962264
+requires_cross_task_context,25,106,7,18,0,25,0.28,0.28,30,76,0,106,0.2830188679245283,0.2830188679245283
+requires_unit_conversion,25,106,5,20,0,25,0.2,0.2,32,74,0,106,0.3018867924528302,0.3018867924528302
+requires_nomenclature,25,106,0,25,0,25,0.0,0.0,0,106,0,106,0.0,0.0
+requires_structure_from_name,25,106,0,25,0,25,0.0,0.0,0,106,0,106,0.0,0.0
+requires_name_from_structure,25,106,0,25,0,25,0.0,0.0,0,106,0,106,0.0,0.0
+requires_reaction_mechanism,25,106,0,25,0,25,0.0,0.0,0,106,0,106,0.0,0.0
+requires_stereochemistry,25,106,0,25,0,25,0.0,0.0,0,106,0,106,0.0,0.0

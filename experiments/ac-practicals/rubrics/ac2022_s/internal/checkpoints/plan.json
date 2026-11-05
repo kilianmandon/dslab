@@ -1,0 +1,340 @@
+{
+  "title": "Written Examination Practicum 2022-SP (Schriftliche Kontrolle Praktikum 2022-SP)",
+  "language": "en",
+  "expected_total_max_points": 106.0,
+  "problems": [
+    {
+      "problem_id": "1",
+      "title": "Ammonium nitrate: explosive decomposition, ANC explosive, and analysis of ammonium/nitrate ions",
+      "max_points": 34.0,
+      "exam_pages": [
+        1,
+        2
+      ],
+      "solution_pages": [
+        1,
+        2
+      ],
+      "parts": [
+        {
+          "task_id": "1.a",
+          "title": "Write the reaction equation for the explosive decomposition of ammonium nitrate to nitrogen, with oxidation numbers above the elements",
+          "max_points": 4.0,
+          "question_pages": [
+            1
+          ],
+          "solution_pages": [
+            1
+          ]
+        },
+        {
+          "task_id": "1.b",
+          "title": "Name reactions in which atoms of the same element with different oxidation states react to compounds where the element has the same oxidation state",
+          "max_points": 2.0,
+          "question_pages": [
+            1
+          ],
+          "solution_pages": [
+            1
+          ]
+        },
+        {
+          "task_id": "1.c",
+          "title": "Explain the great explosive power of ammonium nitrate",
+          "max_points": 2.0,
+          "question_pages": [
+            1
+          ],
+          "solution_pages": [
+            1
+          ]
+        },
+        {
+          "task_id": "1.d",
+          "title": "Why does adding diesel oil to ammonium nitrate increase its explosive effect?",
+          "max_points": 2.0,
+          "question_pages": [
+            1
+          ],
+          "solution_pages": [
+            1
+          ]
+        },
+        {
+          "task_id": "1.e",
+          "title": "Give the equation for the combustion of decane (C10H22) with oxygen",
+          "max_points": 2.0,
+          "question_pages": [
+            1
+          ],
+          "solution_pages": [
+            1
+          ]
+        },
+        {
+          "task_id": "1.f",
+          "title": "What amount of substance and mass of decane can the oxygen from 94 g ammonium nitrate maximally oxidize, without access to air oxygen?",
+          "max_points": 6.0,
+          "question_pages": [
+            2
+          ],
+          "solution_pages": [
+            2
+          ]
+        },
+        {
+          "task_id": "1.g",
+          "title": "Does the calculated mass fraction of decane agree with that in the ANC explosive?",
+          "max_points": 4.0,
+          "question_pages": [
+            2
+          ],
+          "solution_pages": [
+            2
+          ]
+        },
+        {
+          "task_id": "1.h",
+          "title": "Calculate the pH of a 0.5 M NH4NO3 solution (pKS(HNO3) = -1.43; pKS(NH4+) = 9.25)",
+          "max_points": 4.0,
+          "question_pages": [
+            2
+          ],
+          "solution_pages": [
+            2
+          ]
+        },
+        {
+          "task_id": "1.i",
+          "title": "How would you detect ammonium salts?",
+          "max_points": 4.0,
+          "question_pages": [
+            2
+          ],
+          "solution_pages": [
+            2
+          ]
+        },
+        {
+          "task_id": "1.j",
+          "title": "Which nitrogen-containing molecule is formed intermediately in the nitrate test with iron(II) sulfate; give its formation equation and the name of this detection reaction",
+          "max_points": 4.0,
+          "question_pages": [
+            2
+          ],
+          "solution_pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "problem_id": "2",
+      "title": "Titration of 0.01 M acetic acid with 0.01 M KOH, pH calculations, indicators, and water autoprotolysis",
+      "max_points": 44.0,
+      "exam_pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "solution_pages": [
+        3,
+        4,
+        5
+      ],
+      "parts": [
+        {
+          "task_id": "2.a",
+          "title": "What pH do you expect at the start of the titration?",
+          "max_points": 4.0,
+          "question_pages": [
+            2
+          ],
+          "solution_pages": [
+            3
+          ]
+        },
+        {
+          "task_id": "2.b",
+          "title": "Calculate the pH when half of the original acetic acid solution has been converted with OH- to A-",
+          "max_points": 2.0,
+          "question_pages": [
+            3
+          ],
+          "solution_pages": [
+            3
+          ]
+        },
+        {
+          "task_id": "2.c",
+          "title": "Calculate the pH at the equivalence point, taking into account the volume change during the titration",
+          "max_points": 8.0,
+          "question_pages": [
+            3
+          ],
+          "solution_pages": [
+            3
+          ]
+        },
+        {
+          "task_id": "2.d",
+          "title": "Which pH indicator from the given list (methyl orange, methyl red, litmus, phenolphthalein, thymolphthalein) would you use?",
+          "max_points": 2.0,
+          "question_pages": [
+            3
+          ],
+          "solution_pages": [
+            3
+          ]
+        },
+        {
+          "task_id": "2.e",
+          "title": "Sketch the course of the titration, state the pH values of the mathematical inflection points, and mark the transition range of the chosen indicator",
+          "max_points": 4.0,
+          "question_pages": [
+            3
+          ],
+          "solution_pages": [
+            4
+          ]
+        },
+        {
+          "task_id": "2.f",
+          "title": "At which pH does an acetate buffer (CH3COOH/CH3COO-) have optimal buffering effect?",
+          "max_points": 2.0,
+          "question_pages": [
+            4
+          ],
+          "solution_pages": [
+            4
+          ]
+        },
+        {
+          "task_id": "2.g",
+          "title": "Give the pH of the following solutions: 0.01 M HCl (2 pts), 0.1 M NaOH (2 pts), 10^-8 M HCl (4 pts), 10^-8 M NaOH (4 pts)",
+          "max_points": 12.0,
+          "question_pages": [
+            4
+          ],
+          "solution_pages": [
+            4,
+            5
+          ]
+        },
+        {
+          "task_id": "2.g2",
+          "title": "Is the pH of pure water pH = 7 at every temperature? Justify your statement (equation)!",
+          "max_points": 4.0,
+          "question_pages": [
+            5
+          ],
+          "solution_pages": [
+            5
+          ]
+        },
+        {
+          "task_id": "2.g3",
+          "title": "Explain by a reaction equation why an aqueous solution of [Fe(OH2)6](NO3)3 is acidic",
+          "max_points": 2.0,
+          "question_pages": [
+            5
+          ],
+          "solution_pages": [
+            5
+          ]
+        },
+        {
+          "task_id": "2.h",
+          "title": "Why does an aqueous solution of boric acid react acidic? Formulate a reaction equation",
+          "max_points": 2.0,
+          "question_pages": [
+            5
+          ],
+          "solution_pages": [
+            5
+          ]
+        },
+        {
+          "task_id": "2.f2",
+          "title": "How is the ion product of water defined and how is it derived from the autoprotolysis of water?",
+          "max_points": 2.0,
+          "question_pages": [
+            4
+          ],
+          "solution_pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "problem_id": "3",
+      "title": "Solubility products (Ag2CrO4, AgCl), complex formation [Ag(CN)2]-, and silver electrode potential",
+      "max_points": 28.0,
+      "exam_pages": [
+        5,
+        6
+      ],
+      "solution_pages": [
+        5,
+        6
+      ],
+      "parts": [
+        {
+          "task_id": "3.a",
+          "title": "Which of the two salts (Ag2CrO4, KL ≈ 4·10^-12 mol3L-3; AgCl, KL ≈ 2·10^-10 mol2L-2) is more soluble? How many g dissolve in 100 mL water?",
+          "max_points": 8.0,
+          "question_pages": [
+            5
+          ],
+          "solution_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "task_id": "3.b",
+          "title": "How many g of AgCl are dissolved when 0.1 mol NaCl is added to the above AgCl solution?",
+          "max_points": 4.0,
+          "question_pages": [
+            5
+          ],
+          "solution_pages": [
+            6
+          ]
+        },
+        {
+          "task_id": "3.c",
+          "title": "Mixing 500 mL of 0.100 M AgNO3 with 1.00 L of 0.200 M NaCN: how large is c(Ag+) in the resulting solution? (KD([Ag(CN)2]-) = 1.8·10^-19)",
+          "max_points": 8.0,
+          "question_pages": [
+            5
+          ],
+          "solution_pages": [
+            6
+          ]
+        },
+        {
+          "task_id": "3.d",
+          "title": "What is the potential of a silver electrode dipping into the complex solution from 3c)? (E0(Ag+/Ag) = 0.80 V; if 3c is difficult, use c(Ag+) = 5·10^-18 mol/L)",
+          "max_points": 8.0,
+          "question_pages": [
+            6
+          ],
+          "solution_pages": [
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "review_notes": [
+    "Source: German-language exam 'Schriftliche Kontrolle Praktikum 2022-SP' with a separate supplied solution document (blue-ink answers); original wording retained in the source PDFs.",
+    "Point-total discrepancy: the header table on exam page 1 and solution page 1 lists 34 + 44 + 28 = 106 points, while the grading key (Notenschlüssel, exam page 6 / solution page 7) states 'Gesamtpunkte 115 Punkte'. Subtask points sum to 106; the printed 115 total was not reconcilable and the 106 sum is used as expected_total_max_points.",
+    "Duplicate printed subpart labels: problem 2 contains two subparts labeled '2f)' (acetate buffer optimum pH, 2 pts on exam page 4; ion product of water definition, 2 pts on exam page 4/solution page 5) and two labeled '2g)' (pH values of four solutions, 12 pts; pH = 7 for pure water, 4 pts). These were disambiguated as task IDs 2.f/2.f2 and 2.g/2.g2/2.g3 without altering printed points.",
+    "An unscored periodic table appears on physical page 7 of the exam and solution PDFs; it is reference material, not a scored task, and is not attached to any problem.",
+    "The grading scale (0-7.5 points = grade 1 up to 95-106 points = grade 6) was excluded from the task list as unscored administrative material.",
+    "Exam and solution pagination coincide page-for-page here (7 pages each); the Fe(hydrolysis) equation subtask is unnumbered in the print (appears between 2g-variant and 2h) and was assigned the provisional ID 2.g3."
+  ]
+}

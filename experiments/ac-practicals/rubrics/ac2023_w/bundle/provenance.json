@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "exam_id": "AC-Praktikum_2023_W_9d51184d",
+  "sources": {
+    "exam": {
+      "original_filename": "AC-Praktikum 2023 W.pdf",
+      "copy_path": "Sources/exam.pdf",
+      "sha256": "9d51184d17d3c3d749160b3c6c2699f68717e265323a72c0b319c5b5b5fac63a",
+      "bytes": 520612,
+      "page_count": 8
+    },
+    "solutions": {
+      "original_filename": "AC-Praktikum 2023 W (Solution).pdf",
+      "copy_path": "Sources/solutions.pdf",
+      "sha256": "9f680f97ee70e7aade3da7ff75bb27451e0edfefa948e0c6a155a7c870646fb8",
+      "bytes": 635125,
+      "page_count": 8
+    }
+  },
+  "generation": {
+    "generation_method": "model",
+    "generated_at_utc": "2026-11-05T12:57:04.353013+00:00",
+    "model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+    "reasoning_effort": "low",
+    "response_format": "json_object",
+    "request_timeout_seconds": 600,
+    "request_max_output_tokens": 48000,
+    "generation_unit": "problem",
+    "tagging_unit": "problem",
+    "tagging_method": "separate_request",
+    "call_count": 12,
+    "correction_count": 3,
+    "dpi": 120,
+    "allow_generated_solutions": false,
+    "exam_has_solutions": false,
+    "output_language": "en"
+  },
+  "artifacts": {
+    "draft.json": "fb57b61ce8eb9d88be96eae8c013809c29dff04959a59e8f192cbb1d1d1c2652",
+    "Rubrics/rubric.pdf": "bff1f4221d01cf24b42e74af29e403365f8a7afb320ba920d502049ab517b798",
+    "rubric_manifest.json": "148a5fde339ea0e30b0331f10ea62467b909995375400971dae98a6bef2dc669",
+    "task_tags_and_topics.json": "095122a2ee67e87a83a222a6f0cb8fc2df9735831edd93df72d29d43f91806a1",
+    "tag_and_topic_summary.json": "c5ab3051c4b78024c839e1aaa829bd40bb3eead5cebb9840393ed89beffdc17d",
+    "tag_summary.csv": "211300593fcc7837426417651afe7564c480301f90d84baa94042d8dfcfb45df",
+    "topic_summary.csv": "a6e006947373aba53fa0bda171458c32bf55a03c1addf9ff504e0397c20a733e",
+    "exam_config.json": "30bfb27cf6ffa7afc4ceb6775912dbbf73e86ed2a605caaaf5e148216a026483",
+    "Prompts/prompt.template.txt": "5f665341ef598f4022d94d7fd5715948ef5bdabb5df6f7b77d5d8abf714e7d23",
+    "Prompts/prompt.txt": "de35f8c965cf97102ab92566559a1857f4a87ce378b5d6a974aee2f229ecec3e"
+  },
+  "validation": {
+    "exam_id": "AC-Praktikum_2023_W_9d51184d",
+    "task_count": 24,
+    "criterion_count": 49,
+    "total_max_points": 118.0,
+    "rubric_pages": 10,
+    "rubric_sha256": "bff1f4221d01cf24b42e74af29e403365f8a7afb320ba920d502049ab517b798",
+    "toolkit_checks": [
+      {
+        "operation": "prepare",
+        "returncode": 0
+      },
+      {
+        "operation": "prepare --check",
+        "returncode": 0
+      }
+    ]
+  },
+  "fingerprint_sha256": "8df49979f3994fad422e37d8993b7a0e6c87422c00f63ad2e9ce388496e3bd8e"
+}

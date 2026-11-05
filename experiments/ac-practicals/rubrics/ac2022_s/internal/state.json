@@ -1,0 +1,43 @@
+{
+  "fingerprint": {
+    "schema_version": 1,
+    "sources": {
+      "exam": {
+        "sha256": "c9a21a67dfaf6655a1c63b3b0405750d6653344c0c9f2acb614eae55d20472aa",
+        "filename": "AC-Praktikum 2022 S.pdf"
+      },
+      "solutions": {
+        "sha256": "53071215e3268df29d6fdb64e8090423cef8024af795541630e44a5ba4531cc6",
+        "filename": "AC-Praktikum 2022 S (Solution).pdf"
+      }
+    },
+    "model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+    "allow_generated_solutions": false,
+    "exam_has_solutions": false,
+    "dpi": 120,
+    "reasoning_effort": "low",
+    "response_format": "json_object",
+    "output_language": "en",
+    "generation_unit": "problem",
+    "tagging_unit": "problem",
+    "tagging_method": "separate_request",
+    "vision_policy": {
+      "plan": "all_source_pages",
+      "problem": "all_problem_pages",
+      "tags": "all_problem_pages"
+    },
+    "code_sha256": {
+      "__init__.py": "238ce00e5f30791643aa02cc750ff37021b21aba54ed896f1161309263dad6b5",
+      "bundle.py": "176141bf39e6dd35668b1606a81b88eb706cae29c05b2ee6ded7b0d0e0d82d18",
+      "cli.py": "491074d27fbaac1691de83be5fdc62a41b4e9762642b8e86946b25efa2df60ac",
+      "pdfio.py": "37721064fd6d4a00e0cbe81dc9a5816f2019175cf4e8d5854791680a109e099f",
+      "pipeline.py": "dc5dfa8301904f788c257c869db572a98d1c1d8acd09867301d153131f000646",
+      "provider.py": "3d16d90a8e175373e9dd7050e658914d981c40b2f9e8182eb276507630c49477",
+      "schema.py": "7fa6620181caf03a535e5f990c325134eafc6af2876cd433ac0f11b3336384c1",
+      "taxonomy.py": "0e3606d5b947cc6ddf0ad30455b4342ee8749fce9b981a2a9c03f123a6f3298f"
+    },
+    "schemas_sha256": "cbb0d4b856983ea75a4becbd7c9a74a6461fbfba96dc5be309ad0ce003a26952",
+    "prompts_sha256": "789447db70564271c76d18d9ca28f49236b583d797459794086247da0cc7dd9b"
+  },
+  "completed": true
+}

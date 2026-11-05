@@ -1,0 +1,469 @@
+{
+  "problem_id": "1",
+  "tasks": [
+    {
+      "task_id": "1.a",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question; table data not needed for the equation.",
+        "requires_image_output": "Answer is a written equation only.",
+        "requires_calculations": "No numerical work required.",
+        "requires_table_interpretation": "Table of waterworks data not needed here.",
+        "requires_equation_balancing": "Student must formulate balanced AgCl precipitation equation.",
+        "requires_chemical_equations": "Requires writing the Mohr precipitation reaction.",
+        "requires_explanation": "Only an equation is requested.",
+        "requires_cross_task_context": "Standalone formulation of the titration reaction.",
+        "requires_unit_conversion": "No units involved.",
+        "requires_nomenclature": "No naming required.",
+        "requires_structure_from_name": "No structures requested.",
+        "requires_name_from_structure": "No structures given.",
+        "requires_reaction_mechanism": "No elementary steps needed.",
+        "requires_stereochemistry": "No spatial reasoning."
+      },
+      "topics": [
+        "precipitation_titration"
+      ]
+    },
+    {
+      "task_id": "1.b",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Written equation suffices.",
+        "requires_calculations": "No numerical work.",
+        "requires_table_interpretation": "No table needed.",
+        "requires_equation_balancing": "Balanced silver chromate formation equation required.",
+        "requires_chemical_equations": "Requires endpoint reaction equation.",
+        "requires_explanation": "Must explain what the endpoint detection is based on.",
+        "requires_cross_task_context": "Based on Mohr method introduction only.",
+        "requires_unit_conversion": "No units.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism steps.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "precipitation_titration"
+      ]
+    },
+    {
+      "task_id": "1.c",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Numerical answer only.",
+        "requires_calculations": "Requires computing molar solubility and K_L from mass data.",
+        "requires_table_interpretation": "No table needed.",
+        "requires_equation_balancing": "No balancing required.",
+        "requires_chemical_equations": "No equation requested.",
+        "requires_explanation": "Only a calculation.",
+        "requires_cross_task_context": "Self-contained data given.",
+        "requires_unit_conversion": "Grams in 250 mL must be converted to mol/L.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "solubility_equilibria",
+        "stoichiometry"
+      ]
+    },
+    {
+      "task_id": "1.d",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Equations and numbers only.",
+        "requires_calculations": "Molar solubilities must be computed from K_L values.",
+        "requires_table_interpretation": "No table needed.",
+        "requires_equation_balancing": "Dissolution equilibria with correct stoichiometry required.",
+        "requires_chemical_equations": "Precipitation/dissolution equilibrium equations requested.",
+        "requires_explanation": "No qualitative discussion requested.",
+        "requires_cross_task_context": "K_L values given in the task itself.",
+        "requires_unit_conversion": "No unit changes.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "solubility_equilibria",
+        "precipitation_titration"
+      ]
+    },
+    {
+      "task_id": "1.e",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Equation and discussion only.",
+        "requires_calculations": "Explicitly no new calculations needed.",
+        "requires_table_interpretation": "No table needed.",
+        "requires_equation_balancing": "Chromate/dichromate equilibrium must be written balanced.",
+        "requires_chemical_equations": "Requires the chromate/dichromate equilibrium equation.",
+        "requires_explanation": "Requires discussion of pH influence and conclusions.",
+        "requires_cross_task_context": "Must use solubility results from 1d in the discussion.",
+        "requires_unit_conversion": "No units.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism steps.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "solubility_equilibria",
+        "acid_base_equilibria",
+        "precipitation_titration"
+      ]
+    },
+    {
+      "task_id": "1.f",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only data.",
+        "requires_image_output": "Numerical answer only.",
+        "requires_calculations": "Titration volumes must be averaged and converted to mass concentration.",
+        "requires_table_interpretation": "Only a short list of volumes, not a table.",
+        "requires_equation_balancing": "No balancing needed.",
+        "requires_chemical_equations": "No equation requested.",
+        "requires_explanation": "Only calculation.",
+        "requires_cross_task_context": "Titration data supplied in the task itself.",
+        "requires_unit_conversion": "mol/L titrant to mg/L chloride via molar mass and sample volume.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "precipitation_titration",
+        "stoichiometry"
+      ]
+    },
+    {
+      "task_id": "1.g",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Text answer only.",
+        "requires_calculations": "No calculation requested.",
+        "requires_table_interpretation": "No table needed.",
+        "requires_equation_balancing": "No equation requested.",
+        "requires_chemical_equations": "Question asks only for reasoning, no equation required.",
+        "requires_explanation": "Asks why indirect determination is used; conceptual justification.",
+        "requires_cross_task_context": "Based on the given Ca determination setup only.",
+        "requires_unit_conversion": "No units.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism drawing.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "complexometric_titration"
+      ]
+    },
+    {
+      "task_id": "1.h",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Equations and text only.",
+        "requires_calculations": "No numerical work.",
+        "requires_table_interpretation": "No table needed.",
+        "requires_equation_balancing": "Justifying equations for H2EDTA and HInd must be balanced.",
+        "requires_chemical_equations": "Requires writing equilibrium equations for EDTA and indicator.",
+        "requires_explanation": "Requires reasoned answer on pH dependence.",
+        "requires_cross_task_context": "Self-contained question.",
+        "requires_unit_conversion": "No units.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "Equilibria, not elementary mechanisms.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "complexometric_titration",
+        "acid_base_equilibria"
+      ]
+    },
+    {
+      "task_id": "1.i",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only data.",
+        "requires_image_output": "Numerical answer only.",
+        "requires_calculations": "Average titrant volume converted to calcium mass concentration.",
+        "requires_table_interpretation": "Only a list of volumes, not a table.",
+        "requires_equation_balancing": "No balancing.",
+        "requires_chemical_equations": "No equation requested.",
+        "requires_explanation": "Only calculation.",
+        "requires_cross_task_context": "Titration data given in the task itself.",
+        "requires_unit_conversion": "mol/L to mg/L via molar mass and sample volume.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "complexometric_titration",
+        "stoichiometry"
+      ]
+    },
+    {
+      "task_id": "1.j",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": true,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Table is given as text.",
+        "requires_image_output": "Short identification answer.",
+        "requires_calculations": "Identification from prior results, no new arithmetic.",
+        "requires_table_interpretation": "Must compare measured concentrations with waterworks table values.",
+        "requires_equation_balancing": "No balancing.",
+        "requires_chemical_equations": "No equation.",
+        "requires_explanation": "Only naming the waterworks required.",
+        "requires_cross_task_context": "Depends on chloride and calcium results from 1f and 1i.",
+        "requires_unit_conversion": "No unit work.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "data_analysis"
+      ]
+    },
+    {
+      "task_id": "1.k",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Numerical answer only.",
+        "requires_calculations": "Pool volume, salt mass fraction equation and cost must be computed.",
+        "requires_table_interpretation": "Waterworks table not needed (given chloride value).",
+        "requires_equation_balancing": "No balancing.",
+        "requires_chemical_equations": "No equation.",
+        "requires_explanation": "Only calculation.",
+        "requires_cross_task_context": "Chloride value given explicitly, not from earlier result.",
+        "requires_unit_conversion": "m to L, mg/100 mL to mass fraction, NaCl to Cl mass.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "stoichiometry"
+      ]
+    },
+    {
+      "task_id": "1.l",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Written equations suffice.",
+        "requires_calculations": "No numerical work.",
+        "requires_table_interpretation": "Ion list given in text, not a table to analyze.",
+        "requires_equation_balancing": "Detection reactions must be formulated with balanced coefficients.",
+        "requires_chemical_equations": "Requires writing qualitative test reaction equations for six ions.",
+        "requires_explanation": "Only reactions requested, not explanations.",
+        "requires_cross_task_context": "Standalone ion list given in text.",
+        "requires_unit_conversion": "No units.",
+        "requires_nomenclature": "No naming rules applied.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "Detection reactions, not mechanisms.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "qualitative_ion_detection",
+        "redox"
+      ]
+    }
+  ]
+}

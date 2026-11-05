@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "completed_at_utc": "2026-11-05T13:12:36.372188+00:00",
+  "fingerprint": {
+    "toolkit_version": "EXAM_TOOLKIT_1.0.0",
+    "exam_id": "AC-Praktikum_2023_W_9d51184d",
+    "config_sha256": "30bfb27cf6ffa7afc4ceb6775912dbbf73e86ed2a605caaaf5e148216a026483",
+    "manifest_sha256": "148a5fde339ea0e30b0331f10ea62467b909995375400971dae98a6bef2dc669",
+    "rubric_sha256": "bff1f4221d01cf24b42e74af29e403365f8a7afb320ba920d502049ab517b798",
+    "prompt_sha256": "de35f8c965cf97102ab92566559a1857f4a87ce378b5d6a974aee2f229ecec3e",
+    "exam_sha256": "5266ab1bd459eae86992ee62986806845f1332396f75e3ef7542146467a10782",
+    "exam_filename": "qwen27b_01.pdf",
+    "source_code_sha256": {
+      "score_exams.py": "b8b974b2e8fb60eb75b7064aa6bbb731937116dcc88a6ac45cad703bbd11340c",
+      "exam_common.py": "087b0d00bcf264bb06074b15dd3b03b61c7315cee980ed138de6b3d1fd1f4cf5",
+      "pdf_inputs.py": "6c14ca8989b2cbc159e84435b1af5dc7ddedbd885c652a7abf2941da053af12b",
+      "normalize_exam_pdfs.py": "ef4ff8c0f6d193dd244616817879486a6ceef4c8bbebc0f8ec6180ae3dc283f0"
+    },
+    "library_versions": {
+      "python": "3.12.3",
+      "openai": "3.31.0",
+      "python-dotenv": "1.2.4",
+      "pypdf": "6.21.0"
+    },
+    "request": {
+      "provider": "swissai",
+      "endpoint_sha256": "f84ebc8a3490c702a92bfcd05304af4c958c8bc62eeb7f4cbaa980e531e741c8",
+      "deployment": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "reasoning_effort": "low",
+      "max_output_tokens": 48000,
+      "timeout_seconds": 600.0,
+      "sdk_max_retries": 2,
+      "pdf_detail": "",
+      "api": "chat.completions",
+      "response_format": "json_object",
+      "pdf_rendering": {
+        "dpi": 120,
+        "max_page_pixels": 4000000,
+        "image_format": "jpeg",
+        "jpeg_quality": 75,
+        "include_extracted_text": true
+      },
+      "adapter_sha256": "632570cad46af9fb103bdf2430f4d27a4f806c8cf2f452acd684956106559d76",
+      "pymupdf_version": "1.28.2"
+    },
+    "runtime": {
+      "input_dir": "/home/manue/projects/dslab/experiments/ac-practicals/samples/ac2023_w",
+      "output_dir": "/home/manue/projects/dslab/experiments/ac-practicals/scores/ac2023_w",
+      "id_from_filename": true
+    }
+  },
+  "result_sha256": "b7522ac9ffad5033adc54fe88f0dbf84fa9841a7d26b7ed870527a1f318f385c",
+  "response": {
+    "response_id": "chatcmpl-981fd0c3-1057-4a72-b51b-56974df1b2ff",
+    "reported_model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+    "elapsed_seconds": 56.694,
+    "stream_chunks": 5186,
+    "input_tokens": 69718,
+    "output_tokens": 5333
+  }
+}

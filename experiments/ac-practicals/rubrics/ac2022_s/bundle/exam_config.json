@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "exam_id": "AC-Praktikum_2022_S_c9a21a67",
+  "exam_title": "Written Examination Practicum 2022-SP (Schriftliche Kontrolle Praktikum 2022-SP)",
+  "approved_for_scoring": true,
+  "paths": {
+    "manifest": "rubric_manifest.json",
+    "rubric": "Rubrics/rubric.pdf",
+    "prompt_template": "Prompts/prompt.template.txt",
+    "prompt": "Prompts/prompt.txt",
+    "exams": "RawExams",
+    "evals": "evals"
+  },
+  "filename_pattern": "^(?:(?:exam|student)_?)?(?P<id>[0-9]+)$",
+  "identity_mode": "numeric",
+  "max_combined_pdf_bytes": 50000000,
+  "rubric_validation": {
+    "mode": "headings",
+    "approved_sha256": ""
+  },
+  "notes": "Generated rubric. Answer provenance is recorded in draft.json and the rubric PDF."
+}

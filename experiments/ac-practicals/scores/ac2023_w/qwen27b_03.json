@@ -1,0 +1,349 @@
+{
+  "grades": [
+    {
+      "rubric_item": "1.a.1",
+      "rubric_name": "Correct precipitation equation",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 9: 'Ag+ + Cl- -> AgCl (s)' - correct equation."
+    },
+    {
+      "rubric_item": "1.b.1",
+      "rubric_name": "Endpoint principle (brown silver chromate)",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 9: endpoint based on precipitation of red silver chromate from K2CrO4 indicator once excess Ag+ is present - matches principle."
+    },
+    {
+      "rubric_item": "1.b.2",
+      "rubric_name": "Silver chromate formation equation",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 9: '2 Ag+ + CrO4^2- -> Ag2CrO4 (s)' - correct."
+    },
+    {
+      "rubric_item": "1.c.1",
+      "rubric_name": "Concentration conversion to mol/L",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 9: M(AgCl)=143.32 g/mol, c = 1.31E-5 mol/L - correct conversion."
+    },
+    {
+      "rubric_item": "1.c.2",
+      "rubric_name": "K_L value",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 9: KL = (1.31E-5)^2 = 1.7E-10 - correct (consistent rounding)."
+    },
+    {
+      "rubric_item": "1.d.1",
+      "rubric_name": "Silver chromate equilibrium and solubility",
+      "max_points": 4,
+      "awarded_points": 4,
+      "explanation": "Student PDF p. 9: equilibrium Ag2CrO4 <=> 2 Ag+ + CrO4^2-, KL = 4s^3, s = 1.0E-4 mol/L - complete and correct."
+    },
+    {
+      "rubric_item": "1.d.2",
+      "rubric_name": "Silver dichromate equilibrium and solubility",
+      "max_points": 4,
+      "awarded_points": 4,
+      "explanation": "Student PDF p. 9: Ag2Cr2O7 <=> 2 Ag+ + Cr2O7^2-, KL = 4s^3, s = 3.7E-3 mol/L - complete (rounding accepted)."
+    },
+    {
+      "rubric_item": "1.e.1",
+      "rubric_name": "Chromate/dichromate equilibrium equation",
+      "max_points": 1,
+      "awarded_points": 1,
+      "explanation": "Student PDF p. 9: '2 CrO4^2- + 2 H+ <=> Cr2O7^2- + H2O' - correct."
+    },
+    {
+      "rubric_item": "1.e.2",
+      "rubric_name": "pH effect and conclusion for titration",
+      "max_points": 3,
+      "awarded_points": 3,
+      "explanation": "Student PDF p. 9: in acid, dichromate present; Ag2Cr2O7 more soluble than Ag2CrO4, endpoint shifted/unscharf; titration must be at neutral to weakly alkaline pH - full discussion with conclusion."
+    },
+    {
+      "rubric_item": "1.f.1",
+      "rubric_name": "Average titration volume",
+      "max_points": 1,
+      "awarded_points": 1,
+      "explanation": "Student PDF p. 10: (40.4+41.5+40.9)/3 = 40.93 mL - correct."
+    },
+    {
+      "rubric_item": "1.f.2",
+      "rubric_name": "Chloride mass concentration result",
+      "max_points": 3,
+      "awarded_points": 3,
+      "explanation": "Student PDF p. 10: correct method, result 145 mg/L (= 145.10 mg/L with rounding) - correct."
+    },
+    {
+      "rubric_item": "1.g.1",
+      "rubric_name": "Kinetically inert Ca aquo complex explanation",
+      "max_points": 4,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 10: gives MgEDTA remedy (Ca2+ displaces Mg2+ from MgY, released Mg2+ titrated, sharp Murexid endpoint) but never identifies the kinetically inert Ca2+ aquo complex / slow ligand substitution as the cause - partial credit per rubric."
+    },
+    {
+      "rubric_item": "1.h.1",
+      "rubric_name": "Yes, with justification via equations",
+      "max_points": 8,
+      "awarded_points": 8,
+      "explanation": "Student PDF p. 10: 'Yes' with pH-dependent EDTA protonation equilibrium (Y4- + 2 H+ <=> H2Y2-), metal-EDTA complexation Ca2+ + Y4- <=> CaY2-, indicator acid equilibrium Mg2+ + HIn <=> MgIn + H+, and conclusion that titration must be buffered - complete justification."
+    },
+    {
+      "rubric_item": "1.i.1",
+      "rubric_name": "Average titration volume",
+      "max_points": 1,
+      "awarded_points": 1,
+      "explanation": "Student PDF p. 10: (27.9+28.4+28.0)/3 = 28.1 mL - correct."
+    },
+    {
+      "rubric_item": "1.i.2",
+      "rubric_name": "Calcium mass concentration result",
+      "max_points": 3,
+      "awarded_points": 3,
+      "explanation": "Student PDF p. 10: correct method, result 113 mg/L (\u2248112.6 mg/L) - correct with rounding."
+    },
+    {
+      "rubric_item": "1.j.1",
+      "rubric_name": "Correct waterworks identified",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 10: justified assignment to Werk 2 (Cl- \u2248145 vs 146, Ca2+ \u2248113 vs 112 mg/L) - correct."
+    },
+    {
+      "rubric_item": "1.k.1",
+      "rubric_name": "Pool volume/mass and initial chloride",
+      "max_points": 1,
+      "awarded_points": 1,
+      "explanation": "Student PDF p. 11: 48 m^3 = 48000 L, initial Cl- = 9.6 kg - correct."
+    },
+    {
+      "rubric_item": "1.k.2",
+      "rubric_name": "Salt mass equation and solution",
+      "max_points": 2,
+      "awarded_points": 1,
+      "explanation": "Student PDF p. 11: mass balance set up but the 1% condition is applied to 48000 kg only, omitting the added salt mass x from the total (student: 480 kg target, x = 775.6 kg instead of 788.6 kg) - set-up partially correct, solution therefore not the rubric value; 1 point."
+    },
+    {
+      "rubric_item": "1.k.3",
+      "rubric_name": "Cost calculation",
+      "max_points": 1,
+      "awarded_points": 1,
+      "explanation": "Student PDF p. 11: 775.6 kg * 6 CHF/kg \u2248 4650 CHF - arithmetic correct; follow-through from the student's own salt mass accepted."
+    },
+    {
+      "rubric_item": "1.l.1",
+      "rubric_name": "Detection reactions Ca2+, Mg2+, Na+",
+      "max_points": 6,
+      "awarded_points": 6,
+      "explanation": "Student PDF p. 11: Ca2+ oxalate precipitation (CaC2O4), Mg2+ Mg(OH)2 precipitation with NaOH, Na+ yellow flame colouring - all three valid."
+    },
+    {
+      "rubric_item": "1.l.2",
+      "rubric_name": "Detection reactions K+, Cl-, NO3-",
+      "max_points": 6,
+      "awarded_points": 6,
+      "explanation": "Student PDF p. 11: K+ lilac flame (cobalt glass), Cl- AgCl precipitation with AgNO3, NO3- ring test with FeSO4/H2SO4 - all three valid."
+    },
+    {
+      "rubric_item": "2.a.1",
+      "rubric_name": "Correct protolysis equation",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 11: [Al(H2O)6]^3+ + H2O <=> [Al(H2O)5(OH)]^2+ + H3O+ - correct."
+    },
+    {
+      "rubric_item": "2.b.1",
+      "rubric_name": "Initial concentration c0 of Al3+",
+      "max_points": 1,
+      "awarded_points": 1,
+      "explanation": "Student PDF p. 11: c(Al3+) = 8.43E-3 mol/L - correct."
+    },
+    {
+      "rubric_item": "2.b.2",
+      "rubric_name": "Equilibrium equation and solution for x",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 11: KS = [H3O+]^2/c0 solved via sqrt approximation, x = 3.45E-4 mol/L, consistent with 3.38E-4 - equivalent method and correct result."
+    },
+    {
+      "rubric_item": "2.b.3",
+      "rubric_name": "Final pH value",
+      "max_points": 1,
+      "awarded_points": 1,
+      "explanation": "Student PDF p. 11: pH \u2248 3.46 (consistent with 3.47) - correct."
+    },
+    {
+      "rubric_item": "2.c.1",
+      "rubric_name": "pH of the saturated solution",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 11: pOH = 8.13, pH = 5.87 - correct."
+    },
+    {
+      "rubric_item": "2.c.2",
+      "rubric_name": "Al3+ concentration",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 11: [Al3+] = [OH-]/3 = 2.47E-9 mol/L - correct."
+    },
+    {
+      "rubric_item": "2.c.3",
+      "rubric_name": "Solubility product KL",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 11: KL \u2248 1.0E-33 - correct."
+    },
+    {
+      "rubric_item": "2.d.1",
+      "rubric_name": "Al3+ at pH 6.5",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 11: [Al3+] = 3.2E-11 mol/L - correct."
+    },
+    {
+      "rubric_item": "2.d.2",
+      "rubric_name": "Al3+ at pH 3.5",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 11: [Al3+] = 3.2E-2 mol/L - correct."
+    },
+    {
+      "rubric_item": "2.d.3",
+      "rubric_name": "Comparison and conclusion",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 11: correct comparison (factor ~10^9 between pH 3.5 and 6.5, also references pH 5.87 value) and conclusion that only in acidic soil enough Al3+ is dissolved for blue flowers - complete."
+    },
+    {
+      "rubric_item": "2.e.1",
+      "rubric_name": "Dissolution equation in acid",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 12: Al(OH)3 + 3 H+ -> Al^3+ + 3 H2O - correct."
+    },
+    {
+      "rubric_item": "2.e.2",
+      "rubric_name": "Aluminate formation equation in base",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 12: Al(OH)3 + OH- -> [Al(OH)4]^- - correct."
+    },
+    {
+      "rubric_item": "2.e.3",
+      "rubric_name": "Name for such substances",
+      "max_points": 2,
+      "awarded_points": 0,
+      "explanation": "Student PDF p. 12: substances are called 'amphotere Stoffe' (property: Amphoterie); the required term 'Ampholyten' is not given - 0 points."
+    },
+    {
+      "rubric_item": "2.e.4",
+      "rubric_name": "Term for the property",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 12: property named 'Amphoterie' (amphoteric) - correct."
+    },
+    {
+      "rubric_item": "3.a.1",
+      "rubric_name": "Dichromate + H2S equation",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 12: Cr2O7^2- + 3 H2S + 8 H+ -> 2 Cr^3+ + 3 S + 7 H2O - balanced."
+    },
+    {
+      "rubric_item": "3.a.2",
+      "rubric_name": "Copper + nitrate equation",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 12: 3 Cu + 2 NO3^- + 8 H+ -> 3 Cu^2+ + 2 NO + 4 H2O - balanced."
+    },
+    {
+      "rubric_item": "3.a.3",
+      "rubric_name": "NO + nitrate equation",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 12: 2 NO + 4 NO3^- + 4 H+ -> 3 N2O4 + 2 H2O - balanced."
+    },
+    {
+      "rubric_item": "3.a.4",
+      "rubric_name": "Zinc + nitrate equation",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 12: 4 Zn + NO3^- + 10 H+ -> 4 Zn^2+ + NH4+ + 3 H2O - balanced."
+    },
+    {
+      "rubric_item": "3.a.5",
+      "rubric_name": "Lead dioxide + iodide equation",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 12: PbO2 + 4 I^- + 4 H+ -> PbI2 + I2 + 2 H2O - balanced."
+    },
+    {
+      "rubric_item": "3.b.1",
+      "rubric_name": "Galvanic cell description",
+      "max_points": 4,
+      "awarded_points": 4,
+      "explanation": "Student PDF p. 12: spontaneous redox reaction (E>0) with anode/cathode and electron flow, chemical energy converted to electrical energy, delivers current - complete description."
+    },
+    {
+      "rubric_item": "3.b.2",
+      "rubric_name": "Electrolysis as reverse process",
+      "max_points": 4,
+      "awarded_points": 4,
+      "explanation": "Student PDF p. 12: non-spontaneous reaction (E<0) forced by external electrical energy; reverse of galvanic cell - both key differences stated."
+    },
+    {
+      "rubric_item": "4.a.1",
+      "rubric_name": "K_L value",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 12: KL = (8.0E-3)^2 = 6.4E-5 - correct."
+    },
+    {
+      "rubric_item": "4.b.1",
+      "rubric_name": "Maximum urate concentration",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 12: [Ur-] = 6.4E-5/0.130 = 4.9E-4 mol/L - correct."
+    },
+    {
+      "rubric_item": "4.c.1",
+      "rubric_name": "Equation and qualitative T dependence",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 12: van't Hoff equation given and KL decreases with decreasing temperature, so NaUr precipitates in colder extremities - correct."
+    },
+    {
+      "rubric_item": "4.d.1",
+      "rubric_name": "Henderson-Hasselbalch setup at pH 7.4",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 12: [Ur-]/[HUr] = KS/[H3O+] = 100 at pH 7.4 - equivalent to Henderson-Hasselbalch 7.4 = 5.4 + lg(ratio) with ratio 10^2."
+    },
+    {
+      "rubric_item": "4.d.2",
+      "rubric_name": "Uric acid below its solubility",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 12: [HUr] = 4.9E-6 mol/L << 5E-4 mol/L solubility, so no uric acid precipitates - correct comparison."
+    },
+    {
+      "rubric_item": "4.e.1",
+      "rubric_name": "Setup with solubility limit",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 13: mass balance [HUr]+[Ur-] = 2.0E-3 mol/L with condition [HUr] = 0.5E-3 mol/L (solubility limit) - correct setup."
+    },
+    {
+      "rubric_item": "4.e.2",
+      "rubric_name": "pH threshold value",
+      "max_points": 2,
+      "awarded_points": 2,
+      "explanation": "Student PDF p. 13: [Ur-] = 1.5E-3 mol/L, pH = -lg(1.33E-6) \u2248 5.9 - correct."
+    }
+  ],
+  "human_review_recommended": false,
+  "human_review_reason": ""
+}

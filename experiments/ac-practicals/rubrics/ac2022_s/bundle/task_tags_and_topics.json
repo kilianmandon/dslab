@@ -1,0 +1,1350 @@
+{
+  "schema_version": 1,
+  "exam_id": "AC-Praktikum_2022_S_c9a21a67",
+  "unit_of_analysis": "exam_subpart",
+  "tasks": [
+    {
+      "task_id": "1.a",
+      "problem_id": "1",
+      "title": "Decomposition equation with oxidation numbers",
+      "max_points": 4.0,
+      "question_pages": [
+        1
+      ],
+      "solution_pages": [
+        1
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only question.",
+        "requires_image_output": "Only a written equation needed.",
+        "requires_calculations": "No numerical computation.",
+        "requires_table_interpretation": "No table involved.",
+        "requires_equation_balancing": "Decomposition equation coefficients must be derived.",
+        "requires_chemical_equations": "Writing decomposition reaction with oxidation numbers.",
+        "requires_explanation": "Just writing equation, not explaining.",
+        "requires_cross_task_context": "Self-contained.",
+        "requires_unit_conversion": "No unit changes.",
+        "requires_nomenclature": "No naming rules.",
+        "requires_structure_from_name": "No structure drawing.",
+        "requires_name_from_structure": "No naming required.",
+        "requires_reaction_mechanism": "No elementary steps asked.",
+        "requires_stereochemistry": "No spatial reasoning."
+      },
+      "topics": [
+        "redox",
+        "stoichiometry"
+      ],
+      "review_notes": [
+        "Source title (printed exam): 'Schriftliche Kontrolle Praktikum 2022-SP'.",
+        "Both the doubled and the half-coefficient forms are printed in the solution key; both accepted."
+      ],
+      "criterion_ids": [
+        "1.a.1",
+        "1.a.2"
+      ]
+    },
+    {
+      "task_id": "1.b",
+      "problem_id": "1",
+      "title": "Name of the reaction type",
+      "max_points": 2.0,
+      "question_pages": [
+        1
+      ],
+      "solution_pages": [
+        1
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Term answer only.",
+        "requires_calculations": "No arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "No equation.",
+        "requires_chemical_equations": "Only recalling a concept name.",
+        "requires_explanation": "Naming a concept suffices.",
+        "requires_cross_task_context": "Refers to the reaction classified in 1a.",
+        "requires_unit_conversion": "None.",
+        "requires_nomenclature": "Recalling a term, not naming rules.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "redox"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "1.b.1"
+      ]
+    },
+    {
+      "task_id": "1.c",
+      "problem_id": "1",
+      "title": "Origin of the explosive power",
+      "max_points": 2.0,
+      "question_pages": [
+        1
+      ],
+      "solution_pages": [
+        1
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Verbal answer.",
+        "requires_calculations": "Qualitative gas-mole argument.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Not required.",
+        "requires_chemical_equations": "Conceptual, not equation.",
+        "requires_explanation": "Explains explosive power via gas volume increase.",
+        "requires_cross_task_context": "General reasoning from prompt, not another answer.",
+        "requires_unit_conversion": "None.",
+        "requires_nomenclature": "None.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "thermodynamics"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "1.c.1"
+      ]
+    },
+    {
+      "task_id": "1.d",
+      "problem_id": "1",
+      "title": "Effect of diesel oil addition",
+      "max_points": 2.0,
+      "question_pages": [
+        1
+      ],
+      "solution_pages": [
+        1
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Verbal answer.",
+        "requires_calculations": "No arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "None.",
+        "requires_chemical_equations": "Conceptual explanation only.",
+        "requires_explanation": "Must explain role of released oxygen burning fuel.",
+        "requires_cross_task_context": "Uses shared prompt, not another subpart's result.",
+        "requires_unit_conversion": "None.",
+        "requires_nomenclature": "None.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "thermodynamics"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "1.d.1"
+      ]
+    },
+    {
+      "task_id": "1.e",
+      "problem_id": "1",
+      "title": "Decane combustion equation",
+      "max_points": 2.0,
+      "question_pages": [
+        1
+      ],
+      "solution_pages": [
+        1
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Written equation only.",
+        "requires_calculations": "Balancing not arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Combustion equation must be balanced.",
+        "requires_chemical_equations": "Writing combustion reaction.",
+        "requires_explanation": "No explanation asked.",
+        "requires_cross_task_context": "Self-contained.",
+        "requires_unit_conversion": "None.",
+        "requires_nomenclature": "None.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "organic_reactions",
+        "stoichiometry"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "1.e.1"
+      ]
+    },
+    {
+      "task_id": "1.f",
+      "problem_id": "1",
+      "title": "Maximum decane oxidized by AN oxygen",
+      "max_points": 6.0,
+      "question_pages": [
+        2
+      ],
+      "solution_pages": [
+        2
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Numeric answer.",
+        "requires_calculations": "Mole-to-mass stoichiometric computation.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Uses already-given equations.",
+        "requires_chemical_equations": "Interprets stoichiometry of earlier equations.",
+        "requires_explanation": "No explanation required.",
+        "requires_cross_task_context": "Relies on equations from 1a and 1e.",
+        "requires_unit_conversion": "Grams to moles, same unit system, no scale conversion.",
+        "requires_nomenclature": "None.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "stoichiometry"
+      ],
+      "review_notes": [
+        "The solution text prints 'm(C10O22)' as a typographical slip for m(C10H22); the intended quantity is the decane mass."
+      ],
+      "criterion_ids": [
+        "1.f.1",
+        "1.f.2"
+      ]
+    },
+    {
+      "task_id": "1.g",
+      "problem_id": "1",
+      "title": "Comparison with ANC decane fraction",
+      "max_points": 4.0,
+      "question_pages": [
+        2
+      ],
+      "solution_pages": [
+        2
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Numeric comparison.",
+        "requires_calculations": "Mass fraction percentage calculation.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "None.",
+        "requires_chemical_equations": "No equation.",
+        "requires_explanation": "Judging agreement with stated 6% is a short comparison.",
+        "requires_cross_task_context": "Uses mass from 1f and stated 6% composition.",
+        "requires_unit_conversion": "Mass to mass fraction percentage.",
+        "requires_nomenclature": "None.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "stoichiometry"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "1.g.1",
+        "1.g.2"
+      ]
+    },
+    {
+      "task_id": "1.h",
+      "problem_id": "1",
+      "title": "pH of 0.5 M NH4NO3 solution",
+      "max_points": 4.0,
+      "question_pages": [
+        2
+      ],
+      "solution_pages": [
+        2
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Numeric pH value.",
+        "requires_calculations": "pH computation from weak acid formula.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "None.",
+        "requires_chemical_equations": "Conceptual equilibrium knowledge, no equation required.",
+        "requires_explanation": "Calculation task.",
+        "requires_cross_task_context": "Self-contained.",
+        "requires_unit_conversion": "None beyond concentration use.",
+        "requires_nomenclature": "None.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "1.h.1",
+        "1.h.2"
+      ]
+    },
+    {
+      "task_id": "1.i",
+      "problem_id": "1",
+      "title": "Detection of ammonium salts",
+      "max_points": 4.0,
+      "question_pages": [
+        2
+      ],
+      "solution_pages": [
+        2
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Described procedure, no drawing.",
+        "requires_calculations": "No arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "None.",
+        "requires_chemical_equations": "Qualitative test description.",
+        "requires_explanation": "Describe detection procedure for ammonium salts.",
+        "requires_cross_task_context": "Self-contained.",
+        "requires_unit_conversion": "None.",
+        "requires_nomenclature": "None.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "None.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "qualitative_ion_detection"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "1.i.1",
+        "1.i.2"
+      ]
+    },
+    {
+      "task_id": "1.j",
+      "problem_id": "1",
+      "title": "Intermediate NO and ring test equation",
+      "max_points": 4.0,
+      "question_pages": [
+        2
+      ],
+      "solution_pages": [
+        2
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": true,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only.",
+        "requires_image_output": "Written equation and name.",
+        "requires_calculations": "No arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Redox equation for NO formation must be balanced.",
+        "requires_chemical_equations": "Writing formation equation of NO.",
+        "requires_explanation": "Identify molecule and name the test; no justification requested.",
+        "requires_cross_task_context": "Self-contained.",
+        "requires_unit_conversion": "None.",
+        "requires_nomenclature": "Recalling name of known test, not naming rules.",
+        "requires_structure_from_name": "None.",
+        "requires_name_from_structure": "None.",
+        "requires_reaction_mechanism": "Intermediate identified but steps not asked.",
+        "requires_stereochemistry": "None."
+      },
+      "topics": [
+        "qualitative_ion_detection",
+        "redox"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "1.j.1",
+        "1.j.2"
+      ]
+    },
+    {
+      "task_id": "2.a",
+      "problem_id": "2",
+      "title": "pH at start of titration",
+      "max_points": 4.0,
+      "question_pages": [
+        2
+      ],
+      "solution_pages": [
+        3
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "No visual data needed.",
+        "requires_image_output": "Numerical pH answer only.",
+        "requires_calculations": "Weak-acid pH computation with pKs.",
+        "requires_table_interpretation": "No table involved.",
+        "requires_equation_balancing": "No equation needed.",
+        "requires_chemical_equations": "Equilibrium reasoning suffices.",
+        "requires_explanation": "A computed value is requested.",
+        "requires_cross_task_context": "Self-contained with given pKs.",
+        "requires_unit_conversion": "Concentration already given.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "2.a.1",
+        "2.a.2"
+      ]
+    },
+    {
+      "task_id": "2.b",
+      "problem_id": "2",
+      "title": "pH at half-neutralization",
+      "max_points": 2.0,
+      "question_pages": [
+        3
+      ],
+      "solution_pages": [
+        3
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "No visual data.",
+        "requires_image_output": "Numeric pH answer.",
+        "requires_calculations": "Henderson-Hasselbalch half-equivalence pH.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "No equation.",
+        "requires_chemical_equations": "Equilibrium relation suffices.",
+        "requires_explanation": "Value only requested.",
+        "requires_cross_task_context": "Uses given pKs only.",
+        "requires_unit_conversion": "No conversion.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "2.b.1"
+      ]
+    },
+    {
+      "task_id": "2.c",
+      "problem_id": "2",
+      "title": "pH at the equivalence point",
+      "max_points": 8.0,
+      "question_pages": [
+        3
+      ],
+      "solution_pages": [
+        3
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "No visual data.",
+        "requires_image_output": "Numeric pH.",
+        "requires_calculations": "Multi-step Kb-based pH calculation.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Equilibrium expressions, not balancing.",
+        "requires_chemical_equations": "Acetate hydrolysis equilibrium used.",
+        "requires_explanation": "Value requested.",
+        "requires_cross_task_context": "Independent computation.",
+        "requires_unit_conversion": "Volume doubling dilution must be accounted.",
+        "requires_nomenclature": "No naming.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No structures.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "No stereochemistry."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "2.c.1",
+        "2.c.2",
+        "2.c.3",
+        "2.c.4"
+      ]
+    },
+    {
+      "task_id": "2.d",
+      "problem_id": "2",
+      "title": "Choice of pH indicator",
+      "max_points": 2.0,
+      "question_pages": [
+        3
+      ],
+      "solution_pages": [
+        3
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": true,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Indicator table given as text.",
+        "requires_image_output": "Choice of indicator.",
+        "requires_calculations": "No arithmetic required.",
+        "requires_table_interpretation": "Must compare indicator pH ranges in table.",
+        "requires_equation_balancing": "None.",
+        "requires_chemical_equations": "None.",
+        "requires_explanation": "Selection, not justification.",
+        "requires_cross_task_context": "Choice depends on equivalence pH from 2c.",
+        "requires_unit_conversion": "No.",
+        "requires_nomenclature": "Indicator names given.",
+        "requires_structure_from_name": "No.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "No.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "2.d.1"
+      ]
+    },
+    {
+      "task_id": "2.e",
+      "problem_id": "2",
+      "title": "Sketch of titration curve with inflection points",
+      "max_points": 4.0,
+      "question_pages": [
+        3
+      ],
+      "solution_pages": [
+        4
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": true,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": true,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "No source image.",
+        "requires_image_output": "Sketch of titration curve required.",
+        "requires_calculations": "Inflection pH values stated, no new arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "None.",
+        "requires_chemical_equations": "None.",
+        "requires_explanation": "Describe curve course.",
+        "requires_cross_task_context": "Uses pH values from 2b/2c and indicator from 2d.",
+        "requires_unit_conversion": "No.",
+        "requires_nomenclature": "No.",
+        "requires_structure_from_name": "No.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "No.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ],
+      "review_notes": [
+        "The solution answer is a graph; the criterion describes its essential content in text since the original plot cannot be reproduced in the rubric."
+      ],
+      "criterion_ids": [
+        "2.e.1",
+        "2.e.2"
+      ]
+    },
+    {
+      "task_id": "2.f",
+      "problem_id": "2",
+      "title": "Optimal acetate buffer pH",
+      "max_points": 2.0,
+      "question_pages": [
+        4
+      ],
+      "solution_pages": [
+        4
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": false,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "None.",
+        "requires_image_output": "Numeric answer.",
+        "requires_calculations": "Recall of pKa rule, no arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "None.",
+        "requires_chemical_equations": "None.",
+        "requires_explanation": "Value only.",
+        "requires_cross_task_context": "pKs given in problem 2 stem.",
+        "requires_unit_conversion": "No.",
+        "requires_nomenclature": "No.",
+        "requires_structure_from_name": "No.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "No.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "2.f.1"
+      ]
+    },
+    {
+      "task_id": "2.g",
+      "problem_id": "2",
+      "title": "pH values of strong acid/base solutions",
+      "max_points": 12.0,
+      "question_pages": [
+        4
+      ],
+      "solution_pages": [
+        4,
+        5
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "None.",
+        "requires_image_output": "Numeric pH values.",
+        "requires_calculations": "pH of four solutions including Kw quadratic for 10^-8 M cases.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Equilibrium expressions, not balancing.",
+        "requires_chemical_equations": "Water autoprotolysis equilibrium used.",
+        "requires_explanation": "Values requested.",
+        "requires_cross_task_context": "Self-contained.",
+        "requires_unit_conversion": "Concentrations given directly.",
+        "requires_nomenclature": "No.",
+        "requires_structure_from_name": "No.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "No.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ],
+      "review_notes": [
+        "The solution page shows both the simple-sum route (pH = 7.04) and the more exact quadratic route (pH = 7.02) for 10^-8 M NaOH; both are printed in the key and accepted."
+      ],
+      "criterion_ids": [
+        "2.g.1",
+        "2.g.2",
+        "2.g.3",
+        "2.g.4"
+      ]
+    },
+    {
+      "task_id": "2.g2",
+      "problem_id": "2",
+      "title": "Is pure water always pH 7?",
+      "max_points": 4.0,
+      "question_pages": [
+        5
+      ],
+      "solution_pages": [
+        5
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "None.",
+        "requires_image_output": "Text answer.",
+        "requires_calculations": "Conceptual justification, no arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Autoprotolysis equation, no balancing choice needed.",
+        "requires_chemical_equations": "Justification via equilibrium equation required.",
+        "requires_explanation": "Justify whether pH 7 at all temperatures.",
+        "requires_cross_task_context": "No.",
+        "requires_unit_conversion": "No.",
+        "requires_nomenclature": "No.",
+        "requires_structure_from_name": "No.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "No.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria",
+        "thermodynamics"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "2.g2.1",
+        "2.g2.2"
+      ]
+    },
+    {
+      "task_id": "2.g3",
+      "problem_id": "2",
+      "title": "Acidity of hexaaquairon(III) nitrate solution",
+      "max_points": 2.0,
+      "question_pages": [
+        5
+      ],
+      "solution_pages": [
+        5
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "None.",
+        "requires_image_output": "Written equation only.",
+        "requires_calculations": "No arithmetic.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Simple aquo-complex deprotonation, no coefficient choice of substance.",
+        "requires_chemical_equations": "Reaction equation for aqua-complex acidity required.",
+        "requires_explanation": "Explanation via equation.",
+        "requires_cross_task_context": "No.",
+        "requires_unit_conversion": "No.",
+        "requires_nomenclature": "Name given.",
+        "requires_structure_from_name": "No structure construction needed.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "Single deprotonation step, mechanism not required.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "2.g3.1"
+      ]
+    },
+    {
+      "task_id": "2.h",
+      "problem_id": "2",
+      "title": "Acidity of boric acid solution",
+      "max_points": 2.0,
+      "question_pages": [
+        5
+      ],
+      "solution_pages": [
+        5
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "None.",
+        "requires_image_output": "Written equation.",
+        "requires_calculations": "None.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Simple acid-base equation.",
+        "requires_chemical_equations": "Reaction equation for boric acid required.",
+        "requires_explanation": "Why it reacts acidic.",
+        "requires_cross_task_context": "No.",
+        "requires_unit_conversion": "No.",
+        "requires_nomenclature": "No.",
+        "requires_structure_from_name": "No.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "Mechanism not demanded.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "2.h.1"
+      ]
+    },
+    {
+      "task_id": "2.f2",
+      "problem_id": "2",
+      "title": "Ion product of water",
+      "max_points": 2.0,
+      "question_pages": [
+        4
+      ],
+      "solution_pages": [
+        5
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": false,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "None.",
+        "requires_image_output": "Text/equation answer.",
+        "requires_calculations": "None.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Copying derivation, no coefficient choices.",
+        "requires_chemical_equations": "Derivation from autoprotolysis equilibrium equation required.",
+        "requires_explanation": "Definition and derivation requested.",
+        "requires_cross_task_context": "No.",
+        "requires_unit_conversion": "No.",
+        "requires_nomenclature": "No.",
+        "requires_structure_from_name": "No.",
+        "requires_name_from_structure": "No.",
+        "requires_reaction_mechanism": "No.",
+        "requires_stereochemistry": "No."
+      },
+      "topics": [
+        "acid_base_equilibria"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "2.f2.1"
+      ]
+    },
+    {
+      "task_id": "3.a",
+      "problem_id": "3",
+      "title": "Comparing solubility of AgCl and Ag2CrO4",
+      "max_points": 8.0,
+      "question_pages": [
+        5
+      ],
+      "solution_pages": [
+        5,
+        6
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": true,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Only printed text data, no figures needed.",
+        "requires_image_output": "Answer is numeric comparison and mass values.",
+        "requires_calculations": "Requires computing molar solubilities from Ksp and grams per 100 mL.",
+        "requires_table_interpretation": "No table involved.",
+        "requires_equation_balancing": "Dissolution stoichiometry given, no balancing required.",
+        "requires_chemical_equations": "Must set up dissolution equilibria and Ksp expressions.",
+        "requires_explanation": "Must justify which salt is more soluble by comparison.",
+        "requires_cross_task_context": "Self-contained Ksp data given in the question.",
+        "requires_unit_conversion": "Converts mol/L to g per 100 mL using molar masses.",
+        "requires_nomenclature": "Formula names already given.",
+        "requires_structure_from_name": "No structures involved.",
+        "requires_name_from_structure": "No naming required.",
+        "requires_reaction_mechanism": "No mechanism steps.",
+        "requires_stereochemistry": "No spatial reasoning."
+      },
+      "topics": [
+        "solubility_equilibria",
+        "stoichiometry"
+      ],
+      "review_notes": [
+        "Solution continues on solutions physical page 6 (mass line for Ag2CrO4 and conclusion).",
+        "Supplied answer writes 'Ag2CrO4 ist besser löslich'; Ag2CrO4 (3·10^-3 g/100 mL) dissolves more mass than AgCl (2·10^-4 g/100 mL) despite the smaller K_L."
+      ],
+      "criterion_ids": [
+        "3.a.1",
+        "3.a.2",
+        "3.a.3"
+      ]
+    },
+    {
+      "task_id": "3.b",
+      "problem_id": "3",
+      "title": "AgCl solubility with added NaCl (common ion)",
+      "max_points": 4.0,
+      "question_pages": [
+        5
+      ],
+      "solution_pages": [
+        6
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Purely textual numeric task.",
+        "requires_image_output": "Numeric answer suffices.",
+        "requires_calculations": "Common-ion Ksp calculation yields Ag+ concentration and mass.",
+        "requires_table_interpretation": "No table present.",
+        "requires_equation_balancing": "Dissolution equation implicit, no balancing task.",
+        "requires_chemical_equations": "Uses Ksp expression for AgCl dissolution equilibrium.",
+        "requires_explanation": "Only a numerical mass is requested.",
+        "requires_cross_task_context": "Builds on the AgCl solution from 3a ('obige AgCl-Lösung').",
+        "requires_unit_conversion": "Converts concentration to grams in 100 mL.",
+        "requires_nomenclature": "Formulas given.",
+        "requires_structure_from_name": "Not applicable.",
+        "requires_name_from_structure": "Not applicable.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "Not applicable."
+      },
+      "topics": [
+        "solubility_equilibria",
+        "stoichiometry"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "3.b.1",
+        "3.b.2"
+      ]
+    },
+    {
+      "task_id": "3.c",
+      "problem_id": "3",
+      "title": "Free silver ion concentration in [Ag(CN)2]- solution",
+      "max_points": 8.0,
+      "question_pages": [
+        5
+      ],
+      "solution_pages": [
+        6
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": false,
+        "requires_unit_conversion": true,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "All data given as text.",
+        "requires_image_output": "Numeric concentration answer.",
+        "requires_calculations": "Stoichiometric mixing plus KD-based equilibrium computation of [Ag+].",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Complex stoichiometry 1:2 given, no balancing.",
+        "requires_chemical_equations": "Interprets complex dissociation equilibrium KD expression.",
+        "requires_explanation": "Only a value is requested.",
+        "requires_cross_task_context": "Independent mixing data fully stated in the question.",
+        "requires_unit_conversion": "Combines volumes and molarities to equilibrium concentrations.",
+        "requires_nomenclature": "Complex formula given.",
+        "requires_structure_from_name": "No structures.",
+        "requires_name_from_structure": "No naming.",
+        "requires_reaction_mechanism": "No elementary steps.",
+        "requires_stereochemistry": "Not applicable."
+      },
+      "topics": [
+        "solubility_equilibria",
+        "stoichiometry"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "3.c.1",
+        "3.c.2",
+        "3.c.3"
+      ]
+    },
+    {
+      "task_id": "3.d",
+      "problem_id": "3",
+      "title": "Silver electrode potential in the complex solution",
+      "max_points": 8.0,
+      "question_pages": [
+        6
+      ],
+      "solution_pages": [
+        6
+      ],
+      "solution_status": "supplied",
+      "tags": {
+        "requires_image_input": false,
+        "requires_image_output": false,
+        "requires_calculations": true,
+        "requires_table_interpretation": false,
+        "requires_equation_balancing": false,
+        "requires_chemical_equations": true,
+        "requires_explanation": false,
+        "requires_cross_task_context": true,
+        "requires_unit_conversion": false,
+        "requires_nomenclature": false,
+        "requires_structure_from_name": false,
+        "requires_name_from_structure": false,
+        "requires_reaction_mechanism": false,
+        "requires_stereochemistry": false
+      },
+      "tag_rationale": {
+        "requires_image_input": "Text-only data with constants.",
+        "requires_image_output": "Numeric potential value.",
+        "requires_calculations": "Nernst equation evaluation with R, F, T.",
+        "requires_table_interpretation": "No table.",
+        "requires_equation_balancing": "Half-reaction implied, no balancing task.",
+        "requires_chemical_equations": "Uses Ag+/Ag redox couple in Nernst equation.",
+        "requires_explanation": "Only the potential value is requested.",
+        "requires_cross_task_context": "Requires c(Ag+) from solution 3c, with fallback value offered.",
+        "requires_unit_conversion": "Constants already in consistent units; no conversion needed.",
+        "requires_nomenclature": "Not applicable.",
+        "requires_structure_from_name": "Not applicable.",
+        "requires_name_from_structure": "Not applicable.",
+        "requires_reaction_mechanism": "No mechanism.",
+        "requires_stereochemistry": "Not applicable."
+      },
+      "topics": [
+        "electrochemistry",
+        "redox"
+      ],
+      "review_notes": [],
+      "criterion_ids": [
+        "3.d.1",
+        "3.d.2"
+      ]
+    }
+  ]
+}

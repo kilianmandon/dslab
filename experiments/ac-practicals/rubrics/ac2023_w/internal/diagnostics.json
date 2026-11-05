@@ -1,0 +1,543 @@
+{
+  "calls": [
+    {
+      "ok": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2554,
+        "prompt_tokens": 40742,
+        "total_tokens": 43296,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 173,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null,
+          "created_cache_tokens": 39168,
+          "multimodal_tokens": {
+            "image": 29376
+          }
+        }
+      },
+      "chunk_count": 2456,
+      "content_chars": 8071,
+      "reasoning_chars": 296,
+      "first_chunk_seconds": 3.647,
+      "elapsed_seconds": 39.085,
+      "model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "attempt": 1,
+      "timeout_seconds": 600,
+      "max_tokens": 48000,
+      "reasoning_effort": "low",
+      "response_format": {
+        "type": "json_object"
+      },
+      "stage": "exam_plan",
+      "schema_attempt": 1,
+      "image_count": 16
+    },
+    {
+      "ok": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7340,
+        "prompt_tokens": 23952,
+        "total_tokens": 31292,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 13,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null,
+          "created_cache_tokens": 23936,
+          "multimodal_tokens": {
+            "image": 14688
+          }
+        }
+      },
+      "chunk_count": 6978,
+      "content_chars": 24082,
+      "reasoning_chars": 54,
+      "first_chunk_seconds": 3.09,
+      "elapsed_seconds": 133.122,
+      "model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "attempt": 1,
+      "timeout_seconds": 600,
+      "max_tokens": 48000,
+      "reasoning_effort": "low",
+      "response_format": {
+        "type": "json_object"
+      },
+      "stage": "problem_1",
+      "schema_attempt": 1,
+      "image_count": 8
+    },
+    {
+      "ok": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 7681,
+        "prompt_tokens": 31561,
+        "total_tokens": 39242,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 101,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 23936,
+          "image_tokens": null,
+          "text_tokens": null,
+          "created_cache_tokens": 6528,
+          "multimodal_tokens": {
+            "image": 14688
+          }
+        }
+      },
+      "chunk_count": 7440,
+      "content_chars": 25693,
+      "reasoning_chars": 403,
+      "first_chunk_seconds": 1.128,
+      "elapsed_seconds": 105.096,
+      "model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "attempt": 1,
+      "timeout_seconds": 600,
+      "max_tokens": 48000,
+      "reasoning_effort": "low",
+      "response_format": {
+        "type": "json_object"
+      },
+      "stage": "problem_1",
+      "schema_attempt": 2,
+      "image_count": 8
+    },
+    {
+      "ok": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 3323,
+        "prompt_tokens": 23053,
+        "total_tokens": 26376,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 32,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null,
+          "created_cache_tokens": 21760,
+          "multimodal_tokens": {
+            "image": 14688
+          }
+        }
+      },
+      "chunk_count": 3178,
+      "content_chars": 16463,
+      "reasoning_chars": 149,
+      "first_chunk_seconds": 1.791,
+      "elapsed_seconds": 39.918,
+      "model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "attempt": 1,
+      "timeout_seconds": 600,
+      "max_tokens": 48000,
+      "reasoning_effort": "low",
+      "response_format": {
+        "type": "json_object"
+      },
+      "stage": "tags_1",
+      "schema_attempt": 1,
+      "image_count": 8
+    },
+    {
+      "ok": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 4750,
+        "prompt_tokens": 15987,
+        "total_tokens": 20737,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 415,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null,
+          "created_cache_tokens": 15232,
+          "multimodal_tokens": {
+            "image": 9180
+          }
+        }
+      },
+      "chunk_count": 4654,
+      "content_chars": 13708,
+      "reasoning_chars": 841,
+      "first_chunk_seconds": 1.324,
+      "elapsed_seconds": 58.204,
+      "model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "attempt": 1,
+      "timeout_seconds": 600,
+      "max_tokens": 48000,
+      "reasoning_effort": "low",
+      "response_format": {
+        "type": "json_object"
+      },
+      "stage": "problem_2",
+      "schema_attempt": 1,
+      "image_count": 5
+    },
+    {
+      "ok": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 1871,
+        "prompt_tokens": 15088,
+        "total_tokens": 16959,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null,
+          "created_cache_tokens": 13056,
+          "multimodal_tokens": {
+            "image": 9180
+          }
+        }
+      },
+      "chunk_count": 1861,
+      "content_chars": 8536,
+      "reasoning_chars": 0,
+      "first_chunk_seconds": 2.024,
+      "elapsed_seconds": 23.792,
+      "model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "attempt": 1,
+      "timeout_seconds": 600,
+      "max_tokens": 48000,
+      "reasoning_effort": "low",
+      "response_format": {
+        "type": "json_object"
+      },
+      "stage": "tags_2",
+      "schema_attempt": 1,
+      "image_count": 5
+    },
+    {
+      "ok": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 1896,
+        "prompt_tokens": 7847,
+        "total_tokens": 9743,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 67,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null,
+          "created_cache_tokens": 6528,
+          "multimodal_tokens": {
+            "image": 3672
+          }
+        }
+      },
+      "chunk_count": 1851,
+      "content_chars": 6252,
+      "reasoning_chars": 215,
+      "first_chunk_seconds": 0.792,
+      "elapsed_seconds": 23.353,
+      "model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "attempt": 1,
+      "timeout_seconds": 600,
+      "max_tokens": 48000,
+      "reasoning_effort": "low",
+      "response_format": {
+        "type": "json_object"
+      },
+      "stage": "problem_3",
+      "schema_attempt": 1,
+      "image_count": 2
+    },
+    {
+      "ok": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2156,
+        "prompt_tokens": 10332,
+        "total_tokens": 12488,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 7,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 6528,
+          "image_tokens": null,
+          "text_tokens": null,
+          "created_cache_tokens": 2176,
+          "multimodal_tokens": {
+            "image": 3672
+          }
+        }
+      },
+      "chunk_count": 2068,
+      "content_chars": 8351,
+      "reasoning_chars": 39,
+      "first_chunk_seconds": 0.621,
+      "elapsed_seconds": 27.817,
+      "model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "attempt": 1,
+      "timeout_seconds": 600,
+      "max_tokens": 48000,
+      "reasoning_effort": "low",
+      "response_format": {
+        "type": "json_object"
+      },
+      "stage": "problem_3",
+      "schema_attempt": 2,
+      "image_count": 2
+    },
+    {
+      "ok": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2283,
+        "prompt_tokens": 12549,
+        "total_tokens": 14832,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 63,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 8704,
+          "image_tokens": null,
+          "text_tokens": null,
+          "created_cache_tokens": 2176,
+          "multimodal_tokens": {
+            "image": 3672
+          }
+        }
+      },
+      "chunk_count": 2211,
+      "content_chars": 8695,
+      "reasoning_chars": 166,
+      "first_chunk_seconds": 0.551,
+      "elapsed_seconds": 27.053,
+      "model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "attempt": 1,
+      "timeout_seconds": 600,
+      "max_tokens": 48000,
+      "reasoning_effort": "low",
+      "response_format": {
+        "type": "json_object"
+      },
+      "stage": "problem_3",
+      "schema_attempt": 3,
+      "image_count": 2
+    },
+    {
+      "ok": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 682,
+        "prompt_tokens": 6948,
+        "total_tokens": 7630,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null,
+          "created_cache_tokens": 6528,
+          "multimodal_tokens": {
+            "image": 3672
+          }
+        }
+      },
+      "chunk_count": 679,
+      "content_chars": 3118,
+      "reasoning_chars": 0,
+      "first_chunk_seconds": 0.908,
+      "elapsed_seconds": 13.915,
+      "model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "attempt": 1,
+      "timeout_seconds": 600,
+      "max_tokens": 48000,
+      "reasoning_effort": "low",
+      "response_format": {
+        "type": "json_object"
+      },
+      "stage": "tags_3",
+      "schema_attempt": 1,
+      "image_count": 2
+    },
+    {
+      "ok": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2880,
+        "prompt_tokens": 10597,
+        "total_tokens": 13477,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 16,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null,
+          "created_cache_tokens": 8704,
+          "multimodal_tokens": {
+            "image": 5508
+          }
+        }
+      },
+      "chunk_count": 2859,
+      "content_chars": 9120,
+      "reasoning_chars": 52,
+      "first_chunk_seconds": 0.978,
+      "elapsed_seconds": 33.485,
+      "model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "attempt": 1,
+      "timeout_seconds": 600,
+      "max_tokens": 48000,
+      "reasoning_effort": "low",
+      "response_format": {
+        "type": "json_object"
+      },
+      "stage": "problem_4",
+      "schema_attempt": 1,
+      "image_count": 3
+    },
+    {
+      "ok": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2040,
+        "prompt_tokens": 9698,
+        "total_tokens": 11738,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 74,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null,
+          "created_cache_tokens": 8704,
+          "multimodal_tokens": {
+            "image": 5508
+          }
+        }
+      },
+      "chunk_count": 2033,
+      "content_chars": 8923,
+      "reasoning_chars": 254,
+      "first_chunk_seconds": 0.897,
+      "elapsed_seconds": 23.549,
+      "model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "attempt": 1,
+      "timeout_seconds": 600,
+      "max_tokens": 48000,
+      "reasoning_effort": "low",
+      "response_format": {
+        "type": "json_object"
+      },
+      "stage": "tags_4",
+      "schema_attempt": 1,
+      "image_count": 3
+    }
+  ],
+  "schema_corrections": [
+    {
+      "stage": "problem_1",
+      "attempt": 1,
+      "kind": "schema_validation",
+      "message": "1.a.1: rule must contain exactly one '<score> points: <condition>' line per allowed_points value, in ascending order, with no other lines",
+      "will_retry": true
+    },
+    {
+      "stage": "problem_3",
+      "attempt": 1,
+      "kind": "schema_validation",
+      "message": "7 validation errors for RubricProblemResult\ntasks.0.criteria.0.reference_answer\n  Field required [type=missing, input_value={'criterion_id': '3.a.1',...d in atoms and charge.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntasks.0.criteria.1.reference_answer\n  Field required [type=missing, input_value={'criterion_id': '3.a.2',...d in atoms and charge.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntasks.0.criteria.2.reference_answer\n  Field required [type=missing, input_value={'criterion_id': '3.a.3',...d in atoms and charge.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntasks.0.criteria.3.reference_answer\n  Field required [type=missing, input_value={'criterion_id': '3.a.4',...d in atoms and charge.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntasks.0.criteria.4.reference_answer\n  Field required [type=missing, input_value={'criterion_id': '3.a.5',...d in atoms and charge.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntasks.1.criteria.0.reference_answer\n  Field required [type=missing, input_value={'criterion_id': '3.b.1',...ses run spontaneously.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ntasks.1.criteria.1.reference_answer\n  Field required [type=missing, input_value={'criterion_id': '3.b.2',...n principle the same).'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+      "will_retry": true
+    },
+    {
+      "stage": "problem_3",
+      "attempt": 2,
+      "kind": "schema_validation",
+      "message": "3.b.1: rule must contain exactly one '<score> points: <condition>' line per allowed_points value, in ascending order, with no other lines",
+      "will_retry": true
+    }
+  ]
+}

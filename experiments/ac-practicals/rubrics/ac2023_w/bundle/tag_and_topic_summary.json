@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "unit_of_analysis": "exam_subpart",
+  "total_tasks": 24,
+  "total_points": 118,
+  "multilabel": true,
+  "tags": {
+    "requires_image_input": {
+      "true_count": 0,
+      "false_count": 24,
+      "unknown_count": 0,
+      "true_points": 0,
+      "false_points": 118,
+      "unknown_points": 0,
+      "known_count": 24,
+      "known_points": 118,
+      "true_fraction_all_tasks": 0.0,
+      "true_fraction_known_tasks": 0.0,
+      "true_points_fraction_all_points": 0.0,
+      "true_points_fraction_known_points": 0.0
+    },
+    "requires_image_output": {
+      "true_count": 0,
+      "false_count": 24,
+      "unknown_count": 0,
+      "true_points": 0,
+      "false_points": 118,
+      "unknown_points": 0,
+      "known_count": 24,
+      "known_points": 118,
+      "true_fraction_all_tasks": 0.0,
+      "true_fraction_known_tasks": 0.0,
+      "true_points_fraction_all_points": 0.0,
+      "true_points_fraction_known_points": 0.0
+    },
+    "requires_calculations": {
+      "true_count": 12,
+      "false_count": 12,
+      "unknown_count": 0,
+      "true_points": 52,
+      "false_points": 66,
+      "unknown_points": 0,
+      "known_count": 24,
+      "known_points": 118,
+      "true_fraction_all_tasks": 0.5,
+      "true_fraction_known_tasks": 0.5,
+      "true_points_fraction_all_points": 0.4406779661016949,
+      "true_points_fraction_known_points": 0.4406779661016949
+    },
+    "requires_table_interpretation": {
+      "true_count": 1,
+      "false_count": 23,
+      "unknown_count": 0,
+      "true_points": 2,
+      "false_points": 116,
+      "unknown_points": 0,
+      "known_count": 24,
+      "known_points": 118,
+      "true_fraction_all_tasks": 0.041666666666666664,
+      "true_fraction_known_tasks": 0.041666666666666664,
+      "true_points_fraction_all_points": 0.01694915254237288,
+      "true_points_fraction_known_points": 0.01694915254237288
+    },
+    "requires_equation_balancing": {
+      "true_count": 9,
+      "false_count": 15,
+      "unknown_count": 0,
+      "true_points": 58,
+      "false_points": 60,
+      "unknown_points": 0,
+      "known_count": 24,
+      "known_points": 118,
+      "true_fraction_all_tasks": 0.375,
+      "true_fraction_known_tasks": 0.375,
+      "true_points_fraction_all_points": 0.4915254237288136,
+      "true_points_fraction_known_points": 0.4915254237288136
+    },
+    "requires_chemical_equations": {
+      "true_count": 17,
+      "false_count": 7,
+      "unknown_count": 0,
+      "true_points": 88,
+      "false_points": 30,
+      "unknown_points": 0,
+      "known_count": 24,
+      "known_points": 118,
+      "true_fraction_all_tasks": 0.7083333333333334,
+      "true_fraction_known_tasks": 0.7083333333333334,
+      "true_points_fraction_all_points": 0.7457627118644068,
+      "true_points_fraction_known_points": 0.7457627118644068
+    },
+    "requires_explanation": {
+      "true_count": 9,
+      "false_count": 15,
+      "unknown_count": 0,
+      "true_points": 48,
+      "false_points": 70,
+      "unknown_points": 0,
+      "known_count": 24,
+      "known_points": 118,
+      "true_fraction_all_tasks": 0.375,
+      "true_fraction_known_tasks": 0.375,
+      "true_points_fraction_all_points": 0.4067796610169492,
+      "true_points_fraction_known_points": 0.4067796610169492
+    },
+    "requires_cross_task_context": {
+      "true_count": 5,
+      "false_count": 19,
+      "unknown_count": 0,
+      "true_points": 20,
+      "false_points": 98,
+      "unknown_points": 0,
+      "known_count": 24,
+      "known_points": 118,
+      "true_fraction_all_tasks": 0.20833333333333334,
+      "true_fraction_known_tasks": 0.20833333333333334,
+      "true_points_fraction_all_points": 0.1694915254237288,
+      "true_points_fraction_known_points": 0.1694915254237288
+    },
+    "requires_unit_conversion": {
+      "true_count": 11,
+      "false_count": 13,
+      "unknown_count": 0,
+      "true_points": 44,
+      "false_points": 74,
+      "unknown_points": 0,
+      "known_count": 24,
+      "known_points": 118,
+      "true_fraction_all_tasks": 0.4583333333333333,
+      "true_fraction_known_tasks": 0.4583333333333333,
+      "true_points_fraction_all_points": 0.3728813559322034,
+      "true_points_fraction_known_points": 0.3728813559322034
+    },
+    "requires_nomenclature": {
+      "true_count": 1,
+      "false_count": 23,
+      "unknown_count": 0,
+      "true_points": 8,
+      "false_points": 110,
+      "unknown_points": 0,
+      "known_count": 24,
+      "known_points": 118,
+      "true_fraction_all_tasks": 0.041666666666666664,
+      "true_fraction_known_tasks": 0.041666666666666664,
+      "true_points_fraction_all_points": 0.06779661016949153,
+      "true_points_fraction_known_points": 0.06779661016949153
+    },
+    "requires_structure_from_name": {
+      "true_count": 0,
+      "false_count": 24,
+      "unknown_count": 0,
+      "true_points": 0,
+      "false_points": 118,
+      "unknown_points": 0,
+      "known_count": 24,
+      "known_points": 118,
+      "true_fraction_all_tasks": 0.0,
+      "true_fraction_known_tasks": 0.0,
+      "true_points_fraction_all_points": 0.0,
+      "true_points_fraction_known_points": 0.0
+    },
+    "requires_name_from_structure": {
+      "true_count": 0,
+      "false_count": 24,
+      "unknown_count": 0,
+      "true_points": 0,
+      "false_points": 118,
+      "unknown_points": 0,
+      "known_count": 24,
+      "known_points": 118,
+      "true_fraction_all_tasks": 0.0,
+      "true_fraction_known_tasks": 0.0,
+      "true_points_fraction_all_points": 0.0,
+      "true_points_fraction_known_points": 0.0
+    },
+    "requires_reaction_mechanism": {
+      "true_count": 0,
+      "false_count": 24,
+      "unknown_count": 0,
+      "true_points": 0,
+      "false_points": 118,
+      "unknown_points": 0,
+      "known_count": 24,
+      "known_points": 118,
+      "true_fraction_all_tasks": 0.0,
+      "true_fraction_known_tasks": 0.0,
+      "true_points_fraction_all_points": 0.0,
+      "true_points_fraction_known_points": 0.0
+    },
+    "requires_stereochemistry": {
+      "true_count": 0,
+      "false_count": 24,
+      "unknown_count": 0,
+      "true_points": 0,
+      "false_points": 118,
+      "unknown_points": 0,
+      "known_count": 24,
+      "known_points": 118,
+      "true_fraction_all_tasks": 0.0,
+      "true_fraction_known_tasks": 0.0,
+      "true_points_fraction_all_points": 0.0,
+      "true_points_fraction_known_points": 0.0
+    }
+  },
+  "topics": {
+    "precipitation_titration": {
+      "task_count": 5,
+      "points": 22,
+      "task_fraction_all_tasks": 0.20833333333333334,
+      "points_fraction_all_points": 0.1864406779661017
+    },
+    "complexometric_titration": {
+      "task_count": 3,
+      "points": 16,
+      "task_fraction_all_tasks": 0.125,
+      "points_fraction_all_points": 0.13559322033898305
+    },
+    "solubility_equilibria": {
+      "task_count": 11,
+      "points": 50,
+      "task_fraction_all_tasks": 0.4583333333333333,
+      "points_fraction_all_points": 0.423728813559322
+    },
+    "acid_base_equilibria": {
+      "task_count": 9,
+      "points": 46,
+      "task_fraction_all_tasks": 0.375,
+      "points_fraction_all_points": 0.3898305084745763
+    },
+    "qualitative_ion_detection": {
+      "task_count": 1,
+      "points": 12,
+      "task_fraction_all_tasks": 0.041666666666666664,
+      "points_fraction_all_points": 0.1016949152542373
+    },
+    "redox": {
+      "task_count": 2,
+      "points": 22,
+      "task_fraction_all_tasks": 0.08333333333333333,
+      "points_fraction_all_points": 0.1864406779661017
+    },
+    "electrochemistry": {
+      "task_count": 2,
+      "points": 18,
+      "task_fraction_all_tasks": 0.08333333333333333,
+      "points_fraction_all_points": 0.15254237288135594
+    },
+    "stoichiometry": {
+      "task_count": 5,
+      "points": 20,
+      "task_fraction_all_tasks": 0.20833333333333334,
+      "points_fraction_all_points": 0.1694915254237288
+    },
+    "chemical_nomenclature": {
+      "task_count": 0,
+      "points": 0,
+      "task_fraction_all_tasks": 0.0,
+      "points_fraction_all_points": 0.0
+    },
+    "structure_drawing": {
+      "task_count": 0,
+      "points": 0,
+      "task_fraction_all_tasks": 0.0,
+      "points_fraction_all_points": 0.0
+    },
+    "reaction_mechanisms": {
+      "task_count": 0,
+      "points": 0,
+      "task_fraction_all_tasks": 0.0,
+      "points_fraction_all_points": 0.0
+    },
+    "stereochemistry": {
+      "task_count": 0,
+      "points": 0,
+      "task_fraction_all_tasks": 0.0,
+      "points_fraction_all_points": 0.0
+    },
+    "spectroscopy": {
+      "task_count": 0,
+      "points": 0,
+      "task_fraction_all_tasks": 0.0,
+      "points_fraction_all_points": 0.0
+    },
+    "thermodynamics": {
+      "task_count": 1,
+      "points": 2,
+      "task_fraction_all_tasks": 0.041666666666666664,
+      "points_fraction_all_points": 0.01694915254237288
+    },
+    "kinetics": {
+      "task_count": 0,
+      "points": 0,
+      "task_fraction_all_tasks": 0.0,
+      "points_fraction_all_points": 0.0
+    },
+    "organic_reactions": {
+      "task_count": 0,
+      "points": 0,
+      "task_fraction_all_tasks": 0.0,
+      "points_fraction_all_points": 0.0
+    },
+    "biochemistry": {
+      "task_count": 0,
+      "points": 0,
+      "task_fraction_all_tasks": 0.0,
+      "points_fraction_all_points": 0.0
+    },
+    "molecular_biology": {
+      "task_count": 0,
+      "points": 0,
+      "task_fraction_all_tasks": 0.0,
+      "points_fraction_all_points": 0.0
+    },
+    "cell_biology": {
+      "task_count": 0,
+      "points": 0,
+      "task_fraction_all_tasks": 0.0,
+      "points_fraction_all_points": 0.0
+    },
+    "microbiology": {
+      "task_count": 0,
+      "points": 0,
+      "task_fraction_all_tasks": 0.0,
+      "points_fraction_all_points": 0.0
+    },
+    "biotechnology": {
+      "task_count": 0,
+      "points": 0,
+      "task_fraction_all_tasks": 0.0,
+      "points_fraction_all_points": 0.0
+    },
+    "physiology": {
+      "task_count": 0,
+      "points": 0,
+      "task_fraction_all_tasks": 0.0,
+      "points_fraction_all_points": 0.0
+    },
+    "pharmacology": {
+      "task_count": 0,
+      "points": 0,
+      "task_fraction_all_tasks": 0.0,
+      "points_fraction_all_points": 0.0
+    },
+    "experimental_design": {
+      "task_count": 0,
+      "points": 0,
+      "task_fraction_all_tasks": 0.0,
+      "points_fraction_all_points": 0.0
+    },
+    "data_analysis": {
+      "task_count": 1,
+      "points": 2,
+      "task_fraction_all_tasks": 0.041666666666666664,
+      "points_fraction_all_points": 0.01694915254237288
+    }
+  },
+  "exam_id": "AC-Praktikum_2023_W_9d51184d"
+}
