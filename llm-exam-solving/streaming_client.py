@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 import dataclasses
+import json
 import random
 import re
 import threading
@@ -24,6 +25,7 @@ class CallResult:
     finish_reason: str|None
     usage: dict|None
     error: str|None
+    native_tool_calls: list|None = None
 
 class StreamingClient:
     def __init__(self, client):
@@ -46,16 +48,17 @@ class StreamingClient:
                     stream=True,
                     model=model,
                     stream_options={'include_usage': True},
-                    timeout=httpx2.Timeout(connect=15, read=self.stall_timeout, write=30, pool=30),
+                    # timeout=httpx2.Timeout(connect=15, read=self.stall_timeout, write=30, pool=30),
                     **kwargs
                 )
         
         response = ''
         splitter = ThinkSplitter()
         thinking_text, response = '', ''
+        native_calls = {}
         t_first_token = None
         t_thinking_end = None
-        finish_reason = 'stop'
+        finish_reason = None
         err = None
         usage = None
 
@@ -111,7 +114,20 @@ class StreamingClient:
                 if delta.content:
                     emit(*splitter.feed(delta.content))
 
-                if t_first_token is None and (thinking or delta.content):
+                toolcalls = getattr(delta, 'tool_calls', None) or []
+                for tc in toolcalls:
+                    idx = tc.index if tc.index is not None else len(native_calls)
+                    c = native_calls.setdefault(idx, {'id': None, 'name': '', 'arguments': ''})
+                    if tc.id:
+                        c['id'] = tc.id
+                    if tc.function is not None:
+                        c['name'] += tc.function.name or ''
+                        c['arguments'] += tc.function.arguments or ''
+
+                    n_response_chunks += 1
+                    n_since_last += 1
+
+                if t_first_token is None and (thinking or delta.content or toolcalls):
                     t_first_token = t
 
                 
@@ -141,12 +157,15 @@ class StreamingClient:
         time_elapsed = t_end - t0
 
         if usage is not None:
+            details = getattr(usage, 'completion_tokens_details', None)
             usage = {
                 'prompt_tokens': usage.prompt_tokens,
                 'completion_tokens': usage.completion_tokens,
                 'total_tokens': usage.total_tokens,
+                'reasoning_tokens': getattr(details, 'reasoning_tokens', None)
             }
 
+        native_tool_calls = [native_calls[i] for i in sorted(native_calls)] or None
 
         out = CallResult(
             response=response,
@@ -158,6 +177,7 @@ class StreamingClient:
             finish_reason=finish_reason,
             usage=usage,
             error=err,
+            native_tool_calls=native_tool_calls,
         )
 
         if run_log is not None:

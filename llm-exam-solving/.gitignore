@@ -9,6 +9,7 @@ wheels/
 .env
 out/
 out_old/
+dataset/
 
 # Virtual environments
 .venv

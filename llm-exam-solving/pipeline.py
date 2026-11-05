@@ -10,9 +10,9 @@ import traceback
 import pymupdf
 import pypandoc
 
-from code_execution import ALL_TOOLS, query_with_tool_calls_loop
+from code_execution import ALL_TOOLS, query_with_tool_calls_loop, stream_with_recovery
 from prompts.prompts import PROMPTS
-from streaming_client import StreamingClient
+from streaming_client import CallResult, StreamingClient
 from utils import RunConfig, RunLog
 
 from playwright.sync_api import sync_playwright
@@ -64,7 +64,7 @@ def retry_loop(method, method_explanation, text, client: StreamingClient, config
 
         messages = PROMPTS.GENERIC_RETRY_LOOP.messages(user_content=output_history, method_description=method_explanation)
 
-        client_response = client.stream_query(config.model, messages, timeout=600, run_log=run_log, stage_name=f'{stage_name}_retry_{i+1}')
+        client_response = stream_with_recovery(client, config, messages, stage_name=f'{stage_name}_retry_{i+1}', run_log=run_log, timeout=1200)
         answer = client_response.response
         text = answer.split('## Retry')[-1].strip()
 
@@ -115,9 +115,12 @@ def markdown_to_pdf_chromium(md_text, out_file):
         browser = p.chromium.launch()
         page = browser.new_page()
         page.set_content(html, wait_until='networkidle')
-        page.wait_for_function('window.MathJax?.startup?.promise')
-        page.evaluate('MathJax.startup.promise')
-        n_errors = page.locator('mjx-merror').count()
+        try:
+            page.wait_for_function('window.MathJax?.startup?.promise')
+            page.evaluate('MathJax.startup.promise')
+            n_errors = page.locator('mjx-merror').count()
+        except Exception:
+            n_errors = -1
         page.pdf(path=out_file, format='A4', margin={
             'top': '2cm', 'bottom': '2cm', 'left': '2cm', 'right': '2cm'
         })
@@ -134,7 +137,7 @@ def toc_extraction(pdf_pages, client: StreamingClient, config: RunConfig, run_lo
     messages = PROMPTS.TOC_EXTRACTION.messages(user_content=pdf_content)
     stage_name = 'toc_extraction'
 
-    client_response = client.stream_query(config.model, messages, stage_name=stage_name, run_log=run_log, timeout=600)
+    client_response = stream_with_recovery(client, config, messages, stage_name, run_log, timeout=600)
     out = client_response.response
 
     return out
@@ -144,7 +147,7 @@ def toc_formatting(toc_raw: str, client: StreamingClient, config: RunConfig, run
     toc_content = [{"type": "text", "text": f"------ Exam Information ----\n{toc_raw}\n"}]
 
     messages = PROMPTS.TOC_FORMATTING.messages(user_content=toc_content)
-    client_response = client.stream_query(config.model, messages, run_log=run_log, stage_name='toc_formatting', timeout=600)
+    client_response = stream_with_recovery(client, config, messages, stage_name='toc_formatting', run_log=run_log, timeout=600)
 
     toc_json = parse_json(client_response.response, client, config, run_log=run_log, stage_name='toc_formatting')
     run_log.event('log', stage_name='toc_result', toc=toc_json)
@@ -157,13 +160,15 @@ def toc_extraction_and_formatting(pdf_pages, client: StreamingClient, config: Ru
     messages = PROMPTS.TOC_EXTRACTION_AND_FORMATTING.messages(user_content=pdf_content)
     stage_name = 'toc_extraction_formatting'
 
-    client_response = client.stream_query(config.model, messages, stage_name=stage_name, run_log=run_log, timeout=600)
+    client_response = stream_with_recovery(client, config, messages, stage_name, run_log, timeout=600)
 
     toc_json = parse_json(client_response.response, client, config, run_log=run_log, stage_name='toc_formatting')
 
     run_log.event('log', stage_name='toc_result', toc=toc_json)
 
     return toc_json
+
+
 
 
     
@@ -180,14 +185,7 @@ def solve(pages, task, task_idx: int, client: StreamingClient, config: RunConfig
     if config.use_coding:
         available_tools.append(ALL_TOOLS["run_python"])
 
-    if not available_tools:
-        client_response = client.stream_query(config.model, messages, timeout=1200, run_log=run_log, stage_name=stage_name)
-        out = client_response.response
-
-        if client_response.finish_reason=='timeout':
-            raise TimeoutError('Task-solving llm call timed out.')
-    else:
-        out = query_with_tool_calls_loop(client, config.model, messages, config, available_tools, timeout=1200, run_log=run_log, stage_name=stage_name)
+    out = query_with_tool_calls_loop(client, config.model, messages, config, available_tools, timeout=1200, run_log=run_log, stage_name=stage_name)
 
     if len(out)==0:
         raise RuntimeError('Task-solving generated empty output.')
@@ -197,10 +195,7 @@ def solve(pages, task, task_idx: int, client: StreamingClient, config: RunConfig
 
 def format_answers(solution, task_idx: int, client: StreamingClient, config: RunConfig, run_log: RunLog):
     messages = PROMPTS.TASK_SOLUTION_FORMATTING.messages(solution=solution)
-    client_response = client.stream_query(config.model, messages, timeout=1200, run_log=run_log, stage_name=f'solution_formatting_{task_idx:02d}')
-
-    if client_response.finish_reason=='timeout':
-        raise TimeoutError('Task formatting llm call timed out.')
+    client_response = stream_with_recovery(client, config, messages, f'solution_formatting_{task_idx:02d}', run_log, timeout=1200)
 
     out_results = client_response.response.split('## Final answers')[-1].strip()
 
@@ -214,6 +209,7 @@ def solve_and_format(pages, client: StreamingClient, config: RunConfig, run_log:
 
     messages = PROMPTS.SOLVE_AND_FORMAT_ONESHOT.messages(user_content=pages_content)
 
+    # Does not use recovery, this is supposed to be a kind of pure benchmark
     client_response = client.stream_query(config.model, messages, timeout=1200, run_log=run_log, stage_name='solving_and_formatting')
 
     out_results = client_response.response.split('## Final answers')[-1]
@@ -267,10 +263,33 @@ def basic_pipeline(pdf_path, out_dir, client, config, run_log):
 
     return pdf_out
 
+def normalize_toc(toc):
+    """TOC as a list of {'task_name', 'pages'} dicts, whatever shape the model produced:
+    a list, {'tasks': [...]}, a single task dict, or {'Task 1: ...': [pages], ...}."""
+    if isinstance(toc, dict):
+        lists = [v for v in toc.values() if isinstance(v, list) and v and all(isinstance(x, dict) for x in v)]
+        if lists:
+            toc = lists[0]
+        elif 'task_name' in toc or 'task' in toc:
+            toc = [toc]
+        else:
+            toc = [{'task_name': str(k), 'pages': v} for k, v in toc.items()]
+    if not isinstance(toc, list):
+        return []
+    out = []
+    for t in toc:
+        if isinstance(t, dict):
+            out.append({'task_name': str(t.get('task_name') or t.get('task') or t.get('name') or '?'),
+                        'pages': t.get('pages')})
+        else:
+            out.append({'task_name': str(t), 'pages': None})
+    return out
+
 def split_tasks_pipeline(exam_pdf, out_dir, client: StreamingClient, config: RunConfig, run_log: RunLog):
     pages = preprocess_pdf(exam_pdf, f'{out_dir}/images')
 
     toc = toc_extraction_and_formatting(pages, client, config, run_log)
+    toc = normalize_toc(toc)
 
     def solve_single(args):
         task_idx, task = args
