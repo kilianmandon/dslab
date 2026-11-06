@@ -80,6 +80,73 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(overall["missing_samples"], 1)
         self.assertFalse(overall["complete"])
 
+    def test_generation_outcomes_do_not_split_groups_or_drop_partial_answers(self):
+        complete = self.fixture.add_sample("EXAM_A", "ok", [1.5, 0.5, 2],
+                                           solver_settings={"use_coding": True})
+        partial = self.fixture.add_sample("EXAM_A", "partial", [0, 0, 0],
+                                          solver_settings={"use_coding": True})
+        failed = self.fixture.add_sample("EXAM_A", "failed", [0, 0, 0],
+                                         solver_settings={"use_coding": True})
+        for sample, status, n in ((complete, "ok", 0), (partial, "partial", 1), (failed, "failed", 2)):
+            sample["metadata"].update(generation_status=status, n_tasks_failed=n)
+        failed["result"].unlink()
+        report = self.report()
+        rows = [row for row in report["summary"] if row["category_id"] == "overall"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["mean_score_fraction"], 0.5)
+        self.assertEqual(rows[0]["expected_samples"], 3)
+        self.assertEqual(rows[0]["completed_samples"], 2)
+        self.assertEqual(rows[0]["missing_samples"], 1)
+        self.assertFalse(rows[0]["complete"])
+
+    def test_courses_select_only_their_exams_and_keep_equal_exam_weighting(self):
+        self.fixture.add_exam("EXAM_B", maxima=(3, 1, 4))
+        self.fixture.add_exam("EXAM_C")
+        for exam, course_id in zip(self.fixture.experiment["exams"], ("ac", "ac", "pc")):
+            exam["course_id"] = course_id
+        self.fixture.add_sample("EXAM_A", "a1", [1.5, 0.5, 2])
+        self.fixture.add_sample("EXAM_A", "a2", [0, 0, 0])
+        self.fixture.add_sample("EXAM_B", "b1", [3, 1, 4])
+        self.fixture.add_sample("EXAM_C", "c1", [0, 0, 0])
+        missing = self.fixture.add_sample("EXAM_C", "c2", [0, 0, 0])
+        missing["result"].unlink()
+        report = self.report()
+        summary = {row["category_id"]: row for row in report["summary"]}
+        ac = summary["course:ac"]
+        self.assertEqual(ac["eligible_exam_ids"], ["EXAM_A", "EXAM_B"])
+        self.assertEqual(ac["mean_score_fraction"], 0.75)
+        self.assertEqual(ac["expected_samples"], 3)
+        self.assertEqual(ac["completed_samples"], 3)
+        self.assertEqual(ac["missing_samples"], 0)
+        self.assertTrue(ac["complete"])
+        self.assertEqual(summary["course:pc"]["mean_score_fraction"], 0)
+        self.assertEqual(summary["course:pc"]["missing_samples"], 1)
+        self.assertFalse(summary["course:pc"]["complete"])
+        # Equal exam means (0.5 + 1 + 0) / 3, not equal course means (0.75 + 0) / 2.
+        self.assertEqual(summary["overall"]["mean_score_fraction"], 0.5)
+        categories = {row["category_id"]: row for row in report["categories"]}
+        self.assertEqual({member["exam_id"] for member in categories["course:ac"]["members"]},
+                         {"EXAM_A", "EXAM_B"})
+        self.assertEqual(categories["course:ac"]["unknown_members"], [])
+        for row in report["exam_scores"]:
+            if row["exam_id"] == "EXAM_C":
+                self.assertEqual(row["course_id"], "pc")
+                if row["category_id"] == "course:ac":
+                    self.assertEqual(row["max_points"], 0)
+                    self.assertIsNone(row["mean_score_fraction"])
+
+    def test_exams_without_course_remain_in_overall_without_inferred_course(self):
+        self.fixture.add_exam("EXAM_B")
+        self.fixture.experiment["exams"][1]["course_id"] = "pc"
+        self.fixture.add_sample("EXAM_A", "a1", [1.5, 0.5, 2])
+        self.fixture.add_sample("EXAM_B", "b1", [0, 0, 0])
+        report = self.report()
+        courses = [row for row in report["categories"] if row["kind"] == "course"]
+        self.assertEqual([row["category_id"] for row in courses], ["course:pc"])
+        summary = {row["category_id"]: row for row in report["summary"]}
+        self.assertEqual(summary["overall"]["mean_score_fraction"], 0.5)
+        self.assertEqual(summary["course:pc"]["eligible_exam_ids"], ["EXAM_B"])
+
     def test_unscored_exam_remains_visible_in_summary_coverage(self):
         self.fixture.add_exam("EXAM_B")
         self.fixture.add_sample("EXAM_A", "a1", [1.5, 0.5, 2])

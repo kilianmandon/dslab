@@ -1,0 +1,6 @@
+# Preserve generated artifact bytes so their recorded hashes survive checkout.
+rubrics/** -text
+samples/** -text
+scores/** -text
+reports/** -text
+*.csv whitespace=cr-at-eol

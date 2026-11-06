@@ -95,6 +95,8 @@ New bundles from this repository's rubric generator enable scoring by default
 (`approved_for_scoring=true`). This enables the direct handoff; it does not
 certify the generated rubric's scientific correctness. The scorer still honors
 `false` in other configurations. Add `--check` for optional local validation.
+Both scoring and `--check` reject the generator's `UNSCORABLE` missing-reference
+placeholder rules; supply reference answers and regenerate those rubrics first.
 
 ## Use Swiss AI with the rubric generator's setup
 

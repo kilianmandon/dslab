@@ -111,8 +111,9 @@ def _verify_source(bundle: Path, role: str, source: dict | None, snapshots: _Sna
 
 
 def _load_exam(entry: dict, base: Path, snapshots: _Snapshots) -> tuple[dict, Config, list[dict]]:
-    _fields(entry, {"exam_id", "bundle", "scoring_config"}, set(), "exam")
+    _fields(entry, {"exam_id", "bundle", "scoring_config"}, {"course_id"}, "exam")
     exam_id = text(entry["exam_id"], "exam_id")
+    course_id = text(entry["course_id"], "exam.course_id") if "course_id" in entry else None
     bundle = _path(base, entry["bundle"], "bundle")
     config = _config(_path(base, entry["scoring_config"], "scoring_config"), snapshots)
     provenance = snapshots.json(bundle / "provenance.json")
@@ -141,7 +142,7 @@ def _load_exam(entry: dict, base: Path, snapshots: _Snapshots) -> tuple[dict, Co
     source_exam = _source(provenance, "exam", required=True)
     source_solution = _source(provenance, "solutions")
     metadata = {
-        "exam_id": exam_id, "exam_title": config.raw["exam_title"],
+        "exam_id": exam_id, "exam_title": config.raw["exam_title"], "course_id": course_id,
         "bundle_path": str(bundle), "scoring_config_path": str(config.path),
         "rubric_sha256": artifacts["Rubrics/rubric.pdf"],
         "manifest_sha256": config.manifest_sha256,
@@ -186,12 +187,18 @@ def _load_exam(entry: dict, base: Path, snapshots: _Snapshots) -> tuple[dict, Co
 
 
 def _sample_metadata(entry: dict, base: Path, known_exams: set[str]) -> dict:
-    required = {"sample_id", "exam_id", "solver_model", "strategy", "result"}
-    _fields(entry, required, {"solver_settings", "provenance"}, "sample")
+    required = {"sample_id", "exam_id", "solver_model", "result"}
+    _fields(entry, required, {"solver_settings", "provenance", "generation_status", "n_tasks_failed"}, "sample")
     for key in required - {"result"}:
         text(entry[key], f"sample.{key}")
     if entry["exam_id"] not in known_exams:
         raise ExamError(f"Unknown exam_id in sample {entry['sample_id']}: {entry['exam_id']}")
+    generation_status = entry.get("generation_status")
+    if "generation_status" in entry and generation_status not in ("ok", "partial", "failed"):
+        raise ExamError("sample.generation_status must be ok, partial or failed")
+    n_tasks_failed = entry.get("n_tasks_failed")
+    if "n_tasks_failed" in entry and (type(n_tasks_failed) is not int or n_tasks_failed < 0):
+        raise ExamError("sample.n_tasks_failed must be a nonnegative integer")
     settings = entry.get("solver_settings", {})
     if not isinstance(settings, dict):
         raise ExamError("solver_settings must be an object")
@@ -203,10 +210,10 @@ def _sample_metadata(entry: dict, base: Path, known_exams: set[str]) -> dict:
     result = _path(base, entry["result"], "result")
     provenance = (_path(base, entry["provenance"], "provenance") if "provenance" in entry
                   else result.parent / ".provenance" / result.name)
-    grouping = {key: entry[key] for key in ("solver_model", "strategy")}
-    grouping["solver_settings"] = settings
-    return {key: entry[key] for key in ("sample_id", "exam_id", "solver_model", "strategy")} | {
+    grouping = {"solver_model": entry["solver_model"], "solver_settings": settings}
+    return {key: entry[key] for key in ("sample_id", "exam_id", "solver_model")} | {
         "solver_settings": settings, "solver_group": object_hash(grouping),
+        "generation_status": generation_status, "n_tasks_failed": n_tasks_failed,
         "grader_model": None, "grading_conditions": None,
         "result_path": str(result), "provenance_path": str(provenance),
     }
@@ -299,7 +306,8 @@ def _score_sample(sample: dict, config: Config, tasks: list[dict], snapshots: _S
                            "reported_grader_model": coverage["reported_grader_model"],
                            "grading_conditions": coverage["grading_conditions"],
                            **{key: task[key] for key in ("rubric_sha256", "manifest_sha256", "tags_sha256")},
-                           "task_id": task["task_id"], "awarded_points": numeric(points),
+                           "task_id": task["task_id"], "course_id": task["course_id"],
+                           "awarded_points": numeric(points),
                            "max_points": numeric(maximum), "score_fraction": float(points / maximum),
                            "human_review_recommended": result["human_review_recommended"]})
         return coverage, scores

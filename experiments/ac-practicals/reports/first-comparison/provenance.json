@@ -10,11 +10,11 @@
     "within_exam_sample": "sum_awarded_points / sum_eligible_max_points"
   },
   "artifacts": {
-    "exam_scores.csv": "13fb8dee666b5f661291895ddeef524952c872b5490bb06503219a597410a7ca",
-    "report.md": "fd43cc61b7e3debbf34988f63b09321d9de484df4be8d5f65464ea54176e8200",
-    "summary.csv": "44a795d50f5ae573bb7a766729d3d8e659176da017b9c770a2cf737745308ea6",
+    "exam_scores.csv": "62e02259426a4fcce35504a2b0a8fcfbfcadc2ef761e146275844bfa72337e34",
+    "report.md": "d964f9e821a73441d373cc08de8764f478a61efa9157b2b57d2fe97d43c01634",
+    "summary.csv": "a2abdb01868ac328d2327bb62b46f6bdabff36d1d2a83c1c7b4743150284b9fc",
     "task_categories.json": "69a5104054c81e6ecbfa52c49970fdf6c00223074af0473b19a382d7defcf776",
-    "task_scores.csv": "0614142fc990d229e917e8bf6c4309010f83d40a50dfa25868a216f147515fe3"
+    "task_scores.csv": "165e0bc26d6999c57084b85f7cc9f597fe957b0357d4dce29815d7b5b9526788"
   },
   "config_path": "/home/manue/projects/dslab/experiments/ac-practicals/evaluation.config.json",
   "evaluation_version": "0.1.0",
@@ -51,11 +51,11 @@
     }
   ],
   "experiment_id": "ac-practicals-two-models",
-  "generated_at_utc": "2026-11-05T13:16:32.380204+00:00",
+  "generated_at_utc": "2026-11-05T16:53:18.498167+00:00",
   "inputs": [
     {
       "path": "/home/manue/projects/dslab/experiments/ac-practicals/evaluation.config.json",
-      "sha256": "c8304bb7da91ada189cf19ed1d56fd5d0843403c50675fa54ecd5c6eefc3a2eb",
+      "sha256": "42c6a71e66f46f9020a1b28a87ba18788048fbf37fc2b633da9d1741ae2f13b6",
       "status": "present"
     },
     {
@@ -370,11 +370,10 @@
       "result_path": "/home/manue/projects/dslab/experiments/ac-practicals/scores/ac2022_s/qwen27b_01.json",
       "result_sha256": "bdde452a90494bf6ce5e1cbdff5486fb2865dfed3d1269777bab13993f3f350f",
       "sample_id": "ac2022_s_qwen27b_01",
-      "solver_group": "1d395ebb2edb2d6c3163c56ada732bcfb7f905c6fb08ba0272dc2affc9f1bc1f",
+      "solver_group": "585220e4f661a4671da11adb0ac4635a90552ddc4bff97c227fc22aa4bf2434a",
       "solver_model": "CSCS-Inference/Qwen/Qwen3.8-27B-FP8",
       "solver_settings": {},
       "status": "complete",
-      "strategy": "single-shot-full-exam",
       "submission_sha256": "f5baf687d984b6cdae6fcd82bf052dcc2ab352e77c84dd74ca4c9960a349fcd7"
     },
     {
@@ -426,11 +425,10 @@
       "result_path": "/home/manue/projects/dslab/experiments/ac-practicals/scores/ac2022_s/qwen27b_02.json",
       "result_sha256": "ce31087144369f245d308bbd6e9f90ede2a3ce18f5b8c9a3d6eb4ac93466d585",
       "sample_id": "ac2022_s_qwen27b_02",
-      "solver_group": "1d395ebb2edb2d6c3163c56ada732bcfb7f905c6fb08ba0272dc2affc9f1bc1f",
+      "solver_group": "585220e4f661a4671da11adb0ac4635a90552ddc4bff97c227fc22aa4bf2434a",
       "solver_model": "CSCS-Inference/Qwen/Qwen3.8-27B-FP8",
       "solver_settings": {},
       "status": "complete",
-      "strategy": "single-shot-full-exam",
       "submission_sha256": "a128667825737b7dbf79252b16ec1f55b7729f5f8c2974bae141436248d7a993"
     },
     {
@@ -482,11 +480,10 @@
       "result_path": "/home/manue/projects/dslab/experiments/ac-practicals/scores/ac2022_s/qwen27b_03.json",
       "result_sha256": "07eb4ba85f1e05bbfab5664d4c74211eb21a128711ae7198fb00f9cca6eff84d",
       "sample_id": "ac2022_s_qwen27b_03",
-      "solver_group": "1d395ebb2edb2d6c3163c56ada732bcfb7f905c6fb08ba0272dc2affc9f1bc1f",
+      "solver_group": "585220e4f661a4671da11adb0ac4635a90552ddc4bff97c227fc22aa4bf2434a",
       "solver_model": "CSCS-Inference/Qwen/Qwen3.8-27B-FP8",
       "solver_settings": {},
       "status": "complete",
-      "strategy": "single-shot-full-exam",
       "submission_sha256": "9cd0f12277914d9797431d3be734bed1456c6ccbce595b56982dffffcb4faf57"
     },
     {
@@ -538,11 +535,10 @@
       "result_path": "/home/manue/projects/dslab/experiments/ac-practicals/scores/ac2022_s/apertus70b_01.json",
       "result_sha256": "053d476883ca04cc3ce45c6576adaf6e3e0aa3389d8e66d43ec9bdfeffb33972",
       "sample_id": "ac2022_s_apertus70b_01",
-      "solver_group": "327cdffedb97a754bf09c3e1f02ba57735c061aa40b0539b48e732d1c770dcd8",
+      "solver_group": "06d4247b1e197a221707dedec4f26be57c00ae91cefe31e43c73a7b7554a4f11",
       "solver_model": "CSCS-Inference/swiss-ai/Apertus-v1.5-70B",
       "solver_settings": {},
       "status": "complete",
-      "strategy": "single-shot-full-exam",
       "submission_sha256": "64274f249940a6a92659974cec14f18d96a9e0607beb5df7dc93696c8456c1ab"
     },
     {
@@ -594,11 +590,10 @@
       "result_path": "/home/manue/projects/dslab/experiments/ac-practicals/scores/ac2022_s/apertus70b_02.json",
       "result_sha256": "08047628097975e13889f493e2937fb5f9a65a772b7db918512211e8cd38186e",
       "sample_id": "ac2022_s_apertus70b_02",
-      "solver_group": "327cdffedb97a754bf09c3e1f02ba57735c061aa40b0539b48e732d1c770dcd8",
+      "solver_group": "06d4247b1e197a221707dedec4f26be57c00ae91cefe31e43c73a7b7554a4f11",
       "solver_model": "CSCS-Inference/swiss-ai/Apertus-v1.5-70B",
       "solver_settings": {},
       "status": "complete",
-      "strategy": "single-shot-full-exam",
       "submission_sha256": "2d324f1ebcf74fc4c3a15668eaee076da758363032e398fb45ddbe71a13ab750"
     },
     {
@@ -650,11 +645,10 @@
       "result_path": "/home/manue/projects/dslab/experiments/ac-practicals/scores/ac2022_s/apertus70b_03.json",
       "result_sha256": "70ee14f53000b6977d0ad7171c37ca6bc2519459608cffbdebef96a5c85bac66",
       "sample_id": "ac2022_s_apertus70b_03",
-      "solver_group": "327cdffedb97a754bf09c3e1f02ba57735c061aa40b0539b48e732d1c770dcd8",
+      "solver_group": "06d4247b1e197a221707dedec4f26be57c00ae91cefe31e43c73a7b7554a4f11",
       "solver_model": "CSCS-Inference/swiss-ai/Apertus-v1.5-70B",
       "solver_settings": {},
       "status": "complete",
-      "strategy": "single-shot-full-exam",
       "submission_sha256": "41d9a47058bfb69217fb03096c9dc7afc3e5e5da21984859925a362a2a6e741e"
     },
     {
@@ -706,11 +700,10 @@
       "result_path": "/home/manue/projects/dslab/experiments/ac-practicals/scores/ac2023_w/qwen27b_01.json",
       "result_sha256": "b7522ac9ffad5033adc54fe88f0dbf84fa9841a7d26b7ed870527a1f318f385c",
       "sample_id": "ac2023_w_qwen27b_01",
-      "solver_group": "1d395ebb2edb2d6c3163c56ada732bcfb7f905c6fb08ba0272dc2affc9f1bc1f",
+      "solver_group": "585220e4f661a4671da11adb0ac4635a90552ddc4bff97c227fc22aa4bf2434a",
       "solver_model": "CSCS-Inference/Qwen/Qwen3.8-27B-FP8",
       "solver_settings": {},
       "status": "complete",
-      "strategy": "single-shot-full-exam",
       "submission_sha256": "5266ab1bd459eae86992ee62986806845f1332396f75e3ef7542146467a10782"
     },
     {
@@ -762,11 +755,10 @@
       "result_path": "/home/manue/projects/dslab/experiments/ac-practicals/scores/ac2023_w/qwen27b_02.json",
       "result_sha256": "61079eebc76403ec20653e8b0bf66eb35b2604be6d122f272d55d674be963e7b",
       "sample_id": "ac2023_w_qwen27b_02",
-      "solver_group": "1d395ebb2edb2d6c3163c56ada732bcfb7f905c6fb08ba0272dc2affc9f1bc1f",
+      "solver_group": "585220e4f661a4671da11adb0ac4635a90552ddc4bff97c227fc22aa4bf2434a",
       "solver_model": "CSCS-Inference/Qwen/Qwen3.8-27B-FP8",
       "solver_settings": {},
       "status": "complete",
-      "strategy": "single-shot-full-exam",
       "submission_sha256": "9e07320eac07e4d12fd32751acb0a2e846738f06faf681e5323a9fbe278c163c"
     },
     {
@@ -818,11 +810,10 @@
       "result_path": "/home/manue/projects/dslab/experiments/ac-practicals/scores/ac2023_w/qwen27b_03.json",
       "result_sha256": "6d6208885a491a64fb336a57ae9be9859c0a11a37c02263233dc92ab5c761b8e",
       "sample_id": "ac2023_w_qwen27b_03",
-      "solver_group": "1d395ebb2edb2d6c3163c56ada732bcfb7f905c6fb08ba0272dc2affc9f1bc1f",
+      "solver_group": "585220e4f661a4671da11adb0ac4635a90552ddc4bff97c227fc22aa4bf2434a",
       "solver_model": "CSCS-Inference/Qwen/Qwen3.8-27B-FP8",
       "solver_settings": {},
       "status": "complete",
-      "strategy": "single-shot-full-exam",
       "submission_sha256": "ed8d159fd771be360be4bb5a39cde3ea98cf4c95ae7061bc76dabfe544aec1ca"
     },
     {
@@ -874,11 +865,10 @@
       "result_path": "/home/manue/projects/dslab/experiments/ac-practicals/scores/ac2023_w/apertus70b_01.json",
       "result_sha256": "076df2255a87b83be9849e75e5611a048060c6bb5d621a0e8c6aae143b9a9285",
       "sample_id": "ac2023_w_apertus70b_01",
-      "solver_group": "327cdffedb97a754bf09c3e1f02ba57735c061aa40b0539b48e732d1c770dcd8",
+      "solver_group": "06d4247b1e197a221707dedec4f26be57c00ae91cefe31e43c73a7b7554a4f11",
       "solver_model": "CSCS-Inference/swiss-ai/Apertus-v1.5-70B",
       "solver_settings": {},
       "status": "complete",
-      "strategy": "single-shot-full-exam",
       "submission_sha256": "67b579166d512c609ee375fd3b929b6c2279475496bdc97fc51c81bf77933a84"
     },
     {
@@ -930,11 +920,10 @@
       "result_path": "/home/manue/projects/dslab/experiments/ac-practicals/scores/ac2023_w/apertus70b_02.json",
       "result_sha256": "492a9adb149c1fa0604c8b68634b1620cefc2f09454d8df5432c51c748585f66",
       "sample_id": "ac2023_w_apertus70b_02",
-      "solver_group": "327cdffedb97a754bf09c3e1f02ba57735c061aa40b0539b48e732d1c770dcd8",
+      "solver_group": "06d4247b1e197a221707dedec4f26be57c00ae91cefe31e43c73a7b7554a4f11",
       "solver_model": "CSCS-Inference/swiss-ai/Apertus-v1.5-70B",
       "solver_settings": {},
       "status": "complete",
-      "strategy": "single-shot-full-exam",
       "submission_sha256": "c0a562c0c313d9e1cf277c1580662088c53cad97719ef09c54243b63dddaa6eb"
     },
     {
@@ -986,11 +975,10 @@
       "result_path": "/home/manue/projects/dslab/experiments/ac-practicals/scores/ac2023_w/apertus70b_03.json",
       "result_sha256": "313cbea6622c32661d1b2d29be8d9076283f7b22f8e25777851ceb77a95398d9",
       "sample_id": "ac2023_w_apertus70b_03",
-      "solver_group": "327cdffedb97a754bf09c3e1f02ba57735c061aa40b0539b48e732d1c770dcd8",
+      "solver_group": "06d4247b1e197a221707dedec4f26be57c00ae91cefe31e43c73a7b7554a4f11",
       "solver_model": "CSCS-Inference/swiss-ai/Apertus-v1.5-70B",
       "solver_settings": {},
       "status": "complete",
-      "strategy": "single-shot-full-exam",
       "submission_sha256": "4cb2ba8a0cc10e03482567e825c0079e7d2a3811538f720bd6e742703d9f5ac8"
     }
   ],
@@ -999,10 +987,10 @@
     "command_line_scoring/exam_common.py": "087b0d00bcf264bb06074b15dd3b03b61c7315cee980ed138de6b3d1fd1f4cf5",
     "evaluation/__init__.py": "7d889b3b0919cc37afedbf2b51bb6e97e9556998cb75d0f9bfced42a4a5ff101",
     "evaluation/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "evaluation/cli.py": "26445047efa0a543942e58afcf5c98fd2ba7166aed4c222620c3dac221ccc6ec",
-    "evaluation/demo.py": "0ea58d8bee33b17ce55b9a895e516fcd08b4ed651c2a69e6362b06b501208c21",
-    "evaluation/inputs.py": "599afcf8b200f16cdb1ae21e94eea4742206ec377adc7631e224c56ac6b709e3",
-    "evaluation/report.py": "6aacde85227b28da3ed7662cc9fa8cd40db1e0e7098d6ee8830d30a583bcb756",
+    "evaluation/cli.py": "50edc2825c2936816c049104e91da35b495ca404c520114516b222ae4156422d",
+    "evaluation/demo.py": "b9d797e48a6f4ecc39766322dc5d3ea10e1184b1b9860f1303152ffe27d3e209",
+    "evaluation/inputs.py": "fc521b23a367bbb1c6f80b07d54e63ce7c13a9d4aa0fa7860b43e0bda1153364",
+    "evaluation/report.py": "df36ba9015df0b3075d029b2584e086e3a79b50da56c49dfdc96b8c23e329099",
     "evaluation/shared.py": "0af426c4911b661e0e242ae2c6950328dcd601e3b746524d017a20afa80ed86d",
     "rubric-generation/rubricgen/taxonomy.py": "0e3606d5b947cc6ddf0ad30455b4342ee8749fce9b981a2a9c03f123a6f3298f"
   }
