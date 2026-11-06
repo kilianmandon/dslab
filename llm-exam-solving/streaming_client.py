@@ -1,3 +1,4 @@
+import copy
 from dataclasses import dataclass
 import dataclasses
 import json
@@ -33,7 +34,8 @@ class StreamingClient:
         self.rate_limiter = RateLimiter(max_concurrent=14, max_calls=12)
         self.stall_timeout = 120
 
-    def _query_model(self, model, query, thinking_stream, response_stream, timeout, stage_name, run_log, **kwargs) -> CallResult:
+    def _query_model(self, config, query, thinking_stream, response_stream, timeout, stage_name, run_log, **kwargs) -> CallResult:
+        model = config.model
         if run_log:
             run_log.event(
                     kind='llm_call_progress',
@@ -43,11 +45,16 @@ class StreamingClient:
                     chunks_per_second=0,
             )
 
+        kwargs = dict(kwargs)
+        extra_body = {**kwargs.pop('extra_body', {}), 'reasoning_effort': config.reasoning_effort}
+
+
         stream = self.client.chat.completions.create(
                     messages=query,
                     stream=True,
                     model=model,
                     stream_options={'include_usage': True},
+                    extra_body=extra_body,
                     # timeout=httpx2.Timeout(connect=15, read=self.stall_timeout, write=30, pool=30),
                     **kwargs
                 )
@@ -180,11 +187,20 @@ class StreamingClient:
             native_tool_calls=native_tool_calls,
         )
 
+        query_stripped = copy.deepcopy(query)
+        for msg in query_stripped:
+            if not isinstance(msg['content'], list):
+                continue
+            for item in msg['content']:
+                if 'image_url' in item:
+                    item['image_url'] = 'image_stripped_from_log'
+        
+
         if run_log is not None:
             run_log.event(
                 kind='llm_call',
                 stage_name=stage_name,
-                query=query,
+                query=query_stripped,
                 model_output=dataclasses.asdict(out),
             )
 
@@ -204,13 +220,13 @@ class StreamingClient:
         return float(m.group(1)) if m else None
 
 
-    def stream_query(self, model, query, thinking_stream=None, response_stream=None, timeout=1e9, stage_name=None, run_log=None, max_attempts=8, **kwargs):
+    def stream_query(self, config, query, thinking_stream=None, response_stream=None, timeout=1e9, stage_name=None, run_log=None, max_attempts=8, **kwargs):
 
         for attempt in range(max_attempts):
 
             try:
                 with self.rate_limiter:
-                    out = self._query_model(model, query, thinking_stream, response_stream, timeout, stage_name, run_log, **kwargs)
+                    out = self._query_model(config, query, thinking_stream, response_stream, timeout, stage_name, run_log, **kwargs)
                 return out
             except openai.RateLimitError as e:
                 print(f'[{stage_name}] rate limit error: {e}')

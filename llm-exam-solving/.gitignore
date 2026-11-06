@@ -10,6 +10,7 @@ wheels/
 out/
 out_old/
 dataset/
+node_modules/
 
 # Virtual environments
 .venv

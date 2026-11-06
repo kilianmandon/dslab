@@ -91,7 +91,7 @@ Solve the task {task_name}. Only solve this task! Other tasks may appear on the 
 Exam solutions that you should format:
 {solution}
 
-Do NOT correct or calculate anything, even if something is missing in the solution. Write down the final answers (including derivations) in this form:
+Do NOT correct or calculate anything, even if something is missing in the solution. If the output contained content of the format ![...](file.png), keep them unchanged. These are image artifacts that were generated for the final markdown. Write down the final answers (including derivations) in this form:
 
 ## Final answers
 

@@ -28,3 +28,6 @@ compiled*/
 !/examples/ac_practical_swissai/RawExams/Exam001.pdf
 /examples/ac_practical_swissai/Prompts/prompt.txt
 /examples/ac_practical_swissai/.compile_ai_grades.lock
+
+runs/
+runs_new/

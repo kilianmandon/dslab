@@ -10,7 +10,7 @@ from rich.live import Live
 
 @dataclass
 class RunConfig:
-    # reasoning_effort: str = 'low' # this seems to be ignored by the models as far as i could tell anyway
+    reasoning_effort: str = 'high' # this seems to be ignored by the models apart from glm
     use_task_splitting: bool = True
     model: str = None
     use_images: bool = False
@@ -18,6 +18,7 @@ class RunConfig:
     max_tool_turns: int=7
     native_tool_calls: bool = True
     history_reasoning: str = "native" # "native" for models that support reading the reasoning_content field, else "text"
+    image_generation: bool = False
 
 
 class RunLog:

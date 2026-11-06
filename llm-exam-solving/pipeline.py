@@ -1,5 +1,6 @@
 import base64
 import json
+import mimetypes
 from multiprocessing.pool import ThreadPool
 from pathlib import Path
 import re
@@ -9,6 +10,7 @@ import traceback
 
 import pymupdf
 import pypandoc
+from pdf_rendering import markdown_to_pdf_chromium
 
 from code_execution import ALL_TOOLS, query_with_tool_calls_loop, stream_with_recovery
 from prompts.prompts import PROMPTS
@@ -102,33 +104,6 @@ def markdown_to_pdf(md_text, out_file):
                     f'--include-in-header={f.name}'],
     )
 
-_render_lock = threading.Lock()
-
-def markdown_to_pdf_chromium(md_text, out_file):
-    format_str = 'markdown+tex_math_single_backslash+lists_without_preceding_blankline+hard_line_breaks'
-    html = pypandoc.convert_text(
-        md_text, to='html5', format=format_str,
-        extra_args=['--standalone', '--mathjax', '--metadata', 'pagetitle=Solution']
-    )
-
-    with _render_lock, sync_playwright() as p:
-        browser = p.chromium.launch()
-        page = browser.new_page()
-        page.set_content(html, wait_until='networkidle')
-        try:
-            page.wait_for_function('window.MathJax?.startup?.promise')
-            page.evaluate('MathJax.startup.promise')
-            n_errors = page.locator('mjx-merror').count()
-        except Exception:
-            n_errors = -1
-        page.pdf(path=out_file, format='A4', margin={
-            'top': '2cm', 'bottom': '2cm', 'left': '2cm', 'right': '2cm'
-        })
-        browser.close()
-
-    return n_errors
-    
-
 
 
 def toc_extraction(pdf_pages, client: StreamingClient, config: RunConfig, run_log: RunLog):
@@ -173,7 +148,7 @@ def toc_extraction_and_formatting(pdf_pages, client: StreamingClient, config: Ru
 
     
 
-def solve(pages, task, task_idx: int, client: StreamingClient, config: RunConfig, run_log: RunLog):
+def solve(pages, task, task_idx: int, client: StreamingClient, config: RunConfig, run_log: RunLog, out_dir):
     task_name = task['task_name']
     task_page_numbers = task['pages']
     task_pages = build_pdf_content(pages, use_images=config.use_images, pages_subset=task_page_numbers)
@@ -184,8 +159,10 @@ def solve(pages, task, task_idx: int, client: StreamingClient, config: RunConfig
     available_tools = []
     if config.use_coding:
         available_tools.append(ALL_TOOLS["run_python"])
+    if config.image_generation:
+        available_tools.append(ALL_TOOLS["generate_graphics"])
 
-    out = query_with_tool_calls_loop(client, config.model, messages, config, available_tools, timeout=1200, run_log=run_log, stage_name=stage_name)
+    out = query_with_tool_calls_loop(client, config.model, messages, config, available_tools, out_dir, timeout=1200, run_log=run_log, stage_name=stage_name)
 
     if len(out)==0:
         raise RuntimeError('Task-solving generated empty output.')
@@ -210,7 +187,7 @@ def solve_and_format(pages, client: StreamingClient, config: RunConfig, run_log:
     messages = PROMPTS.SOLVE_AND_FORMAT_ONESHOT.messages(user_content=pages_content)
 
     # Does not use recovery, this is supposed to be a kind of pure benchmark
-    client_response = client.stream_query(config.model, messages, timeout=1200, run_log=run_log, stage_name='solving_and_formatting')
+    client_response = client.stream_query(config, messages, timeout=1200, run_log=run_log, stage_name='solving_and_formatting')
 
     out_results = client_response.response.split('## Final answers')[-1]
     return out_results
@@ -227,8 +204,11 @@ def pdf_formatting(solution, out_file, task_idx, client: StreamingClient, config
     return retry_loop(pdf_formatting_callback, 'Markdown to PDF conversion with pypandoc.convert_text', solution, client, config, run_log=run_log, stage_name=stage_name)
 
 
-def pdf_formatting_chromium(solution, out_file, task_idx, client: StreamingClient, config: RunConfig, run_log: RunLog):
-    n_errors = markdown_to_pdf_chromium(solution, out_file)
+
+
+
+def pdf_formatting_chromium(solution, out_file, task_idx, client: StreamingClient, config: RunConfig, run_log: RunLog, artifacts_dir=None):
+    n_errors = markdown_to_pdf_chromium(solution, out_file, artifacts_dir)
 
     if task_idx is not None:
         stage_name = f'pdf_formatting_{task_idx:02d}'
@@ -253,11 +233,12 @@ def merge_pdfs(single_pdfs, out_file, run_log: RunLog):
         with pymupdf.open(pdf) as doc:
             out.insert_pdf(doc)
     out.save(out_file)
+    return out_file
 
 
 
 def basic_pipeline(pdf_path, out_dir, client, config, run_log):
-    pages = preprocess_pdf(pdf_path, out_dir)
+    pages = preprocess_pdf(pdf_path, f'{out_dir}/images')
     solution = solve_and_format(pages, client, config, run_log)
     pdf_out = pdf_formatting_chromium(solution, f'{out_dir}/final_solution.pdf', None, client, config, run_log)
 
@@ -294,9 +275,10 @@ def split_tasks_pipeline(exam_pdf, out_dir, client: StreamingClient, config: Run
     def solve_single(args):
         task_idx, task = args
         try:
-            solution = solve(pages, task, task_idx, client, config, run_log)
+            out_dir_task = f'{out_dir}/task_{task_idx:02d}'
+            solution = solve(pages, task, task_idx, client, config, run_log, out_dir=out_dir_task)
             answers = format_answers(solution, task_idx, client, config, run_log)
-            pdf = pdf_formatting_chromium(answers, f'{out_dir}/subtask_pdfs/task_{task_idx:02d}.pdf', task_idx, client, config, run_log)
+            pdf = pdf_formatting_chromium(answers, f'{out_dir}/subtask_pdfs/task_{task_idx:02d}.pdf', task_idx, client, config, run_log, f'{out_dir_task}/artifacts')
             return pdf
 
         except Exception as e:

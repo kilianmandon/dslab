@@ -20,17 +20,21 @@ from utils import ProgressChecker, RunConfig, RunLog
 
 NATIVE_REASONING_MODELS = [
     'CSCS-Inference/moonshotai/Kimi-K2.7-Code',
-    'CSCS-Inference/swiss-ai/Apertus-v1.5-70B-thinking',
     'CSCS-Inference/google/gemma-4-31B-it',
     'CSCS-Inference/zai-org/GLM-5.3-Flash',
 ]
 
+NATIVE_TOOL_MODELS = [
+    'CSCS-Inference/moonshotai/Kimi-K2.7-Code',
+    'CSCS-Inference/google/gemma-4-31B-it',
+    'CSCS-Inference/zai-org/GLM-5.3-Flash',
+]
 
-def solve_all(client: StreamingClient, model_pdf_name_pairs: list[tuple[str, str, str]], base_config: RunConfig):
+def solve_all(client: StreamingClient, models: list[str], pdf_paths: list[str], names: list[str], configs: list[RunConfig]):
     progress_checker = ProgressChecker()
 
-    def solve_single(model_pdf_name_pair):
-        model_id, pdf_path, name = model_pdf_name_pair
+    def solve_single(args):
+        model_id, pdf_path, name, config = args
         output_dir = f'out/{name}'
 
         if Path(f'{output_dir}/final_solution.pdf').exists():
@@ -43,10 +47,7 @@ def solve_all(client: StreamingClient, model_pdf_name_pairs: list[tuple[str, str
 
         Path(output_dir).mkdir(exist_ok=True, parents=True)
 
-        config = copy.deepcopy(base_config)
-        config.model = model_id
-
-        config.history_reasoning = model_id in NATIVE_REASONING_MODELS
+        
         
         run_log = RunLog(f'{output_dir}/run_log.jsonl', name)
         run_log.event('config', stage_name='global', config=dataclasses.asdict(config), pdf=pdf_path)
@@ -66,7 +67,7 @@ def solve_all(client: StreamingClient, model_pdf_name_pairs: list[tuple[str, str
 
     with progress_checker.live():
         with ThreadPool(8) as pool:
-            for _ in pool.imap_unordered(solve_single, model_pdf_name_pairs, chunksize=1):
+            for _ in pool.imap_unordered(solve_single, zip(models, pdf_paths, names, configs), chunksize=1):
                 pass
 
 
@@ -83,41 +84,64 @@ def main():
 
     model_ids = {
         # 'kimi': 'CSCS-Inference/moonshotai/Kimi-K2.7-Code',
-        # 'apertus': 'CSCS-Inference/swiss-ai/Apertus-v1.5-70B-thinking',
+        'apertus': 'CSCS-Inference/swiss-ai/Apertus-v1.5-70B-thinking',
         # 'gemma': 'CSCS-Inference/google/gemma-4-31B-it',
-        'glm': 'CSCS-Inference/zai-org/GLM-5.3-Flash',
+        # 'glm': 'CSCS-Inference/zai-org/GLM-5.3-Flash',
         # 'nemotron': 'CSCS-Inference/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16',
 
     }
 
-    pairs = []
 
     exams = []
 
     # folders = ['exams/ac_praktikum', 'exams/allg_chem_1_ac']
     # folders = ['exams/allg_chem_1_oc', 'exams/allg_chem_1_pc']
     folders = ['exams/ac_praktikum']
+    # folders = ['exams/allg_chem_1_oc']
     # folders = ['exams/allg_chem_1_ac']
 
     assert all(Path(p).exists() for p in folders)
 
+    # TODO: Rerun  these 4 and coding apertus on ac_praktikum
+    # configs = [RunConfig()]
+    # config_names = ['basic_oc']
+    # configs = [RunConfig(use_images=True)]
+    # config_names = ['using_images_oc']
+
+    # configs = [RunConfig(image_generation=True, use_images=True)]
+    # config_names = ['image_gen']
+
+    configs = [RunConfig(use_coding=True)]
+    config_names = ['coding']
+
     for folder in folders:
         print(f'Adding folder {folder} with {len(list(Path(folder).glob('*.pdf')))} exams.')
         for exam_path in Path(folder).glob('*.pdf'):
+            # if not 'allg_chem_1_oc_2026_W' in str(exam_path):
+            #     continue
             exams.append((exam_path, exam_path.stem))
         
 
-    for exam_path, exam_name in exams:
-        for model_name, model_id in model_ids.items():
-            pairs.append(
-                (model_id, exam_path, f'coding/{model_name}/{exam_name}')
-            )
+    models = []
+    pdf_paths = []
+    run_names = []
+    run_configs = []
 
+    for config, config_name in zip(configs, config_names):
+        for exam_path, exam_name in exams:
+            for model_name, model_id in model_ids.items():
+                config = copy.deepcopy(config)
+                config.model = model_id
+                config.history_reasoning = model_id in NATIVE_REASONING_MODELS
+                config.native_tool_calls = model_id in NATIVE_TOOL_MODELS
+                models.append(model_id)
+                pdf_paths.append(exam_path)
+                run_names.append(f'{config_name}/{model_name}/{exam_name}')
+                run_configs.append(config)
 
     # pairs = [(model_ids['glm'], 'exams/ac_praktikum/ac_praktikum_2023_W.pdf', 'coding_test')]
-    base_config = RunConfig(use_coding=True)
 
-    solve_all(client, pairs, base_config)
+    solve_all(client, models, pdf_paths, run_names, run_configs)
         
 
 if __name__=='__main__':

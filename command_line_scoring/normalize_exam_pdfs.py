@@ -16,12 +16,17 @@ Originals and existing destinations are NEVER overwritten. No network calls.
 Exit codes: 0 = no detected unresolved issue; 1 = failure; 2 = review needed.
 A clean check is not proof that every answer is legible or the API renders it
 correctly. The image-extent check is deliberately limited to simple scans.
+
+Thread safety: all PDF parsing/writing in this toolkit runs under PDF_LOCK, a
+process-wide reentrant lock, so scoring threads never use PDF libraries
+concurrently. The lock is held only for local PDF work, never for API calls.
 """
 from __future__ import annotations
 
 import argparse
 from collections import Counter
 from datetime import datetime, timezone
+import functools
 import hashlib
 import io
 import json
@@ -30,6 +35,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import threading
 from typing import Any
 
 try:
@@ -43,6 +49,20 @@ VERSION = "2.0.0"
 TOLERANCE = 0.01  # PDF points; ignores floating-point noise, not visible margins.
 BOX_NAMES = ("/MediaBox", "/CropBox", "/BleedBox", "/TrimBox", "/ArtBox")
 IDENTITY = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+
+# One lock for all PDF library work in this process (pypdf here and in pdf_inputs.py,
+# PyMuPDF via pdf_inputs.install_pymupdf_lock). Reentrant, because locked helpers call
+# each other (e.g. normalize_data -> audit_reader).
+PDF_LOCK = threading.RLock()
+
+
+def pdf_locked(func):
+    """Run the whole function under PDF_LOCK."""
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        with PDF_LOCK:
+            return func(*args, **kwargs)
+    return wrapper
 
 
 def digest(data: bytes) -> str:
@@ -169,10 +189,12 @@ def image_stream_hashes(page: Any) -> list[str]:
                 for child in objects.get_object().values():
                     walk(child)
 
-    walk(page)
+    with PDF_LOCK:
+        walk(page)
     return sorted(hashes)
 
 
+@pdf_locked
 def audit_reader(reader: PdfReader) -> dict[str, Any]:
     if reader.is_encrypted:
         raise ValueError("encrypted PDF: not supported by this utility")
@@ -238,6 +260,7 @@ def audit_reader(reader: PdfReader) -> dict[str, Any]:
             "pages": records}
 
 
+@pdf_locked
 def normalize_data(data: bytes, *, full_scan: bool = False) -> tuple[bytes, dict[str, Any]]:
     reader = PdfReader(io.BytesIO(data))
     before = audit_reader(reader)
@@ -367,7 +390,8 @@ def main(argv: list[str] | None = None) -> int:
             data = path.read_bytes()
             record.update({"source_sha256": digest(data), "source_bytes": len(data)})
             if args.check:
-                audit = audit_reader(PdfReader(io.BytesIO(data)))
+                with PDF_LOCK:
+                    audit = audit_reader(PdfReader(io.BytesIO(data)))
                 record["before"] = audit
             else:
                 output, result = normalize_data(data, full_scan=args.full_scan)

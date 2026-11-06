@@ -5,6 +5,8 @@ description = "Code for getting llms to solve our chemistry exams."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "cairosvg>=2.9.1",
+    "matplotlib>=3.11.2",
     "numpy>=2.5.4",
     "openai>=3.31.0",
     "pillow>=13.0.0",
@@ -12,6 +14,7 @@ dependencies = [
     "pypandoc-binary>=1.17",
     "pytest-playwright>=0.10.0",
     "python-dotenv>=1.2.4",
+    "rdkit>=2026.9.1",
     "rich>=15.0.0",
     "scipy>=1.18.1",
     "sympy>=1.14.0",
