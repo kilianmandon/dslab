@@ -188,7 +188,8 @@ def _load_exam(entry: dict, base: Path, snapshots: _Snapshots) -> tuple[dict, Co
 
 def _sample_metadata(entry: dict, base: Path, known_exams: set[str]) -> dict:
     required = {"sample_id", "exam_id", "solver_model", "result"}
-    _fields(entry, required, {"solver_settings", "provenance", "generation_status", "n_tasks_failed"}, "sample")
+    _fields(entry, required, {"solver_settings", "provenance", "generation_status", "n_tasks_failed",
+                              "submission"}, "sample")
     for key in required - {"result"}:
         text(entry[key], f"sample.{key}")
     if entry["exam_id"] not in known_exams:
@@ -211,18 +212,42 @@ def _sample_metadata(entry: dict, base: Path, known_exams: set[str]) -> dict:
     provenance = (_path(base, entry["provenance"], "provenance") if "provenance" in entry
                   else result.parent / ".provenance" / result.name)
     grouping = {"solver_model": entry["solver_model"], "solver_settings": settings}
-    return {key: entry[key] for key in ("sample_id", "exam_id", "solver_model")} | {
+    metadata = {key: entry[key] for key in ("sample_id", "exam_id", "solver_model")} | {
         "solver_settings": settings, "solver_group": object_hash(grouping),
         "generation_status": generation_status, "n_tasks_failed": n_tasks_failed,
         "grader_model": None, "grading_conditions": None,
         "result_path": str(result), "provenance_path": str(provenance),
     }
+    if "submission" in entry:
+        metadata["submission_path"] = str(_path(base, entry["submission"], "submission"))
+    return metadata
 
 
-def _score_sample(sample: dict, config: Config, tasks: list[dict], snapshots: _Snapshots) -> tuple[dict, list[dict]]:
+def _scored_tasks(sample: dict, coverage: dict, result: dict, tasks: list[dict]) -> tuple[dict, list[dict]]:
+    awarded = {g["rubric_item"]: number(g["awarded_points"], "awarded_points") for g in result["grades"]}
+    coverage.update(status="complete", human_review_recommended=result["human_review_recommended"])
+    scores = []
+    for task in tasks:
+        points = exact_sum(awarded[c] for c in task["criterion_ids"])
+        maximum = number(task["max_points"], "task.max_points")
+        scores.append({**sample, "grader_model": coverage["grader_model"],
+                       "reported_grader_model": coverage["reported_grader_model"],
+                       "grading_conditions": coverage["grading_conditions"],
+                       "provenance_status": coverage["provenance_status"],
+                       **{key: task[key] for key in ("rubric_sha256", "manifest_sha256", "tags_sha256")},
+                       "task_id": task["task_id"], "course_id": task["course_id"],
+                       "awarded_points": numeric(points),
+                       "max_points": numeric(maximum), "score_fraction": float(points / maximum),
+                       "human_review_recommended": result["human_review_recommended"]})
+    return coverage, scores
+
+
+def _score_sample(sample: dict, config: Config, tasks: list[dict], snapshots: _Snapshots, *,
+                  allow_missing_provenance: bool = False,
+                  grader_settings: dict | None = None) -> tuple[dict, list[dict]]:
     coverage = {**sample, "status": "invalid", "error": "", "result_sha256": None,
                 "submission_sha256": None, "prompt_sha256": None, "human_review_recommended": None,
-                "reported_grader_model": None}
+                "reported_grader_model": None, "provenance_status": "not_checked"}
     result_path = Path(sample["result_path"])
     try:
         raw = snapshots.read(result_path)
@@ -235,7 +260,21 @@ def _score_sample(sample: dict, config: Config, tasks: list[dict], snapshots: _S
     coverage["result_sha256"] = sha256(raw)
     try:
         result = validate_result(strict_loads(raw.decode("utf-8-sig")), config, ordered=False)
-        sidecar = snapshots.json(Path(sample["provenance_path"]))
+        coverage["provenance_status"] = "invalid"
+        try:
+            sidecar = snapshots.json(Path(sample["provenance_path"]))
+        except FileNotFoundError:
+            coverage["provenance_status"] = "missing"
+            if not allow_missing_provenance:
+                raise
+            # Missing history does not invalidate marks, but it cannot be
+            # reconstructed from the rubric generator's metadata.
+            conditions = {"metadata_source": "declared" if grader_settings is not None else "unknown",
+                          "request": grader_settings}
+            coverage["grader_model"] = grader_settings["deployment"] if grader_settings is not None else "unknown"
+            coverage["grading_settings"] = conditions
+            coverage["grading_conditions"] = object_hash(conditions)
+            return _scored_tasks(sample, coverage, result, tasks)
         if not isinstance(sidecar, dict):
             raise ExamError("Scoring provenance must be an object")
         _version(sidecar, "scoring provenance")
@@ -250,6 +289,10 @@ def _score_sample(sample: dict, config: Config, tasks: list[dict], snapshots: _S
             if fingerprint.get(key) != value:
                 raise ExamError(f"Scoring provenance {key} differs from supplied inputs")
         coverage["submission_sha256"] = _digest(fingerprint.get("exam_sha256"), "submission SHA256")
+        if "submission_path" in sample:
+            # Shared datasets move between machines; verify their local answer
+            # copy as well as any still-available historical runtime path.
+            snapshots.checked(Path(sample["submission_path"]), coverage["submission_sha256"], "dataset submission")
         coverage["prompt_sha256"] = _digest(fingerprint.get("prompt_sha256"), "prompt SHA256")
         request = fingerprint.get("request")
         if not isinstance(request, dict):
@@ -296,24 +339,59 @@ def _score_sample(sample: dict, config: Config, tasks: list[dict], snapshots: _S
             submission = submission_dir / filename
             if submission.exists():
                 snapshots.checked(submission, coverage["submission_sha256"], "scored submission")
-        awarded = {g["rubric_item"]: number(g["awarded_points"], "awarded_points") for g in result["grades"]}
-        coverage.update(status="complete", human_review_recommended=result["human_review_recommended"])
-        scores = []
-        for task in tasks:
-            points = exact_sum(awarded[c] for c in task["criterion_ids"])
-            maximum = number(task["max_points"], "task.max_points")
-            scores.append({**sample, "grader_model": coverage["grader_model"],
-                           "reported_grader_model": coverage["reported_grader_model"],
-                           "grading_conditions": coverage["grading_conditions"],
-                           **{key: task[key] for key in ("rubric_sha256", "manifest_sha256", "tags_sha256")},
-                           "task_id": task["task_id"], "course_id": task["course_id"],
-                           "awarded_points": numeric(points),
-                           "max_points": numeric(maximum), "score_fraction": float(points / maximum),
-                           "human_review_recommended": result["human_review_recommended"]})
-        return coverage, scores
+        coverage["provenance_status"] = "verified"
+        return _scored_tasks(sample, coverage, result, tasks)
     except (ExamError, OSError, UnicodeError, ValueError, TypeError) as exc:
         coverage["error"] = str(exc)
         return coverage, []
+
+
+def _load_definition(experiment: dict, base: Path, snapshots: _Snapshots, config_path: Path | None, *,
+                     allow_missing_provenance: bool = False,
+                     grader_settings: dict | None = None) -> dict:
+    """Shared validation for explicit configurations and dataset manifests."""
+    _fields(experiment, {"schema_version", "experiment_id", "exams", "samples"}, set(), "experiment")
+    _version(experiment, "experiment")
+    experiment_id = text(experiment["experiment_id"], "experiment_id")
+    if not isinstance(experiment["exams"], list) or not experiment["exams"]:
+        raise ExamError("exams must be a nonempty list")
+    if not isinstance(experiment["samples"], list):
+        raise ExamError("samples must be a list (empty is allowed for indexing)")
+    exams, configs, all_tasks, tasks_by_exam = [], {}, [], {}
+    for entry in experiment["exams"]:
+        metadata, config, tasks = _load_exam(entry, base, snapshots)
+        exam_id = metadata["exam_id"]
+        if exam_id in configs:
+            raise ExamError(f"Duplicate exam_id: {exam_id}")
+        exams.append(metadata)
+        configs[exam_id], tasks_by_exam[exam_id] = config, tasks
+        all_tasks.extend(tasks)
+    samples, seen_ids, seen_paths = [], set(), set()
+    for entry in experiment["samples"]:
+        sample = _sample_metadata(entry, base, set(configs))
+        if sample["sample_id"] in seen_ids:
+            raise ExamError(f"Duplicate sample_id: {sample['sample_id']}; IDs must be unique across the experiment")
+        if sample["result_path"] in seen_paths:
+            raise ExamError(f"Duplicate result path for sample {sample['sample_id']}: {sample['result_path']}")
+        seen_ids.add(sample["sample_id"])
+        seen_paths.add(sample["result_path"])
+        samples.append(sample)
+    coverage, task_scores, prompts = [], [], {}
+    for sample in samples:
+        record, scores = _score_sample(sample, configs[sample["exam_id"]], tasks_by_exam[sample["exam_id"]], snapshots,
+                                       allow_missing_provenance=allow_missing_provenance,
+                                       grader_settings=grader_settings)
+        if record["status"] == "complete":
+            group = (record["exam_id"], record["grading_conditions"])
+            previous = prompts.setdefault(group, record["prompt_sha256"])
+            if previous != record["prompt_sha256"]:
+                raise ExamError("Different grading prompts would be compared within one exam and grading condition; "
+                                "split prompt variants into separate experiments")
+        coverage.append(record)
+        task_scores.extend(scores)
+    return {"experiment_id": experiment_id, "config_path": str(config_path) if config_path else None, "tasks": all_tasks,
+            "task_scores": task_scores, "coverage": coverage, "exams": exams, "samples": samples,
+            "inputs": [snapshots.records[key] for key in sorted(snapshots.records)]}
 
 
 def load_experiment(path: Path) -> dict:
@@ -321,48 +399,160 @@ def load_experiment(path: Path) -> dict:
     path = Path(path).resolve()
     snapshots = _Snapshots()
     try:
-        experiment = snapshots.json(path)
-        _fields(experiment, {"schema_version", "experiment_id", "exams", "samples"}, set(), "experiment")
-        _version(experiment, "experiment")
-        experiment_id = text(experiment["experiment_id"], "experiment_id")
-        if not isinstance(experiment["exams"], list) or not experiment["exams"]:
-            raise ExamError("exams must be a nonempty list")
-        if not isinstance(experiment["samples"], list):
-            raise ExamError("samples must be a list (empty is allowed for indexing)")
-        exams, configs, all_tasks, tasks_by_exam = [], {}, [], {}
-        for entry in experiment["exams"]:
-            metadata, config, tasks = _load_exam(entry, path.parent, snapshots)
-            exam_id = metadata["exam_id"]
-            if exam_id in configs:
-                raise ExamError(f"Duplicate exam_id: {exam_id}")
-            exams.append(metadata)
-            configs[exam_id], tasks_by_exam[exam_id] = config, tasks
-            all_tasks.extend(tasks)
-        samples, seen_ids, seen_paths = [], set(), set()
-        for entry in experiment["samples"]:
-            sample = _sample_metadata(entry, path.parent, set(configs))
-            if sample["sample_id"] in seen_ids:
-                raise ExamError(f"Duplicate sample_id: {sample['sample_id']}; IDs must be unique across the experiment")
-            if sample["result_path"] in seen_paths:
-                raise ExamError(f"Duplicate result path for sample {sample['sample_id']}: {sample['result_path']}")
-            seen_ids.add(sample["sample_id"])
-            seen_paths.add(sample["result_path"])
-            samples.append(sample)
-        coverage, task_scores, prompts = [], [], {}
-        for sample in samples:
-            record, scores = _score_sample(sample, configs[sample["exam_id"]], tasks_by_exam[sample["exam_id"]], snapshots)
-            if record["status"] == "complete":
-                group = (record["exam_id"], record["grading_conditions"])
-                previous = prompts.setdefault(group, record["prompt_sha256"])
-                if previous != record["prompt_sha256"]:
-                    raise ExamError("Different grading prompts would be compared within one exam and grading condition; "
-                                    "split prompt variants into separate experiments")
-            coverage.append(record)
-            task_scores.extend(scores)
-        return {"experiment_id": experiment_id, "config_path": str(path), "tasks": all_tasks,
-                "task_scores": task_scores, "coverage": coverage, "exams": exams, "samples": samples,
-                "inputs": [snapshots.records[key] for key in sorted(snapshots.records)]}
+        return _load_definition(snapshots.json(path), path.parent, snapshots, path)
     except (OSError, UnicodeError, ValueError, TypeError, KeyError) as exc:
         if isinstance(exc, ExamError):
             raise
         raise ExamError(f"Cannot load experiment {path}: {exc}") from exc
+
+
+def load_dataset(path: Path, *, rubrics: Path | None = None, grader_settings: dict | None = None,
+                 available_exams: bool = False) -> dict:
+    """Use the solver's JSONL and portable grading artifacts without a second inventory."""
+    path = Path(path).resolve()
+    manifest = path / "samples.jsonl"
+    rubric_root = Path(rubrics).resolve() if rubrics is not None else path / "rubrics"
+    snapshots = _Snapshots()
+    try:
+        if grader_settings is not None:
+            if not isinstance(grader_settings, dict):
+                raise ExamError("grader settings must be a JSON object containing deployment")
+            text(grader_settings.get("deployment"), "grader settings deployment")
+            canonical_json(grader_settings)
+        records = []
+        for line_number, line in enumerate(snapshots.read(manifest).decode("utf-8-sig").splitlines(), 1):
+            if not line.strip():
+                continue
+            record = strict_loads(line)
+            if not isinstance(record, dict):
+                raise ExamError(f"samples.jsonl line {line_number}: expected an object")
+            canonical_json(record)
+            records.append(record)
+        if not records:
+            raise ExamError("samples.jsonl contains no samples")
+
+        bundles, by_source = {}, {}
+        for provenance_path in sorted(rubric_root.rglob("bundle/provenance.json")):
+            provenance = snapshots.json(provenance_path)
+            exam_id = text(provenance["exam_id"], "bundle exam_id")
+            source_name = text(_source(provenance, "exam", required=True).get("original_filename"),
+                               "source exam original_filename")
+            if exam_id in bundles:
+                raise ExamError(f"Duplicate exported rubric exam_id: {exam_id}")
+            bundle = provenance_path.parent
+            bundles[exam_id] = {"exam_id": exam_id, "bundle": str(bundle),
+                                "scoring_config": str(bundle / "exam_config.json")}
+            source_stem = Path(source_name).stem
+            by_source.setdefault(source_stem, []).append(exam_id)
+            generation = provenance.get("generation", {})
+            if (isinstance(generation, dict) and generation.get("exam_has_solutions") is True
+                    and source_stem.endswith("_solution")):
+                # Native batch generation uses <exam>_solution.pdf as the
+                # combined question/reference input, explicitly recorded here.
+                by_source.setdefault(source_stem.removesuffix("_solution"), []).append(exam_id)
+
+        identified, samples_by_exam, seen_ids = [], {}, set()
+        for record in records:
+            sample_id = text(record.get("sample_id"), "dataset sample_id")
+            if Path(sample_id).name != sample_id or sample_id in (".", "..") or "\\" in sample_id:
+                raise ExamError(f"sample_id must be a filename component: {sample_id}")
+            if sample_id in seen_ids:
+                raise ExamError(f"Duplicate sample_id: {sample_id}")
+            seen_ids.add(sample_id)
+            exam_name = text(record.get("exam"), f"{sample_id}: exam")
+            exam_pdf = Path(text(record.get("exam_pdf"), f"{sample_id}: exam_pdf"))
+            if exam_pdf.stem != exam_name:
+                raise ExamError(f"{sample_id}: exam differs from exam_pdf filename")
+            identified.append((record, sample_id, exam_name, exam_pdf))
+            samples_by_exam.setdefault(exam_name, []).append(sample_id)
+
+        selection = None
+        selected_names = set(samples_by_exam)
+        if available_exams:
+            skipped = []
+            for exam_name, sample_ids in sorted(samples_by_exam.items()):
+                reason = ("no_rubric" if not by_source.get(exam_name) else
+                          "no_scores" if not any((path / "scores" / f"{sid}.json").is_file()
+                                                 for sid in sample_ids) else None)
+                if reason:
+                    selected_names.remove(exam_name)
+                    skipped.append({"exam": exam_name, "reason": reason, "samples": len(sample_ids)})
+            if not selected_names:
+                raise ExamError("No exams have both a rubric bundle and a saved score file")
+            skipped_samples = sum(row["samples"] for row in skipped)
+            selection = {"mode": "available_exams", "total_exams": len(samples_by_exam),
+                         "total_samples": len(records), "selected_exams": sorted(selected_names),
+                         "selected_samples": len(records) - skipped_samples,
+                         "skipped_exams": skipped, "skipped_samples": skipped_samples}
+
+        samples, selected_exams, missing = [], {}, set()
+        for record, sample_id, exam_name, exam_pdf in identified:
+            if exam_name not in selected_names:
+                continue
+            candidates = by_source.get(exam_name, [])
+            sidecar_path = path / "scores" / ".provenance" / f"{sample_id}.json"
+            recorded_exam = None
+            try:
+                sidecar = snapshots.json(sidecar_path)
+                recorded_exam = sidecar.get("fingerprint", {}).get("exam_id")
+            except (OSError, UnicodeError, ValueError, TypeError, AttributeError):
+                # Missing/broken grading sidecars are handled as sample coverage
+                # errors by the shared loader, not as missing manifest records.
+                pass
+            if recorded_exam is not None:
+                recorded_exam = text(recorded_exam, "scoring provenance exam_id")
+                if recorded_exam not in bundles:
+                    missing.add(f"{exam_name} (scored with {recorded_exam})")
+                    continue
+                if recorded_exam not in candidates:
+                    raise ExamError(f"{sample_id}: scoring rubric source exam differs from dataset exam {exam_name}")
+                exam_id = recorded_exam
+            elif len(candidates) == 1:
+                exam_id = candidates[0]
+            elif not candidates:
+                missing.add(exam_name)
+                continue
+            else:
+                raise ExamError(f"{exam_name}: multiple rubric bundles match; a scoring sidecar is needed to identify the version")
+
+            exam = dict(bundles[exam_id])
+            course = record.get("course_id")
+            if course is None and len(exam_pdf.parts) >= 3 and exam_pdf.parts[-3] == "exams":
+                course = exam_pdf.parts[-2]
+            if course is not None:
+                exam["course_id"] = text(course, "dataset course_id")
+            if selected_exams.setdefault(exam_id, exam) != exam:
+                raise ExamError(f"{exam_name}: conflicting course metadata")
+            model = text(record.get("model"), f"{sample_id}: model")
+            settings = record.get("config")
+            if not isinstance(settings, dict):
+                raise ExamError(f"{sample_id}: config must be an object")
+            if "model" in settings and settings["model"] != model:
+                raise ExamError(f"{sample_id}: model differs from config.model")
+            sample = {"sample_id": sample_id, "exam_id": exam_id, "solver_model": model,
+                      "solver_settings": {key: value for key, value in settings.items() if key != "model"},
+                      "result": f"scores/{sample_id}.json"}
+            for source, target in (("status", "generation_status"), ("n_tasks_failed", "n_tasks_failed")):
+                if source in record:
+                    sample[target] = record[source]
+            if record.get("solution_pdf") is not None:
+                submission = _path(path, record["solution_pdf"], "solution_pdf")
+                if not submission.is_relative_to(path):
+                    raise ExamError(f"{sample_id}: solution_pdf must remain inside the dataset")
+                sample["submission"] = str(submission)
+            samples.append(sample)
+        if missing:
+            raise ExamError("Missing rubric bundles for dataset exams: " + ", ".join(sorted(missing))
+                            + f". Supply their original bundles under {rubric_root}, or pass --rubrics PATH.")
+        definition = {"schema_version": 1, "experiment_id": path.name,
+                      "exams": list(selected_exams.values()), "samples": samples}
+        loaded = _load_definition(definition, path, snapshots, None, allow_missing_provenance=True,
+                                  grader_settings=grader_settings)
+        loaded["dataset_path"] = str(path)
+        if selection is not None:
+            loaded["selection"] = selection
+        return loaded
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError) as exc:
+        if isinstance(exc, ExamError):
+            raise
+        raise ExamError(f"Cannot load dataset {path}: {exc}") from exc

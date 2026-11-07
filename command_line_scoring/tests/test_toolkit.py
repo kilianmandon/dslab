@@ -323,6 +323,25 @@ class ScorerTests(Workspace):
         self.assertNotIn(self.options.api_key,repr(self.options))
         self.assertNotIn(self.options.api_key,json.dumps(self.options.public_record()))
 
+    def test_settings_does_not_print_api_key(self):
+        fake_dotenv = SimpleNamespace(load_dotenv=lambda *args, **kwargs: None,
+                                      dotenv_values=lambda *args, **kwargs: {})
+        for provider, key_name in [('azure', 'AZURE_OPENAI_API_KEY'),
+                                   ('openai', 'OPENAI_API_KEY'),
+                                   ('swissai', 'SWISSAI_RESEARCH_API_KEY')]:
+            with self.subTest(provider=provider):
+                env = {'SCORING_PROVIDER': provider, key_name: self.options.api_key,
+                       'AZURE_OPENAI_ENDPOINT': 'https://example.invalid/',
+                       'AZURE_OPENAI_DEPLOYMENT': 'FAKE_MODEL', 'OPENAI_MODEL': 'FAKE_MODEL'}
+                stdout, stderr = io.StringIO(), io.StringIO()
+                with patch.dict(os.environ, env, clear=True), \
+                        patch.dict(sys.modules, {'dotenv': fake_dotenv}), \
+                        contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                    options = scorer.settings(self.root)
+                self.assertEqual(options.api_key, self.options.api_key)
+                self.assertNotIn(options.api_key, stdout.getvalue())
+                self.assertNotIn(options.api_key, stderr.getvalue())
+
     def test_file_purpose_and_exact_bytes(self):
         client=FakeClient(self.result)
         scorer.upload_pdf(client,self.exam,self.options)

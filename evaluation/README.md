@@ -25,28 +25,69 @@ exam PDFs. These numbers are not model-performance measurements.
 The generated experiment configuration is
 `evaluation/demo-workspace/evaluation.config.json`.
 
-To analyze the existing local AC pilot instead:
+Always choose a new output directory. Existing reports are never overwritten.
+
+## Shared solver dataset
+
+Use the dataset and original rubric outputs downloaded by `utils/data.sh` directly:
 
 ```bash
 python3 -B -m evaluation \
-  --config evaluation/examples/ac-pilot.config.json \
-  --output evaluation/reports/ac-pilot
+  --dataset llm-exam-solving/dataset \
+  --rubrics rubric-generation/out/rubrics \
+  --available-exams \
+  --output evaluation/reports/shared-dataset
 ```
 
-That example reuses the local rubric at
-`rubric-generation/runs/ac-practical/bundle/` and the original pilot's
-scoring result. It works when those ignored artifacts are present; they are not
-distributed in a fresh checkout. The expected stored scores are 114/118 overall, 52/52 on calculation
-tasks, and 44/48 on explanation tasks. Both graphical categories are empty and
-show N/A. The exact solver model was not recorded in those artifacts,
-so the example marks it `unknown`; it does not infer the solver from the grader.
+This reads `samples.jsonl`, `scores/<sample_id>.json`, and native `bundle/`
+folders recursively under `--rubrics`. No rubric copies, second sample list or
+evaluation configuration are needed. Without `--rubrics`, the default remains
+`<dataset>/rubrics/`. Original sample IDs, model/configuration and generation
+outcomes are retained; repeated samples remain separate for robustness analysis.
+Duplicate sample IDs are rejected. Different coding/image settings form separate
+groups, including when an older configuration omits a newer setting.
 
-Always choose a new output directory. Existing reports are never overwritten.
+`--available-exams` selects exams with a matching rubric and at least one saved
+score. It retains every expected sample for each selected exam, including failed
+generations and missing grades. Existing scores are still validated; invalid
+scores are not silently excluded. The report and `provenance.json` record which
+exams were selected or skipped and why. This is a subset of the shared dataset,
+not a claim that the entire dataset is complete. Without this option, every
+exam in the manifest must have a matching rubric.
+
+In dataset mode, missing scoring provenance files are accepted: marks still must
+match the rubric's criteria and point limits, but their historical grading inputs
+are marked unverified. The grader remains `unknown` unless shared settings are
+explicitly declared once with, for example,
+`--grader-settings '{"deployment":"confirmed-grader-model","reasoning_effort":"low","max_output_tokens":48000}'`.
+Declared settings are recorded as supplied information, separately from verified
+grading conditions. They are never inferred from rubric-generation metadata.
+If a scoring sidecar exists at `scores/.provenance/<sample_id>.json`, its full
+checks still apply; a corrupt or mismatched sidecar is invalid, not ignored.
+Explicit `--config` experiments retain their requirement for scoring provenance.
+
+Bundles are matched using the original source-exam filename and the score's
+recorded exam ID when available. A source named `<exam>_solution.pdf` also matches `<exam>` only
+when its provenance explicitly records `generation.exam_has_solutions: true`.
+Every selected exam needs a matching bundle; missing bundles
+stop evaluation unless the exam is excluded by `--available-exams`. Missing or invalid scores remain in
+coverage. When scoring provenance is present, local answer PDFs are checked against the score's recorded hash.
+If PDFs were modified before scoring (for example, to remove links), the shared
+dataset must contain those exact scored bytes; a mismatch makes the grade invalid.
+Course IDs come from an explicit JSONL `course_id` or the source path
+`.../exams/<course>/<exam>.pdf`; other paths leave the course unspecified.
+The existing six report files are used, with the JSONL's hash in provenance.
+
+Generation status and failed-task counts already come from `samples.jsonl`.
+Run logs provide optional diagnostics; they are not required for calculating
+scores. Solver task numbers refer to the solver's generated task list and are
+not automatically mapped to rubric subtasks. A fatal failure can have zero
+failed-task events; `finished: true` means execution ended, not that it succeeded.
 
 ## Experiment configuration
 
 Name the file `evaluation.config.json` or give it a descriptive `.config.json`
-name, such as `ac-pilot.config.json`, and pass it with `--config`.
+name, such as `comparison.config.json`, and pass it with `--config`.
 Use JSON with exactly these top-level fields. Paths are relative to the
 configuration file, not the working directory; absolute paths are also accepted.
 A sample is one generated answer to a complete exam. An experiment collects the
@@ -105,6 +146,8 @@ expected samples and the exams against which they are evaluated.
   whether a grade exists.
 - `provenance` is an optional explicit path to a scoring sidecar. Otherwise it
   is read from `.provenance/<result filename>` beside the result.
+- `submission` optionally names a local answer PDF that must match the recorded
+  grading hash.
 - Solver model and optional solver settings come from this explicit metadata.
   Grader model/settings come from the scoring sidecar. Unknown historical solver metadata should be
   labelled `unknown`; the tool cannot reconstruct it.
@@ -194,7 +237,9 @@ variation, which can also contain grader variation.
 
 ## Validation and provenance
 
-The loader reuses `exam_common.load_config()` and `validate_result()` and checks:
+The loader reuses `exam_common.load_config()` and `validate_result()`. Rubric and
+score checks always apply; scoring-provenance checks apply when that file exists
+(and remain mandatory for explicit `--config` experiments):
 
 - Exact criterion coverage, valid scores, task/problem mappings and point totals.
 - Bundle artifact hashes for the rubric, manifest and tags; scoring inputs must

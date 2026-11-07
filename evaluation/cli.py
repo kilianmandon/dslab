@@ -17,12 +17,13 @@ import tempfile
 
 from command_line_scoring.exam_common import ExamError
 from . import __version__
-from .inputs import load_experiment
+from .inputs import load_dataset, load_experiment
 from .report import build_report
+from .shared import strict_loads
 
 
 SAMPLE_COLUMNS = ["sample_id", "exam_id", "solver_model", "solver_settings", "generation_status", "n_tasks_failed",
-                  "solver_group", "grader_model", "reported_grader_model", "grading_conditions"]
+                  "solver_group", "grader_model", "reported_grader_model", "grading_conditions", "provenance_status"]
 GROUP_COLUMNS = ["solver_model", "solver_settings", "solver_group",
                  "grader_model", "reported_grader_model", "grading_conditions"]
 COUNT_COLUMNS = ["expected_samples", "completed_samples", "missing_samples",
@@ -81,6 +82,20 @@ def render_markdown(report):
              "Samples are averaged within an exam; corpus scores average the available exam means equally. "
              "Missing results are never assigned zero. Empty categories are N/A. "
              "Capability and topic categories overlap and describe task requirements, not isolated capabilities.", ""]
+    if "selection" in report:
+        selection = report["selection"]
+        lines += [f"Selected exams with a rubric and at least one saved score: "
+                  f"{len(selection['selected_exams'])}/{selection['total_exams']}. "
+                  f"Retained all {selection['selected_samples']} expected samples in those exams; "
+                  f"{selection['skipped_samples']} samples belong to excluded exams. "
+                  "This is a subset of the shared dataset, not a complete benchmark result.", "",
+                  "Selected exams: " + ", ".join(_md(name) for name in selection["selected_exams"]) + ".", ""]
+        if selection["skipped_exams"]:
+            reasons = {"no_rubric": "No rubric bundle", "no_scores": "No saved scores"}
+            lines += ["| Excluded exam | Reason | Expected samples |", "|---|---|---|"]
+            for row in selection["skipped_exams"]:
+                lines.append("| " + " | ".join(map(_md, [row["exam"], reasons[row["reason"]], row["samples"]])) + " |")
+            lines.append("")
     if any(exam.get("course_id") for exam in report["exams"]):
         lines += ["Course categories average the available exam means within each course equally. "
                   "Overall scores still weight exams equally, so courses with more exams contribute more.", ""]
@@ -105,6 +120,13 @@ def render_markdown(report):
                       group[:8], *(outcomes[key] for key in ("ok", "partial", "failed", "unrecorded"))]
             lines.append("| " + " | ".join(map(_md, values)) + " |")
         lines.append("")
+        unverified = sum(sample["status"] == "complete" and sample.get("provenance_status") == "missing"
+                         for sample in report["coverage"])
+        if unverified:
+            lines += [f"Grading provenance: {unverified} valid grades have no companion provenance file. "
+                      "Their historical grading inputs are unverified; grader settings, when declared, "
+                      "are supplied information rather than independently verified metadata. "
+                      "Unknown grader settings remain labelled unknown.", ""]
         lines += ["## Overall scores", "", "| Solver | Grader | Group | Exam coverage | Sample coverage | Mean | Complete |",
                   "|---|---|---|---|---|---|---|"]
         for row in report["summary"]:
@@ -188,6 +210,10 @@ def write_report(report: dict, destination: Path) -> None:
                         "different_grading_conditions": "separate_groups"},
         "artifacts": {name: hashlib.sha256(data).hexdigest() for name, data in artifacts.items()},
     }
+    if "dataset_path" in report:
+        provenance["dataset_path"] = report["dataset_path"]
+    if "selection" in report:
+        provenance["selection"] = report["selection"]
     artifacts["provenance.json"] = _json(provenance)
     destination.parent.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix=f".{destination.name}.", dir=destination.parent))
@@ -210,15 +236,32 @@ def write_report(report: dict, destination: Path) -> None:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Index rubric tasks and evaluate saved grades entirely offline.")
-    parser.add_argument("--config", required=True, type=Path, help="Evaluation configuration JSON; paths resolve relative to it")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--config", type=Path, help="Evaluation configuration JSON; paths resolve relative to it")
+    source.add_argument("--dataset", type=Path, help="Shared dataset containing samples.jsonl, scores and exported rubric bundles")
+    parser.add_argument("--rubrics", type=Path, help="Original rubric output folder, searched recursively (requires --dataset)")
+    parser.add_argument("--grader-settings", help="Declared shared grader request settings as JSON containing deployment; used only for dataset scores without provenance")
+    parser.add_argument("--available-exams", action="store_true",
+                        help="Use exams with a rubric and at least one saved score; retain all their expected samples (requires --dataset)")
     parser.add_argument("--output", required=True, type=Path, help="New output directory; existing paths are never replaced")
     args = parser.parse_args(argv)
+    if (args.rubrics is not None or args.grader_settings is not None or args.available_exams) and args.dataset is None:
+        parser.error("--rubrics, --grader-settings and --available-exams require --dataset")
     try:
         if args.output.exists() or args.output.is_symlink():
             raise ExamError(f"Output already exists: {args.output}; choose a new directory")
-        report = build_report(load_experiment(args.config))
+        grader_settings = strict_loads(args.grader_settings) if args.grader_settings is not None else None
+        if args.grader_settings is not None and not isinstance(grader_settings, dict):
+            raise ExamError("--grader-settings must be a JSON object containing deployment")
+        report = build_report(load_dataset(args.dataset, rubrics=args.rubrics, grader_settings=grader_settings,
+                                          available_exams=args.available_exams)
+                              if args.dataset else load_experiment(args.config))
         write_report(report, args.output)
         counts = Counter(row["status"] for row in report["coverage"])
+        if "selection" in report:
+            selection = report["selection"]
+            print(f"Selected {len(selection['selected_exams'])}/{selection['total_exams']} exams; "
+                  f"excluded {len(selection['skipped_exams'])} exams ({selection['skipped_samples']} samples).")
         print(f"Indexed {len(report['tasks'])} tasks across {len(report['exams'])} exams.")
         print(f"Samples: {counts['complete']} complete, {counts['missing']} missing, {counts['invalid']} invalid.")
         print(f"Report: {args.output.absolute() / 'report.md'}")

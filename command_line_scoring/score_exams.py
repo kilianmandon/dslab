@@ -129,7 +129,6 @@ def settings(root: Path) -> Settings:
                     os.environ.setdefault(name, value)
     prefix = "SWISSAI" if swiss else "AZURE_OPENAI" if provider == "azure" else "OPENAI"
     key = required_env("SWISSAI_RESEARCH_API_KEY" if swiss else prefix + "_API_KEY")
-    print(f'API Key: {key}')
     if swiss:
         endpoint = "https://api.swissai.svc.cscs.ch/v1"
         deployment = os.getenv("SWISSAI_MODEL", "RCP-AIaaS/zai-org/GLM-5.3-Flash").strip()
