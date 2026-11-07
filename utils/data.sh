@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Sync dataset/ with s3://af3-data/dslab_data/... on DigitalOcean Spaces.
+# Sync dataset/ and rubrics/ with s3://af3-data/dslab_data/... on DigitalOcean Spaces.
 #
 # First-time setup:
 #   1. Install the AWS CLI:
@@ -14,7 +14,7 @@
 #   3. chmod +x utils/data.sh
 #
 # Usage (run, don't source):
-#   ./utils/data.sh pull              # download dataset/ from the bucket
+#   ./utils/data.sh pull              # download dataset/ and rubrics/ from the bucket
 #   ./utils/data.sh push              # upload local changes
 #   ./utils/data.sh push --dryrun     # show what would be uploaded
 #   ./utils/data.sh push --delete     # also remove files deleted locally (dry-run first!)
@@ -24,10 +24,29 @@ cd "$(dirname "$0")/.."            # repo root, so paths work from anywhere
 
 PROFILE=${AWS_PROFILE:-do-spaces}
 ENDPOINT=https://tor1.digitaloceanspaces.com
-REMOTE=s3://af3-data/dslab_data/dataset
+BUCKET=s3://af3-data/dslab_data
+
+# local_dir:remote_prefix pairs
+SYNC_PAIRS=(
+  "llm-exam-solving/dataset:dataset"
+  "rubric-generation/out/rubrics:rubrics"
+)
+
+sync() { aws s3 sync "$1" "$2" --endpoint-url "$ENDPOINT" --profile "$PROFILE" "${@:3}"; }
 
 case "${1:-}" in
-  push) aws s3 sync llm-exam-solving/dataset/ "$REMOTE/" --endpoint-url "$ENDPOINT" --profile "$PROFILE" "${@:2}" ;;
-  pull) aws s3 sync "$REMOTE/" llm-exam-solving/dataset/ --endpoint-url "$ENDPOINT" --profile "$PROFILE" "${@:2}" ;;
+  push|pull) ;;
   *) echo "usage: $0 push|pull [extra aws s3 sync flags, e.g. --dryrun]"; exit 1 ;;
 esac
+
+for pair in "${SYNC_PAIRS[@]}"; do
+  local_dir=${pair%%:*}
+  remote="$BUCKET/${pair#*:}"
+  echo "== $1: $local_dir <-> $remote"
+  if [ "$1" = push ]; then
+    sync "$local_dir/" "$remote/" "${@:2}"
+  else
+    mkdir -p "$local_dir"
+    sync "$remote/" "$local_dir/" "${@:2}"
+  fi
+done

@@ -7,13 +7,16 @@ Per exam:
     compile_ai_grades.py --config <bundle>/exam_config.json --require-complete   (subprocess)
 
 Before running this tool, you probably want to run 
-```python utils/strip_pdf_links.py command_line_scoring/*your_run_dict*/``` to strip accidentally generated links from generated pdfs.
+python utils/strip_pdf_links.py command_line_scoring/runs/ to strip accidentally generated links from generated pdfs.
 Also, the workflow generally involves
 
-python utils/collect_scores.py --work command_line_scoring/*your_run_dict*/ --dataset llm-exam-solving/dataset/
-to collect scores from exams that were scored, then running
+python utils/collect_scores.py --work command_line_scoring/runs/ --dataset llm-exam-solving/dataset/
+to collect scores from exams that were scored, then deleting the runs folder and doing
 
-python utils/prepare_scoring.py --dataset llm-exam-solving/dataset/ --rubricgen rubric-generation/out/rubrics --out command_line_scoring/*your_new_run_dict*/
+python utils/prepare_scoring.py --dataset llm-exam-solving/dataset/ --rubricgen rubric-generation/out/rubrics --out command_line_scoring/runs/
+
+cd command_line_scoring
+python score_all.py
 
 Scoring runs as threads in one process, so every exam shares score_exams.RATE_LIMITER
 (default 14 concurrent requests, 12 per minute) and its 429 handling: one rate-limited

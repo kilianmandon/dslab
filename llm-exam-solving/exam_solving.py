@@ -83,10 +83,10 @@ def main():
     client = StreamingClient(internal_client)
 
     model_ids = {
-        # 'kimi': 'CSCS-Inference/moonshotai/Kimi-K2.7-Code',
+        'kimi': 'CSCS-Inference/moonshotai/Kimi-K2.7-Code',
         'apertus': 'CSCS-Inference/swiss-ai/Apertus-v1.5-70B-thinking',
-        # 'gemma': 'CSCS-Inference/google/gemma-4-31B-it',
-        # 'glm': 'CSCS-Inference/zai-org/GLM-5.3-Flash',
+        'gemma': 'CSCS-Inference/google/gemma-4-31B-it',
+        'glm': 'CSCS-Inference/zai-org/GLM-5.3-Flash',
         # 'nemotron': 'CSCS-Inference/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16',
 
     }
@@ -96,8 +96,8 @@ def main():
 
     # folders = ['exams/ac_praktikum', 'exams/allg_chem_1_ac']
     # folders = ['exams/allg_chem_1_oc', 'exams/allg_chem_1_pc']
-    folders = ['exams/ac_praktikum']
-    # folders = ['exams/allg_chem_1_oc']
+    # folders = ['exams/ac_praktikum']
+    folders = ['exams/allg_chem_1_oc']
     # folders = ['exams/allg_chem_1_ac']
 
     assert all(Path(p).exists() for p in folders)
@@ -107,12 +107,14 @@ def main():
     # config_names = ['basic_oc']
     # configs = [RunConfig(use_images=True)]
     # config_names = ['using_images_oc']
+    # configs = [RunConfig(), RunConfig(use_images=True)]
+    # config_names = ['basic_oc', 'using_images_oc']
 
-    # configs = [RunConfig(image_generation=True, use_images=True)]
-    # config_names = ['image_gen']
+    configs = [RunConfig(image_generation=True, use_images=True, use_coding=True)]
+    config_names = ['image_gen']
 
-    configs = [RunConfig(use_coding=True)]
-    config_names = ['coding']
+    # configs = [RunConfig(use_coding=True)]
+    # config_names = ['coding']
 
     for folder in folders:
         print(f'Adding folder {folder} with {len(list(Path(folder).glob('*.pdf')))} exams.')
@@ -132,7 +134,7 @@ def main():
             for model_name, model_id in model_ids.items():
                 config = copy.deepcopy(config)
                 config.model = model_id
-                config.history_reasoning = model_id in NATIVE_REASONING_MODELS
+                config.history_reasoning = 'native' if model_id in NATIVE_REASONING_MODELS else 'content'
                 config.native_tool_calls = model_id in NATIVE_TOOL_MODELS
                 models.append(model_id)
                 pdf_paths.append(exam_path)

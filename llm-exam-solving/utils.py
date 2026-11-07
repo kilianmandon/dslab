@@ -17,7 +17,7 @@ class RunConfig:
     use_coding: bool = False
     max_tool_turns: int=7
     native_tool_calls: bool = True
-    history_reasoning: str = "native" # "native" for models that support reading the reasoning_content field, else "text"
+    history_reasoning: str = "native" # "native" for models that support reading the reasoning_content field, else "content"
     image_generation: bool = False
 
 
