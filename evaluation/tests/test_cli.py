@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from evaluation.tests.fixtures import ExperimentFixture, digest
+from evaluation.tests.fixtures import ExperimentFixture, digest, read_json, write_json
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -57,7 +57,15 @@ class CLITests(unittest.TestCase):
                 rows = list(csv.DictReader(stream))
             overall = next(row for row in rows if row["category_id"] == "overall")
             self.assertEqual(float(overall["mean_score_fraction"]), 0.625)
-            self.assertEqual(int(overall["completed_samples"]), 1)
+            self.assertEqual(int(overall["usable_grades"]), 1)
+            self.assertEqual(overall["grading_complete"], "True")
+            self.assertEqual(overall["grader_model_source"], "recorded")
+            for old_name in ("completed_samples", "missing_samples", "invalid_samples", "complete",
+                             "other_grader_samples", "reported_grader_model", "scored_exams", "eligible_exams"):
+                self.assertNotIn(old_name, overall)
+            if filename == "summary.csv":
+                self.assertEqual(int(overall["exams_with_usable_grades"]), 1)
+                self.assertEqual(int(overall["exams_with_category_tasks"]), 1)
         provenance = self.assert_artifact_hashes(SCORED_OUTPUTS)
         self.assertEqual(provenance["samples"][0]["sample_id"], "sample-1")
         self.assertNotIn("runs", provenance)
@@ -67,10 +75,48 @@ class CLITests(unittest.TestCase):
             reader = csv.DictReader(stream)
             self.assertEqual(reader.fieldnames.count("sample_id"), 1)
             self.assertNotIn("run_id", reader.fieldnames)
+            self.assertNotIn("reported_grader_model", reader.fieldnames)
+            self.assertIn("grader_model_source", reader.fieldnames)
             scores = list(reader)
         self.assertEqual(len(scores), 2)
         self.assertEqual(sum(float(row["awarded_points"]) for row in scores), 2.5)
-        self.assertIn("62.5", (self.output / "report.md").read_text())
+        markdown = (self.output / "report.md").read_text()
+        self.assertIn("62.5", markdown)
+        self.assertLess(len(markdown.split("## Generation outcomes")[0].split()), 100)
+        headers = [line for line in markdown.splitlines() if line.startswith("| Solver |")]
+        metric_headers = [line for line in headers if "Mean score" in line]
+        self.assertEqual(len(metric_headers), 2)
+        for header in metric_headers:
+            self.assertTrue(header.endswith("| Exams with usable grades | Usable grades | Mean score | Grading complete |"))
+            self.assertTrue(header.startswith("| Solver | Solver settings |"))
+            self.assertNotIn("| Grader |", header)
+            self.assertNotIn("| Grading setup |", header)
+            self.assertNotIn("| Complete |", header)
+        self.assertNotIn("Solver setup", markdown)
+        self.assertNotIn(provenance["samples"][0]["solver_group"][:8], markdown)
+        self.assertEqual(markdown.count("grader-a"), 1)
+        self.assertLess(markdown.index("## Generation outcomes"), markdown.index("## Overall scores"))
+
+    def test_multiple_grading_conditions_remain_distinguishable(self):
+        second = self.fixture.add_sample("EXAM_A", "sample-2", [0, 0, 0])
+        provenance = read_json(second["provenance"])
+        provenance["fingerprint"]["request"]["reasoning_effort"] = "high"
+        write_json(second["provenance"], provenance)
+        self.fixture.write()
+        result = self.invoke()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        markdown = (self.output / "report.md").read_text()
+        headers = [line for line in markdown.splitlines() if "Mean score" in line and line.startswith("| Solver |")]
+        for header in headers:
+            self.assertIn("| Grader |", header)
+            self.assertIn("| Grading setup |", header)
+        with (self.output / "summary.csv").open(newline="") as stream:
+            overall = [row for row in csv.DictReader(stream) if row["category_id"] == "overall"]
+        self.assertEqual(len(overall), 2)
+        self.assertEqual({row["grader_model"] for row in overall}, {"grader-a"})
+        self.assertEqual(len({row["grading_conditions"] for row in overall}), 2)
+        for row in overall:
+            self.assertIn(row["grading_conditions"][:8], markdown)
 
     def test_existing_output_is_preserved(self):
         self.output.mkdir()
@@ -117,8 +163,18 @@ class CLITests(unittest.TestCase):
         self.assertIn("Generation status: 0 ok; 1 partial; 1 failed; 0 unrecorded.", report)
         self.assertIn('"use_coding": false', report)
         self.assertIn('"use_coding": true', report)
-        self.assertIn("A partial answer can have a complete grade", report)
+        self.assertIn("Partial answers can still have usable grades", report)
         self.assertIn("failed-2", report)
+        for section in ("Overall scores", "Category scores", "Generation outcomes"):
+            contents = report.split(f"## {section}\n", 1)[1].split("\n## ", 1)[0]
+            self.assertIn("| Solver | Solver settings |", contents)
+            self.assertIn('| solver-a | {"use_coding": false} |', contents)
+            self.assertIn('| solver-a | {"use_coding": true} |', contents)
+        before_generation = report.split("## Generation outcomes", 1)[0]
+        self.assertEqual(before_generation.count("<details>"), before_generation.count("</details>"))
+        self.assertNotIn("<summary>Solver settings and generation outcomes</summary>", report)
+        for sample in coverage:
+            self.assertNotIn(sample["solver_group"][:8], report)
 
     def test_missing_result_publishes_coverage_and_returns_two(self):
         self.sample["result"].unlink()
@@ -133,7 +189,7 @@ class CLITests(unittest.TestCase):
             overall = next(row for row in csv.DictReader(stream) if row["category_id"] == "overall")
         self.assertEqual(overall["mean_score_fraction"], "")
         self.assertEqual(int(overall["expected_samples"]), 1)
-        self.assertEqual(int(overall["missing_samples"]), 1)
+        self.assertEqual(int(overall["missing_grades"]), 1)
         report = (self.output / "report.md").read_text()
         self.assertIn("sample-1", report)
         self.assertIn("missing", report)
@@ -225,8 +281,8 @@ class DemoTests(unittest.TestCase):
                 overall = {row["solver_model"]: row for row in rows if row["category_id"] == "overall"}
             self.assertEqual(float(overall["solver-a"]["mean_score_fraction"]), 0.375)
             self.assertEqual(float(overall["solver-b"]["mean_score_fraction"]), 0.75)
-            self.assertEqual(int(overall["solver-a"]["completed_samples"]), 3)
-            self.assertEqual(int(overall["solver-b"]["completed_samples"]), 2)
+            self.assertEqual(int(overall["solver-a"]["usable_grades"]), 3)
+            self.assertEqual(int(overall["solver-b"]["usable_grades"]), 2)
             previous = digest(summary_path)
             repeated = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=30)
             self.assertEqual(repeated.returncode, 1, repeated.stdout + repeated.stderr)

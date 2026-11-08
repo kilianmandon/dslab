@@ -59,9 +59,9 @@ def _definitions(tasks):
 def build_report(loaded: dict) -> dict:
     """Return the index, per-sample slices, per-exam means and corpus means.
 
-    Missing samples have no known grader. For every observed grading condition,
-    retain the whole expected solver/exam sample inventory and separately count
-    completed samples with other graders. This makes incomplete comparisons visible.
+    For every observed grading condition, retain the whole expected solver/exam
+    sample inventory. Grades from another condition remain in their own group;
+    they do not count as missing or invalid grades in this one.
     """
     tasks = loaded["tasks"]
     course_by_exam = {exam["exam_id"]: exam.get("course_id") for exam in loaded["exams"]}
@@ -90,7 +90,7 @@ def build_report(loaded: dict) -> dict:
     category_scores = []
     fractions = {}
     metadata_keys = ("sample_id", "exam_id", "solver_model",
-                     "solver_settings", "solver_group", "grader_model", "grading_conditions",
+                     "solver_settings", "solver_group", "grader_model", "grader_model_source", "grading_conditions",
                      "generation_status", "n_tasks_failed",
                      "reported_grader_model", "result_path", "provenance_path", "human_review_recommended")
     for sample in loaded["coverage"]:
@@ -126,6 +126,7 @@ def build_report(loaded: dict) -> dict:
                      ("solver_model", "solver_settings", "solver_group")}
             group.update(grading_conditions=condition,
                          grader_model=representative.get("grader_model") if condition else None,
+                         grader_model_source=representative.get("grader_model_source") if condition else None,
                          reported_grader_model=representative.get("reported_grader_model") if condition else None)
             prompts = {r["exam_id"]: r["prompt_sha256"] for r in samples
                        if r["status"] == "complete" and r["grading_conditions"] == condition}
@@ -135,11 +136,9 @@ def build_report(loaded: dict) -> dict:
                 completed = [r for r in expected if r["status"] == "complete" and
                              r["grading_conditions"] == condition]
                 counts = {
-                    "expected_samples": len(expected), "completed_samples": len(completed),
-                    "missing_samples": sum(r["status"] == "missing" for r in expected),
-                    "invalid_samples": sum(r["status"] == "invalid" for r in expected),
-                    "other_grader_samples": sum(r["status"] == "complete" and
-                                                r["grading_conditions"] != condition for r in expected),
+                    "expected_samples": len(expected), "usable_grades": len(completed),
+                    "missing_grades": sum(r["status"] == "missing" for r in expected),
+                    "invalid_grades": sum(r["status"] == "invalid" for r in expected),
                 }
                 for category in categories:
                     category_id = category["category_id"]
@@ -151,7 +150,7 @@ def build_report(loaded: dict) -> dict:
                                **{k: v for k, v in selection.items() if k != "task_ids"},
                                mean_score_fraction=_mean(values),
                                sample_sd=stdev(values) if len(values) > 1 else None,
-                               complete=len(completed) == len(expected))
+                               grading_complete=len(completed) == len(expected))
                     exam_scores.append(row)
                     group_exam_rows[category_id].append(row)
             for category in categories:
@@ -171,11 +170,11 @@ def build_report(loaded: dict) -> dict:
                 ]
                 comparison_set.sort(key=lambda t: (t["exam_id"], t["task_id"]))
                 summary.append(dict(
-                    group, category_id=category_id, eligible_exams=len(eligible),
-                    scored_exams=len(scored), eligible_exam_ids=[r["exam_id"] for r in eligible],
-                    scored_exam_ids=[r["exam_id"] for r in scored],
+                    group, category_id=category_id, exams_with_category_tasks=len(eligible),
+                    exams_with_usable_grades=len(scored), exam_ids_with_category_tasks=[r["exam_id"] for r in eligible],
+                    exam_ids_with_usable_grades=[r["exam_id"] for r in scored],
                     mean_score_fraction=_mean([r["mean_score_fraction"] for r in scored]),
-                    complete=bool(eligible) and all(r["complete"] for r in eligible),
+                    grading_complete=bool(eligible) and all(r["grading_complete"] for r in eligible),
                     comparison_set_id=_hash(comparison_set), **totals,
                 ))
     return dict(loaded, categories=categories, category_scores=category_scores,

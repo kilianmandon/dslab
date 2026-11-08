@@ -48,6 +48,12 @@ class ReportTests(unittest.TestCase):
                          [{"exam_id": "EXAM_A", "task_id": "1.a"}])
         self.assertEqual(categories["tag:requires_image_input"]["unknown_members"],
                          [{"exam_id": "EXAM_A", "task_id": "1.b"}])
+        summary = {row["category_id"]: row for row in report["summary"]}
+        empty = summary["tag:requires_image_output"]
+        self.assertEqual(empty["exams_with_category_tasks"], 0)
+        self.assertEqual(empty["exams_with_usable_grades"], 0)
+        self.assertEqual(empty["usable_grades"], 0)
+        self.assertFalse(empty["grading_complete"])
 
     def test_exam_means_are_equal_weighted_despite_unequal_sample_counts(self):
         self.fixture.add_exam("EXAM_B", maxima=(3, 1, 4))
@@ -63,12 +69,12 @@ class ReportTests(unittest.TestCase):
         overall = [row for row in report["summary"] if row["category_id"] == "overall"]
         self.assertEqual(len(overall), 1)
         self.assertEqual(overall[0]["mean_score_fraction"], 0.75)
-        self.assertEqual(overall[0]["eligible_exams"], 2)
-        self.assertEqual(overall[0]["scored_exams"], 2)
-        self.assertEqual(overall[0]["completed_samples"], 3)
-        self.assertTrue(overall[0]["complete"])
+        self.assertEqual(overall[0]["exams_with_category_tasks"], 2)
+        self.assertEqual(overall[0]["exams_with_usable_grades"], 2)
+        self.assertEqual(overall[0]["usable_grades"], 3)
+        self.assertTrue(overall[0]["grading_complete"])
 
-    def test_missing_samples_do_not_become_zero_scores(self):
+    def test_missing_grades_do_not_become_zero_scores(self):
         self.fixture.add_sample("EXAM_A", "a1", [1.5, 0.5, 2])
         missing = self.fixture.add_sample("EXAM_A", "a2", [0, 0, 0])
         missing["result"].unlink()
@@ -76,9 +82,9 @@ class ReportTests(unittest.TestCase):
         overall = next(row for row in report["summary"] if row["category_id"] == "overall")
         self.assertEqual(overall["mean_score_fraction"], 1)
         self.assertEqual(overall["expected_samples"], 2)
-        self.assertEqual(overall["completed_samples"], 1)
-        self.assertEqual(overall["missing_samples"], 1)
-        self.assertFalse(overall["complete"])
+        self.assertEqual(overall["usable_grades"], 1)
+        self.assertEqual(overall["missing_grades"], 1)
+        self.assertFalse(overall["grading_complete"])
 
     def test_generation_outcomes_do_not_split_groups_or_drop_partial_answers(self):
         complete = self.fixture.add_sample("EXAM_A", "ok", [1.5, 0.5, 2],
@@ -95,9 +101,20 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["mean_score_fraction"], 0.5)
         self.assertEqual(rows[0]["expected_samples"], 3)
-        self.assertEqual(rows[0]["completed_samples"], 2)
-        self.assertEqual(rows[0]["missing_samples"], 1)
-        self.assertFalse(rows[0]["complete"])
+        self.assertEqual(rows[0]["usable_grades"], 2)
+        self.assertEqual(rows[0]["missing_grades"], 1)
+        self.assertFalse(rows[0]["grading_complete"])
+
+    def test_grading_complete_can_include_a_partially_generated_answer(self):
+        partial = self.fixture.add_sample("EXAM_A", "partial", [0, 0, 0])
+        partial["metadata"].update(generation_status="partial", n_tasks_failed=1)
+        report = self.report()
+        overall = next(row for row in report["summary"] if row["category_id"] == "overall")
+        self.assertEqual(report["coverage"][0]["generation_status"], "partial")
+        self.assertEqual(overall["usable_grades"], 1)
+        self.assertEqual(overall["exams_with_usable_grades"], 1)
+        self.assertEqual(overall["mean_score_fraction"], 0)
+        self.assertTrue(overall["grading_complete"])
 
     def test_courses_select_only_their_exams_and_keep_equal_exam_weighting(self):
         self.fixture.add_exam("EXAM_B", maxima=(3, 1, 4))
@@ -113,15 +130,15 @@ class ReportTests(unittest.TestCase):
         report = self.report()
         summary = {row["category_id"]: row for row in report["summary"]}
         ac = summary["course:ac"]
-        self.assertEqual(ac["eligible_exam_ids"], ["EXAM_A", "EXAM_B"])
+        self.assertEqual(ac["exam_ids_with_category_tasks"], ["EXAM_A", "EXAM_B"])
         self.assertEqual(ac["mean_score_fraction"], 0.75)
         self.assertEqual(ac["expected_samples"], 3)
-        self.assertEqual(ac["completed_samples"], 3)
-        self.assertEqual(ac["missing_samples"], 0)
-        self.assertTrue(ac["complete"])
+        self.assertEqual(ac["usable_grades"], 3)
+        self.assertEqual(ac["missing_grades"], 0)
+        self.assertTrue(ac["grading_complete"])
         self.assertEqual(summary["course:pc"]["mean_score_fraction"], 0)
-        self.assertEqual(summary["course:pc"]["missing_samples"], 1)
-        self.assertFalse(summary["course:pc"]["complete"])
+        self.assertEqual(summary["course:pc"]["missing_grades"], 1)
+        self.assertFalse(summary["course:pc"]["grading_complete"])
         # Equal exam means (0.5 + 1 + 0) / 3, not equal course means (0.75 + 0) / 2.
         self.assertEqual(summary["overall"]["mean_score_fraction"], 0.5)
         categories = {row["category_id"]: row for row in report["categories"]}
@@ -145,7 +162,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual([row["category_id"] for row in courses], ["course:pc"])
         summary = {row["category_id"]: row for row in report["summary"]}
         self.assertEqual(summary["overall"]["mean_score_fraction"], 0.5)
-        self.assertEqual(summary["course:pc"]["eligible_exam_ids"], ["EXAM_B"])
+        self.assertEqual(summary["course:pc"]["exam_ids_with_category_tasks"], ["EXAM_B"])
 
     def test_unscored_exam_remains_visible_in_summary_coverage(self):
         self.fixture.add_exam("EXAM_B")
@@ -153,11 +170,11 @@ class ReportTests(unittest.TestCase):
         missing = self.fixture.add_sample("EXAM_B", "b1", [0, 0, 0])
         missing["result"].unlink()
         overall = next(row for row in self.report()["summary"] if row["category_id"] == "overall")
-        self.assertEqual(overall["eligible_exams"], 2)
-        self.assertEqual(overall["scored_exams"], 1)
-        self.assertEqual(overall["eligible_exam_ids"], ["EXAM_A", "EXAM_B"])
-        self.assertEqual(overall["scored_exam_ids"], ["EXAM_A"])
-        self.assertFalse(overall["complete"])
+        self.assertEqual(overall["exams_with_category_tasks"], 2)
+        self.assertEqual(overall["exams_with_usable_grades"], 1)
+        self.assertEqual(overall["exam_ids_with_category_tasks"], ["EXAM_A", "EXAM_B"])
+        self.assertEqual(overall["exam_ids_with_usable_grades"], ["EXAM_A"])
+        self.assertFalse(overall["grading_complete"])
 
     def test_distinct_graders_are_not_pooled(self):
         self.fixture.add_sample("EXAM_A", "a1", [1.5, 0.5, 2], grader_model="grader-a")
@@ -167,6 +184,24 @@ class ReportTests(unittest.TestCase):
         self.assertEqual({row["grader_model"] for row in overall}, {"grader-a", "grader-b"})
         self.assertEqual({row["mean_score_fraction"] for row in overall}, {0, 1})
         self.assertEqual(len({row["grading_conditions"] for row in overall}), 2)
+        for row in overall:
+            self.assertEqual(row["expected_samples"], 2)
+            self.assertEqual(row["usable_grades"], 1)
+            self.assertEqual(row["missing_grades"], 0)
+            self.assertEqual(row["invalid_grades"], 0)
+            self.assertEqual(row["exams_with_usable_grades"], 1)
+            self.assertFalse(row["grading_complete"])
+            self.assertNotIn("other_grader_samples", row)
+
+    def test_grade_model_source_is_retained_in_aggregate_rows(self):
+        self.fixture.add_sample("EXAM_A", "a1", [1.5, 0.5, 2])
+        loaded = load_experiment(self.fixture.write())
+        for source in ("recorded", "declared", "default"):
+            with self.subTest(source=source):
+                loaded["coverage"][0]["grader_model_source"] = source
+                report = build_report(loaded)
+                for key in ("category_scores", "exam_scores", "summary"):
+                    self.assertTrue(all(row["grader_model_source"] == source for row in report[key]))
 
     def test_distinct_solver_settings_are_not_pooled(self):
         self.fixture.add_sample("EXAM_A", "a1", [1.5, 0.5, 2], solver_settings={"temperature": 0})
@@ -189,8 +224,8 @@ class ReportTests(unittest.TestCase):
         self.fixture.add_sample("EXAM_B", "b2", [1.5, 0.5, 2], solver_model="solver-b")
         rows = {row["solver_model"]: row for row in self.report()["summary"] if row["category_id"] == "overall"}
         self.assertNotEqual(rows["solver-a"]["comparison_set_id"], rows["solver-b"]["comparison_set_id"])
-        self.assertEqual(rows["solver-a"]["eligible_exam_ids"], ["EXAM_A"])
-        self.assertEqual(rows["solver-b"]["eligible_exam_ids"], ["EXAM_A", "EXAM_B"])
+        self.assertEqual(rows["solver-a"]["exam_ids_with_category_tasks"], ["EXAM_A"])
+        self.assertEqual(rows["solver-b"]["exam_ids_with_category_tasks"], ["EXAM_A", "EXAM_B"])
 
     def test_all_missing_results_still_produce_summary_without_invented_grader(self):
         missing = self.fixture.add_sample("EXAM_A", "a1", [0, 0, 0])
@@ -199,9 +234,9 @@ class ReportTests(unittest.TestCase):
         self.assertIsNone(overall["mean_score_fraction"])
         self.assertIsNone(overall["grader_model"])
         self.assertEqual(overall["expected_samples"], 1)
-        self.assertEqual(overall["missing_samples"], 1)
-        self.assertEqual(overall["scored_exams"], 0)
-        self.assertFalse(overall["complete"])
+        self.assertEqual(overall["missing_grades"], 1)
+        self.assertEqual(overall["exams_with_usable_grades"], 0)
+        self.assertFalse(overall["grading_complete"])
 
     def test_cross_report_prompt_changes_change_comparison_identity(self):
         sample = self.fixture.add_sample("EXAM_A", "a1", [1.5, 0.5, 2])

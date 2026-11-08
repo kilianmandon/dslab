@@ -1,5 +1,7 @@
 # Evaluate available exams
 
+Latest saved results: [fourth evaluation](reports/fourth-evaluation/report.md).
+
 Use the shared dataset and original rubric outputs already downloaded on this PC.
 From the repository root:
 
@@ -8,10 +10,10 @@ python3 -B -m evaluation \
   --dataset llm-exam-solving/dataset \
   --rubrics rubric-generation/out/rubrics \
   --available-exams \
-  --output experiments/reports/first-evaluation
+  --output experiments/reports/next-evaluation
 ```
 
-Open `experiments/reports/first-evaluation/report.md` for the readable results.
+Open `report.md` in the new output folder for the readable results.
 `summary.csv` contains the model/category comparisons.
 
 Only exams with a rubric and at least one saved score are selected. All expected
@@ -21,8 +23,9 @@ means the report was created with missing or invalid scores; it is not a failed
 publication.
 
 This is offline analysis: no model calls, credentials or environment activation
-are needed. Grader identity stays unknown unless shared settings are supplied;
-scores without grading provenance are marked unverified.
+are needed. Missing grader metadata defaults to GLM-5.3-Flash and is labelled
+`default`; saved or explicitly declared settings take precedence. Scores without
+grading provenance remain marked unverified.
 
-Use a new output name, such as `second-evaluation`, for another report. To refresh
+Use a new output name for each report. To refresh
 the inputs first, run `./utils/data.sh pull`. See `evaluation/README.md` for details.

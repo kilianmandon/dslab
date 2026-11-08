@@ -55,6 +55,8 @@ class InputTests(unittest.TestCase):
         self.assertEqual(by_task["1.b"]["awarded_points"], 1)
         self.assertEqual(by_task["1.a"]["solver_model"], "solver-a")
         self.assertEqual(by_task["1.a"]["grader_model"], "grader-a")
+        self.assertEqual(by_task["1.a"]["grader_model_source"], "recorded")
+        self.assertEqual(loaded["coverage"][0]["grader_model_source"], "recorded")
         self.assertEqual(loaded["coverage"][0]["submission_sha256"], digest(self.sample["submission"]))
         self.assertEqual(loaded["tasks"][0]["source_exam_sha256"], digest(self.exam["source"]))
         self.assertNotEqual(loaded["coverage"][0]["submission_sha256"], loaded["tasks"][0]["source_exam_sha256"])
@@ -264,6 +266,7 @@ class InputTests(unittest.TestCase):
         submission.write_bytes(submission.read_bytes() + b"changed")
         loaded = self.load()
         self.assertEqual(loaded["coverage"][0]["status"], "invalid")
+        self.assertIsNone(loaded["coverage"][0]["grader_model_source"])
         self.assertIn("scored submission: SHA256 mismatch", loaded["coverage"][0]["error"])
         self.assertEqual(loaded["task_scores"], [])
 

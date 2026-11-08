@@ -16,6 +16,10 @@ from .shared import (
 )
 
 
+# Matches the SwissAI scorer's default; this is an assumption when history is absent.
+DEFAULT_GRADER_MODEL = "RCP-AIaaS/zai-org/GLM-5.3-Flash"
+
+
 def _fields(value: Any, required: set[str], optional: set[str], label: str) -> dict:
     if not isinstance(value, dict) or not required <= value.keys() or value.keys() - required - optional:
         raise ExamError(f"{label}: required fields {sorted(required)}, optional fields {sorted(optional)}")
@@ -215,7 +219,7 @@ def _sample_metadata(entry: dict, base: Path, known_exams: set[str]) -> dict:
     metadata = {key: entry[key] for key in ("sample_id", "exam_id", "solver_model")} | {
         "solver_settings": settings, "solver_group": object_hash(grouping),
         "generation_status": generation_status, "n_tasks_failed": n_tasks_failed,
-        "grader_model": None, "grading_conditions": None,
+        "grader_model": None, "grader_model_source": None, "grading_conditions": None,
         "result_path": str(result), "provenance_path": str(provenance),
     }
     if "submission" in entry:
@@ -231,6 +235,7 @@ def _scored_tasks(sample: dict, coverage: dict, result: dict, tasks: list[dict])
         points = exact_sum(awarded[c] for c in task["criterion_ids"])
         maximum = number(task["max_points"], "task.max_points")
         scores.append({**sample, "grader_model": coverage["grader_model"],
+                       "grader_model_source": coverage["grader_model_source"],
                        "reported_grader_model": coverage["reported_grader_model"],
                        "grading_conditions": coverage["grading_conditions"],
                        "provenance_status": coverage["provenance_status"],
@@ -269,9 +274,11 @@ def _score_sample(sample: dict, config: Config, tasks: list[dict], snapshots: _S
                 raise
             # Missing history does not invalidate marks, but it cannot be
             # reconstructed from the rubric generator's metadata.
-            conditions = {"metadata_source": "declared" if grader_settings is not None else "unknown",
-                          "request": grader_settings}
-            coverage["grader_model"] = grader_settings["deployment"] if grader_settings is not None else "unknown"
+            source = "declared" if grader_settings is not None else "default"
+            request = grader_settings if grader_settings is not None else {"deployment": DEFAULT_GRADER_MODEL}
+            conditions = {"metadata_source": source, "request": request}
+            coverage["grader_model"] = request["deployment"]
+            coverage["grader_model_source"] = source
             coverage["grading_settings"] = conditions
             coverage["grading_conditions"] = object_hash(conditions)
             return _scored_tasks(sample, coverage, result, tasks)
@@ -340,6 +347,7 @@ def _score_sample(sample: dict, config: Config, tasks: list[dict], snapshots: _S
             if submission.exists():
                 snapshots.checked(submission, coverage["submission_sha256"], "scored submission")
         coverage["provenance_status"] = "verified"
+        coverage["grader_model_source"] = "recorded"
         return _scored_tasks(sample, coverage, result, tasks)
     except (ExamError, OSError, UnicodeError, ValueError, TypeError) as exc:
         coverage["error"] = str(exc)

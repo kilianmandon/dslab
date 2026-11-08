@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 from evaluation.cli import main
-from evaluation.inputs import load_dataset, load_experiment
+from evaluation.inputs import DEFAULT_GRADER_MODEL, load_dataset, load_experiment
 from evaluation.report import build_report
 from evaluation.shared import ExamError
 from evaluation.tests.fixtures import ExperimentFixture, digest, read_json, write_json
@@ -83,7 +83,7 @@ class DatasetTests(unittest.TestCase):
         report = build_report(loaded)
         first_exam = next(row for row in report["exam_scores"]
                           if row["exam_id"] == "EXAM_A" and row["category_id"] == "overall")
-        self.assertEqual(first_exam["completed_samples"], 2)
+        self.assertEqual(first_exam["usable_grades"], 2)
         self.assertIsNotNone(first_exam["sample_sd"])
 
     def test_missing_and_failed_samples_remain_expected(self):
@@ -94,6 +94,7 @@ class DatasetTests(unittest.TestCase):
         self.assertEqual(len(loaded["coverage"]), 2)
         self.assertEqual(loaded["coverage"][1]["status"], "missing")
         self.assertEqual(loaded["coverage"][1]["generation_status"], "failed")
+        self.assertIsNone(loaded["coverage"][1]["grader_model_source"])
 
     def test_missing_rubric_is_reported_with_exam_name(self):
         self.records.append({**self.records[0], "sample_id": "other", "exam": "chem2024",
@@ -125,8 +126,8 @@ class DatasetTests(unittest.TestCase):
         })
         overall = next(row for row in build_report(loaded)["summary"] if row["category_id"] == "overall")
         self.assertEqual(overall["expected_samples"], 2)
-        self.assertEqual(overall["missing_samples"], 1)
-        self.assertFalse(overall["complete"])
+        self.assertEqual(overall["missing_grades"], 1)
+        self.assertFalse(overall["grading_complete"])
         with self.assertRaisesRegex(ExamError, "Missing rubric bundles.*chem2024"):
             load_dataset(self.dataset)
 
@@ -177,7 +178,8 @@ class DatasetTests(unittest.TestCase):
         self.assertEqual(selection["selected_samples"], 2)
         self.assertEqual(selection["skipped_exams"], [{"exam": "chem2024", "reason": "no_rubric", "samples": 1}])
         markdown = (output / "report.md").read_text()
-        self.assertIn("subset of the shared dataset", markdown)
+        self.assertIn("Using 1/2 exams with rubrics and saved grades", markdown)
+        self.assertLess(markdown.index("## Overall scores"), markdown.index("<summary>Exam selection</summary>"))
         self.assertIn("chem2024 | No rubric bundle | 1", markdown)
         self.assertEqual(len(list(output.iterdir())), 6)
 
@@ -198,17 +200,22 @@ class DatasetTests(unittest.TestCase):
         self.assertEqual(loaded["exams"][0]["bundle_path"], str(nested / "bundle"))
         self.assertFalse((self.dataset / "rubrics").exists())
 
-    def test_missing_sidecar_keeps_valid_grade_without_inventing_grader_metadata(self):
+    def test_missing_sidecar_uses_labelled_glm_default_without_inventing_response_metadata(self):
         (self.dataset / "scores/.provenance/one.json").unlink()
         loaded = self.load()
         sample = loaded["coverage"][0]
         self.assertEqual(sample["status"], "complete")
         self.assertEqual(sample["provenance_status"], "missing")
-        self.assertEqual(sample["grader_model"], "unknown")
-        self.assertEqual(sample["grading_settings"], {"metadata_source": "unknown", "request": None})
+        self.assertEqual(sample["grader_model"], DEFAULT_GRADER_MODEL)
+        self.assertEqual(sample["grader_model_source"], "default")
+        self.assertEqual(sample["grading_settings"], {
+            "metadata_source": "default", "request": {"deployment": DEFAULT_GRADER_MODEL}})
         self.assertIsNone(sample["submission_sha256"])
         self.assertIsNone(sample["prompt_sha256"])
         self.assertIsNone(sample["reported_grader_model"])
+        self.assertTrue(all(row["grader_model"] == DEFAULT_GRADER_MODEL and
+                            row["grader_model_source"] == "default" and
+                            row["reported_grader_model"] is None for row in loaded["task_scores"]))
         overall = next(row for row in build_report(loaded)["summary"] if row["category_id"] == "overall")
         self.assertEqual(overall["mean_score_fraction"], 0.625)
 
@@ -216,12 +223,17 @@ class DatasetTests(unittest.TestCase):
         self.add_sample("EXAM_A", "two", [0, 0, 0])
         (self.dataset / "scores/.provenance/two.json").unlink()
         self.write()
-        settings = {"deployment": "grader-a", "reasoning_effort": "low", "max_output_tokens": 1000}
+        settings = {"deployment": "declared-grader", "reasoning_effort": "low", "max_output_tokens": 1000}
         loaded = load_dataset(self.dataset, grader_settings=settings)
         verified, declared = loaded["coverage"]
         self.assertEqual(verified["provenance_status"], "verified")
+        self.assertEqual(verified["grader_model"], "grader-a")
+        self.assertEqual(verified["grader_model_source"], "recorded")
+        self.assertEqual(verified["reported_grader_model"], "grader-a")
         self.assertEqual(declared["provenance_status"], "missing")
-        self.assertEqual(declared["grader_model"], "grader-a")
+        self.assertEqual(declared["grader_model"], "declared-grader")
+        self.assertEqual(declared["grader_model_source"], "declared")
+        self.assertIsNone(declared["reported_grader_model"])
         self.assertEqual(declared["grading_settings"], {"metadata_source": "declared", "request": settings})
         self.assertNotEqual(verified["grading_conditions"], declared["grading_conditions"])
         self.assertNotIn("metadata_source", verified["grading_settings"])
@@ -235,6 +247,7 @@ class DatasetTests(unittest.TestCase):
                 loaded = load_dataset(self.dataset, grader_settings={"deployment": "declared-grader"})
                 self.assertEqual(loaded["coverage"][0]["status"], "invalid")
                 self.assertEqual(loaded["coverage"][0]["provenance_status"], "invalid")
+                self.assertIsNone(loaded["coverage"][0]["grader_model_source"])
                 self.assertEqual(loaded["task_scores"], [])
 
     def test_missing_sidecar_does_not_relax_score_validation_or_explicit_config_mode(self):
@@ -248,6 +261,8 @@ class DatasetTests(unittest.TestCase):
         strict = load_experiment(self.fixture.write())
         self.assertEqual(strict["coverage"][0]["status"], "invalid")
         self.assertEqual(strict["coverage"][0]["provenance_status"], "missing")
+        self.assertIsNone(strict["coverage"][0]["grader_model"])
+        self.assertIsNone(strict["coverage"][0]["grader_model_source"])
 
     def test_cli_reports_missing_provenance_and_accepts_external_rubrics(self):
         self.write()
@@ -261,7 +276,7 @@ class DatasetTests(unittest.TestCase):
         sample = read_json(output / "provenance.json")["samples"][0]
         self.assertEqual(sample["grader_model"], "declared-grader")
         self.assertEqual(sample["provenance_status"], "missing")
-        self.assertIn("historical grading inputs are unverified", (output / "report.md").read_text())
+        self.assertIn("unverified", (output / "report.md").read_text().lower())
         self.assertIn("provenance_status", (output / "task_scores.csv").read_text().splitlines()[0])
 
     def test_cli_rejects_invalid_shared_settings_and_dataset_flags_with_config(self):

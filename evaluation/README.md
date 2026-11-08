@@ -57,11 +57,14 @@ exam in the manifest must have a matching rubric.
 
 In dataset mode, missing scoring provenance files are accepted: marks still must
 match the rubric's criteria and point limits, but their historical grading inputs
-are marked unverified. The grader remains `unknown` unless shared settings are
-explicitly declared once with, for example,
+are marked unverified. The grader defaults to
+`RCP-AIaaS/zai-org/GLM-5.3-Flash`, matching the SwissAI scorer's default, with
+`grader_model_source: default`. This is an assumption about missing history;
+other grading settings are not invented. Shared settings can override it once with, for example,
 `--grader-settings '{"deployment":"confirmed-grader-model","reasoning_effort":"low","max_output_tokens":48000}'`.
-Declared settings are recorded as supplied information, separately from verified
-grading conditions. They are never inferred from rubric-generation metadata.
+Declared settings have `grader_model_source: declared`; grading provenance has
+`grader_model_source: recorded` and takes precedence. These grading conditions
+remain separate. They are never inferred from rubric-generation metadata.
 If a scoring sidecar exists at `scores/.provenance/<sample_id>.json`, its full
 checks still apply; a corrupt or mismatched sidecar is invalid, not ignored.
 Explicit `--config` experiments retain their requirement for scoring provenance.
@@ -201,28 +204,32 @@ report formats percentages. No points are rounded before task/category sums.
 An empty category has a null fraction (blank CSV cell), displayed as N/A. Its
 maximum and task count are zero; this is not a zero performance score.
 
-Missing and invalid samples are excluded from means and reported explicitly.
+Missing and invalid grades are excluded from means and reported explicitly.
 Partial means are descriptive: a successful subset may be biased. The summary's
-`complete` flag requires all expected samples for all eligible exams in that
-group. `eligible_exam_ids` and `scored_exam_ids` expose the exact coverage;
+`grading_complete` flag requires usable grades for all expected samples in the
+category's exams under that row's grading conditions. It does not mean the
+answers were fully solved or correct. `exam_ids_with_category_tasks` and
+`exam_ids_with_usable_grades` expose the exact exam coverage;
 `comparison_set_id` identifies eligible tasks, their rubric/manifest/tag versions,
 and the per-exam grading prompts (unknown for entirely unavailable exams).
-Compare complete results on matching sets with compatible grading conditions.
+Compare results with complete grading coverage on matching sets and compatible grading conditions.
 Different planned exam sets do not silently become a common benchmark.
 
 A partial generated answer can have a complete, valid grade and remains in
 the mean. A failed generation without a PDF remains an expected sample with a
 missing grade; it is not assigned zero. The Markdown report separately shows
-generation outcomes by solver model/settings, including coding on/off, before
-the score tables. Thus complete grading coverage does not imply successful
+generation outcomes by solver model/settings, including coding on/off, in a
+visible section before the overall scores. Thus complete grading coverage does not imply successful
 answer generation. Per-sample generation status and failed-task counts remain
 in `provenance.json.samples` and in task-score rows when a grade exists.
 
 Solver groups include model and solver settings. Grading groups include
 historical model request settings, the reported model identity when available,
 scorer code and library versions. Different
-grading groups are reported separately; `other_grader_samples` explains why one
-group does not cover the full expected inventory. Grading prompt hashes may
+grading groups are reported separately. Each row counts usable grades for its
+own grading conditions; grades under other conditions are not counted as missing
+or invalid. The per-sample provenance retains those details without an extra
+summary count column. Grading prompt hashes may
 differ across exams, but prompt variants for the same exam/conditions must be
 analyzed in separate experiments. Historical scorer code need not equal today's
 code to analyze a saved result.
@@ -276,11 +283,37 @@ use:
 | File | Contents |
 |---|---|
 | `task_categories.json` | Task index under `tasks`, with named selections and membership under `categories` |
-| `task_scores.csv` | Detailed task scores for each completed grade, with course IDs and generation outcomes for custom analysis |
-| `exam_scores.csv` | Per-exam means, course IDs, sample standard deviations and completion counts |
+| `task_scores.csv` | Detailed task scores for each usable grade, with course IDs and generation outcomes for custom analysis |
+| `exam_scores.csv` | Per-exam means, course IDs, sample standard deviations and grading coverage counts |
 | `summary.csv` | Final equal-exam comparisons by model/category, with coverage and comparison-set IDs |
 | `provenance.json` | Input/code/output hashes, grader settings, aggregation policy, and every expected sample's generation outcome and grading status/errors under `samples` |
 | `report.md` | Solver settings and generation outcomes, overall/category tables, and unavailable-sample details |
+
+The CSV grading columns use these meanings:
+
+| Column | Meaning |
+|---|---|
+| `expected_samples` | All expected answer samples for this row, including partial or failed generations |
+| `usable_grades` | Valid saved grades used in this row's calculations |
+| `missing_grades` | Samples with no saved grade |
+| `invalid_grades` | Saved grades that failed validation |
+| `exams_with_category_tasks` | Exams with points available in this category |
+| `exams_with_usable_grades` | Those exams with at least one usable grade under this row's conditions |
+| `grading_complete` | Every expected sample in this row has a usable grade under its grading conditions |
+| `grader_model` | Grader from saved request metadata, an explicit declaration, or the GLM default |
+| `grader_model_source` | `recorded`, `declared`, or `default`; blank when no usable grade establishes a grader |
+
+There is one grader-model column in the CSVs. The actual service-reported model,
+when available, is retained as `reported_grader_model` in per-sample provenance.
+The Markdown tables show solver models and settings directly; their counts show
+covered/expected values. Generation outcomes appear above the overall scores.
+A shared grader is mentioned once; grader columns appear only when grading
+conditions differ. Failures and exam-selection details are expandable.
+Group IDs and full model IDs remain in the CSVs.
+
+These names replace the older `completed_samples`, `missing_samples`,
+`invalid_samples`, `scored_exams` and `complete` columns. Existing saved reports
+are unchanged; generate a new report to use the new names.
 
 Per-sample category scores are intermediate values that can be reconstructed
 from task scores and category membership, so they are not exported separately.

@@ -23,19 +23,18 @@ from .shared import strict_loads
 
 
 SAMPLE_COLUMNS = ["sample_id", "exam_id", "solver_model", "solver_settings", "generation_status", "n_tasks_failed",
-                  "solver_group", "grader_model", "reported_grader_model", "grading_conditions", "provenance_status"]
+                  "solver_group", "grader_model", "grader_model_source", "grading_conditions", "provenance_status"]
 GROUP_COLUMNS = ["solver_model", "solver_settings", "solver_group",
-                 "grader_model", "reported_grader_model", "grading_conditions"]
-COUNT_COLUMNS = ["expected_samples", "completed_samples", "missing_samples",
-                 "invalid_samples", "other_grader_samples"]
+                 "grader_model", "grader_model_source", "grading_conditions"]
+COUNT_COLUMNS = ["expected_samples", "usable_grades", "missing_grades", "invalid_grades"]
 TABLES = {
     "task_scores.csv": ("task_scores", SAMPLE_COLUMNS + ["course_id", "task_id", "awarded_points", "max_points",
         "score_fraction", "human_review_recommended", "rubric_sha256", "manifest_sha256", "tags_sha256",
         "result_path", "provenance_path"]),
     "exam_scores.csv": ("exam_scores", GROUP_COLUMNS + ["exam_id", "course_id", "category_id", "task_count",
-        "unknown_task_count", "max_points", *COUNT_COLUMNS, "mean_score_fraction", "sample_sd", "complete"]),
-    "summary.csv": ("summary", GROUP_COLUMNS + ["category_id", "eligible_exams", "scored_exams",
-        "eligible_exam_ids", "scored_exam_ids", *COUNT_COLUMNS, "mean_score_fraction", "complete",
+        "unknown_task_count", "max_points", *COUNT_COLUMNS, "mean_score_fraction", "sample_sd", "grading_complete"]),
+    "summary.csv": ("summary", GROUP_COLUMNS + ["category_id", "exams_with_category_tasks", "exams_with_usable_grades",
+        "exam_ids_with_category_tasks", "exam_ids_with_usable_grades", *COUNT_COLUMNS, "mean_score_fraction", "grading_complete",
         "comparison_set_id"]),
 }
 
@@ -71,110 +70,114 @@ def _percent(value):
     return "N/A" if value is None else f"{100 * value:.2f}%"
 
 
+def _table(headers, rows):
+    return ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers),
+            *("| " + " | ".join(map(_md, row)) + " |" for row in rows), ""]
+
+
 def render_markdown(report):
     counts = Counter(row["status"] for row in report["coverage"])
     lines = [f"# Evaluation: {_md(report['experiment_id'])}", "",
-             f"{len(report['tasks'])} tasks across {len(report['exams'])} exams. "
-             f"Expected samples: {len(report['coverage'])}; graded: {counts['complete']}; "
-             f"missing: {counts['missing']}; invalid: {counts['invalid']}.", "",
-             "Scores summarize saved grader decisions; they do not independently establish answer quality.", "",
-             "Within each exam/sample, category scores are awarded points divided by eligible maximum points. "
-             "Samples are averaged within an exam; corpus scores average the available exam means equally. "
-             "Missing results are never assigned zero. Empty categories are N/A. "
-             "Capability and topic categories overlap and describe task requirements, not isolated capabilities.", ""]
+             f"{len(report['exams'])} exams; {len(report['tasks'])} tasks; {len(report['coverage'])} expected samples. "
+             f"Grades: {counts['complete']} usable, {counts['missing']} missing, {counts['invalid']} invalid.", ""]
     if "selection" in report:
         selection = report["selection"]
-        lines += [f"Selected exams with a rubric and at least one saved score: "
-                  f"{len(selection['selected_exams'])}/{selection['total_exams']}. "
-                  f"Retained all {selection['selected_samples']} expected samples in those exams; "
-                  f"{selection['skipped_samples']} samples belong to excluded exams. "
-                  "This is a subset of the shared dataset, not a complete benchmark result.", "",
-                  "Selected exams: " + ", ".join(_md(name) for name in selection["selected_exams"]) + ".", ""]
-        if selection["skipped_exams"]:
-            reasons = {"no_rubric": "No rubric bundle", "no_scores": "No saved scores"}
-            lines += ["| Excluded exam | Reason | Expected samples |", "|---|---|---|"]
-            for row in selection["skipped_exams"]:
-                lines.append("| " + " | ".join(map(_md, [row["exam"], reasons[row["reason"]], row["samples"]])) + " |")
-            lines.append("")
-    if any(exam.get("course_id") for exam in report["exams"]):
-        lines += ["Course categories average the available exam means within each course equally. "
-                  "Overall scores still weight exams equally, so courses with more exams contribute more.", ""]
+        lines += [f"Using {len(selection['selected_exams'])}/{selection['total_exams']} exams with rubrics and saved grades. "
+                  "Selection details are below.", ""]
     if not report["coverage"]:
         lines += ["This is an index-only report. No solution samples were requested.", ""]
     else:
-        generation = Counter(row.get("generation_status") or "unrecorded" for row in report["coverage"])
-        lines += ["## Solver groups and generation outcomes", "",
-                  f"Generation status: {generation['ok']} ok; {generation['partial']} partial; "
-                  f"{generation['failed']} failed; {generation['unrecorded']} unrecorded.", "",
-                  "Generation outcomes are supplied by the solver, independently of grading coverage. "
-                  "A partial answer can have a complete grade. Missing grades are excluded from means; "
-                  "partial answers with valid grades remain included. Complete below refers to grading coverage.", "",
-                  "| Solver | Settings | Solver group | OK | Partial | Failed | Unrecorded |",
-                  "|---|---|---|---|---|---|---|"]
-        groups = defaultdict(list)
-        for sample in report["coverage"]:
-            groups[sample["solver_group"]].append(sample)
-        for group, samples in sorted(groups.items()):
-            outcomes = Counter(sample.get("generation_status") or "unrecorded" for sample in samples)
-            values = [samples[0]["solver_model"], json.dumps(samples[0]["solver_settings"], sort_keys=True),
-                      group[:8], *(outcomes[key] for key in ("ok", "partial", "failed", "unrecorded"))]
-            lines.append("| " + " | ".join(map(_md, values)) + " |")
-        lines.append("")
         unverified = sum(sample["status"] == "complete" and sample.get("provenance_status") == "missing"
                          for sample in report["coverage"])
         if unverified:
-            lines += [f"Grading provenance: {unverified} valid grades have no companion provenance file. "
-                      "Their historical grading inputs are unverified; grader settings, when declared, "
-                      "are supplied information rather than independently verified metadata. "
-                      "Unknown grader settings remain labelled unknown.", ""]
-        lines += ["## Overall scores", "", "| Solver | Grader | Group | Exam coverage | Sample coverage | Mean | Complete |",
-                  "|---|---|---|---|---|---|---|"]
-        for row in report["summary"]:
-            if row["category_id"] != "overall":
-                continue
-            group = f"{row['solver_group'][:8]}/{(row['grading_conditions'] or 'unknown')[:8]}"
-            lines.append("| " + " | ".join(map(_md, [row["solver_model"],
-                row["grader_model"] or "unknown", group,
-                f"{row['scored_exams']}/{row['eligible_exams']}",
-                f"{row['completed_samples']}/{row['expected_samples']}",
-                _percent(row["mean_score_fraction"]), "yes" if row["complete"] else "no"])) + " |")
-        lines += ["", "Incomplete means describe only available results. Compare complete rows with matching "
-                  "comparison_set_id values and compatible grading conditions; the CSVs retain exact exam IDs, "
-                  "settings and hashes. Samples with other grading conditions count separately toward coverage.", ""]
+            lines += [f"{unverified} grades have unverified grading history; default or declared grader labels are assumptions.", ""]
+
+        grading_conditions = {row["grading_conditions"] for row in report["summary"]
+                              if row["grading_conditions"] is not None}
+        multiple_graders = len(grading_conditions) > 1
+        model_keys = ("solver_model", "grader_model") if multiple_graders else ("solver_model",)
+        models = {row[key] for row in report["summary"] for key in model_keys if row.get(key)}
+        short_names = Counter(model.rsplit("/", 1)[-1] for model in models)
+
+        def model_name(model):
+            if not model:
+                return "—"
+            short = model.rsplit("/", 1)[-1]
+            return short if short_names[short] == 1 else model
+
+        def grader_name(row):
+            grader = model_name(row["grader_model"])
+            if row.get("grader_model_source") in ("default", "declared"):
+                grader += f" ({row['grader_model_source']})"
+            return grader
+
+        if len(grading_conditions) == 1:
+            graded = next(row for row in report["summary"] if row["grading_conditions"] is not None)
+            lines += [f"Grader: {_md(grader_name(graded))}.", ""]
+        headers = ["Solver", "Solver settings"] + (["Grader", "Grading setup"] if multiple_graders else [])
+        metrics = ["Exams with usable grades", "Usable grades", "Mean score", "Grading complete"]
+
+        def score_row(row, category=None):
+            values = [model_name(row["solver_model"]), json.dumps(row["solver_settings"], sort_keys=True)]
+            if multiple_graders:
+                values += [grader_name(row), (row["grading_conditions"] or "—")[:8]]
+            if category is not None:
+                values.append(category)
+            values += [f"{row['exams_with_usable_grades']}/{row['exams_with_category_tasks']}",
+                       f"{row['usable_grades']}/{row['expected_samples']}", _percent(row["mean_score_fraction"]),
+                       "N/A" if not row["exams_with_category_tasks"] else "yes" if row["grading_complete"] else "no"]
+            return values
+
+        lines += ["## Generation outcomes", ""]
+        generation = Counter(row.get("generation_status") or "unrecorded" for row in report["coverage"])
+        lines += [f"Generation status: {generation['ok']} ok; {generation['partial']} partial; "
+                  f"{generation['failed']} failed; {generation['unrecorded']} unrecorded.", "",
+                  "- **No generation errors:** Answer PDF produced without recorded errors.",
+                  "- **Partial generations:** Answer PDF produced despite recorded errors.",
+                  "- **Failed generations:** No answer PDF produced.",
+                  "- **Unrecorded:** Generation status was not recorded.", "",
+                  "Generation success is separate from grading coverage. Partial answers can still have usable grades.", ""]
+        groups = defaultdict(list)
+        for sample in report["coverage"]:
+            groups[sample["solver_group"]].append(sample)
+        rows = []
+        for _, samples in sorted(groups.items()):
+            outcomes = Counter(sample.get("generation_status") or "unrecorded" for sample in samples)
+            rows.append([model_name(samples[0]["solver_model"]), json.dumps(samples[0]["solver_settings"], sort_keys=True),
+                         *(outcomes[key] for key in ("ok", "partial", "failed", "unrecorded"))])
+        lines += _table(["Solver", "Solver settings", "No generation errors", "Partial generations", "Failed generations", "Unrecorded"], rows)
+
+        lines += ["## Overall scores", "",
+                  "Exam counts: exams with usable grades / exams with category tasks. "
+                  "Grade counts: usable grades / expected samples. "
+                  "Grading complete means every expected sample has a usable grade for that row.", ""]
+        lines += _table(headers + metrics, [score_row(row) for row in report["summary"] if row["category_id"] == "overall"])
+        if multiple_graders:
+            lines += ["Grading setups are kept separate; each row uses only grades from its own setup.", ""]
         names = {row["category_id"]: row["label"] for row in report["categories"]}
-        lines += ["## Category scores", "",
-                  "| Solver | Group | Category | Exams | Samples | Mean | Complete |",
-                  "|---|---|---|---|---|---|---|"]
-        for row in report["summary"]:
-            if row["category_id"] == "overall":
-                continue
-            if not row["eligible_exams"] and row["category_id"] not in (
-                    "tag:requires_image_input", "tag:requires_image_output"):
-                continue
-            group = f"{row['solver_group'][:8]}/{(row['grading_conditions'] or 'unknown')[:8]}"
-            values = [row["solver_model"], group, names[row["category_id"]],
-                      f"{row['scored_exams']}/{row['eligible_exams']}",
-                      f"{row['completed_samples']}/{row['expected_samples']}",
-                      _percent(row["mean_score_fraction"]),
-                      "N/A" if not row["eligible_exams"] else "yes" if row["complete"] else "no"]
-            lines.append("| " + " | ".join(map(_md, values)) + " |")
-        lines.append("")
+        lines += ["## Category scores", ""]
+        lines += _table(headers + ["Category"] + metrics,
+                        [score_row(row, names[row["category_id"]]) for row in report["summary"]
+                         if row["category_id"] != "overall" and (row["exams_with_category_tasks"] or row["category_id"] in
+                             ("tag:requires_image_input", "tag:requires_image_output"))])
+        lines += ["Scores average samples within each exam, then weight exams equally. "
+                  "Missing or invalid grades are excluded; N/A means no usable score.", ""]
     if counts["missing"] or counts["invalid"]:
-        lines += ["## Unavailable samples", "", "| Sample | Status | Reason |", "|---|---|---|"]
-        for row in report["coverage"]:
-            if row["status"] != "complete":
-                lines.append("| " + " | ".join(_md(row[key]) for key in ("sample_id", "status", "error")) + " |")
-        lines.append("")
-    unknown = sum(len(c["unknown_members"]) for c in report["categories"])
-    output_names = ["task_categories.json"]
-    if report["coverage"]:
-        output_names.extend(TABLES)
-    output_names.append("provenance.json")
-    lines += [f"Unknown task/tag assignments: {unknown}. Unknowns are excluded from positive tag selections "
-              "and retained in task_categories.json and per-exam/category counts.", "",
-              "The expected sample inventory, including generation outcomes, grading status and errors, is retained in "
-              "provenance.json under samples.", "",
-              "Artifacts: " + ", ".join(output_names) + ".", ""]
+        lines += ["<details>", "<summary>Missing and invalid grades</summary>", ""]
+        lines += _table(["Sample", "Grade status", "Reason"],
+                        [[row[key] for key in ("sample_id", "status", "error")]
+                         for row in report["coverage"] if row["status"] != "complete"])
+        lines += ["</details>", ""]
+    if "selection" in report:
+        selection = report["selection"]
+        lines += ["<details>", "<summary>Exam selection</summary>", "",
+                  "Selected exams: " + ", ".join(_md(name) for name in selection["selected_exams"]) + ".", "",
+                  f"Excluded {selection['skipped_samples']} samples from {len(selection['skipped_exams'])} exams.", ""]
+        if selection["skipped_exams"]:
+            reasons = {"no_rubric": "No rubric bundle", "no_scores": "No saved scores"}
+            lines += _table(["Excluded exam", "Reason", "Expected samples"],
+                            [[row["exam"], reasons[row["reason"]], row["samples"]] for row in selection["skipped_exams"]])
+        lines += ["</details>", ""]
     return "\n".join(lines).encode("utf-8")
 
 
@@ -263,7 +266,7 @@ def main(argv=None) -> int:
             print(f"Selected {len(selection['selected_exams'])}/{selection['total_exams']} exams; "
                   f"excluded {len(selection['skipped_exams'])} exams ({selection['skipped_samples']} samples).")
         print(f"Indexed {len(report['tasks'])} tasks across {len(report['exams'])} exams.")
-        print(f"Samples: {counts['complete']} complete, {counts['missing']} missing, {counts['invalid']} invalid.")
+        print(f"Grades: {counts['complete']} usable, {counts['missing']} missing, {counts['invalid']} invalid.")
         print(f"Report: {args.output.absolute() / 'report.md'}")
         return 2 if counts["missing"] or counts["invalid"] else 0
     except (ExamError, OSError, UnicodeError, ValueError) as exc:
