@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-# Sync dataset/ and rubrics/ with s3://af3-data/dslab_data/... on DigitalOcean Spaces.
+# Sync dataset/, exam-solving out/, rubrics/ and rubric-generation
+# exam_solutions/ + runs/ with s3://af3-data/dslab_data/... on DigitalOcean Spaces.
 #
 # First-time setup:
 #   1. Install the AWS CLI:
@@ -14,7 +15,7 @@
 #   3. chmod +x utils/data.sh
 #
 # Usage (run, don't source):
-#   ./utils/data.sh pull              # download dataset/ and rubrics/ from the bucket
+#   ./utils/data.sh pull              # download all synced dirs from the bucket
 #   ./utils/data.sh push              # upload local changes
 #   ./utils/data.sh push --dryrun     # show what would be uploaded
 #   ./utils/data.sh push --delete     # also remove files deleted locally (dry-run first!)
@@ -29,7 +30,10 @@ BUCKET=s3://af3-data/dslab_data
 # local_dir:remote_prefix pairs
 SYNC_PAIRS=(
   "llm-exam-solving/dataset:dataset"
+  "llm-exam-solving/out:exam-solving-out"
   "rubric-generation/out/rubrics:rubrics"
+  "rubric-generation/exam_solutions:rubricgen-exam-solutions"
+  "rubric-generation/runs:rubricgen-runs"
 )
 
 sync() { aws s3 sync "$1" "$2" --endpoint-url "$ENDPOINT" --profile "$PROFILE" "${@:3}"; }
