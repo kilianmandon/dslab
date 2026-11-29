@@ -19,6 +19,12 @@ class RunConfig:
     native_tool_calls: bool = True
     history_reasoning: str = "native" # "native" for models that support reading the reasoning_content field, else "content"
     image_generation: bool = False
+    # BEGIN past-exams feature: optional RAG input and number of retrieved problems.
+    # Legacy use_task_splitting above splits problems (1), not our tasks (1a).
+    past_exam_reference_file: str | None = None
+    past_exam_reference_sha256: str | None = None
+    past_exam_top_k: int = 3
+    # END past-exams feature.
 
 
 class RunLog:

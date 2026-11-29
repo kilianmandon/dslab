@@ -16,6 +16,10 @@ from code_execution import ALL_TOOLS, query_with_tool_calls_loop, stream_with_re
 from prompts.prompts import PROMPTS
 from streaming_client import CallResult, StreamingClient
 from utils import RunConfig, RunLog
+# BEGIN past-exams feature: RAG context helpers.
+# Legacy "task" here means a whole problem (1); our task means a subpart (1a).
+from past_exams_rag import load_rag_pack, problem_reference_content
+# END past-exams feature.
 
 from playwright.sync_api import sync_playwright
 
@@ -153,6 +157,18 @@ def solve(pages, task, task_idx: int, client: StreamingClient, config: RunConfig
     task_page_numbers = task['pages']
     task_pages = build_pdf_content(pages, use_images=config.use_images, pages_subset=task_page_numbers)
 
+    # BEGIN past-exams feature: retrieve older examples for the current problem.
+    if config.past_exam_reference_file:
+        query = task_name + '\n' + '\n'.join(item['text'] for item in task_pages if item['type'] == 'text')
+        reference, metadata = problem_reference_content(
+            config.past_exam_reference_file, config.past_exam_reference_sha256,
+            query, config.past_exam_top_k)
+        if reference is not None:
+            task_pages = [reference] + task_pages
+        if run_log is not None:
+            run_log.event('past_exam_rag', stage_name=f'task_solving_{task_idx:02d}', **metadata)
+
+    # END past-exams feature.
     messages = PROMPTS.SINGLE_TASK_SOLUTION_REASONING.messages(task_pages, task_name=task_name)
     stage_name = f'task_solving_{task_idx:02d}'
 
@@ -238,6 +254,10 @@ def merge_pdfs(single_pdfs, out_file, run_log: RunLog):
 
 
 def basic_pipeline(pdf_path, out_dir, client, config, run_log):
+    # BEGIN past-exams feature: RAG uses the existing problem-splitting pipeline.
+    if config.past_exam_reference_file:
+        raise ValueError('Past-exam RAG requires use_task_splitting=True.')
+    # END past-exams feature.
     pages = preprocess_pdf(pdf_path, f'{out_dir}/images')
     solution = solve_and_format(pages, client, config, run_log)
     pdf_out = pdf_formatting_chromium(solution, f'{out_dir}/final_solution.pdf', None, client, config, run_log)
@@ -267,6 +287,12 @@ def normalize_toc(toc):
     return out
 
 def split_tasks_pipeline(exam_pdf, out_dir, client: StreamingClient, config: RunConfig, run_log: RunLog):
+    # BEGIN past-exams feature: verify the input and reject a reference exam as target.
+    if config.past_exam_reference_file:
+        pack = load_rag_pack(config.past_exam_reference_file, config.past_exam_reference_sha256)
+        if Path(exam_pdf).stem.removesuffix('_solution') in pack['exam_ids']:
+            raise ValueError('The current exam must not appear in the past-exam reference pack.')
+    # END past-exams feature.
     pages = preprocess_pdf(exam_pdf, f'{out_dir}/images')
 
     toc = toc_extraction_and_formatting(pages, client, config, run_log)
