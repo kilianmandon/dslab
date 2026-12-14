@@ -1,0 +1,157 @@
+[
+  {
+    "task_name": "Aufgabe 1 (99 Punkte): Soda (Sodium Carbonate): Leblanc and Solvay Processes, Analyses",
+    "pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 8.0,
+        "rubric_tasks": [
+          "1.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 5.0,
+        "rubric_tasks": [
+          "1.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 16.0,
+        "rubric_tasks": [
+          "1.f"
+        ]
+      },
+      {
+        "label": "g",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.g"
+        ]
+      },
+      {
+        "label": "h",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.h"
+        ]
+      },
+      {
+        "label": "i",
+        "points": 18.0,
+        "rubric_tasks": [
+          "1.i"
+        ]
+      },
+      {
+        "label": "j",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.j"
+        ]
+      },
+      {
+        "label": "k",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.k"
+        ]
+      },
+      {
+        "label": "l",
+        "points": 2.0,
+        "rubric_tasks": [
+          "1.l"
+        ]
+      },
+      {
+        "label": "m",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.m"
+        ]
+      },
+      {
+        "label": "n",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.n"
+        ]
+      },
+      {
+        "label": "o",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.o"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 2 (8 Punkte): Electrolysis vs. Galvanic Cell",
+    "pages": [
+      7
+    ]
+  },
+  {
+    "task_name": "Aufgabe 3 (30 Punkte): Coordination Chemistry: Complex Ions, Conductivity, Silver Cyanide Equilibria",
+    "pages": [
+      7,
+      8,
+      9
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 10.0,
+        "rubric_tasks": [
+          "3.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 10.0,
+        "rubric_tasks": [
+          "3.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 10.0,
+        "rubric_tasks": [
+          "3.c"
+        ]
+      }
+    ]
+  }
+]

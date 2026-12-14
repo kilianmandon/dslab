@@ -17,3 +17,5 @@ node_modules/
 
 # official solutions stay out of git (synced copy: rubric-generation/exam_solutions)
 exams/*/solutions/
+# grader explanations reveal answers: keep out of git like rubrics and scores
+analysis/**/criterion_scores.csv

@@ -1,0 +1,164 @@
+[
+  {
+    "task_name": "Aufgabe 1 (50 Punkte): Dilution of leftover solutions, saturated solutions, solubility products, strontium analysis",
+    "pages": [
+      1,
+      2,
+      3
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 12.0,
+        "rubric_tasks": [
+          "1.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 8.0,
+        "rubric_tasks": [
+          "1.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 8.0,
+        "rubric_tasks": [
+          "1.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 2.0,
+        "rubric_tasks": [
+          "1.f"
+        ]
+      },
+      {
+        "label": "g",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.g"
+        ]
+      },
+      {
+        "label": "h",
+        "points": 2.0,
+        "rubric_tasks": [
+          "1.h"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 2 (28 Punkte): Titration curve of 0.01 M acetic acid with 0.01 M KOH (pKs = 4.76)",
+    "pages": [
+      3,
+      4,
+      5
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 4.0,
+        "rubric_tasks": [
+          "2.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 2.0,
+        "rubric_tasks": [
+          "2.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 10.0,
+        "rubric_tasks": [
+          "2.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 2.0,
+        "rubric_tasks": [
+          "2.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 4.0,
+        "rubric_tasks": [
+          "2.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 2.0,
+        "rubric_tasks": [
+          "2.f1"
+        ]
+      },
+      {
+        "label": "g",
+        "points": 2.0,
+        "rubric_tasks": [
+          "2.g"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 2.0,
+        "rubric_tasks": [
+          "2.f2"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 3 (16 Punkte): Formulate reaction equations for given conversions",
+    "pages": [
+      5,
+      6
+    ]
+  },
+  {
+    "task_name": "Aufgabe 4 (32 Punkte): Electrochemistry: electrode potential and Latimer diagram",
+    "pages": [
+      6,
+      7
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 6.0,
+        "rubric_tasks": [
+          "4.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 26.0,
+        "rubric_tasks": [
+          "4.b"
+        ]
+      }
+    ]
+  }
+]

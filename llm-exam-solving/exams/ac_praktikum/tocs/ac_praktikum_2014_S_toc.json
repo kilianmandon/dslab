@@ -1,0 +1,195 @@
+[
+  {
+    "task_name": "Aufgabe 1 (30 Punkte): Chromium: occurrence, reduction and analysis of a razor-blade alloy",
+    "pages": [
+      1,
+      2
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 12.0,
+        "rubric_tasks": [
+          "1.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 8.0,
+        "rubric_tasks": [
+          "1.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 10.0,
+        "rubric_tasks": [
+          "1.c"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 2 (36 Punkte): Hard chrome plating: electrolysis, current efficiency and Latimer diagram",
+    "pages": [
+      2,
+      3,
+      4
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 6.0,
+        "rubric_tasks": [
+          "2.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 4.0,
+        "rubric_tasks": [
+          "2.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 6.0,
+        "rubric_tasks": [
+          "2.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 6.0,
+        "rubric_tasks": [
+          "2.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 6.0,
+        "rubric_tasks": [
+          "2.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 2.0,
+        "rubric_tasks": [
+          "2.f"
+        ]
+      },
+      {
+        "label": "g",
+        "points": 6.0,
+        "rubric_tasks": [
+          "2.g"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 3 (67 Punkte): Detection reactions for chromium and chromate/dichromate equilibria",
+    "pages": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 8.0,
+        "rubric_tasks": [
+          "3.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 6.0,
+        "rubric_tasks": [
+          "3.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 9.0,
+        "rubric_tasks": [
+          "3.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 4.0,
+        "rubric_tasks": [
+          "3.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 8.0,
+        "rubric_tasks": [
+          "3.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 4.0,
+        "rubric_tasks": [
+          "3.f"
+        ]
+      },
+      {
+        "label": "g",
+        "points": 6.0,
+        "rubric_tasks": [
+          "3.g"
+        ]
+      },
+      {
+        "label": "h",
+        "points": 4.0,
+        "rubric_tasks": [
+          "3.h"
+        ]
+      },
+      {
+        "label": "i",
+        "points": 14.0,
+        "rubric_tasks": [
+          "3.i"
+        ]
+      },
+      {
+        "label": "j",
+        "points": 4.0,
+        "rubric_tasks": [
+          "3.j"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 4 (4 Punkte): Complex [CrCl2(ox)2]^3-",
+    "pages": [
+      8
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 2.0,
+        "rubric_tasks": [
+          "4.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 2.0,
+        "rubric_tasks": [
+          "4.b"
+        ]
+      }
+    ]
+  }
+]

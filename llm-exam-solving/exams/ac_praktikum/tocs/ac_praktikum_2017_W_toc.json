@@ -1,0 +1,130 @@
+[
+  {
+    "task_name": "Aufgabe 1 (52 Punkte): Calcium Carbonate Skeletons in Marine Organisms and Ocean Acidification",
+    "pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 8.0,
+        "rubric_tasks": [
+          "1.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 18.0,
+        "rubric_tasks": [
+          "1.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 8.0,
+        "rubric_tasks": [
+          "1.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 10.0,
+        "rubric_tasks": [
+          "1.f"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 2 (31 Punkte): Questions from Moodle",
+    "pages": [
+      4,
+      5
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 4.0,
+        "rubric_tasks": [
+          "2.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 17.0,
+        "rubric_tasks": [
+          "2.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 10.0,
+        "rubric_tasks": [
+          "2.c"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 3 (44 Punkte): Copper Complex Chemistry (from 2003 Test; Experiment 5.1, [Cu(H2O)6](ClO4)2)",
+    "pages": [
+      5,
+      6,
+      7
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 12.0,
+        "rubric_tasks": [
+          "3.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 6.0,
+        "rubric_tasks": [
+          "3.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 14.0,
+        "rubric_tasks": [
+          "3.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 4.0,
+        "rubric_tasks": [
+          "3.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 8.0,
+        "rubric_tasks": [
+          "3.e"
+        ]
+      }
+    ]
+  }
+]

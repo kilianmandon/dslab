@@ -1,0 +1,142 @@
+[
+  {
+    "task_name": "Aufgabe 1 (22 Punkte): Preparation of hydrochloric acid and titration of a weak acid with a strong base (0.1 M acetic acid HA; 0.1 M KOH)",
+    "pages": [
+      1,
+      2,
+      3
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 2.0,
+        "rubric_tasks": [
+          "1.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 2.0,
+        "rubric_tasks": [
+          "1.f"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 2 (28 Punkte): Identification of an unknown colourless powder and flame tests with a copper wire (PVC vs. polystyrene); cation separation scheme and manganese detection",
+    "pages": [
+      3,
+      4
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 2.0,
+        "rubric_tasks": [
+          "2.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 4.0,
+        "rubric_tasks": [
+          "2.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 2.0,
+        "rubric_tasks": [
+          "2.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 2.0,
+        "rubric_tasks": [
+          "2.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 4.0,
+        "rubric_tasks": [
+          "2.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 2.0,
+        "rubric_tasks": [
+          "2.f"
+        ]
+      },
+      {
+        "label": "g",
+        "points": 12.0,
+        "rubric_tasks": [
+          "2.g"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 3 (36 Punkte): Synthesis of [Cu(H2O)6](ClO4)2 (Experiment 5.3.1): ligand exchange and Cu+ chemistry",
+    "pages": [
+      5,
+      6
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 12.0,
+        "rubric_tasks": [
+          "3.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 18.0,
+        "rubric_tasks": [
+          "3.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 6.0,
+        "rubric_tasks": [
+          "3.c"
+        ]
+      }
+    ]
+  }
+]

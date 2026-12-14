@@ -371,7 +371,7 @@ def write_bundle(draft: dict, destination: Path, sources: dict[str, Path], toolk
         generation = {key: run_metadata[key] for key in (
             "mode", "generation_method", "generated_at_utc", "model", "reasoning_effort",
             "response_format", "request_timeout_seconds", "request_max_output_tokens", "generation_unit", "tagging_unit", "tagging_method",
-            "call_count", "correction_count", "draft_filename", "draft_sha256",
+            "call_count", "correction_count", "draft_filename", "draft_sha256", "exam_has_solutions",
         ) if key in run_metadata}
         if fingerprint:
             generation.update({key: fingerprint[key] for key in (

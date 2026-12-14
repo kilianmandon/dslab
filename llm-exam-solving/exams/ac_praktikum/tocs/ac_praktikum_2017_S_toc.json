@@ -1,0 +1,142 @@
+[
+  {
+    "task_name": "Aufgabe 1 (132 Punkte): Chlor-alkali electrolysis, redox equilibria, argentometry, and pH problems",
+    "pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 8.0,
+        "rubric_tasks": [
+          "1.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 12.0,
+        "rubric_tasks": [
+          "1.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 2.0,
+        "rubric_tasks": [
+          "1.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 2.0,
+        "rubric_tasks": [
+          "1.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.f"
+        ]
+      },
+      {
+        "label": "g",
+        "points": 2.0,
+        "rubric_tasks": [
+          "1.g"
+        ]
+      },
+      {
+        "label": "h",
+        "points": 8.0,
+        "rubric_tasks": [
+          "1.h"
+        ]
+      },
+      {
+        "label": "i",
+        "points": 10.0,
+        "rubric_tasks": [
+          "1.i"
+        ]
+      },
+      {
+        "label": "j",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.j"
+        ]
+      },
+      {
+        "label": "k",
+        "points": 18.0,
+        "rubric_tasks": [
+          "1.k"
+        ]
+      },
+      {
+        "label": "l",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.l"
+        ]
+      },
+      {
+        "label": "m",
+        "points": 22.0,
+        "rubric_tasks": [
+          "1.m"
+        ]
+      },
+      {
+        "label": "n",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.n"
+        ]
+      },
+      {
+        "label": "o",
+        "points": 14.0,
+        "rubric_tasks": [
+          "1.o"
+        ]
+      },
+      {
+        "label": "p",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.p"
+        ]
+      },
+      {
+        "label": "q",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.q"
+        ]
+      },
+      {
+        "label": "r",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.r"
+        ]
+      }
+    ]
+  }
+]

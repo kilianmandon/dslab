@@ -1,0 +1,211 @@
+[
+  {
+    "task_name": "Aufgabe 1 (64 Punkte): Forensic phosphate analysis of the 'El Pozolero' acid barrels; solubility of hydroxylapatite and fluorapatite",
+    "pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 2.0,
+        "rubric_tasks": [
+          "1.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 8.0,
+        "rubric_tasks": [
+          "1.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 28.0,
+        "rubric_tasks": [
+          "1.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 20.0,
+        "rubric_tasks": [
+          "1.e"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 2 (50 Punkte): Vanadium redox chemistry and standard potentials; dichromate/iron(II) reaction; permanganate-sulfite reactions",
+    "pages": [
+      4,
+      5,
+      6
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 10.0,
+        "rubric_tasks": [
+          "2.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 6.0,
+        "rubric_tasks": [
+          "2.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 6.0,
+        "rubric_tasks": [
+          "2.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 4.0,
+        "rubric_tasks": [
+          "2.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 6.0,
+        "rubric_tasks": [
+          "2.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 8.0,
+        "rubric_tasks": [
+          "2.f"
+        ]
+      },
+      {
+        "label": "g",
+        "points": 10.0,
+        "rubric_tasks": [
+          "2.g"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 3 (48 Punkte): Benzoic acid protolysis, pH and buffer calculations; boric acid; borax bead tests",
+    "pages": [
+      6,
+      7,
+      8
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 2.0,
+        "rubric_tasks": [
+          "3.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 6.0,
+        "rubric_tasks": [
+          "3.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 6.0,
+        "rubric_tasks": [
+          "3.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 6.0,
+        "rubric_tasks": [
+          "3.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 8.0,
+        "rubric_tasks": [
+          "3.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 4.0,
+        "rubric_tasks": [
+          "3.f"
+        ]
+      },
+      {
+        "label": "g",
+        "points": 4.0,
+        "rubric_tasks": [
+          "3.g"
+        ]
+      },
+      {
+        "label": "h",
+        "points": 4.0,
+        "rubric_tasks": [
+          "3.h"
+        ]
+      },
+      {
+        "label": "i",
+        "points": 8.0,
+        "rubric_tasks": [
+          "3.i"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 4 (30 Punkte): Coordination chemistry: metal ion charges and d-electron counts, conductivity-based complex formulas, bonus stability question",
+    "pages": [
+      9,
+      10,
+      11
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 10.0,
+        "rubric_tasks": [
+          "4.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 10.0,
+        "rubric_tasks": [
+          "4.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 10.0,
+        "rubric_tasks": [
+          "4.c"
+        ]
+      }
+    ]
+  }
+]

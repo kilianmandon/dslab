@@ -1,0 +1,148 @@
+[
+  {
+    "task_name": "Aufgabe 1 (88 Punkte): Aluminium: passivation, amphoterism, alum, bauxite analysis and melt electrolysis",
+    "pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 2.0,
+        "rubric_tasks": [
+          "1.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 8.0,
+        "rubric_tasks": [
+          "1.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.f"
+        ]
+      },
+      {
+        "label": "g",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.g"
+        ]
+      },
+      {
+        "label": "h",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.h"
+        ]
+      },
+      {
+        "label": "i",
+        "points": 10.0,
+        "rubric_tasks": [
+          "1.i"
+        ]
+      },
+      {
+        "label": "j",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.j"
+        ]
+      },
+      {
+        "label": "k",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.k"
+        ]
+      },
+      {
+        "label": "l",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.l"
+        ]
+      },
+      {
+        "label": "m",
+        "points": 18.0,
+        "rubric_tasks": [
+          "1.m"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 2 (26 Punkte): Multiple-choice questions (one or more answers may be correct)",
+    "pages": [
+      5,
+      6
+    ]
+  },
+  {
+    "task_name": "Aufgabe 3 (24 Punkte): Complete the redox equations and state what was oxidized and reduced",
+    "pages": [
+      6
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 8.0,
+        "rubric_tasks": [
+          "3.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 8.0,
+        "rubric_tasks": [
+          "3.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 8.0,
+        "rubric_tasks": [
+          "3.c"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 4 (8 Punkte): Amount of AgCl dissolving in 1 liter of 0.5 molar ammonia solution",
+    "pages": [
+      6,
+      7
+    ]
+  }
+]

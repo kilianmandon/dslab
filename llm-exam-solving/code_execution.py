@@ -10,6 +10,7 @@ import tempfile
 
 from streaming_client import CallResult, StreamingClient
 from utils import RunConfig
+from ocdraw_tool import OCDRAW_TOOL, OCDRAW_NATIVE_SCHEMA
 
 
 
@@ -192,6 +193,9 @@ NATIVE_TOOL_SCHEMAS = {
     },
 }
 
+OCDRAW_TOOL["method"] = generate_graphics
+ALL_TOOLS["generate_chem_graphics"] = OCDRAW_TOOL
+NATIVE_TOOL_SCHEMAS["generate_chem_graphics"] = OCDRAW_NATIVE_SCHEMA
 
 def query_with_nonnative_tool_calls(client: StreamingClient, model, tool_query, available_tools, config, turn, out_dir, stage_name=None, run_log=None, **kwargs):
     if len(available_tools) > 0:

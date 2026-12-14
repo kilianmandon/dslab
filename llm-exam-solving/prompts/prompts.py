@@ -85,26 +85,41 @@ Solve the task {task_name}. Only solve this task! Other tasks may appear on the 
 """)
 
 
+    # Per-subpart solving (RunConfig.solve_per_subpart): appended after the problem pages. A plain
+    # string with {label} and {text}, not a Prompt (it is one content item, not a message).
+    SUBPART_FOCUS = """The subpart you have to answer now, as printed in the exam (the pages above give the \
+problem's introduction, data and figures):
+
+{label}) {text}
+
+Answer only this subpart; other subparts of the problem are answered separately."""
+
+    # Per-subpart solving: appended to the formatting request of one subpart's answer.
+    SUBPART_FORMATTING_NOTE = """
+The solution above answers ONLY subpart {label}) of the problem. Under the task heading, write exactly one \
+answer block that starts with **{label})**. Do not use any other subpart labels (a), b), c), ...) inside it: \
+number internal items as (i), (ii), (iii) or use bullet points."""
+
     TASK_SOLUTION_FORMATTING = Prompt(
         system="You extract final answers (including derivations) from exam solutions. You never correct or calculate anything.",
         user="""
 Exam solutions that you should format:
 {solution}
 
-Do NOT correct or calculate anything, even if something is missing in the solution. If the output contained content of the format ![...](file.png), keep them unchanged. These are image artifacts that were generated for the final markdown. Write down the final answers (including derivations) in this form:
+Do NOT correct or calculate anything, even if something is missing in the solution. If the output contained content of the format ![...](file.png), keep them unchanged. These are image artifacts that were generated for the final markdown.
+
+Write the final answers (including derivations) under a "## Final answers" heading, using this structure.
+Text in <angle brackets> is a placeholder: replace it, and do not write the brackets or the placeholder words.
 
 ## Final answers
 
-task_number_and_name
+### <task number and name, e.g. "Aufgabe 2: Säure-Base-Gleichgewichte">
 
-subtask_identifier: 
-solution
+**<subtask label exactly as in the exam, e.g. "a)">** <answer with derivation>
 
-subtask_identifier: 
-solution
+**<next subtask label>** <answer with derivation>
 
-...
-
+Use the subtask labels from the exam. If the task has no subtasks, write the answer directly under the task heading, without labels.
 This section should only contain valid markdown (PyPandoc, XeLatex, $ as math delimiters).
 """)
 

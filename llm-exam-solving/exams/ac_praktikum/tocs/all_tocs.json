@@ -1,0 +1,3878 @@
+{
+  "ac_praktikum_2010_S": [
+    {
+      "task_name": "Aufgabe 1 (146 Punkte): Gas balloon, iron scrap and sulfuric acid, corrosion of iron, thermite and blast furnace reactions, iron protection, Fe(OH)3 solubility",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 16.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 18.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 36.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 50.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.h"
+          ]
+        },
+        {
+          "label": "i",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.i"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (28 Punkte): Determination of copper (KI reaction, thiosulfate titration) and copper(II) chloride complex ions",
+      "pages": [
+        6
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 8.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 8.0,
+          "rubric_tasks": [
+            "2.e"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (24 Punkte): Nickel complex equilibria: chelate effect and NiS precipitation",
+      "pages": [
+        7
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 12.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 12.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 4 (22 Punkte): Titration of a weak acid (0.1 M acetic acid) with a strong base (0.1 M KOH)",
+      "pages": [
+        8,
+        9,
+        10
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 6.0,
+          "rubric_tasks": [
+            "4.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6.0,
+          "rubric_tasks": [
+            "4.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "4.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 2.0,
+          "rubric_tasks": [
+            "4.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 2.0,
+          "rubric_tasks": [
+            "4.e"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2010_W": [
+    {
+      "task_name": "Aufgabe 1 (44 Punkte): Silver Halides: Formation, Solubility Product, and Analysis",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 12.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (74 Punkte): Developers: Iron Oxalate, Hydroquinone/Quinhydrone, and Additives",
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 10.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 14.0,
+          "rubric_tasks": [
+            "2.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 16.0,
+          "rubric_tasks": [
+            "2.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.h"
+          ]
+        },
+        {
+          "label": "i",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.i"
+          ]
+        },
+        {
+          "label": "j",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.j"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (36 Punkte): Fixing: Thiosulfate Complexation of Silver",
+      "pages": [
+        7,
+        8,
+        9
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 10.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 16.0,
+          "rubric_tasks": [
+            "3.d"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 4 (6 Punkte): Electrolytic Recovery of Silver",
+      "pages": [
+        9,
+        10
+      ]
+    }
+  ],
+  "ac_praktikum_2011_S": [
+    {
+      "task_name": "Aufgabe 1 (18 Punkte): Neutralization of spilled sulfuric acid with sodium hydrogencarbonate; dilution/titration of hydrochloric acid",
+      "pages": [
+        1,
+        2
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (34 Punkte): Protolysis of NaCN/HCN, buffer calculations and Ag(CN)2- complex equilibrium",
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 8.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 10.0,
+          "rubric_tasks": [
+            "2.e"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (32 Punkte): Precipitation titration of a sodium chloride solution with silver nitrate (K2CrO4 indicator)",
+      "pages": [
+        5,
+        6
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 14.0,
+          "rubric_tasks": [
+            "3.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.e"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 4 (62 Punkte): Redox potentials, complexation, redox titration curve, half-reactions and chromium detection reactions",
+      "pages": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 6.0,
+          "rubric_tasks": [
+            "4.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 14.0,
+          "rubric_tasks": [
+            "4.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 18.0,
+          "rubric_tasks": [
+            "4.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 16.0,
+          "rubric_tasks": [
+            "4.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 8.0,
+          "rubric_tasks": [
+            "4.e"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2011_W": [
+    {
+      "task_name": "Aufgabe 1 (64 Punkte): Forensic phosphate analysis of the 'El Pozolero' acid barrels; solubility of hydroxylapatite and fluorapatite",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 28.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 20.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (50 Punkte): Vanadium redox chemistry and standard potentials; dichromate/iron(II) reaction; permanganate-sulfite reactions",
+      "pages": [
+        4,
+        5,
+        6
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 10.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 8.0,
+          "rubric_tasks": [
+            "2.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 10.0,
+          "rubric_tasks": [
+            "2.g"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (48 Punkte): Benzoic acid protolysis, pH and buffer calculations; boric acid; borax bead tests",
+      "pages": [
+        6,
+        7,
+        8
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 2.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.h"
+          ]
+        },
+        {
+          "label": "i",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.i"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 4 (30 Punkte): Coordination chemistry: metal ion charges and d-electron counts, conductivity-based complex formulas, bonus stability question",
+      "pages": [
+        9,
+        10,
+        11
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 10.0,
+          "rubric_tasks": [
+            "4.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 10.0,
+          "rubric_tasks": [
+            "4.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 10.0,
+          "rubric_tasks": [
+            "4.c"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2012_S": [
+    {
+      "task_name": "Aufgabe 1 (40 Punkte): Multiple choice, reaction equations, wastewater neutralization",
+      "pages": [
+        1,
+        2
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 16.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 12.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 12.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (32 Punkte): Fuel cell with vanadium species and galvanic cell",
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 10.0,
+          "rubric_tasks": [
+            "2.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 8.0,
+          "rubric_tasks": [
+            "2.f"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (34 Punkte): Silver complexes and silver chloride solubility",
+      "pages": [
+        5,
+        6
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.e"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 4 (40 Punkte): Acid-base concepts and pH calculations",
+      "pages": [
+        6,
+        7,
+        8
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 20.0,
+          "rubric_tasks": [
+            "4.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "4.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "4.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 2.0,
+          "rubric_tasks": [
+            "4.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 2.0,
+          "rubric_tasks": [
+            "4.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 2.0,
+          "rubric_tasks": [
+            "4.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 4.0,
+          "rubric_tasks": [
+            "4.g"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2012_W": [
+    {
+      "task_name": "Aufgabe 1 (88 Punkte): Aluminium: passivation, amphoterism, alum, bauxite analysis and melt electrolysis",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.h"
+          ]
+        },
+        {
+          "label": "i",
+          "points": 10.0,
+          "rubric_tasks": [
+            "1.i"
+          ]
+        },
+        {
+          "label": "j",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.j"
+          ]
+        },
+        {
+          "label": "k",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.k"
+          ]
+        },
+        {
+          "label": "l",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.l"
+          ]
+        },
+        {
+          "label": "m",
+          "points": 18.0,
+          "rubric_tasks": [
+            "1.m"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (26 Punkte): Multiple-choice questions (one or more answers may be correct)",
+      "pages": [
+        5,
+        6
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (24 Punkte): Complete the redox equations and state what was oxidized and reduced",
+      "pages": [
+        6
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.c"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 4 (8 Punkte): Amount of AgCl dissolving in 1 liter of 0.5 molar ammonia solution",
+      "pages": [
+        6,
+        7
+      ]
+    }
+  ],
+  "ac_praktikum_2013_S": [
+    {
+      "task_name": "Aufgabe 1 (61 Punkte): Acid-Base Theories (Arrhenius/Brønsted), Protolysis and pH Calculations",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 33.0,
+          "rubric_tasks": [
+            "1.e",
+            "1.e2"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.g"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (24 Punkte): Water Hardness, Limescale and Solubility Products (CaCO3)",
+      "pages": [
+        3,
+        4
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 8.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (8 Punkte): Identification of Calcium Carbonate Crust",
+      "pages": [
+        5
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 2.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 4 (36 Punkte): Electrochemistry and Redox Reactions",
+      "pages": [
+        5,
+        6,
+        7
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 10.0,
+          "rubric_tasks": [
+            "4.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 10.0,
+          "rubric_tasks": [
+            "4.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 8.0,
+          "rubric_tasks": [
+            "4.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 8.0,
+          "rubric_tasks": [
+            "4.d"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2013_W": [
+    {
+      "task_name": "Aufgabe 1 (50 Punkte): Dilution of leftover solutions, saturated solutions, solubility products, strontium analysis",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 12.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.h"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (28 Punkte): Titration curve of 0.01 M acetic acid with 0.01 M KOH (pKs = 4.76)",
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 10.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.f1"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.g"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.f2"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (16 Punkte): Formulate reaction equations for given conversions",
+      "pages": [
+        5,
+        6
+      ]
+    },
+    {
+      "task_name": "Aufgabe 4 (32 Punkte): Electrochemistry: electrode potential and Latimer diagram",
+      "pages": [
+        6,
+        7
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 6.0,
+          "rubric_tasks": [
+            "4.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 26.0,
+          "rubric_tasks": [
+            "4.b"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2014_S": [
+    {
+      "task_name": "Aufgabe 1 (30 Punkte): Chromium: occurrence, reduction and analysis of a razor-blade alloy",
+      "pages": [
+        1,
+        2
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 12.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 10.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (36 Punkte): Hard chrome plating: electrolysis, current efficiency and Latimer diagram",
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.g"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (67 Punkte): Detection reactions for chromium and chromate/dichromate equilibria",
+      "pages": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 9.0,
+          "rubric_tasks": [
+            "3.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.h"
+          ]
+        },
+        {
+          "label": "i",
+          "points": 14.0,
+          "rubric_tasks": [
+            "3.i"
+          ]
+        },
+        {
+          "label": "j",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.j"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 4 (4 Punkte): Complex [CrCl2(ox)2]^3-",
+      "pages": [
+        8
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 2.0,
+          "rubric_tasks": [
+            "4.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 2.0,
+          "rubric_tasks": [
+            "4.b"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2014_W": [
+    {
+      "task_name": "Aufgabe 1 (99 Punkte): Soda (Sodium Carbonate): Leblanc and Solvay Processes, Analyses",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 5.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 16.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.h"
+          ]
+        },
+        {
+          "label": "i",
+          "points": 18.0,
+          "rubric_tasks": [
+            "1.i"
+          ]
+        },
+        {
+          "label": "j",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.j"
+          ]
+        },
+        {
+          "label": "k",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.k"
+          ]
+        },
+        {
+          "label": "l",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.l"
+          ]
+        },
+        {
+          "label": "m",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.m"
+          ]
+        },
+        {
+          "label": "n",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.n"
+          ]
+        },
+        {
+          "label": "o",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.o"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (8 Punkte): Electrolysis vs. Galvanic Cell",
+      "pages": [
+        7
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (30 Punkte): Coordination Chemistry: Complex Ions, Conductivity, Silver Cyanide Equilibria",
+      "pages": [
+        7,
+        8,
+        9
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 10.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 10.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 10.0,
+          "rubric_tasks": [
+            "3.c"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2015_S": [
+    {
+      "task_name": "Aufgabe 1 (22 Punkte): Determination of a metal oxide MeO2 by iodometric titration",
+      "pages": [
+        1,
+        2
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 14.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (57 Punkte): Copper(II) nitrate solution, Cu(I)/Cu(II) equilibria and complex chemistry",
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 17.0,
+          "rubric_tasks": [
+            "2.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 18.0,
+          "rubric_tasks": [
+            "2.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.h"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (26 Punkte): Titration curve of 0.01 M acetic acid with 0.01 M KOH (pKs = 4.76)",
+      "pages": [
+        5,
+        6,
+        7
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 2.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 2.0,
+          "rubric_tasks": [
+            "3.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 2.0,
+          "rubric_tasks": [
+            "3.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 2.0,
+          "rubric_tasks": [
+            "3.g"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 2.0,
+          "rubric_tasks": [
+            "3.f2"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 4 (30 Punkte): Chromium: Thermit reduction and analysis of a razor-blade alloy",
+      "pages": [
+        7,
+        8,
+        9
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 12.0,
+          "rubric_tasks": [
+            "4.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 8.0,
+          "rubric_tasks": [
+            "4.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 10.0,
+          "rubric_tasks": [
+            "4.c"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2015_W": [
+    {
+      "task_name": "Aufgabe 1 (60 Punkte): Water determination (Karl Fischer titration, coulometry, hydrates and thermogravimetry)",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.h"
+          ]
+        },
+        {
+          "label": "i",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.i"
+          ]
+        },
+        {
+          "label": "j",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.j"
+          ]
+        },
+        {
+          "label": "k",
+          "points": 10.0,
+          "rubric_tasks": [
+            "1.k"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (22 Punkte): Buffer solutions and pH calculations",
+      "pages": [
+        4,
+        5
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 12.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (50 Punkte): Vanadium and other redox chemistry: standard potentials, Latimer diagram, and permanganate-sulfite reactions",
+      "pages": [
+        6,
+        7,
+        8
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 10.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 10.0,
+          "rubric_tasks": [
+            "3.g"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2016_S": [
+    {
+      "task_name": "Aufgabe 1 (78 Punkte): Nitrogen chemistry: Haber-Bosch process, Ostwald process, ammonium nitrate",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 20.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.h"
+          ]
+        },
+        {
+          "label": "i",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.i"
+          ]
+        },
+        {
+          "label": "j",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.j"
+          ]
+        },
+        {
+          "label": "k",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.k"
+          ]
+        },
+        {
+          "label": "l",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.l"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (34 Punkte): Questions from your Moodle exercises",
+      "pages": [
+        5,
+        6
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 12.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 10.0,
+          "rubric_tasks": [
+            "2.f"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (20 Punkte): Questions from earlier exams",
+      "pages": [
+        7,
+        8
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 12.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2016_W": [
+    {
+      "task_name": "Aufgabe 1 (108 Punkte): Aluminium: occurrence, amphoteric hydroxide, bauxite analysis, Bayer process, molten-salt electrolysis, thermite reaction",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.h"
+          ]
+        },
+        {
+          "label": "i",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.i"
+          ]
+        },
+        {
+          "label": "j",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.j"
+          ]
+        },
+        {
+          "label": "k",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.k"
+          ]
+        },
+        {
+          "label": "l",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.l"
+          ]
+        },
+        {
+          "label": "m",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.m"
+          ]
+        },
+        {
+          "label": "n",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.n"
+          ]
+        },
+        {
+          "label": "o",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.o"
+          ]
+        },
+        {
+          "label": "p",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.p"
+          ]
+        },
+        {
+          "label": "q",
+          "points": 12.0,
+          "rubric_tasks": [
+            "1.q"
+          ]
+        },
+        {
+          "label": "r",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.r"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (24 Punkte): Questions from Moodle: chelate complexes and complexometric titrations",
+      "pages": [
+        6,
+        7,
+        8
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 9.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 5.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2017_S": [
+    {
+      "task_name": "Aufgabe 1 (132 Punkte): Chlor-alkali electrolysis, redox equilibria, argentometry, and pH problems",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 12.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.h"
+          ]
+        },
+        {
+          "label": "i",
+          "points": 10.0,
+          "rubric_tasks": [
+            "1.i"
+          ]
+        },
+        {
+          "label": "j",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.j"
+          ]
+        },
+        {
+          "label": "k",
+          "points": 18.0,
+          "rubric_tasks": [
+            "1.k"
+          ]
+        },
+        {
+          "label": "l",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.l"
+          ]
+        },
+        {
+          "label": "m",
+          "points": 22.0,
+          "rubric_tasks": [
+            "1.m"
+          ]
+        },
+        {
+          "label": "n",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.n"
+          ]
+        },
+        {
+          "label": "o",
+          "points": 14.0,
+          "rubric_tasks": [
+            "1.o"
+          ]
+        },
+        {
+          "label": "p",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.p"
+          ]
+        },
+        {
+          "label": "q",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.q"
+          ]
+        },
+        {
+          "label": "r",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.r"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2017_W": [
+    {
+      "task_name": "Aufgabe 1 (52 Punkte): Calcium Carbonate Skeletons in Marine Organisms and Ocean Acidification",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 18.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 10.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (31 Punkte): Questions from Moodle",
+      "pages": [
+        4,
+        5
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 17.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 10.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (44 Punkte): Copper Complex Chemistry (from 2003 Test; Experiment 5.1, [Cu(H2O)6](ClO4)2)",
+      "pages": [
+        5,
+        6,
+        7
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 12.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 14.0,
+          "rubric_tasks": [
+            "3.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.e"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2018_S": [
+    {
+      "task_name": "Aufgabe 1 (50 Punkte): Precipitates and complex formation; complexometric titration; redox potential; qualitative analysis",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 18.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 10.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 10.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (38 Punkte): From past assessments: buffer pH, redox balancing, conductivity, ΔG° of dichromate reduction",
+      "pages": [
+        3,
+        4
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 12.0,
+          "rubric_tasks": [
+            "2.a.i",
+            "2.a.ii"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 12.0,
+          "rubric_tasks": [
+            "2.b.i",
+            "2.b.ii"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 8.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (15 Punkte): From Moodle: SCR/AdBlue NOx removal and the spectrochemical series",
+      "pages": [
+        5,
+        6
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 10.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 5.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2018_W": [
+    {
+      "task_name": "Aufgabe 1 (56 Punkte): Quantitative determination of iron: Reinhardt-Zimmermann permanganometric method and cerometric redox titration",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 10.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 26.0,
+          "rubric_tasks": [
+            "1.h.1",
+            "1.h.2",
+            "1.h.3",
+            "1.h.4",
+            "1.h.5"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (38 Punkte): Questions from past exam papers: silver halide solubilities, halogen displacement, pH of salt solutions, acid-base definitions",
+      "pages": [
+        4,
+        5
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 8.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 18.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (12 Punkte): Questions from Moodle: complex stability and the chelate effect",
+      "pages": [
+        5,
+        6
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 3.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 9.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2019_S": [
+    {
+      "task_name": "Aufgabe 1 (56 Punkte): Aluminum alloys in beverage cans: dissolution, precipitation, complexometric back-titration",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 10.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.h"
+          ]
+        },
+        {
+          "label": "i",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.i"
+          ]
+        },
+        {
+          "label": "j",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.j"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (36 Punkte): Aluminum production: Hall-Heroult molten-salt electrolysis",
+      "pages": [
+        4,
+        5,
+        6
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 8.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.g"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (28 Punkte): pH-dependent species of aluminum(III) in aqueous solution",
+      "pages": [
+        6,
+        7,
+        8
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.e"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2019_W": [
+    {
+      "task_name": "Aufgabe 1 (42 Punkte): Redox reactions and manganese detection (Experiment 6.5.4)",
+      "pages": [
+        1,
+        2
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 18.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (42 Punkte): Analysis of seawater: Ca2+, Mg2+, Na+, Cl-, SO4^2- determinations",
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 24.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 8.0,
+          "rubric_tasks": [
+            "2.e"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (38 Punkte): Acid-base chemistry: Brønsted-Lowry, water ion product, dilution, pH values, titration curves",
+      "pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 13.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 12.0,
+          "rubric_tasks": [
+            "3.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 5.0,
+          "rubric_tasks": [
+            "3.e"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2021_S": [
+    {
+      "task_name": "Aufgabe 1 (22 Punkte): Preparation of hydrochloric acid and titration of a weak acid with a strong base (0.1 M acetic acid HA; 0.1 M KOH)",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (28 Punkte): Identification of an unknown colourless powder and flame tests with a copper wire (PVC vs. polystyrene); cation separation scheme and manganese detection",
+      "pages": [
+        3,
+        4
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 12.0,
+          "rubric_tasks": [
+            "2.g"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (36 Punkte): Synthesis of [Cu(H2O)6](ClO4)2 (Experiment 5.3.1): ligand exchange and Cu+ chemistry",
+      "pages": [
+        5,
+        6
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 12.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 18.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "3.c"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2022_S": [
+    {
+      "task_name": "Aufgabe 1 (34 Punkte): Ammonium nitrate: explosive decomposition, ANC explosive, and ammonium/nitrate analysis",
+      "pages": [
+        1,
+        2
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 6.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.h"
+          ]
+        },
+        {
+          "label": "i",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.i"
+          ]
+        },
+        {
+          "label": "j",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.j"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (44 Punkte): Titration of 0.01 M acetic acid with 0.01 M KOH (pKS = 4.76): titration curve, pH calculations, indicators, ion product of water",
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 8.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 12.0,
+          "rubric_tasks": [
+            "2.g"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.f2"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.g2",
+            "2.unnumbered-Fe"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.h"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (28 Punkte): Solubility products (AgCl, Ag2CrO4), complex formation [Ag(CN)2]-, and silver electrode potential",
+      "pages": [
+        5,
+        6
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.d"
+          ]
+        }
+      ]
+    }
+  ],
+  "ac_praktikum_2023_W": [
+    {
+      "task_name": "Aufgabe 1 (60 Punkte): Swimming pool water quality: identification of the waterworks via chloride, calcium and ion analyses",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.e"
+          ]
+        },
+        {
+          "label": "f",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.f"
+          ]
+        },
+        {
+          "label": "g",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.g"
+          ]
+        },
+        {
+          "label": "h",
+          "points": 8.0,
+          "rubric_tasks": [
+            "1.h"
+          ]
+        },
+        {
+          "label": "i",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.i"
+          ]
+        },
+        {
+          "label": "j",
+          "points": 2.0,
+          "rubric_tasks": [
+            "1.j"
+          ]
+        },
+        {
+          "label": "k",
+          "points": 4.0,
+          "rubric_tasks": [
+            "1.k"
+          ]
+        },
+        {
+          "label": "l",
+          "points": 12.0,
+          "rubric_tasks": [
+            "1.l"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 2 (26 Punkte): Hydrangea-blue alum solution: protolysis, pH, aluminium hydroxide solubility and amphoteric behaviour",
+      "pages": [
+        4,
+        5
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 2.0,
+          "rubric_tasks": [
+            "2.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4.0,
+          "rubric_tasks": [
+            "2.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 6.0,
+          "rubric_tasks": [
+            "2.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 8.0,
+          "rubric_tasks": [
+            "2.e"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 3 (18 Punkte): Redox reactions in acidic medium and electrolysis versus galvanic cell",
+      "pages": [
+        6
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 10.0,
+          "rubric_tasks": [
+            "3.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 8.0,
+          "rubric_tasks": [
+            "3.b"
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "Aufgabe 4 (14 Punkte): Gout: solubility and acid-base equilibria of uric acid and sodium urate",
+      "pages": [
+        6,
+        7,
+        8
+      ],
+      "subparts": [
+        {
+          "label": "a",
+          "points": 2.0,
+          "rubric_tasks": [
+            "4.a"
+          ]
+        },
+        {
+          "label": "b",
+          "points": 2.0,
+          "rubric_tasks": [
+            "4.b"
+          ]
+        },
+        {
+          "label": "c",
+          "points": 2.0,
+          "rubric_tasks": [
+            "4.c"
+          ]
+        },
+        {
+          "label": "d",
+          "points": 4.0,
+          "rubric_tasks": [
+            "4.d"
+          ]
+        },
+        {
+          "label": "e",
+          "points": 4.0,
+          "rubric_tasks": [
+            "4.e"
+          ]
+        }
+      ]
+    }
+  ]
+}

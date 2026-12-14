@@ -123,7 +123,7 @@ class CLITests(unittest.TestCase):
             self.assertEqual(result, 0)
             write_bundle.assert_called_once_with(
                 draft, destination, {"exam": exam, "solutions": solutions}, toolkit,
-                {"mode": "offline_render", "call_count": 0, "draft_filename": "draft.json",
+                {"mode": "offline_render", "call_count": 0, "exam_has_solutions": False, "draft_filename": "draft.json",
                  "draft_sha256": hashlib.sha256(draft_bytes).hexdigest()},
             )
             self.assertEqual(draft_path.read_bytes(), draft_bytes)

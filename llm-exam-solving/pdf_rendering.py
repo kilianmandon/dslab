@@ -25,7 +25,7 @@ body {
   line-height: 1.38; color: #111; hyphens: auto; text-align: left;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
-img { max-width: 100%; height: auto; display: block; margin: 0.8em auto; break-inside: avoid; } figure { margin: 0.8em 0; break-inside: avoid; }
+img { max-width: min(100%, 9cm); max-height: 6.5cm; width: auto; height: auto; display: block; margin: 0.6em auto; break-inside: avoid; } figure { margin: 0.8em 0; break-inside: avoid; }
 p { margin: 0.45em 0; }
 strong { font-weight: 700; }
 

@@ -4,7 +4,7 @@ For initial setup:
 
 ```bash
 sudo apt update
-sudo apt install -y pandoc fonts-lmodern nodejs npm tmux
+sudo apt install -y pandoc fonts-lmodern nodejs npm tmux bubblewrap
 ```
 
 then uv installs, then

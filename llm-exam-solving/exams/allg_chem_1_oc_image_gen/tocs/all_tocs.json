@@ -1,0 +1,949 @@
+{
+ "image_gen_01_strukturformeln": {
+  "full": [
+   {
+    "task_name": "Aufgabe 1: Strukturformeln inkl. Fischer-Projektion",
+    "pages": [
+     2
+    ]
+   },
+   {
+    "task_name": "Aufgabe 2: Strukturformeln mit Stereochemie",
+    "pages": [
+     3
+    ]
+   },
+   {
+    "task_name": "Aufgabe 3: Strukturformeln (Polycyclus, Pyrrol, Allen)",
+    "pages": [
+     4
+    ]
+   },
+   {
+    "task_name": "Aufgabe 4: Strukturformel aus Namen (Wahlaufgabe)",
+    "pages": [
+     5
+    ]
+   },
+   {
+    "task_name": "Aufgabe 5: Strukturformeln aus IUPAC-Namen",
+    "pages": [
+     6
+    ]
+   },
+   {
+    "task_name": "Aufgabe 6: Strukturformeln aus IUPAC-Namen",
+    "pages": [
+     7
+    ]
+   },
+   {
+    "task_name": "Aufgabe 7: Strukturformeln aus IUPAC-Namen",
+    "pages": [
+     8
+    ]
+   },
+   {
+    "task_name": "Aufgabe 8: Strukturformeln aus IUPAC-Namen",
+    "pages": [
+     9
+    ]
+   },
+   {
+    "task_name": "Aufgabe 9: Strukturformeln substituierter Phenethylamine",
+    "pages": [
+     10
+    ]
+   },
+   {
+    "task_name": "Aufgabe 10: Strukturformeln aus IUPAC-Namen",
+    "pages": [
+     11
+    ]
+   },
+   {
+    "task_name": "Aufgabe 11: Strukturformeln aus IUPAC-Namen",
+    "pages": [
+     12
+    ]
+   },
+   {
+    "task_name": "Aufgabe 12: Strukturformeln aus IUPAC-Namen",
+    "pages": [
+     13
+    ]
+   },
+   {
+    "task_name": "Aufgabe 13: Heterocyclen und funktionalisierte Verbindungen",
+    "pages": [
+     14
+    ]
+   },
+   {
+    "task_name": "Aufgabe 14: Heterocyclen und funktionalisierte Verbindungen",
+    "pages": [
+     15
+    ]
+   },
+   {
+    "task_name": "Aufgabe 15: Heterocyclen und funktionalisierte Verbindungen",
+    "pages": [
+     16
+    ]
+   },
+   {
+    "task_name": "Aufgabe 16: Heterocyclen und funktionalisierte Verbindungen",
+    "pages": [
+     17
+    ]
+   },
+   {
+    "task_name": "Aufgabe 17: Nomenklatur komplexer Verbindungen",
+    "pages": [
+     18
+    ]
+   },
+   {
+    "task_name": "Aufgabe 18: Verzweigte Verbindungen",
+    "pages": [
+     19
+    ]
+   }
+  ],
+  "first_task": [
+   {
+    "task_name": "Aufgabe 1: Strukturformeln inkl. Fischer-Projektion",
+    "pages": [
+     2
+    ]
+   }
+  ],
+  "n_pages": 19
+ },
+ "image_gen_02_isomere_funktionelle_gruppen": {
+  "full": [
+   {
+    "task_name": "Aufgabe 1: Isomere von C4H5Br",
+    "pages": [
+     2,
+     3
+    ]
+   },
+   {
+    "task_name": "Aufgabe 2: Isomere von C5H8",
+    "pages": [
+     4,
+     5
+    ]
+   },
+   {
+    "task_name": "Aufgabe 3: Nitrile C4H3N",
+    "pages": [
+     6,
+     7
+    ]
+   },
+   {
+    "task_name": "Aufgabe 4: Phenyl-haltige Isomere von C9H8",
+    "pages": [
+     8,
+     9
+    ]
+   },
+   {
+    "task_name": "Aufgabe 5: Stickstoff-haltige Isomere von C3H5NO",
+    "pages": [
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "task_name": "Aufgabe 6: Bicyclische Isomere von C7H10O2 und funktionalisierte Verbindungen",
+    "pages": [
+     13,
+     14
+    ]
+   },
+   {
+    "task_name": "Aufgabe 7: Molekül mit vorgegebenen Eigenschaften entwerfen",
+    "pages": [
+     15
+    ]
+   },
+   {
+    "task_name": "Aufgabe 8: Funktionelle Gruppen benennen und umkreisen",
+    "pages": [
+     16
+    ]
+   },
+   {
+    "task_name": "Aufgabe 9: Funktionelle Gruppen markieren",
+    "pages": [
+     17
+    ]
+   },
+   {
+    "task_name": "Aufgabe 10: Produkte von SN1-/SN2-Reaktionen",
+    "pages": [
+     18
+    ]
+   }
+  ],
+  "first_task": [
+   {
+    "task_name": "Aufgabe 1: Isomere von C4H5Br",
+    "pages": [
+     2,
+     3
+    ]
+   }
+  ],
+  "n_pages": 18
+ },
+ "image_gen_03_stereochemie": {
+  "full": [
+   {
+    "task_name": "Aufgabe 1: Fischer-Projektion der Altrose",
+    "pages": [
+     2
+    ]
+   },
+   {
+    "task_name": "Aufgabe 2: Keilstrichformel ↔ Fischer-Projektion, Zucker",
+    "pages": [
+     3
+    ]
+   },
+   {
+    "task_name": "Aufgabe 3: Stereozentren, Chiralitätsachsen und -ebenen kennzeichnen",
+    "pages": [
+     4
+    ]
+   },
+   {
+    "task_name": "Aufgabe 4: Stereozentren in Rifamycin SV markieren",
+    "pages": [
+     5
+    ]
+   },
+   {
+    "task_name": "Aufgabe 5: Altrose: Konfigurationen und Fischer-Projektionen",
+    "pages": [
+     6
+    ]
+   },
+   {
+    "task_name": "Aufgabe 6: Stereodeskriptoren kennzeichnen",
+    "pages": [
+     7
+    ]
+   },
+   {
+    "task_name": "Aufgabe 7: Kiliani-Fischer-Synthese ausgehend von D-Lyxose",
+    "pages": [
+     8
+    ]
+   },
+   {
+    "task_name": "Aufgabe 8: Kiliani-Fischer-Synthese ausgehend von D-Ribose",
+    "pages": [
+     9
+    ]
+   },
+   {
+    "task_name": "Aufgabe 9: Fischer-Projektionen der offenkettigen Zucker",
+    "pages": [
+     10,
+     11
+    ]
+   },
+   {
+    "task_name": "Aufgabe 10: Reduktion der D-Tagatose",
+    "pages": [
+     12
+    ]
+   },
+   {
+    "task_name": "Aufgabe 11: Fischer-Projektion → Keilstrichformel",
+    "pages": [
+     13
+    ]
+   },
+   {
+    "task_name": "Aufgabe 12: Fischer-Projektion → Keilstrichformel",
+    "pages": [
+     14
+    ]
+   },
+   {
+    "task_name": "Aufgabe 13: Fischer-Projektion ↔ Keilstrichformel",
+    "pages": [
+     15
+    ]
+   },
+   {
+    "task_name": "Aufgabe 14: Fischer-Projektion ↔ Keilstrichformel (meso)",
+    "pages": [
+     16
+    ]
+   },
+   {
+    "task_name": "Aufgabe 15: Stereoisomere der Weinsäure",
+    "pages": [
+     17
+    ]
+   },
+   {
+    "task_name": "Aufgabe 16: Fischer-Projektion der D-Sedoheptulose",
+    "pages": [
+     18
+    ]
+   },
+   {
+    "task_name": "Aufgabe 17: Kiliani-Fischer-Synthese und Fischer-Projektionen",
+    "pages": [
+     19
+    ]
+   },
+   {
+    "task_name": "Aufgabe 18: Konfigurationen in Tetracyclin",
+    "pages": [
+     20
+    ]
+   },
+   {
+    "task_name": "Aufgabe 19: Fischer-Projektionen von Mannose und Fucose",
+    "pages": [
+     21
+    ]
+   },
+   {
+    "task_name": "Aufgabe 20: Stereozentren markieren",
+    "pages": [
+     22
+    ]
+   }
+  ],
+  "first_task": [
+   {
+    "task_name": "Aufgabe 1: Fischer-Projektion der Altrose",
+    "pages": [
+     2
+    ]
+   }
+  ],
+  "n_pages": 22
+ },
+ "image_gen_04_symmetrie_topizitaet": {
+  "full": [
+   {
+    "task_name": "Aufgabe 1: Strukturen zu Summenformel und Punktgruppe",
+    "pages": [
+     2
+    ]
+   },
+   {
+    "task_name": "Aufgabe 2: Strukturen zu Summenformel und Punktgruppe",
+    "pages": [
+     3
+    ]
+   },
+   {
+    "task_name": "Aufgabe 3: Keilstrichformeln zu Punktgruppen",
+    "pages": [
+     4
+    ]
+   },
+   {
+    "task_name": "Aufgabe 4: Strukturformeln zu Punktgruppen",
+    "pages": [
+     5
+    ]
+   },
+   {
+    "task_name": "Aufgabe 5: Wasserstoffatome mit vorgegebener Topizität einzeichnen",
+    "pages": [
+     6
+    ]
+   },
+   {
+    "task_name": "Aufgabe 6: Wasserstoffatome mit vorgegebener Topizität einzeichnen",
+    "pages": [
+     7
+    ]
+   },
+   {
+    "task_name": "Aufgabe 7: Stereoisomere ohne Stereozentrum zeichnen",
+    "pages": [
+     8
+    ]
+   },
+   {
+    "task_name": "Aufgabe 8: meso-Verbindung als Fischer-Projektion",
+    "pages": [
+     9
+    ]
+   }
+  ],
+  "first_task": [
+   {
+    "task_name": "Aufgabe 1: Strukturen zu Summenformel und Punktgruppe",
+    "pages": [
+     2
+    ]
+   }
+  ],
+  "n_pages": 9
+ },
+ "image_gen_05_konformation_offenkettig": {
+  "full": [
+   {
+    "task_name": "Aufgabe 1: Newman-Projektionen von 2,3-Dimethylpentan",
+    "pages": [
+     2
+    ]
+   },
+   {
+    "task_name": "Aufgabe 2: Newman-Projektionen und Energieprofil",
+    "pages": [
+     3
+    ]
+   },
+   {
+    "task_name": "Aufgabe 3: Rotation einer Isopropylgruppe (Newman)",
+    "pages": [
+     4
+    ]
+   },
+   {
+    "task_name": "Aufgabe 4: Konformere von 2,4-Dimethylpentan",
+    "pages": [
+     5,
+     6
+    ]
+   },
+   {
+    "task_name": "Aufgabe 5: Stabilste Konformere zeichnen",
+    "pages": [
+     7
+    ]
+   },
+   {
+    "task_name": "Aufgabe 6: Rotation in 2-Ethylbutan-1-ol",
+    "pages": [
+     8
+    ]
+   },
+   {
+    "task_name": "Aufgabe 7: Newman-Projektionen höchster und niedrigster Energie",
+    "pages": [
+     9
+    ]
+   },
+   {
+    "task_name": "Aufgabe 8: Newman-Projektionen und Energiediagramm von 2-Methylbutan",
+    "pages": [
+     10
+    ]
+   },
+   {
+    "task_name": "Aufgabe 9: Newman-Projektionen zu vorgegebenen Energien",
+    "pages": [
+     11
+    ]
+   },
+   {
+    "task_name": "Aufgabe 10: Energiediagramme, Newman-Projektionen und Keilstrichformeln",
+    "pages": [
+     12,
+     13
+    ]
+   },
+   {
+    "task_name": "Aufgabe 11: Newman-Projektionen von 2,2-Dimethylpentan",
+    "pages": [
+     14
+    ]
+   },
+   {
+    "task_name": "Aufgabe 12: Newman-Projektionen und Energiediagramm von 2,4-Dimethylpentan",
+    "pages": [
+     15
+    ]
+   }
+  ],
+  "first_task": [
+   {
+    "task_name": "Aufgabe 1: Newman-Projektionen von 2,3-Dimethylpentan",
+    "pages": [
+     2
+    ]
+   }
+  ],
+  "n_pages": 15
+ },
+ "image_gen_06_konformation_ringe": {
+  "full": [
+   {
+    "task_name": "Aufgabe 1: Sterische Wechselwirkungen vermeiden",
+    "pages": [
+     2
+    ]
+   },
+   {
+    "task_name": "Aufgabe 2: Sessel- und Bootkonformere von cis-1,3-Dimethylcyclohexan",
+    "pages": [
+     3,
+     4
+    ]
+   },
+   {
+    "task_name": "Aufgabe 3: all-cis-4-Ethyl-1,2-dimethylcyclohexan",
+    "pages": [
+     5,
+     6
+    ]
+   },
+   {
+    "task_name": "Aufgabe 4: Sesselkonformere und doppelte Newman-Projektionen",
+    "pages": [
+     7,
+     8
+    ]
+   },
+   {
+    "task_name": "Aufgabe 5: Sesselkonformationen und intramolekulare SN2",
+    "pages": [
+     9,
+     10
+    ]
+   },
+   {
+    "task_name": "Aufgabe 6: Di-tert-butylcyclohexane und Ringinversion",
+    "pages": [
+     11,
+     12,
+     13
+    ]
+   },
+   {
+    "task_name": "Aufgabe 7: Boot- und Sesselkonformation mit Newman-Projektion",
+    "pages": [
+     14
+    ]
+   },
+   {
+    "task_name": "Aufgabe 8: Cyclohexan- und Cyclopentankonformere",
+    "pages": [
+     15,
+     16
+    ]
+   },
+   {
+    "task_name": "Aufgabe 9: Methyl-cis-decalin",
+    "pages": [
+     17,
+     18,
+     19
+    ]
+   },
+   {
+    "task_name": "Aufgabe 10: Sesselkonformationen der Diastereomere",
+    "pages": [
+     20,
+     21
+    ]
+   },
+   {
+    "task_name": "Aufgabe 11: Sesselkonformationen",
+    "pages": [
+     22
+    ]
+   },
+   {
+    "task_name": "Aufgabe 12: Sesselkonformation ↔ Keilstrichformel",
+    "pages": [
+     23
+    ]
+   },
+   {
+    "task_name": "Aufgabe 13: Galactose, Cholsäure und trisubstituierte Cyclohexane",
+    "pages": [
+     24,
+     25
+    ]
+   },
+   {
+    "task_name": "Aufgabe 14: Sessel ↔ Keilstrich, Cyclohexan mit gleichen Konformeranteilen",
+    "pages": [
+     26,
+     27
+    ]
+   },
+   {
+    "task_name": "Aufgabe 15: 2D-Darstellungen in Sesselkonformationen umwandeln",
+    "pages": [
+     28
+    ]
+   },
+   {
+    "task_name": "Aufgabe 16: Ringinversion von Cyclohexan, Newman-Projektionen, Sesselkonformationen",
+    "pages": [
+     29,
+     30,
+     31
+    ]
+   },
+   {
+    "task_name": "Aufgabe 17: Sessel-, Bootkonformation und doppelte Newman-Projektion",
+    "pages": [
+     32,
+     33
+    ]
+   }
+  ],
+  "first_task": [
+   {
+    "task_name": "Aufgabe 1: Sterische Wechselwirkungen vermeiden",
+    "pages": [
+     2
+    ]
+   }
+  ],
+  "n_pages": 33
+ },
+ "image_gen_07_resonanz_aromatizitaet": {
+  "full": [
+   {
+    "task_name": "Aufgabe 1: Hybridisierung und konjugierte Systeme",
+    "pages": [
+     2
+    ]
+   },
+   {
+    "task_name": "Aufgabe 2: Lewis- und Resonanzstrukturen",
+    "pages": [
+     3,
+     4
+    ]
+   },
+   {
+    "task_name": "Aufgabe 3: Hybridorbitale von Aceton",
+    "pages": [
+     5
+    ]
+   },
+   {
+    "task_name": "Aufgabe 4: Aromatische Molekülteile, mesomere Grenzstruktur und Dipolmoment",
+    "pages": [
+     6,
+     7
+    ]
+   },
+   {
+    "task_name": "Aufgabe 5: Aromatische und antiaromatische Systeme einkreisen",
+    "pages": [
+     8
+    ]
+   },
+   {
+    "task_name": "Aufgabe 6: Orbitalmodell von Imidazol und mesomere Grenzstrukturen",
+    "pages": [
+     9
+    ]
+   },
+   {
+    "task_name": "Aufgabe 7: Isolierte und konjugierte Mehrfachbindungssysteme",
+    "pages": [
+     10
+    ]
+   },
+   {
+    "task_name": "Aufgabe 8: Bindungsorbitale, Resonanzstruktur und Dipolmoment des Nitroalkins",
+    "pages": [
+     11
+    ]
+   },
+   {
+    "task_name": "Aufgabe 9: Durch Deprotonierung aromatisch",
+    "pages": [
+     12,
+     13
+    ]
+   },
+   {
+    "task_name": "Aufgabe 10: Protonierte Stickstoffbasen",
+    "pages": [
+     14
+    ]
+   },
+   {
+    "task_name": "Aufgabe 11: Resonanzstrukturen mit freien Elektronenpaaren",
+    "pages": [
+     15
+    ]
+   },
+   {
+    "task_name": "Aufgabe 12: Sauerste Stelle: deprotonierte Produkte",
+    "pages": [
+     16
+    ]
+   },
+   {
+    "task_name": "Aufgabe 13: Durch Deprotonierung aromatisch",
+    "pages": [
+     17
+    ]
+   },
+   {
+    "task_name": "Aufgabe 14: Bindungsorbitale in Vorlage einzeichnen",
+    "pages": [
+     18
+    ]
+   },
+   {
+    "task_name": "Aufgabe 15: Durch Deprotonierung aromatisch",
+    "pages": [
+     19,
+     20
+    ]
+   },
+   {
+    "task_name": "Aufgabe 16: Resonanzstrukturen in vorgegebene Strukturen",
+    "pages": [
+     21
+    ]
+   }
+  ],
+  "first_task": [
+   {
+    "task_name": "Aufgabe 1: Hybridisierung und konjugierte Systeme",
+    "pages": [
+     2
+    ]
+   }
+  ],
+  "n_pages": 21
+ },
+ "image_gen_08_mo_diagramme": {
+  "full": [
+   {
+    "task_name": "Aufgabe 1: π-Molekülorbitale und Elektronenbesetzung",
+    "pages": [
+     2
+    ]
+   },
+   {
+    "task_name": "Aufgabe 2: MO-Diagramm der C=C-Bindung in Ethen",
+    "pages": [
+     3
+    ]
+   },
+   {
+    "task_name": "Aufgabe 3: MO-Diagramm des Hydroxid-Anions",
+    "pages": [
+     4
+    ]
+   },
+   {
+    "task_name": "Aufgabe 4: MO-Diagramm und Lewis-Strukturen von CO",
+    "pages": [
+     5,
+     6
+    ]
+   },
+   {
+    "task_name": "Aufgabe 5: Hückel-Orbitale von Hexatrien und MO-Diagramm von NO",
+    "pages": [
+     7,
+     8
+    ]
+   },
+   {
+    "task_name": "Aufgabe 6: MO-Diagramm von N2+",
+    "pages": [
+     9,
+     10
+    ]
+   },
+   {
+    "task_name": "Aufgabe 7: π-Orbitale des Benzens",
+    "pages": [
+     11
+    ]
+   },
+   {
+    "task_name": "Aufgabe 8: MO-Diagramm und Lewis-Strukturen von CN+",
+    "pages": [
+     12
+    ]
+   },
+   {
+    "task_name": "Aufgabe 9: MO-Diagramm von BeH2",
+    "pages": [
+     13
+    ]
+   },
+   {
+    "task_name": "Aufgabe 10: MO-Diagramm von XH2+",
+    "pages": [
+     14,
+     15
+    ]
+   },
+   {
+    "task_name": "Aufgabe 11: MO-Diagramm von XYn",
+    "pages": [
+     16
+    ]
+   },
+   {
+    "task_name": "Aufgabe 12: π-MOs von Benzol und (verzerrtem) Cyclobutadien",
+    "pages": [
+     17
+    ]
+   },
+   {
+    "task_name": "Aufgabe 13: Hückel-MOs von Butadien und Cyclobutadien",
+    "pages": [
+     18
+    ]
+   },
+   {
+    "task_name": "Aufgabe 14: π-Orbitale des Cyclopentadienylanions",
+    "pages": [
+     19
+    ]
+   }
+  ],
+  "first_task": [
+   {
+    "task_name": "Aufgabe 1: π-Molekülorbitale und Elektronenbesetzung",
+    "pages": [
+     2
+    ]
+   }
+  ],
+  "n_pages": 19
+ },
+ "image_gen_09_thermochemie_kinetik": {
+  "full": [
+   {
+    "task_name": "Aufgabe 1: Energiediagramm einer Reaktion",
+    "pages": [
+     2
+    ]
+   },
+   {
+    "task_name": "Aufgabe 2: Qualitatives Reaktionsprofil",
+    "pages": [
+     3
+    ]
+   },
+   {
+    "task_name": "Aufgabe 3: Energiediagramm der Prolin-katalysierten Reaktion",
+    "pages": [
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "task_name": "Aufgabe 4: Reaktionsdiagramm mit Aktivierungsenergien",
+    "pages": [
+     7
+    ]
+   },
+   {
+    "task_name": "Aufgabe 5: Energieprofil der (nicht-)katalysierten Ozonzersetzung",
+    "pages": [
+     8
+    ]
+   },
+   {
+    "task_name": "Aufgabe 6: Energiediagramm einer Enzymreaktion",
+    "pages": [
+     9,
+     10
+    ]
+   },
+   {
+    "task_name": "Aufgabe 7: Energiediagramm einer SN1-Reaktion",
+    "pages": [
+     11
+    ]
+   },
+   {
+    "task_name": "Aufgabe 8: Energiediagramm beschriften",
+    "pages": [
+     12
+    ]
+   },
+   {
+    "task_name": "Aufgabe 9: Reaktionsschema beschriften",
+    "pages": [
+     13
+    ]
+   },
+   {
+    "task_name": "Aufgabe 10: Arrhenius-Plot beschriften",
+    "pages": [
+     14
+    ]
+   },
+   {
+    "task_name": "Aufgabe 11: Arrhenius-Auftragung skizzieren",
+    "pages": [
+     15
+    ]
+   },
+   {
+    "task_name": "Aufgabe 12: Maxwell-Verteilung skizzieren",
+    "pages": [
+     16
+    ]
+   },
+   {
+    "task_name": "Aufgabe 13: Homodesmische Reaktionen für Barrelen",
+    "pages": [
+     17,
+     18
+    ]
+   },
+   {
+    "task_name": "Aufgabe 14: Homodesmische Reaktionen für Cyclopropane",
+    "pages": [
+     19
+    ]
+   },
+   {
+    "task_name": "Aufgabe 15: Iso- und homodesmische Reaktionen vervollständigen",
+    "pages": [
+     20
+    ]
+   },
+   {
+    "task_name": "Aufgabe 16: Homodesmische Reaktionen für Hausan und Cyclobutadien",
+    "pages": [
+     21
+    ]
+   },
+   {
+    "task_name": "Aufgabe 17: Homodesmotische Reaktionen für Methano[10]annulene",
+    "pages": [
+     22
+    ]
+   }
+  ],
+  "first_task": [
+   {
+    "task_name": "Aufgabe 1: Energiediagramm einer Reaktion",
+    "pages": [
+     2
+    ]
+   }
+  ],
+  "n_pages": 22
+ }
+}

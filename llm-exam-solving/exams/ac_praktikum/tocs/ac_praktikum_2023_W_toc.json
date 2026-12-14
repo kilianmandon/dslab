@@ -1,0 +1,208 @@
+[
+  {
+    "task_name": "Aufgabe 1 (60 Punkte): Swimming pool water quality: identification of the waterworks via chloride, calcium and ion analyses",
+    "pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 2.0,
+        "rubric_tasks": [
+          "1.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 8.0,
+        "rubric_tasks": [
+          "1.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.f"
+        ]
+      },
+      {
+        "label": "g",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.g"
+        ]
+      },
+      {
+        "label": "h",
+        "points": 8.0,
+        "rubric_tasks": [
+          "1.h"
+        ]
+      },
+      {
+        "label": "i",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.i"
+        ]
+      },
+      {
+        "label": "j",
+        "points": 2.0,
+        "rubric_tasks": [
+          "1.j"
+        ]
+      },
+      {
+        "label": "k",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.k"
+        ]
+      },
+      {
+        "label": "l",
+        "points": 12.0,
+        "rubric_tasks": [
+          "1.l"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 2 (26 Punkte): Hydrangea-blue alum solution: protolysis, pH, aluminium hydroxide solubility and amphoteric behaviour",
+    "pages": [
+      4,
+      5
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 2.0,
+        "rubric_tasks": [
+          "2.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 4.0,
+        "rubric_tasks": [
+          "2.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 6.0,
+        "rubric_tasks": [
+          "2.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 6.0,
+        "rubric_tasks": [
+          "2.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 8.0,
+        "rubric_tasks": [
+          "2.e"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 3 (18 Punkte): Redox reactions in acidic medium and electrolysis versus galvanic cell",
+    "pages": [
+      6
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 10.0,
+        "rubric_tasks": [
+          "3.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 8.0,
+        "rubric_tasks": [
+          "3.b"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 4 (14 Punkte): Gout: solubility and acid-base equilibria of uric acid and sodium urate",
+    "pages": [
+      6,
+      7,
+      8
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 2.0,
+        "rubric_tasks": [
+          "4.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 2.0,
+        "rubric_tasks": [
+          "4.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 2.0,
+        "rubric_tasks": [
+          "4.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 4.0,
+        "rubric_tasks": [
+          "4.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 4.0,
+        "rubric_tasks": [
+          "4.e"
+        ]
+      }
+    ]
+  }
+]

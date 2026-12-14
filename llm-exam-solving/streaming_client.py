@@ -7,8 +7,12 @@ import re
 import threading
 import time
 
+import os
+
 import openai
 import httpx2
+
+from garble import garbled
 
 from rate_limiter import RateLimiter
 from think_splitter import ThinkSplitter
@@ -27,6 +31,24 @@ class CallResult:
     usage: dict|None
     error: str|None
     native_tool_calls: list|None = None
+
+# Per-model cap on simultaneous requests (substring of the model id -> limit), on top of the client's
+# RateLimiter. Gemma on the SwissAI endpoint degenerates into token salad under heavy load.
+MODEL_CONCURRENCY = {'gemma': int(os.environ.get('GEMMA_MAX_CONCURRENT', '4'))}
+_MODEL_SEMAPHORES = {}
+_SEM_LOCK = threading.Lock()
+GARBLE_RETRIES = int(os.environ.get('GARBLE_RETRIES', '3'))
+TRUNCATION_RETRIES = int(os.environ.get('TRUNCATION_RETRIES', '2'))
+NO_TRUNCATION_RETRY = ('Apertus',)
+
+
+def _model_semaphore(model):
+    for key, limit in MODEL_CONCURRENCY.items():
+        if key in model.lower():
+            with _SEM_LOCK:
+                return _MODEL_SEMAPHORES.setdefault(key, threading.BoundedSemaphore(limit))
+    return None
+
 
 class StreamingClient:
     def __init__(self, client):
@@ -47,6 +69,10 @@ class StreamingClient:
 
         kwargs = dict(kwargs)
         extra_body = {**kwargs.pop('extra_body', {}), 'reasoning_effort': config.reasoning_effort}
+        if getattr(config, 'temperature', None) is not None:
+            kwargs.setdefault('temperature', config.temperature)
+        if getattr(config, 'seed', None) is not None:
+            kwargs.setdefault('seed', config.seed)
 
 
         stream = self.client.chat.completions.create(
@@ -222,11 +248,49 @@ class StreamingClient:
 
     def stream_query(self, config, query, thinking_stream=None, response_stream=None, timeout=1e9, stage_name=None, run_log=None, max_attempts=8, **kwargs):
 
-        for attempt in range(max_attempts):
-
+        sem = _model_semaphore(config.model)
+        garble_tries = 0
+        trunc_tries = 0
+        model = config.model
+        attempt = 0
+        while attempt < max_attempts:
+            attempt += 1
             try:
-                with self.rate_limiter:
-                    out = self._query_model(config, query, thinking_stream, response_stream, timeout, stage_name, run_log, **kwargs)
+                if sem:
+                    sem.acquire()
+                try:
+                    with self.rate_limiter:
+                        out = self._query_model(config, query, thinking_stream, response_stream, timeout, stage_name, run_log, **kwargs)
+                finally:
+                    if sem:
+                        sem.release()
+                # stream closed by the server without finish_reason/usage/error (seen after ~330-600 s on the
+                # Kimi and gpt-oss endpoints): the answer is cut off, often empty. Retried, except for models in
+                # NO_TRUNCATION_RETRY (Apertus: a fixed 300 s cap on its endpoint, so a retry cannot help).
+                truncated = (out.finish_reason is None and out.usage is None and not out.error
+                             and not any(m in model for m in NO_TRUNCATION_RETRY))
+                if truncated and trunc_tries < TRUNCATION_RETRIES:
+                    trunc_tries += 1
+                    attempt -= 1
+                    print(f'[{stage_name}] stream cut off after {out.t_end - out.t_start:.0f}s, retry {trunc_tries}/{TRUNCATION_RETRIES}')
+                    if run_log:
+                        run_log.event('truncated_retry', stage_name=stage_name, attempt=trunc_tries,
+                                      seconds=round(out.t_end - out.t_start))
+                    time.sleep(10)
+                    continue
+                if truncated and run_log:
+                    run_log.event('truncated_final', stage_name=stage_name)
+                reason = None if out.error else garbled(out.response, out.thinking)
+                if reason and garble_tries < GARBLE_RETRIES:
+                    garble_tries += 1
+                    attempt -= 1          # a garbled answer does not use up a rate-limit attempt
+                    print(f'[{stage_name}] garbled output ({reason}), retry {garble_tries}/{GARBLE_RETRIES}')
+                    if run_log:
+                        run_log.event('garbled_retry', stage_name=stage_name, attempt=garble_tries, reason=reason)
+                    time.sleep(10 * garble_tries)
+                    continue
+                if reason and run_log:
+                    run_log.event('garbled_final', stage_name=stage_name, reason=reason)
                 return out
             except openai.RateLimitError as e:
                 print(f'[{stage_name}] rate limit error: {e}')

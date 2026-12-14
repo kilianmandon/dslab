@@ -102,7 +102,7 @@ def _render(args) -> dict:
     if solutions:
         sources["solutions"] = solutions
     return write_bundle(draft.model_dump(mode="json"), args.output, sources, args.toolkit,
-                        {"mode": "offline_render", "call_count": 0,
+                        {"mode": "offline_render", "call_count": 0, "exam_has_solutions": bool(args.exam_has_solutions),
                          "draft_filename": args.draft.name, "draft_sha256": hashlib.sha256(draft_bytes).hexdigest()})
 
 

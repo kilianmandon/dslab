@@ -20,6 +20,8 @@ from utils import RunConfig, RunLog
 # Legacy "task" here means a whole problem (1); our task means a subpart (1a).
 from past_exams_rag import load_rag_pack, problem_reference_content
 # END past-exams feature.
+from cheatsheet import problem_cheatsheet_content
+from subpart_retrieval import split_task, subpart_queries
 
 from playwright.sync_api import sync_playwright
 
@@ -152,31 +154,79 @@ def toc_extraction_and_formatting(pdf_pages, client: StreamingClient, config: Ru
 
     
 
-def solve(pages, task, task_idx: int, client: StreamingClient, config: RunConfig, run_log: RunLog, out_dir):
+SUBPART_WORKERS = 8   # parallel subpart calls per problem (problems themselves run 5 in parallel)
+
+
+def subpart_block(label, formatted):
+    """One subpart's formatted answer without the formatter's '### <task>' heading, starting with
+    '**label)**' (the formatter sometimes uses its own label or none)."""
+    lines = formatted.strip().splitlines()
+    while lines and (not lines[0].strip() or lines[0].lstrip().startswith('#')):   # leading headings only
+        lines.pop(0)
+    body = '\n'.join(lines).strip()
+    body = re.sub(r'^\*\*\s*\(?[a-z]\)?[).:]?\s*\*\*\s*', '', body)   # drop a leading **a)** / **(a)**
+    return f"**{label})** {body}"
+
+
+def task_subparts(pages, task):
+    """Per-subpart mode: [{'label', 'text', 'query'}] of a TOC task, or None (solve it whole) when it
+    has fewer than two subparts. Expected labels come from the TOC's 'subparts' (rubric) if present;
+    the text and its pages always come from the exam itself."""
+    expected = [s['label'] for s in task.get('subparts') or []] or None
+    page_texts = [(i, pages[i - 1]['text']) for i in task['pages']]
+    res = split_task(task['task_name'], page_texts, expected)
+    if res is None or len(res['parts']) < 2:
+        return None
+    queries = dict(subpart_queries(task['task_name'], page_texts, expected))
+    return [{'label': p['label'], 'text': p['text'], 'query': queries.get(p['label'], p['text'])} for p in res['parts']]
+
+
+def solve(pages, task, task_idx: int, client: StreamingClient, config: RunConfig, run_log: RunLog, out_dir, subpart=None):
+    """subpart: one item of task_subparts(); then only that subpart is solved, with its own retrieval."""
     task_name = task['task_name']
     task_page_numbers = task['pages']
     task_pages = build_pdf_content(pages, use_images=config.use_images, pages_subset=task_page_numbers)
+    stage_name = f'task_solving_{task_idx:02d}' + (f"_{subpart['label']}" if subpart else '')
 
+    # Retrieval (past exams, cheat sheet): one query per subpart of this problem.
+    if config.past_exam_reference_file or config.cheatsheet_file:
+        if subpart is not None:
+            queries = [(subpart['label'], subpart['query'])]
+        else:
+            queries = subpart_queries(task_name, [(i, pages[i - 1]['text']) for i in task_page_numbers])
     # BEGIN past-exams feature: retrieve older examples for the current problem.
     if config.past_exam_reference_file:
-        query = task_name + '\n' + '\n'.join(item['text'] for item in task_pages if item['type'] == 'text')
         reference, metadata = problem_reference_content(
             config.past_exam_reference_file, config.past_exam_reference_sha256,
-            query, config.past_exam_top_k)
+            queries, config.past_exam_top_k, config.past_exam_per_query,
+            config.past_exam_retriever, config.past_exam_threshold)
         if reference is not None:
             task_pages = [reference] + task_pages
         if run_log is not None:
-            run_log.event('past_exam_rag', stage_name=f'task_solving_{task_idx:02d}', **metadata)
-
+            run_log.event('past_exam_rag', stage_name=stage_name, **metadata)
     # END past-exams feature.
+    # Cheat-sheet feature: prepend the cheat-sheet entries retrieved for the subparts.
+    if config.cheatsheet_file:
+        sheet_content, sheet_meta = problem_cheatsheet_content(config.cheatsheet_file, queries,
+                                                               cap=config.cheatsheet_top_k, per_query=config.cheatsheet_per_query,
+                                                               retriever=config.cheatsheet_retriever,
+                                                               threshold=config.cheatsheet_threshold)
+        if sheet_content is not None:
+            task_pages = [sheet_content] + task_pages
+        if run_log is not None:
+            run_log.event('cheatsheet', stage_name=stage_name, **sheet_meta)
+    if subpart is not None:
+        task_pages = task_pages + [{'type': 'text', 'text': PROMPTS.SUBPART_FOCUS.format(label=subpart['label'], text=subpart['text'])}]
+        task_name = f"{task_name}, only subpart {subpart['label']})"
     messages = PROMPTS.SINGLE_TASK_SOLUTION_REASONING.messages(task_pages, task_name=task_name)
-    stage_name = f'task_solving_{task_idx:02d}'
 
     available_tools = []
     if config.use_coding:
         available_tools.append(ALL_TOOLS["run_python"])
     if config.image_generation:
         available_tools.append(ALL_TOOLS["generate_graphics"])
+    if config.use_chem_image_generation:
+        available_tools.append(ALL_TOOLS["generate_chem_graphics"])
 
     out = query_with_tool_calls_loop(client, config.model, messages, config, available_tools, out_dir, timeout=1200, run_log=run_log, stage_name=stage_name)
 
@@ -186,9 +236,12 @@ def solve(pages, task, task_idx: int, client: StreamingClient, config: RunConfig
     return out
 
 
-def format_answers(solution, task_idx: int, client: StreamingClient, config: RunConfig, run_log: RunLog):
+def format_answers(solution, task_idx: int, client: StreamingClient, config: RunConfig, run_log: RunLog, stage_suffix='',
+                   subpart_label=None):
     messages = PROMPTS.TASK_SOLUTION_FORMATTING.messages(solution=solution)
-    client_response = stream_with_recovery(client, config, messages, f'solution_formatting_{task_idx:02d}', run_log, timeout=1200)
+    if subpart_label is not None:
+        messages[-1]['content'] += PROMPTS.SUBPART_FORMATTING_NOTE.format(label=subpart_label)
+    client_response = stream_with_recovery(client, config, messages, f'solution_formatting_{task_idx:02d}{stage_suffix}', run_log, timeout=1200)
 
     out_results = client_response.response.split('## Final answers')[-1].strip()
 
@@ -280,13 +333,16 @@ def normalize_toc(toc):
     out = []
     for t in toc:
         if isinstance(t, dict):
-            out.append({'task_name': str(t.get('task_name') or t.get('task') or t.get('name') or '?'),
-                        'pages': t.get('pages')})
+            item = {'task_name': str(t.get('task_name') or t.get('task') or t.get('name') or '?'),
+                    'pages': t.get('pages')}
+            if isinstance(t.get('subparts'), list):     # rubric subpart labels (build_tocs_from_rubrics.py)
+                item['subparts'] = t['subparts']
+            out.append(item)
         else:
             out.append({'task_name': str(t), 'pages': None})
     return out
 
-def split_tasks_pipeline(exam_pdf, out_dir, client: StreamingClient, config: RunConfig, run_log: RunLog):
+def split_tasks_pipeline(exam_pdf, out_dir, client: StreamingClient, config: RunConfig, run_log: RunLog, toc=None):
     # BEGIN past-exams feature: verify the input and reject a reference exam as target.
     if config.past_exam_reference_file:
         pack = load_rag_pack(config.past_exam_reference_file, config.past_exam_reference_sha256)
@@ -295,14 +351,60 @@ def split_tasks_pipeline(exam_pdf, out_dir, client: StreamingClient, config: Run
     # END past-exams feature.
     pages = preprocess_pdf(exam_pdf, f'{out_dir}/images')
 
-    toc = toc_extraction_and_formatting(pages, client, config, run_log)
-    toc = normalize_toc(toc)
+    if toc is None:
+        toc = toc_extraction_and_formatting(pages, client, config, run_log)
+        toc = normalize_toc(toc)
+    else:
+        toc = normalize_toc(toc)
+        run_log.event('log', stage_name='toc_result', toc=toc, toc_provided=True)
 
     def solve_single(args):
         task_idx, task = args
         try:
             out_dir_task = f'{out_dir}/task_{task_idx:02d}'
-            solution = solve(pages, task, task_idx, client, config, run_log, out_dir=out_dir_task)
+            units = task_subparts(pages, task) if config.solve_per_subpart else None
+            if units:
+                run_log.event('log', stage_name=f'task_subparts_{task_idx:02d}', labels=[u['label'] for u in units],
+                              expected=[s['label'] for s in task.get('subparts') or []])
+                def solve_unit(unit):
+                    """(raw solution, formatted answer block) of one subpart; (None, None) if solving failed.
+                    Each subpart is formatted on its own: the formatter breaks down on the joined answers
+                    of a long problem (repeated headings, reasoning in between)."""
+                    try:
+                        sol = solve(pages, task, task_idx, client, config, run_log,
+                                    out_dir=f"{out_dir_task}/{unit['label']}", subpart=unit)
+                    except Exception:
+                        run_log.event(kind='task_failed', stage_name=f"task_solving_{task_idx:02d}_{unit['label']}",
+                                      error=f'{traceback.format_exc()}')
+                        return None, None
+                    try:
+                        block = subpart_block(unit['label'], format_answers(sol, task_idx, client, config, run_log,
+                                                                            stage_suffix=f"_{unit['label']}",
+                                                                            subpart_label=unit['label']))
+                    except Exception:
+                        run_log.event(kind='task_failed', stage_name=f"solution_formatting_{task_idx:02d}_{unit['label']}",
+                                      error=f'{traceback.format_exc()}')
+                        block = None
+                    return sol, block
+
+                # Subparts are independent calls (no answer of one is passed to the next), so they run in
+                # parallel; the client's rate limiter keeps the request rate within the API limit.
+                with ThreadPool(min(len(units), SUBPART_WORKERS)) as unit_pool:
+                    results = unit_pool.map(solve_unit, units)
+                if all(sol is None for sol, _ in results):
+                    raise RuntimeError('All subparts failed.')
+                solution = '\n\n'.join(f"### Subpart {unit['label']})\n\n{sol if sol is not None else '(no answer: solving this subpart failed)'}"
+                                       for unit, (sol, _) in zip(units, results))
+                run_log.event('task_solution', stage_name=f'task_solving_{task_idx:02d}', task_name=task['task_name'], solution=solution)
+                heading = task['task_name'].split(':')[0].strip()     # "Aufgabe 2 (34 Punkte)"
+                answers = f"### {heading}\n\n" + '\n\n'.join(
+                    block if block is not None else f"**{unit['label']})** (no answer)"
+                    for unit, (_, block) in zip(units, results))
+                return pdf_formatting_chromium(answers, f'{out_dir}/subtask_pdfs/task_{task_idx:02d}.pdf', task_idx, client, config,
+                                               run_log, f'{out_dir_task}/artifacts')
+            else:
+                solution = solve(pages, task, task_idx, client, config, run_log, out_dir=out_dir_task)
+            run_log.event('task_solution', stage_name=f'task_solving_{task_idx:02d}', task_name=task['task_name'], solution=solution)
             answers = format_answers(solution, task_idx, client, config, run_log)
             pdf = pdf_formatting_chromium(answers, f'{out_dir}/subtask_pdfs/task_{task_idx:02d}.pdf', task_idx, client, config, run_log, f'{out_dir_task}/artifacts')
             return pdf

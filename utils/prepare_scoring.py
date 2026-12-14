@@ -65,6 +65,8 @@ def main():
     ap.add_argument('--exams', nargs='*', help='only prepare these exam names')
     ap.add_argument('--prefix', default='exam_', help="file name prefix in RawExams (default 'exam_')")
     ap.add_argument('--force', action='store_true', help='replace an existing <out>/<exam> folder')
+    ap.add_argument('--only-batches', nargs='*', metavar='PREFIX',
+                    help='only samples whose batch label starts with one of these prefixes')
     args = ap.parse_args()
 
     samples = load_samples(args.dataset / 'samples.jsonl')
@@ -92,6 +94,8 @@ def main():
             continue
         exam = Path(s['exam_pdf']).stem
         if args.exams and exam not in args.exams:
+            continue
+        if args.only_batches and not str(s.get('batch', '')).startswith(tuple(args.only_batches)):
             continue
         todo[exam].append(s)
 

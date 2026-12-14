@@ -1,0 +1,174 @@
+[
+  {
+    "task_name": "Aufgabe 1 (18 Punkte): Neutralization of spilled sulfuric acid with sodium hydrogencarbonate; dilution/titration of hydrochloric acid",
+    "pages": [
+      1,
+      2
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.d"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 2 (34 Punkte): Protolysis of NaCN/HCN, buffer calculations and Ag(CN)2- complex equilibrium",
+    "pages": [
+      2,
+      3,
+      4
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 6.0,
+        "rubric_tasks": [
+          "2.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 4.0,
+        "rubric_tasks": [
+          "2.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 8.0,
+        "rubric_tasks": [
+          "2.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 6.0,
+        "rubric_tasks": [
+          "2.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 10.0,
+        "rubric_tasks": [
+          "2.e"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 3 (32 Punkte): Precipitation titration of a sodium chloride solution with silver nitrate (K2CrO4 indicator)",
+    "pages": [
+      5,
+      6
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 4.0,
+        "rubric_tasks": [
+          "3.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 4.0,
+        "rubric_tasks": [
+          "3.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 14.0,
+        "rubric_tasks": [
+          "3.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 4.0,
+        "rubric_tasks": [
+          "3.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 6.0,
+        "rubric_tasks": [
+          "3.e"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 4 (62 Punkte): Redox potentials, complexation, redox titration curve, half-reactions and chromium detection reactions",
+    "pages": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 6.0,
+        "rubric_tasks": [
+          "4.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 14.0,
+        "rubric_tasks": [
+          "4.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 18.0,
+        "rubric_tasks": [
+          "4.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 16.0,
+        "rubric_tasks": [
+          "4.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 8.0,
+        "rubric_tasks": [
+          "4.e"
+        ]
+      }
+    ]
+  }
+]

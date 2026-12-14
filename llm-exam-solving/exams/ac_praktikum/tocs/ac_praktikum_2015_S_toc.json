@@ -1,0 +1,203 @@
+[
+  {
+    "task_name": "Aufgabe 1 (22 Punkte): Determination of a metal oxide MeO2 by iodometric titration",
+    "pages": [
+      1,
+      2
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 14.0,
+        "rubric_tasks": [
+          "1.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 2.0,
+        "rubric_tasks": [
+          "1.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 2.0,
+        "rubric_tasks": [
+          "1.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.d"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 2 (57 Punkte): Copper(II) nitrate solution, Cu(I)/Cu(II) equilibria and complex chemistry",
+    "pages": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 6.0,
+        "rubric_tasks": [
+          "2.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 4.0,
+        "rubric_tasks": [
+          "2.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 4.0,
+        "rubric_tasks": [
+          "2.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 2.0,
+        "rubric_tasks": [
+          "2.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 4.0,
+        "rubric_tasks": [
+          "2.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 17.0,
+        "rubric_tasks": [
+          "2.f"
+        ]
+      },
+      {
+        "label": "g",
+        "points": 18.0,
+        "rubric_tasks": [
+          "2.g"
+        ]
+      },
+      {
+        "label": "h",
+        "points": 2.0,
+        "rubric_tasks": [
+          "2.h"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 3 (26 Punkte): Titration curve of 0.01 M acetic acid with 0.01 M KOH (pKs = 4.76)",
+    "pages": [
+      5,
+      6,
+      7
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 4.0,
+        "rubric_tasks": [
+          "3.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 2.0,
+        "rubric_tasks": [
+          "3.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 8.0,
+        "rubric_tasks": [
+          "3.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 2.0,
+        "rubric_tasks": [
+          "3.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 4.0,
+        "rubric_tasks": [
+          "3.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 2.0,
+        "rubric_tasks": [
+          "3.f"
+        ]
+      },
+      {
+        "label": "g",
+        "points": 2.0,
+        "rubric_tasks": [
+          "3.g"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 2.0,
+        "rubric_tasks": [
+          "3.f2"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 4 (30 Punkte): Chromium: Thermit reduction and analysis of a razor-blade alloy",
+    "pages": [
+      7,
+      8,
+      9
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 12.0,
+        "rubric_tasks": [
+          "4.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 8.0,
+        "rubric_tasks": [
+          "4.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 10.0,
+        "rubric_tasks": [
+          "4.c"
+        ]
+      }
+    ]
+  }
+]

@@ -10,11 +10,14 @@ from rich.live import Live
 
 @dataclass
 class RunConfig:
+    temperature: float | None = None  # None: server default
+    seed: int | None = None           # None: no seed sent
     reasoning_effort: str = 'high' # this seems to be ignored by the models apart from glm
     use_task_splitting: bool = True
     model: str = None
     use_images: bool = False
     use_coding: bool = False
+    use_chem_image_generation: bool = False
     max_tool_turns: int=7
     native_tool_calls: bool = True
     history_reasoning: str = "native" # "native" for models that support reading the reasoning_content field, else "content"
@@ -23,8 +26,22 @@ class RunConfig:
     # Legacy use_task_splitting above splits problems (1), not our tasks (1a).
     past_exam_reference_file: str | None = None
     past_exam_reference_sha256: str | None = None
-    past_exam_top_k: int = 3
+    past_exam_top_k: int = 3          # total past subparts per problem (round-robin over subpart queries)
+    past_exam_per_query: int = 1
+    past_exam_retriever: str = "bm25"  # "bm25", "qwen" (embedding + reranker gate) or "hybrid" (qwen problem, bm25 subpart)
+    past_exam_threshold: float = 0.5
     # END past-exams feature.
+    # Cheat-sheet feature (cheatsheet.py): optional sheet file and number of retrieved entries.
+    cheatsheet_file: str | None = None
+    cheatsheet_top_k: int = 8         # total entries per problem (round-robin over subpart queries)
+    cheatsheet_per_query: int = 2
+    cheatsheet_retriever: str = "bm25"   # "bm25" or "qwen" (embedding + reranker gate, like the past exams)
+    cheatsheet_threshold: float = 0.5
+
+    # Solve every subpart (a), b), ...) of a problem in its own call, each with the retrieval for that
+    # subpart only; the answers are joined per problem and formatted as before. Subparts come from the
+    # TOC's "subparts" (rubric labels, assisted) when present, else from subtask_splitter alone.
+    solve_per_subpart: bool = False
 
 
 class RunLog:

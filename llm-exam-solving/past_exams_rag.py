@@ -15,10 +15,13 @@ import math
 import os
 from pathlib import Path
 import re
+import threading
 import unicodedata
 
 import pymupdf
 
+from subpart_retrieval import round_robin
+from subtask_splitter import split_problem
 from utils import RunConfig
 
 REFERENCE_EXAMS = tuple(f"ac_praktikum_{year}_{season}"
@@ -42,7 +45,8 @@ _INSTRUCTIONS = (
     "Historical exam questions and supplied master solutions below are selected reference examples. "
     "Solve only the current requested task using its own data; do not copy historical numerical answers. "
     "These are original PDF page texts, not grading criteria. Diagrams and layout are not preserved. "
-    "Shared source pages appear once; source-page labels identify all context for each selected problem."
+    "Each block is one past problem: its introduction and the subparts most similar to the current task, "
+    "each followed by its master solution."
 )
 
 
@@ -63,6 +67,35 @@ def _tokens(text):
     normalized = unicodedata.normalize("NFKC", text).casefold()
     return [word for word in re.findall(r"[^\W_]+", normalized)
             if len(word) > 1 and not word.isdecimal() and word not in _STOPWORDS]
+
+
+class BM25Index:
+    """BM25 (k1=1.2, b=0.75, Lucene's positive IDF) over a fixed list of texts."""
+
+    def __init__(self, texts):
+        self.counts = [Counter(_tokens(text)) for text in texts]
+        self.lengths = [sum(count.values()) for count in self.counts]
+        self.average = (sum(self.lengths) / len(self.lengths)) if self.lengths else 0.0
+
+    def rank(self, query):
+        """[(score, index)] with score > 0, best first (ties by index)."""
+        terms = sorted(set(_tokens(query)))
+        if not terms or not self.counts:
+            return []
+        n = len(self.counts)
+        frequency = {term: sum(term in count for count in self.counts) for term in terms}
+        ranked = []
+        for index, count in enumerate(self.counts):
+            score = 0.0
+            for term in terms:
+                tf = count.get(term, 0)
+                if tf:
+                    idf = math.log(1 + (n - frequency[term] + 0.5) / (frequency[term] + 0.5))
+                    score += idf * tf * (_BM25_K1 + 1) / (tf + _BM25_K1 * (1 - _BM25_B + _BM25_B * self.lengths[index] / (self.average or 1)))
+            if score > 0 and math.isfinite(score):
+                ranked.append((score, index))
+        ranked.sort(key=lambda item: (-item[0], item[1]))
+        return ranked
 
 
 def _problem_text(document, seen=None):
@@ -87,6 +120,8 @@ def validate_rag_pack(pack):
     """Validate a portable index; the caller separately verifies its file hash."""
     if not isinstance(pack, dict) or type(pack.get("schema_version")) is not int or pack["schema_version"] != 1 or pack.get("mode") != "rag_bm25":
         raise ValueError("Expected a version 1 rag_bm25 reference pack")
+    if pack.get("retrieval_unit", "problem") not in ("problem", "subpart"):
+        raise ValueError("RAG retrieval_unit must be 'problem' or 'subpart'")
     ids = pack.get("exam_ids")
     if not isinstance(ids, list) or not ids or ids != [exam for exam in REFERENCE_EXAMS if exam in ids]:
         raise ValueError("RAG exams must be unique, ordered and from the 12 older exams")
@@ -127,6 +162,16 @@ def validate_rag_pack(pack):
             raise ValueError("Invalid shared appendix pages")
         if not isinstance(document.get("search_text"), str) or not document["search_text"].strip():
             raise ValueError("Empty RAG search text")
+        if "subparts" in document:
+            subparts = document["subparts"]
+            if (not isinstance(document.get("intro"), str) or not isinstance(subparts, list) or not subparts or
+                    any(not isinstance(part, dict) or not re.fullmatch(r"[a-z]", str(part.get("label"))) or
+                        type(part.get("page")) is not int or not 1 <= part["page"] <= source["pages"] or
+                        not isinstance(part.get("text"), str) or not part["text"].strip() or
+                        not isinstance(part.get("search_text"), str) or not part["search_text"].strip()
+                        for part in subparts) or
+                    len({part["label"] for part in subparts}) != len(subparts)):
+                raise ValueError(f"Invalid RAG subparts: {document.get('document_id')}")
         for page, text in zip(pages, texts):
             if page_catalog.setdefault((exam, page), text) != text:
                 raise ValueError("Conflicting text for the same RAG source page")
@@ -137,6 +182,10 @@ def validate_rag_pack(pack):
     if type(pack.get("chars")) is not int or pack["chars"] != chars:
         raise ValueError("RAG character count does not match its problem documents")
     return pack
+
+
+def part_list(parts):
+    return [part for part in parts if part["text"].strip()]
 
 
 def build_rag_pack(rubrics_root: Path, count: int = 12):
@@ -208,12 +257,28 @@ def build_rag_pack(rubrics_root: Path, count: int = 12):
             pages = sorted(group["pages"] | set(shared))
             metadata = "\n".join(group["metadata"])
             search = "\n".join([metadata, metadata] + [page_texts[page - 1] for page in sorted(group["pages"])])
-            documents.append({"document_id": f"{exam}/{problem}", "exam_id": exam, "problem_id": problem,
-                              "pages": pages, "shared_pages": shared,
-                              "page_texts": [page_texts[page - 1] or "[No extractable text on this source page; visual content is unavailable.]" for page in pages],
-                              "search_text": search, "source_sha256": source["sha256"], "draft_sha256": draft_sha})
+            document = {"document_id": f"{exam}/{problem}", "exam_id": exam, "problem_id": problem,
+                        "pages": pages, "shared_pages": shared,
+                        "page_texts": [page_texts[page - 1] or "[No extractable text on this source page; visual content is unavailable.]" for page in pages],
+                        "search_text": search, "source_sha256": source["sha256"], "draft_sha256": draft_sha}
+            # Subpart units (question + master answer text), split deterministically from the
+            # combined PDF; the problem stays the unit when its subparts cannot be found.
+            if problem.isdigit():
+                numbers = sorted(int(p) for p in groups if p.isdigit())
+                later = [n for n in numbers if n > int(problem)]
+                split = split_problem(list(enumerate(page_texts, 1)), int(problem), later[0] if later else None,
+                                      all_numbers=numbers)
+                if not split["found_start"]:
+                    split["parts"] = []   # unreliable segment: keep the whole problem as the unit
+                titles = {t.get("task_id", ""): f"{t.get('title', '')}\n{t.get('question', '')}" for t in tasks}
+                if split["parts"]:
+                    document["intro"] = split["intro"]
+                    document["subparts"] = [{"label": part["label"], "page": part["page"], "text": part["text"],
+                                             "search_text": "\n".join([titles.get(f"{problem}.{part['label']}", "")] * 2 + [part["text"]])}
+                                            for part in part_list(split["parts"])]
+            documents.append(document)
         sources.append({**source, "draft_sha256": draft_sha})
-    pack = {"schema_version": 1, "mode": "rag_bm25", "exam_ids": list(selected),
+    pack = {"schema_version": 1, "mode": "rag_bm25", "retrieval_unit": "subpart", "exam_ids": list(selected),
             "sources": sources, "documents": documents,
             "chars": sum(len(_problem_text(document)) for document in documents)}
     return validate_rag_pack(pack)
@@ -240,51 +305,143 @@ def write_rag_pack(pack, path: Path):
     return _sha(data)
 
 
-def retrieve_reference_content(pack, query: str, top_k: int = 3):
-    """Return the highest-scoring complete problem groups, without a size cap."""
+def _units(pack):
+    """Retrieval units: every subpart of a split problem, or the whole problem otherwise."""
+    units = []
+    for d, document in enumerate(pack["documents"]):
+        if document.get("subparts"):
+            units += [(d, k, part["search_text"]) for k, part in enumerate(document["subparts"])]
+        else:
+            units.append((d, None, document["search_text"]))
+    return units
+
+
+_MAX_INTRO_CHARS = 800
+MAX_REFERENCE_CHARS = 6000   # hard cap; lowest-ranked units are dropped first
+
+
+def _render_units(pack, chosen):
+    """chosen: [(document index, subpart index or None)] in retrieval order, grouped by problem."""
+    order, by_doc = [], {}
+    for d, k in chosen:
+        if d not in by_doc:
+            order.append(d)
+            by_doc[d] = []
+        by_doc[d].append(k)
+    blocks = []
+    for d in order:
+        document = pack["documents"][d]
+        if None in by_doc[d] or not document.get("subparts"):
+            blocks.append(_problem_text(document))
+            continue
+        intro = document["intro"]
+        if len(intro) > _MAX_INTRO_CHARS:
+            intro = intro[:_MAX_INTRO_CHARS] + " [...]"
+        lines = [f"=== Historical exam: {document['exam_id']}; problem: {document['problem_id']} (selected subparts) ==="]
+        if intro:
+            lines.append(f"--- Problem introduction ---\n{intro}")
+        for k in sorted(by_doc[d]):
+            part = document["subparts"][k]
+            lines.append(f"--- Subpart {document['problem_id']}{part['label']}) with master solution (page {part['page']}) ---\n{part['label']}) {part['text']}")
+        blocks.append("\n\n".join(lines))
+    return (_INSTRUCTIONS + "\n\n<historical_exam_references>\n" + "\n\n".join(blocks) +
+            "\n</historical_exam_references>")
+
+
+_QWEN = None
+_QWEN_LOCK = threading.Lock()
+
+
+def _qwen():
+    """One Retriever per process (it holds the embedding cache in memory); the lock matters when many
+    solver threads start at once (per-subpart mode), each would otherwise load its own copy."""
+    global _QWEN
+    with _QWEN_LOCK:
+        if _QWEN is None:
+            from gated_retrieval import Retriever
+            _QWEN = Retriever()
+    return _QWEN
+
+
+def retrieve_reference_content(pack, queries, top_k: int = 3, per_query: int = 1, retriever: str = "bm25",
+                               threshold: float = 0.5, n_candidates: int = 8, max_chars: int = MAX_REFERENCE_CHARS):
+    """Subpart-level BM25: one query per subpart of the current problem, merged round-robin.
+
+    queries: [(label, text)] (subpart_retrieval.subpart_queries) or one string. Retrieval units
+    are past subparts (question + master answer); top_k caps the total number of units.
+    retriever "bm25": lexical ranking. "qwen": Qwen3 embedding candidates (n_candidates), reranked
+    by Qwen3-Reranker; only units with relevance >= threshold are used (a subpart may get none).
+    "hybrid": Qwen (same gate) decides which past problems match; within each, BM25 picks the subpart
+    (Qwen alone tends to pick a sibling subpart of the right problem: same scenario, other method)."""
     validate_rag_pack(pack)
-    if not isinstance(query, str) or type(top_k) is not int or top_k < 1:
-        raise ValueError("RAG query must be text and top_k must be a positive integer")
-    query_terms = sorted(set(_tokens(query)))
-    documents = pack["documents"]
-    metadata = {"mode": "rag_bm25", "retrieval_version": "bm25_v2", "k1": _BM25_K1, "b": _BM25_B,
-                "query_sha256": _sha(query.encode("utf-8")),
-                "top_k": top_k, "matching_documents": 0,
-                "selected": [], "characters": 0, "reason": "empty_query"}
-    if not query_terms:
+    if isinstance(queries, str):
+        queries = [("all", queries)]
+    if (not isinstance(queries, list) or not queries or
+            any(not isinstance(q, tuple) or len(q) != 2 or not all(isinstance(x, str) for x in q) for q in queries) or
+            type(top_k) is not int or top_k < 1 or type(per_query) is not int or per_query < 1 or
+            retriever not in ("bm25", "qwen", "hybrid")):
+        raise ValueError("RAG queries must be (label, text) pairs and top_k/per_query positive integers")
+    units = _units(pack)
+    if retriever == "bm25":
+        index = BM25Index([text for _, _, text in units])
+        rank = lambda text: index.rank(text)
+    elif retriever == "qwen":
+        unit_texts = [text for _, _, text in units]
+        rank = lambda text: _qwen().retrieve(text, unit_texts, n_candidates, threshold, n_candidates)
+    else:
+        unit_texts = [text for _, _, text in units]
+        index = BM25Index(unit_texts)
+
+        def rank(text):
+            lexical = {i: score for score, i in index.rank(text)}
+            out, seen = [], set()
+            for score, i in _qwen().retrieve(text, unit_texts, n_candidates, threshold, n_candidates):
+                d = units[i][0]
+                if d in seen:
+                    continue
+                seen.add(d)
+                siblings = [j for j, unit in enumerate(units) if unit[0] == d and lexical.get(j, 0) > 0]
+                out.append((score, max(siblings, key=lambda j: lexical[j]) if siblings else i))
+            return out
+    metadata = {"mode": {"bm25": "rag_bm25", "qwen": "rag_qwen", "hybrid": "rag_hybrid"}[retriever],
+                "retrieval_version": {"bm25": "bm25_subpart_v1", "qwen": "qwen_emb_rerank_subpart_v1",
+                                      "hybrid": "qwen_problem_bm25_subpart_v1"}[retriever],
+                "k1": _BM25_K1, "b": _BM25_B, "threshold": None if retriever == "bm25" else threshold,
+                "query_sha256": _sha("\n\n".join(text for _, text in queries).encode("utf-8")),
+                "queries": [label for label, _ in queries], "top_k": top_k, "per_query": per_query,
+                "units": len(units), "selected": [], "characters": 0}
+    rankings, scores = [], {}
+    for label, text in queries:
+        ranked = rank(text)[:per_query + 10]   # extra depth: fall through to unseen hits
+        rankings.append((label, [i for _, i in ranked]))
+        scores.update({(i, label): score for score, i in ranked})
+    picked = round_robin(rankings, top_k, per_query)
+    chosen = []
+    for i, label in picked:
+        d, k, _ = units[i]
+        document = pack["documents"][d]
+        chosen.append((d, k))
+        metadata["selected"].append({key: document[key] for key in ("document_id", "exam_id", "problem_id", "source_sha256", "draft_sha256")} |
+                                    {"subpart": None if k is None else document["subparts"][k]["label"],
+                                     "for_query": label, "score": scores[(i, label)]})
+    if not chosen:
+        metadata["reason"] = "no_matching_documents"
         return None, metadata
-    counts = [Counter(_tokens(document["search_text"])) for document in documents]
-    lengths = [sum(count.values()) for count in counts]
-    average_length = sum(lengths) / len(lengths)
-    frequency = {term: sum(term in count for count in counts) for term in query_terms}
-    ranked = []
-    for index, count in enumerate(counts):
-        score = 0.0
-        for term in query_terms:
-            tf = count.get(term, 0)
-            if tf:
-                idf = math.log(1 + (len(documents) - frequency[term] + 0.5) / (frequency[term] + 0.5))
-                score += idf * tf * (_BM25_K1 + 1) / (tf + _BM25_K1 * (1 - _BM25_B + _BM25_B * lengths[index] / average_length))
-        if score > 0 and math.isfinite(score):
-            ranked.append((score, index))
-    ranked.sort(key=lambda item: (-item[0], item[1]))
-    metadata["matching_documents"] = len(ranked)
-    selected = []
-    for score, index in ranked[:top_k]:
-        document = documents[index]
-        selected.append(document)
-        metadata["selected"].append({key: document[key] for key in
-                                     ("document_id", "exam_id", "problem_id", "pages", "shared_pages", "source_sha256", "draft_sha256")} | {"score": score})
-    text = _render(selected) if selected else ""
-    metadata["reason"] = "selected" if selected else "no_matching_documents"
+    text = _render_units(pack, chosen)
+    while len(text) > max_chars and len(chosen) > 1:
+        chosen.pop()
+        metadata["selected"].pop()
+        text = _render_units(pack, chosen)
+    metadata["reason"] = "selected"
     metadata["characters"] = len(text)
-    return ({"type": "text", "text": text} if selected else None), metadata
+    return {"type": "text", "text": text}, metadata
 
 
-def problem_reference_content(path, expected_sha256, query, top_k=3):
+def problem_reference_content(path, expected_sha256, queries, top_k=3, per_query=1, retriever="bm25", threshold=0.5):
     """Load the verified corpus and return context plus source/retrieval metadata."""
     pack = load_rag_pack(path, expected_sha256)
-    content, metadata = retrieve_reference_content(pack, query, top_k=top_k)
+    content, metadata = retrieve_reference_content(pack, queries, top_k=top_k, per_query=per_query,
+                                                   retriever=retriever, threshold=threshold)
     return content, {"exam_ids": pack["exam_ids"], "sha256": expected_sha256, **metadata}
 
 
@@ -313,7 +470,12 @@ def main(argv=None):
     run.add_argument("--name", required=True, help="New output folder name under llm-exam-solving/out.")
     run.add_argument("--pack", type=Path, default=RAG_DIR / "rag-12.json", help="RAG pack; default: out/ac_praktikum/rag-12.json.")
     run.add_argument("--repeats", type=positive_integer, default=1)
-    run.add_argument("--top-k", type=positive_integer, default=3)
+    run.add_argument("--top-k", type=positive_integer, default=3, help="Past subparts per problem in total (default 3).")
+    run.add_argument("--retriever", choices=("bm25", "qwen", "hybrid"), default="bm25",
+                     help="bm25 (lexical), qwen (embedding candidates + reranker gate) or hybrid (qwen picks the problem, bm25 the subpart)")
+    run.add_argument("--threshold", type=float, default=0.5, help="reranker gate for --retriever qwen")
+    run.add_argument("--no-toc", action="store_true", help="let the model extract the TOC instead of using exams/ac_praktikum/tocs/")
+    run.add_argument("--per-subpart", action="store_true", help="solve every subpart in its own call (RunConfig.solve_per_subpart)")
     run.add_argument("--use-images", action="store_true")
     run.add_argument("--use-coding", action="store_true")
     run.add_argument("--image-generation", action="store_true")
@@ -340,9 +502,11 @@ def main(argv=None):
     pack_path = args.pack.resolve()
     digest = hashlib.sha256(pack_path.read_bytes()).hexdigest()
     mode = load_rag_pack(pack_path, digest)["mode"]
-    pdfs, names = [], []
+    pdfs, names, tocs = [], [], []
     for repeat in range(1, args.repeats + 1):
         for exam in args.exam:
+            toc_path = SOLVER_DIR / "exams/ac_praktikum/tocs" / f"{exam}_toc.json"
+            tocs.append(None if args.no_toc else json.loads(toc_path.read_text(encoding="utf-8")))
             pdf = SOLVER_DIR / "exams/ac_praktikum" / f"{exam}.pdf"
             if not pdf.is_file():
                 raise FileNotFoundError(pdf)
@@ -359,7 +523,9 @@ def main(argv=None):
                            native_tool_calls=args.model in NATIVE_TOOL_MODELS,
                            history_reasoning="native" if args.model in NATIVE_REASONING_MODELS else "content",
                            past_exam_reference_file=str(pack_path),
-                           past_exam_reference_sha256=digest, past_exam_top_k=args.top_k)
+                           past_exam_reference_sha256=digest, past_exam_top_k=args.top_k,
+                           past_exam_retriever=args.retriever, past_exam_threshold=args.threshold,
+                           solve_per_subpart=args.per_subpart)
         if args.dry_run:
             print(json.dumps({"mode": mode, "config": asdict(config),
                               "outputs": [str(RESULTS_DIR / name) for name in names]}, indent=2))
@@ -373,8 +539,12 @@ def main(argv=None):
             raise ValueError("Set SWISSAI_RESEARCH_API_KEY in the environment or an existing .env file.")
         with openai.Client(api_key=os.environ["SWISSAI_RESEARCH_API_KEY"],
                            base_url="https://api.swissai.svc.cscs.ch/v1", max_retries=0) as api:
-            solve_all(StreamingClient(api), [args.model] * len(names), pdfs, names,
-                      [replace(config) for _ in names])
+            client = StreamingClient(api)
+            if args.retriever in ("qwen", "hybrid"):     # retrieval calls share the solver's request budget
+                from gated_retrieval import use_rate_limiter
+                use_rate_limiter(client.rate_limiter)
+            solve_all(client, [args.model] * len(names), pdfs, names,
+                      [replace(config) for _ in names], tocs)
         return 0
     finally:
         os.chdir(previous_directory)

@@ -1,0 +1,187 @@
+[
+  {
+    "task_name": "Aufgabe 1 (146 Punkte): Gas balloon, iron scrap and sulfuric acid, corrosion of iron, thermite and blast furnace reactions, iron protection, Fe(OH)3 solubility",
+    "pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 16.0,
+        "rubric_tasks": [
+          "1.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 2.0,
+        "rubric_tasks": [
+          "1.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 18.0,
+        "rubric_tasks": [
+          "1.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 36.0,
+        "rubric_tasks": [
+          "1.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 50.0,
+        "rubric_tasks": [
+          "1.e"
+        ]
+      },
+      {
+        "label": "f",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.f"
+        ]
+      },
+      {
+        "label": "g",
+        "points": 8.0,
+        "rubric_tasks": [
+          "1.g"
+        ]
+      },
+      {
+        "label": "h",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.h"
+        ]
+      },
+      {
+        "label": "i",
+        "points": 6.0,
+        "rubric_tasks": [
+          "1.i"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 2 (28 Punkte): Determination of copper (KI reaction, thiosulfate titration) and copper(II) chloride complex ions",
+    "pages": [
+      6
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 6.0,
+        "rubric_tasks": [
+          "2.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 4.0,
+        "rubric_tasks": [
+          "2.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 2.0,
+        "rubric_tasks": [
+          "2.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 8.0,
+        "rubric_tasks": [
+          "2.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 8.0,
+        "rubric_tasks": [
+          "2.e"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 3 (24 Punkte): Nickel complex equilibria: chelate effect and NiS precipitation",
+    "pages": [
+      7
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 12.0,
+        "rubric_tasks": [
+          "3.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 12.0,
+        "rubric_tasks": [
+          "3.b"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 4 (22 Punkte): Titration of a weak acid (0.1 M acetic acid) with a strong base (0.1 M KOH)",
+    "pages": [
+      8,
+      9,
+      10
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 6.0,
+        "rubric_tasks": [
+          "4.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 6.0,
+        "rubric_tasks": [
+          "4.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 6.0,
+        "rubric_tasks": [
+          "4.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 2.0,
+        "rubric_tasks": [
+          "4.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 2.0,
+        "rubric_tasks": [
+          "4.e"
+        ]
+      }
+    ]
+  }
+]

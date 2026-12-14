@@ -1,0 +1,109 @@
+[
+  {
+    "task_name": "Aufgabe 1 (50 Punkte): Precipitates and complex formation; complexometric titration; redox potential; qualitative analysis",
+    "pages": [
+      1,
+      2,
+      3
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 18.0,
+        "rubric_tasks": [
+          "1.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 8.0,
+        "rubric_tasks": [
+          "1.b"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 4.0,
+        "rubric_tasks": [
+          "1.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 10.0,
+        "rubric_tasks": [
+          "1.d"
+        ]
+      },
+      {
+        "label": "e",
+        "points": 10.0,
+        "rubric_tasks": [
+          "1.e"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 2 (38 Punkte): From past assessments: buffer pH, redox balancing, conductivity, ΔG° of dichromate reduction",
+    "pages": [
+      3,
+      4
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 12.0,
+        "rubric_tasks": [
+          "2.a.i",
+          "2.a.ii"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 12.0,
+        "rubric_tasks": [
+          "2.b.i",
+          "2.b.ii"
+        ]
+      },
+      {
+        "label": "c",
+        "points": 6.0,
+        "rubric_tasks": [
+          "2.c"
+        ]
+      },
+      {
+        "label": "d",
+        "points": 8.0,
+        "rubric_tasks": [
+          "2.d"
+        ]
+      }
+    ]
+  },
+  {
+    "task_name": "Aufgabe 3 (15 Punkte): From Moodle: SCR/AdBlue NOx removal and the spectrochemical series",
+    "pages": [
+      5,
+      6
+    ],
+    "subparts": [
+      {
+        "label": "a",
+        "points": 10.0,
+        "rubric_tasks": [
+          "3.a"
+        ]
+      },
+      {
+        "label": "b",
+        "points": 5.0,
+        "rubric_tasks": [
+          "3.b"
+        ]
+      }
+    ]
+  }
+]

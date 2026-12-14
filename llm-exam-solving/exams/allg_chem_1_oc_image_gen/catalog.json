@@ -1,0 +1,5292 @@
+[
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 1,
+  "title": "Strukturformeln inkl. Fischer-Projektion",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2005_S.pdf",
+  "source_ref": "Aufgabe 1.2",
+  "drawing_types": [
+   "name2struct",
+   "fischer"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2005_S.pdf",
+    "page": 2,
+    "y_range_pt": [
+     42.7,
+     814.0
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2005_S_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 2,
+    "y_range_pt": [
+     44.0,
+     814.0
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 2,
+  "title": "Strukturformeln mit Stereochemie",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2005_W.pdf",
+  "source_ref": "Aufgabe 1.2",
+  "drawing_types": [
+   "name2struct",
+   "stereo_wedge",
+   "polycyclic"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2005_W.pdf",
+    "page": 1,
+    "y_range_pt": [
+     451.1,
+     814.0
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2005_W_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 1,
+    "y_range_pt": [
+     445.1,
+     814.0
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 3,
+  "title": "Strukturformeln (Polycyclus, Pyrrol, Allen)",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+  "source_ref": "Aufgabe 1.2",
+  "drawing_types": [
+   "name2struct",
+   "polycyclic",
+   "axial_chirality"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+    "page": 3,
+    "y_range_pt": [
+     28.0,
+     745.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2009_S_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 3,
+    "y_range_pt": [
+     28.7,
+     743.1
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 4,
+  "title": "Strukturformel aus Namen (Wahlaufgabe)",
+  "points": 3,
+  "source_pdf": "allg_chem_1_oc_2015_S.pdf",
+  "source_ref": "Aufgabe 1.4",
+  "drawing_types": [
+   "name2struct"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2015_S.pdf",
+    "page": 3,
+    "y_range_pt": [
+     361.3,
+     703.3
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2015_S_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 3,
+    "y_range_pt": [
+     318.2,
+     562.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 5,
+  "title": "Strukturformeln aus IUPAC-Namen",
+  "points": 8,
+  "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+  "source_ref": "Aufgabe 1.2",
+  "drawing_types": [
+   "name2struct",
+   "stereo_wedge",
+   "polycyclic"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+    "page": 3,
+    "y_range_pt": [
+     229.8,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2019_S_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 3,
+    "y_range_pt": [
+     234.0,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 6,
+  "title": "Strukturformeln aus IUPAC-Namen",
+  "points": 8,
+  "source_pdf": "allg_chem_1_oc_2019_W.pdf",
+  "source_ref": "Aufgabe 1.2",
+  "drawing_types": [
+   "name2struct",
+   "stereo_wedge"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2019_W.pdf",
+    "page": 3,
+    "y_range_pt": [
+     229.8,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2019_W_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 3,
+    "y_range_pt": [
+     258.5,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 7,
+  "title": "Strukturformeln aus IUPAC-Namen",
+  "points": 8,
+  "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+  "source_ref": "Aufgabe 1.3",
+  "drawing_types": [
+   "name2struct",
+   "stereo_wedge"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+    "page": 3,
+    "y_range_pt": [
+     31.5,
+     484.1
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2020_S_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 3,
+    "y_range_pt": [
+     50.2,
+     482.3
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 8,
+  "title": "Strukturformeln aus IUPAC-Namen",
+  "points": 8,
+  "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+  "source_ref": "Aufgabe 1.2",
+  "drawing_types": [
+   "name2struct",
+   "stereo_wedge",
+   "spiro"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+    "page": 3,
+    "y_range_pt": [
+     31.5,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2020_W_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 3,
+    "y_range_pt": [
+     50.3,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 9,
+  "title": "Strukturformeln substituierter Phenethylamine",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2021_S.pdf",
+  "source_ref": "Teil 3, B. Nomenklatur",
+  "drawing_types": [
+   "name2struct"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2021_S.pdf",
+    "page": 13,
+    "y_range_pt": [
+     28.0,
+     778.9
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2021_S_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 13,
+    "y_range_pt": [
+     64.8,
+     778.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 10,
+  "title": "Strukturformeln aus IUPAC-Namen",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2021_W.pdf",
+  "source_ref": "Aufgabe 1.2",
+  "drawing_types": [
+   "name2struct",
+   "stereo_wedge"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2021_W.pdf",
+    "page": 3,
+    "y_range_pt": [
+     28.0,
+     792.8
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2021_W_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 3,
+    "y_range_pt": [
+     35.6,
+     792.8
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 11,
+  "title": "Strukturformeln aus IUPAC-Namen",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2022_S.pdf",
+  "source_ref": "Aufgabe 1.2",
+  "drawing_types": [
+   "name2struct",
+   "polycyclic"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2022_S.pdf",
+    "page": 4,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2022_S_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 4,
+    "y_range_pt": [
+     29.2,
+     788.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 12,
+  "title": "Strukturformeln aus IUPAC-Namen",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2022_W.pdf",
+  "source_ref": "Aufgabe 1.2",
+  "drawing_types": [
+   "name2struct",
+   "stereo_wedge"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2022_W.pdf",
+    "page": 3,
+    "y_range_pt": [
+     28.0,
+     791.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2022_W_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 3,
+    "y_range_pt": [
+     29.2,
+     788.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 13,
+  "title": "Heterocyclen und funktionalisierte Verbindungen",
+  "points": 16,
+  "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+  "source_ref": "Aufgabe 1.2",
+  "drawing_types": [
+   "name2struct",
+   "heterocycle"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+    "page": 5,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_S_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 5,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 14,
+  "title": "Heterocyclen und funktionalisierte Verbindungen",
+  "points": 16,
+  "source_pdf": "allg_chem_1_oc_2023_W.pdf",
+  "source_ref": "Aufgabe 1.2",
+  "drawing_types": [
+   "name2struct",
+   "heterocycle"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_W.pdf",
+    "page": 4,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_W_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 4,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 15,
+  "title": "Heterocyclen und funktionalisierte Verbindungen",
+  "points": 11,
+  "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+  "source_ref": "Aufgabe 1.2",
+  "drawing_types": [
+   "name2struct",
+   "heterocycle"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+    "page": 4,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_S_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 4,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 16,
+  "title": "Heterocyclen und funktionalisierte Verbindungen",
+  "points": 16,
+  "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+  "source_ref": "Aufgabe 1.2",
+  "drawing_types": [
+   "name2struct",
+   "heterocycle"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+    "page": 5,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_W_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 5,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 17,
+  "title": "Nomenklatur komplexer Verbindungen",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+  "source_ref": "Aufgabe 1.2",
+  "drawing_types": [
+   "name2struct",
+   "polycyclic"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+    "page": 5,
+    "y_range_pt": [
+     288.0,
+     791.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2025_S_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 5,
+    "y_range_pt": [
+     408.0,
+     791.5
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_01_strukturformeln.pdf",
+  "task": 18,
+  "title": "Verzweigte Verbindungen",
+  "points": 2,
+  "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+  "source_ref": "Aufgabe 1.2",
+  "drawing_types": [
+   "name2struct"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+    "page": 3,
+    "y_range_pt": [
+     491.7,
+     739.7
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2026_W_solution.pdf",
+  "solution_exam": "image_gen_01_strukturformeln_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 3,
+    "y_range_pt": [
+     492.1,
+     739.7
+    ]
+   },
+   {
+    "page": 4,
+    "y_range_pt": [
+     52.8,
+     82.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_02_isomere_funktionelle_gruppen.pdf",
+  "task": 1,
+  "title": "Isomere von C4H5Br",
+  "points": 13,
+  "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+  "source_ref": "Aufgabe 1.1",
+  "drawing_types": [
+   "isomer_enum",
+   "hybrid_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+    "page": 3,
+    "y_range_pt": [
+     67.9,
+     791.4
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+    "page": 4,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_S_solution.pdf",
+  "solution_exam": "image_gen_02_isomere_funktionelle_gruppen_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 3,
+    "y_range_pt": [
+     67.9,
+     314.8
+    ]
+   },
+   {
+    "page": 3,
+    "y_range_pt": [
+     302.8,
+     791.4
+    ]
+   },
+   {
+    "page": 4,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_02_isomere_funktionelle_gruppen.pdf",
+  "task": 2,
+  "title": "Isomere von C5H8",
+  "points": 13,
+  "source_pdf": "allg_chem_1_oc_2023_W.pdf",
+  "source_ref": "Aufgabe 1.1",
+  "drawing_types": [
+   "isomer_enum",
+   "hybrid_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_W.pdf",
+    "page": 2,
+    "y_range_pt": [
+     67.9,
+     791.4
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2023_W.pdf",
+    "page": 3,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_W_solution.pdf",
+  "solution_exam": "image_gen_02_isomere_funktionelle_gruppen_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 2,
+    "y_range_pt": [
+     67.9,
+     314.8
+    ]
+   },
+   {
+    "page": 2,
+    "y_range_pt": [
+     302.8,
+     791.4
+    ]
+   },
+   {
+    "page": 3,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_02_isomere_funktionelle_gruppen.pdf",
+  "task": 3,
+  "title": "Nitrile C4H3N",
+  "points": 10,
+  "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+  "source_ref": "Aufgabe 1.1",
+  "drawing_types": [
+   "isomer_enum",
+   "hybrid_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+    "page": 2,
+    "y_range_pt": [
+     67.9,
+     791.4
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+    "page": 3,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_S_solution.pdf",
+  "solution_exam": "image_gen_02_isomere_funktionelle_gruppen_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 2,
+    "y_range_pt": [
+     67.9,
+     390.0
+    ]
+   },
+   {
+    "page": 2,
+    "y_range_pt": [
+     378.0,
+     791.4
+    ]
+   },
+   {
+    "page": 3,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_02_isomere_funktionelle_gruppen.pdf",
+  "task": 4,
+  "title": "Phenyl-haltige Isomere von C9H8",
+  "points": 16,
+  "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+  "source_ref": "Aufgabe 1.1",
+  "drawing_types": [
+   "isomer_enum",
+   "hybrid_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+    "page": 3,
+    "y_range_pt": [
+     67.9,
+     791.4
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+    "page": 4,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_W_solution.pdf",
+  "solution_exam": "image_gen_02_isomere_funktionelle_gruppen_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 3,
+    "y_range_pt": [
+     67.9,
+     358.4
+    ]
+   },
+   {
+    "page": 3,
+    "y_range_pt": [
+     346.4,
+     791.4
+    ]
+   },
+   {
+    "page": 4,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_02_isomere_funktionelle_gruppen.pdf",
+  "task": 5,
+  "title": "Stickstoff-haltige Isomere von C3H5NO",
+  "points": 34,
+  "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+  "source_ref": "Aufgabe 1.1",
+  "drawing_types": [
+   "isomer_enum",
+   "hybrid_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+    "page": 3,
+    "y_range_pt": [
+     95.7,
+     791.5
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+    "page": 4,
+    "y_range_pt": [
+     52.8,
+     791.5
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+    "page": 5,
+    "y_range_pt": [
+     52.8,
+     300.0
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2025_S_solution.pdf",
+  "solution_exam": "image_gen_02_isomere_funktionelle_gruppen_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 3,
+    "y_range_pt": [
+     95.7,
+     382.5
+    ]
+   },
+   {
+    "page": 3,
+    "y_range_pt": [
+     370.5,
+     601.6
+    ]
+   },
+   {
+    "page": 3,
+    "y_range_pt": [
+     370.5,
+     791.5
+    ]
+   },
+   {
+    "page": 4,
+    "y_range_pt": [
+     52.8,
+     791.5
+    ]
+   },
+   {
+    "page": 5,
+    "y_range_pt": [
+     52.8,
+     420.0
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_02_isomere_funktionelle_gruppen.pdf",
+  "task": 6,
+  "title": "Bicyclische Isomere von C7H10O2 und funktionalisierte Verbindungen",
+  "points": 34,
+  "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+  "source_ref": "Aufgaben 1.1 und 1.2",
+  "drawing_types": [
+   "isomer_enum",
+   "name2struct",
+   "hybrid_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+    "page": 3,
+    "y_range_pt": [
+     95.7,
+     791.5
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+    "page": 4,
+    "y_range_pt": [
+     52.8,
+     791.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2025_W_solution.pdf",
+  "solution_exam": "image_gen_02_isomere_funktionelle_gruppen_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 3,
+    "y_range_pt": [
+     95.7,
+     791.5
+    ]
+   },
+   {
+    "page": 4,
+    "y_range_pt": [
+     72.7,
+     791.5
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_02_isomere_funktionelle_gruppen.pdf",
+  "task": 7,
+  "title": "Molekül mit vorgegebenen Eigenschaften entwerfen",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2010_S.pdf",
+  "source_ref": "Aufgabe 4.3",
+  "drawing_types": [
+   "design_struct"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2010_S.pdf",
+    "page": 13,
+    "y_range_pt": [
+     28.0,
+     732.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2010_S_solution.pdf",
+  "solution_exam": "image_gen_02_isomere_funktionelle_gruppen_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 13,
+    "y_range_pt": [
+     28.7,
+     732.5
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_02_isomere_funktionelle_gruppen.pdf",
+  "task": 8,
+  "title": "Funktionelle Gruppen benennen und umkreisen",
+  "points": 10,
+  "source_pdf": "allg_chem_1_oc_2015_S.pdf",
+  "source_ref": "Aufgaben 1.1 und 1.2",
+  "drawing_types": [
+   "annotate_circle"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2015_S.pdf",
+    "page": 2,
+    "y_range_pt": [
+     28.0,
+     792.2
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2015_S_solution.pdf",
+  "solution_exam": "image_gen_02_isomere_funktionelle_gruppen_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 2,
+    "y_range_pt": [
+     55.4,
+     778.8
+    ]
+   },
+   {
+    "page": 3,
+    "y_range_pt": [
+     28.0,
+     71.8
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_02_isomere_funktionelle_gruppen.pdf",
+  "task": 9,
+  "title": "Funktionelle Gruppen markieren",
+  "points": 8,
+  "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+  "source_ref": "Aufgabe 3.1",
+  "drawing_types": [
+   "annotate_circle"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+    "page": 7,
+    "y_range_pt": [
+     52.8,
+     654.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2026_W_solution.pdf",
+  "solution_exam": "image_gen_02_isomere_funktionelle_gruppen_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 7,
+    "y_range_pt": [
+     52.8,
+     648.5
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_02_isomere_funktionelle_gruppen.pdf",
+  "task": 10,
+  "title": "Produkte von SN1-/SN2-Reaktionen",
+  "points": 8,
+  "source_pdf": "allg_chem_1_oc_2015_S.pdf",
+  "source_ref": "Aufgabe 6.1",
+  "drawing_types": [
+   "reaction_product",
+   "stereo_wedge"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2015_S.pdf",
+    "page": 13,
+    "y_range_pt": [
+     28.0,
+     419.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2015_S_solution.pdf",
+  "solution_exam": "image_gen_02_isomere_funktionelle_gruppen_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 13,
+    "y_range_pt": [
+     56.8,
+     397.7
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 1,
+  "title": "Fischer-Projektion der Altrose",
+  "points": 3,
+  "source_pdf": "allg_chem_1_oc_2005_W.pdf",
+  "source_ref": "Aufgabe 3.2 f)",
+  "drawing_types": [
+   "fischer",
+   "annotate_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2005_W.pdf",
+    "page": 5,
+    "y_range_pt": [
+     402.5,
+     814.0
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2005_W_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 5,
+    "y_range_pt": [
+     411.5,
+     814.0
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 2,
+  "title": "Keilstrichformel ↔ Fischer-Projektion, Zucker",
+  "points": 12,
+  "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+  "source_ref": "Aufgaben 2.4–2.6",
+  "drawing_types": [
+   "fischer",
+   "stereo_wedge",
+   "annotate_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+    "page": 7,
+    "y_range_pt": [
+     28.0,
+     745.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2009_S_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 7,
+    "y_range_pt": [
+     28.7,
+     743.1
+    ]
+   },
+   {
+    "page": 8,
+    "y_range_pt": [
+     28.0,
+     743.1
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 3,
+  "title": "Stereozentren, Chiralitätsachsen und -ebenen kennzeichnen",
+  "points": 9,
+  "source_pdf": "allg_chem_1_oc_2010_S.pdf",
+  "source_ref": "Aufgabe 2.3",
+  "drawing_types": [
+   "annotate_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2010_S.pdf",
+    "page": 8,
+    "y_range_pt": [
+     28.0,
+     764.0
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2010_S_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 8,
+    "y_range_pt": [
+     28.8,
+     764.0
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 4,
+  "title": "Stereozentren in Rifamycin SV markieren",
+  "points": 8,
+  "source_pdf": "allg_chem_1_oc_2015_S.pdf",
+  "source_ref": "Aufgabe 2.2",
+  "drawing_types": [
+   "annotate_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2015_S.pdf",
+    "page": 4,
+    "y_range_pt": [
+     405.2,
+     792.2
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2015_S_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 4,
+    "y_range_pt": [
+     405.2,
+     778.8
+    ]
+   },
+   {
+    "page": 5,
+    "y_range_pt": [
+     28.0,
+     85.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 5,
+  "title": "Altrose: Konfigurationen und Fischer-Projektionen",
+  "points": 5,
+  "source_pdf": "allg_chem_1_oc_2019_W.pdf",
+  "source_ref": "Aufgaben 2.3–2.4",
+  "drawing_types": [
+   "fischer",
+   "annotate_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2019_W.pdf",
+    "page": 5,
+    "y_range_pt": [
+     328.1,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2019_W_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 5,
+    "y_range_pt": [
+     355.9,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 6,
+  "title": "Stereodeskriptoren kennzeichnen",
+  "points": 2,
+  "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+  "source_ref": "Aufgabe 2.2",
+  "drawing_types": [
+   "annotate_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+    "page": 5,
+    "y_range_pt": [
+     28.0,
+     369.1
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2020_S_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 5,
+    "y_range_pt": [
+     35.6,
+     425.3
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 7,
+  "title": "Kiliani-Fischer-Synthese ausgehend von D-Lyxose",
+  "points": 7,
+  "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+  "source_ref": "Aufgabe 2.4",
+  "drawing_types": [
+   "fischer",
+   "stereo_wedge",
+   "reaction_scheme"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+    "page": 6,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2020_S_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 6,
+    "y_range_pt": [
+     50.2,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 8,
+  "title": "Kiliani-Fischer-Synthese ausgehend von D-Ribose",
+  "points": 7,
+  "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+  "source_ref": "Aufgabe 2.3",
+  "drawing_types": [
+   "fischer",
+   "stereo_wedge",
+   "reaction_scheme"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+    "page": 6,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2020_W_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 6,
+    "y_range_pt": [
+     35.6,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 9,
+  "title": "Fischer-Projektionen der offenkettigen Zucker",
+  "points": 10,
+  "source_pdf": "allg_chem_1_oc_2021_S.pdf",
+  "source_ref": "Teil 1, Q3",
+  "drawing_types": [
+   "fischer"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2021_S.pdf",
+    "page": 2,
+    "y_range_pt": [
+     28.0,
+     422.6
+    ],
+    "context_only": true
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2021_S.pdf",
+    "page": 3,
+    "y_range_pt": [
+     28.0,
+     778.9
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2021_S_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 2,
+    "y_range_pt": [
+     58.9,
+     422.6
+    ]
+   },
+   {
+    "page": 3,
+    "y_range_pt": [
+     58.5,
+     778.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 10,
+  "title": "Reduktion der D-Tagatose",
+  "points": 7.5,
+  "source_pdf": "allg_chem_1_oc_2021_W.pdf",
+  "source_ref": "Aufgabe 2.3",
+  "drawing_types": [
+   "fischer",
+   "stereo_wedge",
+   "reaction_product"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2021_W.pdf",
+    "page": 6,
+    "y_range_pt": [
+     28.0,
+     792.8
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2021_W_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 6,
+    "y_range_pt": [
+     35.6,
+     792.8
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 11,
+  "title": "Fischer-Projektion → Keilstrichformel",
+  "points": 4,
+  "source_pdf": "allg_chem_1_oc_2022_S.pdf",
+  "source_ref": "Aufgabe 2.3",
+  "drawing_types": [
+   "fischer",
+   "stereo_wedge"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2022_S.pdf",
+    "page": 7,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2022_S_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 7,
+    "y_range_pt": [
+     29.2,
+     788.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 12,
+  "title": "Fischer-Projektion → Keilstrichformel",
+  "points": 4,
+  "source_pdf": "allg_chem_1_oc_2022_W.pdf",
+  "source_ref": "Aufgabe 2.3",
+  "drawing_types": [
+   "fischer",
+   "stereo_wedge"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2022_W.pdf",
+    "page": 6,
+    "y_range_pt": [
+     28.0,
+     791.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2022_W_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 6,
+    "y_range_pt": [
+     43.9,
+     788.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 13,
+  "title": "Fischer-Projektion ↔ Keilstrichformel",
+  "points": 20,
+  "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+  "source_ref": "Aufgabe 2.1",
+  "drawing_types": [
+   "fischer",
+   "stereo_wedge"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+    "page": 6,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_S_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 6,
+    "y_range_pt": [
+     33.2,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 14,
+  "title": "Fischer-Projektion ↔ Keilstrichformel (meso)",
+  "points": 20,
+  "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+  "source_ref": "Aufgabe 2.1",
+  "drawing_types": [
+   "fischer",
+   "stereo_wedge"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+    "page": 5,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_S_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 5,
+    "y_range_pt": [
+     33.2,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 15,
+  "title": "Stereoisomere der Weinsäure",
+  "points": 4,
+  "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+  "source_ref": "Aufgabe 2.1 a)",
+  "drawing_types": [
+   "stereo_wedge",
+   "complete_template"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+    "page": 6,
+    "y_range_pt": [
+     95.7,
+     554.8
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2025_S_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 6,
+    "y_range_pt": [
+     95.7,
+     554.8
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 16,
+  "title": "Fischer-Projektion der D-Sedoheptulose",
+  "points": 5,
+  "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+  "source_ref": "Aufgabe 2.2",
+  "drawing_types": [
+   "fischer"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+    "page": 8,
+    "y_range_pt": [
+     57.3,
+     343.2
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2025_S_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 8,
+    "y_range_pt": [
+     57.3,
+     343.2
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 17,
+  "title": "Kiliani-Fischer-Synthese und Fischer-Projektionen",
+  "points": 13,
+  "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+  "source_ref": "Aufgaben 2.1 b) und 2.2",
+  "drawing_types": [
+   "fischer",
+   "stereo_wedge",
+   "reaction_scheme"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+    "page": 6,
+    "y_range_pt": [
+     52.8,
+     791.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2025_W_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 6,
+    "y_range_pt": [
+     57.3,
+     791.5
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 18,
+  "title": "Konfigurationen in Tetracyclin",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+  "source_ref": "Aufgabe 2.3",
+  "drawing_types": [
+   "annotate_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+    "page": 7,
+    "y_range_pt": [
+     69.7,
+     315.1
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2025_W_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 7,
+    "y_range_pt": [
+     69.7,
+     300.7
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 19,
+  "title": "Fischer-Projektionen von Mannose und Fucose",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+  "source_ref": "Aufgabe 1.3",
+  "drawing_types": [
+   "fischer"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+    "page": 4,
+    "y_range_pt": [
+     52.8,
+     739.7
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2026_W_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 4,
+    "y_range_pt": [
+     70.9,
+     739.7
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_03_stereochemie.pdf",
+  "task": 20,
+  "title": "Stereozentren markieren",
+  "points": 8.5,
+  "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+  "source_ref": "Aufgabe 2.1",
+  "drawing_types": [
+   "annotate_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+    "page": 5,
+    "y_range_pt": [
+     52.8,
+     739.7
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2026_W_solution.pdf",
+  "solution_exam": "image_gen_03_stereochemie_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 5,
+    "y_range_pt": [
+     52.8,
+     739.7
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_04_symmetrie_topizitaet.pdf",
+  "task": 1,
+  "title": "Strukturen zu Summenformel und Punktgruppe",
+  "points": 12,
+  "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+  "source_ref": "Aufgabe 2.3",
+  "drawing_types": [
+   "pointgroup2struct",
+   "stereo_wedge"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+    "page": 8,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_S_solution.pdf",
+  "solution_exam": "image_gen_04_symmetrie_topizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 8,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_04_symmetrie_topizitaet.pdf",
+  "task": 2,
+  "title": "Strukturen zu Summenformel und Punktgruppe",
+  "points": 12,
+  "source_pdf": "allg_chem_1_oc_2023_W.pdf",
+  "source_ref": "Aufgabe 2.3",
+  "drawing_types": [
+   "pointgroup2struct",
+   "stereo_wedge"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_W.pdf",
+    "page": 7,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_W_solution.pdf",
+  "solution_exam": "image_gen_04_symmetrie_topizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 7,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_04_symmetrie_topizitaet.pdf",
+  "task": 3,
+  "title": "Keilstrichformeln zu Punktgruppen",
+  "points": 4,
+  "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+  "source_ref": "Aufgabe 2.3 b)",
+  "drawing_types": [
+   "pointgroup2struct",
+   "stereo_wedge"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+    "page": 7,
+    "y_range_pt": [
+     314.6,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_S_solution.pdf",
+  "solution_exam": "image_gen_04_symmetrie_topizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 7,
+    "y_range_pt": [
+     345.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_04_symmetrie_topizitaet.pdf",
+  "task": 4,
+  "title": "Strukturformeln zu Punktgruppen",
+  "points": 4,
+  "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+  "source_ref": "Aufgabe 2.3 b)",
+  "drawing_types": [
+   "pointgroup2struct"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+    "page": 8,
+    "y_range_pt": [
+     246.7,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_W_solution.pdf",
+  "solution_exam": "image_gen_04_symmetrie_topizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 8,
+    "y_range_pt": [
+     277.9,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_04_symmetrie_topizitaet.pdf",
+  "task": 5,
+  "title": "Wasserstoffatome mit vorgegebener Topizität einzeichnen",
+  "points": 9,
+  "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+  "source_ref": "Aufgabe 2.4",
+  "drawing_types": [
+   "annotate_atoms"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+    "page": 8,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_S_solution.pdf",
+  "solution_exam": "image_gen_04_symmetrie_topizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 8,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_04_symmetrie_topizitaet.pdf",
+  "task": 6,
+  "title": "Wasserstoffatome mit vorgegebener Topizität einzeichnen",
+  "points": 9,
+  "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+  "source_ref": "Aufgabe 2.4",
+  "drawing_types": [
+   "annotate_atoms"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+    "page": 9,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_W_solution.pdf",
+  "solution_exam": "image_gen_04_symmetrie_topizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 9,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_04_symmetrie_topizitaet.pdf",
+  "task": 7,
+  "title": "Stereoisomere ohne Stereozentrum zeichnen",
+  "points": 12,
+  "source_pdf": "allg_chem_1_oc_2023_W.pdf",
+  "source_ref": "Aufgabe 2.2",
+  "drawing_types": [
+   "stereo_wedge",
+   "axial_chirality"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_W.pdf",
+    "page": 6,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_W_solution.pdf",
+  "solution_exam": "image_gen_04_symmetrie_topizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 6,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_04_symmetrie_topizitaet.pdf",
+  "task": 8,
+  "title": "meso-Verbindung als Fischer-Projektion",
+  "points": 1,
+  "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+  "source_ref": "Aufgabe 2.5",
+  "drawing_types": [
+   "fischer",
+   "design_struct"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+    "page": 6,
+    "y_range_pt": [
+     562.3,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2019_S_solution.pdf",
+  "solution_exam": "image_gen_04_symmetrie_topizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 6,
+    "y_range_pt": [
+     35.6,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_05_konformation_offenkettig.pdf",
+  "task": 1,
+  "title": "Newman-Projektionen von 2,3-Dimethylpentan",
+  "points": 10,
+  "source_pdf": "allg_chem_1_oc_2005_S.pdf",
+  "source_ref": "Aufgabe 3 a)",
+  "drawing_types": [
+   "newman"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2005_S.pdf",
+    "page": 5,
+    "y_range_pt": [
+     42.7,
+     814.0
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2005_S_solution.pdf",
+  "solution_exam": "image_gen_05_konformation_offenkettig_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 5,
+    "y_range_pt": [
+     44.2,
+     814.0
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_05_konformation_offenkettig.pdf",
+  "task": 2,
+  "title": "Newman-Projektionen und Energieprofil",
+  "points": 7,
+  "source_pdf": "allg_chem_1_oc_2019_W.pdf",
+  "source_ref": "Aufgaben 3.1–3.2",
+  "drawing_types": [
+   "newman",
+   "energy_vs_dihedral"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2019_W.pdf",
+    "page": 6,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2019_W_solution.pdf",
+  "solution_exam": "image_gen_05_konformation_offenkettig_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 6,
+    "y_range_pt": [
+     37.1,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_05_konformation_offenkettig.pdf",
+  "task": 3,
+  "title": "Rotation einer Isopropylgruppe (Newman)",
+  "points": 7,
+  "source_pdf": "allg_chem_1_oc_2021_S.pdf",
+  "source_ref": "Teil 3, C",
+  "drawing_types": [
+   "newman",
+   "annotate_interactions"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2021_S.pdf",
+    "page": 14,
+    "y_range_pt": [
+     28.0,
+     778.9
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2021_S_solution.pdf",
+  "solution_exam": "image_gen_05_konformation_offenkettig_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 14,
+    "y_range_pt": [
+     58.5,
+     778.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_05_konformation_offenkettig.pdf",
+  "task": 4,
+  "title": "Konformere von 2,4-Dimethylpentan",
+  "points": 20,
+  "source_pdf": "allg_chem_1_oc_2021_W.pdf",
+  "source_ref": "Aufgabe 3.1",
+  "drawing_types": [
+   "stereo_wedge",
+   "newman",
+   "annotate_interactions"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2021_W.pdf",
+    "page": 7,
+    "y_range_pt": [
+     28.0,
+     792.8
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2021_W.pdf",
+    "page": 8,
+    "y_range_pt": [
+     28.0,
+     475.8
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2021_W_solution.pdf",
+  "solution_exam": "image_gen_05_konformation_offenkettig_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 7,
+    "y_range_pt": [
+     37.1,
+     792.8
+    ]
+   },
+   {
+    "page": 8,
+    "y_range_pt": [
+     35.6,
+     485.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_05_konformation_offenkettig.pdf",
+  "task": 5,
+  "title": "Stabilste Konformere zeichnen",
+  "points": 8,
+  "source_pdf": "allg_chem_1_oc_2022_S.pdf",
+  "source_ref": "Aufgabe 3.2",
+  "drawing_types": [
+   "newman",
+   "chair"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2022_S.pdf",
+    "page": 12,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2022_S_solution.pdf",
+  "solution_exam": "image_gen_05_konformation_offenkettig_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 12,
+    "y_range_pt": [
+     29.2,
+     788.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_05_konformation_offenkettig.pdf",
+  "task": 6,
+  "title": "Rotation in 2-Ethylbutan-1-ol",
+  "points": 7,
+  "source_pdf": "allg_chem_1_oc_2022_W.pdf",
+  "source_ref": "Aufgabe 3.2",
+  "drawing_types": [
+   "newman",
+   "energy_vs_dihedral",
+   "annotate_interactions"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2022_W.pdf",
+    "page": 8,
+    "y_range_pt": [
+     28.0,
+     791.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2022_W_solution.pdf",
+  "solution_exam": "image_gen_05_konformation_offenkettig_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 8,
+    "y_range_pt": [
+     29.2,
+     788.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_05_konformation_offenkettig.pdf",
+  "task": 7,
+  "title": "Newman-Projektionen höchster und niedrigster Energie",
+  "points": 19,
+  "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+  "source_ref": "Aufgabe 4.2",
+  "drawing_types": [
+   "newman",
+   "annotate_interactions"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+    "page": 14,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_S_solution.pdf",
+  "solution_exam": "image_gen_05_konformation_offenkettig_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 14,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_05_konformation_offenkettig.pdf",
+  "task": 8,
+  "title": "Newman-Projektionen und Energiediagramm von 2-Methylbutan",
+  "points": 25,
+  "source_pdf": "allg_chem_1_oc_2023_W.pdf",
+  "source_ref": "Aufgabe 4.2",
+  "drawing_types": [
+   "newman",
+   "energy_vs_dihedral",
+   "annotate_interactions"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_W.pdf",
+    "page": 13,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_W_solution.pdf",
+  "solution_exam": "image_gen_05_konformation_offenkettig_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 13,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_05_konformation_offenkettig.pdf",
+  "task": 9,
+  "title": "Newman-Projektionen zu vorgegebenen Energien",
+  "points": 19,
+  "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+  "source_ref": "Aufgabe 4.2",
+  "drawing_types": [
+   "newman"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+    "page": 13,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_S_solution.pdf",
+  "solution_exam": "image_gen_05_konformation_offenkettig_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 13,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_05_konformation_offenkettig.pdf",
+  "task": 10,
+  "title": "Energiediagramme, Newman-Projektionen und Keilstrichformeln",
+  "points": 19,
+  "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+  "source_ref": "Aufgabe 4.2",
+  "drawing_types": [
+   "newman",
+   "stereo_wedge",
+   "annotate_interactions"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+    "page": 13,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+    "page": 14,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_W_solution.pdf",
+  "solution_exam": "image_gen_05_konformation_offenkettig_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 13,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   },
+   {
+    "page": 14,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_05_konformation_offenkettig.pdf",
+  "task": 11,
+  "title": "Newman-Projektionen von 2,2-Dimethylpentan",
+  "points": 11,
+  "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+  "source_ref": "Aufgabe 4.2 (im Original 3.2)",
+  "drawing_types": [
+   "newman",
+   "annotate_interactions"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+    "page": 11,
+    "y_range_pt": [
+     591.1,
+     791.5
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+    "page": 12,
+    "y_range_pt": [
+     52.8,
+     300.0
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2025_S_solution.pdf",
+  "solution_exam": "image_gen_05_konformation_offenkettig_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 11,
+    "y_range_pt": [
+     594.7,
+     791.5
+    ]
+   },
+   {
+    "page": 12,
+    "y_range_pt": [
+     52.8,
+     343.2
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_05_konformation_offenkettig.pdf",
+  "task": 12,
+  "title": "Newman-Projektionen und Energiediagramm von 2,4-Dimethylpentan",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+  "source_ref": "Aufgaben 5.5–5.6",
+  "drawing_types": [
+   "newman",
+   "energy_vs_dihedral"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+    "page": 13,
+    "y_range_pt": [
+     52.8,
+     615.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2026_W_solution.pdf",
+  "solution_exam": "image_gen_05_konformation_offenkettig_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 12,
+    "y_range_pt": [
+     482.9,
+     739.7
+    ]
+   },
+   {
+    "page": 13,
+    "y_range_pt": [
+     52.8,
+     613.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 1,
+  "title": "Sterische Wechselwirkungen vermeiden",
+  "points": 10,
+  "source_pdf": "allg_chem_1_oc_2005_S.pdf",
+  "source_ref": "Aufgabe 3 b)",
+  "drawing_types": [
+   "chair",
+   "annotate_interactions"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2005_S.pdf",
+    "page": 6,
+    "y_range_pt": [
+     42.7,
+     814.0
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2005_S_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 6,
+    "y_range_pt": [
+     57.3,
+     814.0
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 2,
+  "title": "Sessel- und Bootkonformere von cis-1,3-Dimethylcyclohexan",
+  "points": 18,
+  "source_pdf": "allg_chem_1_oc_2005_W.pdf",
+  "source_ref": "Aufgabe 3.1 a)–d)",
+  "drawing_types": [
+   "chair",
+   "boat",
+   "double_newman",
+   "annotate_interactions"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2005_W.pdf",
+    "page": 4,
+    "y_range_pt": [
+     42.7,
+     814.0
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2005_W.pdf",
+    "page": 5,
+    "y_range_pt": [
+     42.7,
+     317.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2005_W_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 4,
+    "y_range_pt": [
+     44.3,
+     814.0
+    ]
+   },
+   {
+    "page": 5,
+    "y_range_pt": [
+     43.8,
+     354.3
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 3,
+  "title": "all-cis-4-Ethyl-1,2-dimethylcyclohexan",
+  "points": 22,
+  "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+  "source_ref": "Aufgabe 3",
+  "drawing_types": [
+   "chair",
+   "boat",
+   "double_newman",
+   "annotate_interactions"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+    "page": 8,
+    "y_range_pt": [
+     28.0,
+     745.5
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+    "page": 9,
+    "y_range_pt": [
+     28.0,
+     745.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2009_S_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 9,
+    "y_range_pt": [
+     30.3,
+     743.1
+    ]
+   },
+   {
+    "page": 10,
+    "y_range_pt": [
+     28.7,
+     743.1
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 4,
+  "title": "Sesselkonformere und doppelte Newman-Projektionen",
+  "points": 11,
+  "source_pdf": "allg_chem_1_oc_2010_S.pdf",
+  "source_ref": "Aufgaben 3.1.1, 3.2.2, 3.2.3, 3.2.6",
+  "drawing_types": [
+   "chair",
+   "double_newman",
+   "annotate_interactions"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2010_S.pdf",
+    "page": 9,
+    "y_range_pt": [
+     379.3,
+     551.2
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2010_S.pdf",
+    "page": 10,
+    "y_range_pt": [
+     28.7,
+     555.3
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2010_S.pdf",
+    "page": 11,
+    "y_range_pt": [
+     126.6,
+     363.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2010_S_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 9,
+    "y_range_pt": [
+     379.3,
+     565.0
+    ]
+   },
+   {
+    "page": 10,
+    "y_range_pt": [
+     28.7,
+     559.5
+    ]
+   },
+   {
+    "page": 11,
+    "y_range_pt": [
+     126.6,
+     446.0
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 5,
+  "title": "Sesselkonformationen und intramolekulare SN2",
+  "points": 17,
+  "source_pdf": "allg_chem_1_oc_2015_S.pdf",
+  "source_ref": "Aufgaben 3.2–3.3",
+  "drawing_types": [
+   "chair",
+   "orbital_sketch",
+   "reaction_product"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2015_S.pdf",
+    "page": 7,
+    "y_range_pt": [
+     249.4,
+     792.2
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2015_S.pdf",
+    "page": 8,
+    "y_range_pt": [
+     28.0,
+     792.2
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2015_S_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 7,
+    "y_range_pt": [
+     249.2,
+     778.8
+    ]
+   },
+   {
+    "page": 7,
+    "y_range_pt": [
+     249.2,
+     778.8
+    ]
+   },
+   {
+    "page": 8,
+    "y_range_pt": [
+     28.0,
+     778.8
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 6,
+  "title": "Di-tert-butylcyclohexane und Ringinversion",
+  "points": 9,
+  "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+  "source_ref": "Aufgaben 3.1.2–3.2.1",
+  "drawing_types": [
+   "chair",
+   "twist_boat",
+   "double_newman"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+    "page": 7,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": true
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+    "page": 8,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+    "page": 9,
+    "y_range_pt": [
+     28.0,
+     553.8
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2019_S_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 7,
+    "y_range_pt": [
+     37.1,
+     792.6
+    ]
+   },
+   {
+    "page": 8,
+    "y_range_pt": [
+     35.6,
+     792.6
+    ]
+   },
+   {
+    "page": 9,
+    "y_range_pt": [
+     36.0,
+     561.0
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 7,
+  "title": "Boot- und Sesselkonformation mit Newman-Projektion",
+  "points": 8,
+  "source_pdf": "allg_chem_1_oc_2019_W.pdf",
+  "source_ref": "Aufgaben 3.3–3.5",
+  "drawing_types": [
+   "boat",
+   "chair",
+   "double_newman",
+   "annotate_interactions"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2019_W.pdf",
+    "page": 7,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2019_W_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 7,
+    "y_range_pt": [
+     35.6,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 8,
+  "title": "Cyclohexan- und Cyclopentankonformere",
+  "points": 15,
+  "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+  "source_ref": "Aufgaben 3.1.1, 3.1.2, 3.2.1, 3.2.3",
+  "drawing_types": [
+   "chair",
+   "double_newman",
+   "envelope",
+   "annotate_interactions"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+    "page": 7,
+    "y_range_pt": [
+     389.4,
+     792.6
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+    "page": 8,
+    "y_range_pt": [
+     28.0,
+     100.5
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+    "page": 9,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2020_S_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 7,
+    "y_range_pt": [
+     373.9,
+     792.6
+    ]
+   },
+   {
+    "page": 8,
+    "y_range_pt": [
+     35.6,
+     104.7
+    ]
+   },
+   {
+    "page": 9,
+    "y_range_pt": [
+     35.6,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 9,
+  "title": "Methyl-cis-decalin",
+  "points": 8,
+  "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+  "source_ref": "Aufgaben 3.2 und 3.5",
+  "drawing_types": [
+   "double_newman",
+   "chair",
+   "annotate_interactions"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+    "page": 7,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": true
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+    "page": 8,
+    "y_range_pt": [
+     28.0,
+     341.5
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+    "page": 9,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2020_W_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 7,
+    "y_range_pt": [
+     51.8,
+     792.6
+    ]
+   },
+   {
+    "page": 8,
+    "y_range_pt": [
+     35.6,
+     356.9
+    ]
+   },
+   {
+    "page": 9,
+    "y_range_pt": [
+     35.6,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 10,
+  "title": "Sesselkonformationen der Diastereomere",
+  "points": 4,
+  "source_pdf": "allg_chem_1_oc_2021_S.pdf",
+  "source_ref": "Teil 1, Q4",
+  "drawing_types": [
+   "chair"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2021_S.pdf",
+    "page": 2,
+    "y_range_pt": [
+     28.0,
+     422.6
+    ],
+    "context_only": true
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2021_S.pdf",
+    "page": 4,
+    "y_range_pt": [
+     28.0,
+     778.9
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2021_S_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 2,
+    "y_range_pt": [
+     58.9,
+     422.6
+    ]
+   },
+   {
+    "page": 4,
+    "y_range_pt": [
+     57.2,
+     778.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 11,
+  "title": "Sesselkonformationen",
+  "points": 9,
+  "source_pdf": "allg_chem_1_oc_2022_W.pdf",
+  "source_ref": "Aufgabe 3.1",
+  "drawing_types": [
+   "chair"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2022_W.pdf",
+    "page": 7,
+    "y_range_pt": [
+     28.0,
+     791.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2022_W_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 7,
+    "y_range_pt": [
+     29.4,
+     788.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 12,
+  "title": "Sesselkonformation ↔ Keilstrichformel",
+  "points": 16,
+  "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+  "source_ref": "Aufgabe 4.3",
+  "drawing_types": [
+   "chair",
+   "stereo_wedge"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+    "page": 15,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_S_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 15,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 13,
+  "title": "Galactose, Cholsäure und trisubstituierte Cyclohexane",
+  "points": 15,
+  "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+  "source_ref": "Aufgaben 4.3 und 5.1 a)",
+  "drawing_types": [
+   "chair",
+   "stereo_wedge"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+    "page": 14,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+    "page": 15,
+    "y_range_pt": [
+     28.0,
+     552.1
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_S_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 14,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   },
+   {
+    "page": 15,
+    "y_range_pt": [
+     33.2,
+     585.8
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 14,
+  "title": "Sessel ↔ Keilstrich, Cyclohexan mit gleichen Konformeranteilen",
+  "points": 14,
+  "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+  "source_ref": "Aufgaben 4.3 und 5.1 b)",
+  "drawing_types": [
+   "chair",
+   "stereo_wedge",
+   "design_struct"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+    "page": 15,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+    "page": 16,
+    "y_range_pt": [
+     28.0,
+     455.3
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_W_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 15,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   },
+   {
+    "page": 16,
+    "y_range_pt": [
+     33.2,
+     626.2
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 15,
+  "title": "2D-Darstellungen in Sesselkonformationen umwandeln",
+  "points": 15,
+  "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+  "source_ref": "Aufgabe 4.3 b) (im Original 3.3 b)",
+  "drawing_types": [
+   "chair"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+    "page": 13,
+    "y_range_pt": [
+     52.8,
+     791.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2025_S_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 13,
+    "y_range_pt": [
+     57.3,
+     791.5
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 16,
+  "title": "Ringinversion von Cyclohexan, Newman-Projektionen, Sesselkonformationen",
+  "points": 31,
+  "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+  "source_ref": "Aufgaben 4.2 a), b), e)",
+  "drawing_types": [
+   "chair",
+   "half_chair",
+   "twist_boat",
+   "boat",
+   "double_newman",
+   "annotate_interactions"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+    "page": 11,
+    "y_range_pt": [
+     57.3,
+     791.5
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+    "page": 12,
+    "y_range_pt": [
+     52.8,
+     471.7
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+    "page": 13,
+    "y_range_pt": [
+     52.8,
+     791.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2025_W_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 11,
+    "y_range_pt": [
+     76.5,
+     791.5
+    ]
+   },
+   {
+    "page": 12,
+    "y_range_pt": [
+     57.3,
+     471.7
+    ]
+   },
+   {
+    "page": 13,
+    "y_range_pt": [
+     57.3,
+     791.5
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_06_konformation_ringe.pdf",
+  "task": 17,
+  "title": "Sessel-, Bootkonformation und doppelte Newman-Projektion",
+  "points": 12,
+  "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+  "source_ref": "Aufgaben 5.1, 5.3, 5.4",
+  "drawing_types": [
+   "chair",
+   "boat",
+   "double_newman"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+    "page": 11,
+    "y_range_pt": [
+     52.8,
+     739.7
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+    "page": 12,
+    "y_range_pt": [
+     52.8,
+     739.7
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2026_W_solution.pdf",
+  "solution_exam": "image_gen_06_konformation_ringe_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 11,
+    "y_range_pt": [
+     52.8,
+     739.7
+    ]
+   },
+   {
+    "page": 12,
+    "y_range_pt": [
+     52.8,
+     67.7
+    ]
+   },
+   {
+    "page": 12,
+    "y_range_pt": [
+     55.7,
+     494.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 1,
+  "title": "Hybridisierung und konjugierte Systeme",
+  "points": 10,
+  "source_pdf": "allg_chem_1_oc_2005_S.pdf",
+  "source_ref": "Aufgabe 4 a)",
+  "drawing_types": [
+   "hybrid_label",
+   "annotate_circle"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2005_S.pdf",
+    "page": 7,
+    "y_range_pt": [
+     42.7,
+     814.0
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2005_S_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 7,
+    "y_range_pt": [
+     60.0,
+     814.0
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 2,
+  "title": "Lewis- und Resonanzstrukturen",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+  "source_ref": "Aufgabe 2.3",
+  "drawing_types": [
+   "lewis",
+   "resonance",
+   "annotate_circle"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+    "page": 5,
+    "y_range_pt": [
+     370.5,
+     745.5
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+    "page": 6,
+    "y_range_pt": [
+     28.0,
+     745.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2009_S_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 5,
+    "y_range_pt": [
+     370.5,
+     743.1
+    ]
+   },
+   {
+    "page": 6,
+    "y_range_pt": [
+     28.0,
+     743.1
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 3,
+  "title": "Hybridorbitale von Aceton",
+  "points": 3,
+  "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+  "source_ref": "Aufgabe 4.1 b)",
+  "drawing_types": [
+   "orbital_sketch"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+    "page": 10,
+    "y_range_pt": [
+     293.6,
+     745.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2009_S_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 11,
+    "y_range_pt": [
+     322.3,
+     743.1
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 4,
+  "title": "Aromatische Molekülteile, mesomere Grenzstruktur und Dipolmoment",
+  "points": 10.5,
+  "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+  "source_ref": "Aufgabe 4.2 b)–c)",
+  "drawing_types": [
+   "annotate_circle",
+   "resonance",
+   "dipole_arrow"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+    "page": 11,
+    "y_range_pt": [
+     152.7,
+     745.5
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+    "page": 12,
+    "y_range_pt": [
+     28.0,
+     745.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2009_S_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 12,
+    "y_range_pt": [
+     110.6,
+     538.3
+    ]
+   },
+   {
+    "page": 12,
+    "y_range_pt": [
+     526.3,
+     743.1
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 5,
+  "title": "Aromatische und antiaromatische Systeme einkreisen",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2010_S.pdf",
+  "source_ref": "Aufgabe 4.2",
+  "drawing_types": [
+   "annotate_circle"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2010_S.pdf",
+    "page": 12,
+    "y_range_pt": [
+     335.1,
+     732.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2010_S_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 12,
+    "y_range_pt": [
+     299.7,
+     732.5
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 6,
+  "title": "Orbitalmodell von Imidazol und mesomere Grenzstrukturen",
+  "points": 7,
+  "source_pdf": "allg_chem_1_oc_2015_S.pdf",
+  "source_ref": "Aufgaben 4.1 2) und 4.2",
+  "drawing_types": [
+   "orbital_sketch",
+   "resonance"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2015_S.pdf",
+    "page": 9,
+    "y_range_pt": [
+     294.4,
+     792.2
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2015_S_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 9,
+    "y_range_pt": [
+     284.4,
+     778.8
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 7,
+  "title": "Isolierte und konjugierte Mehrfachbindungssysteme",
+  "points": 4,
+  "source_pdf": "allg_chem_1_oc_2015_S.pdf",
+  "source_ref": "Aufgabe 4.3",
+  "drawing_types": [
+   "annotate_circle",
+   "hybrid_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2015_S.pdf",
+    "page": 10,
+    "y_range_pt": [
+     28.0,
+     792.2
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2015_S_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 10,
+    "y_range_pt": [
+     56.9,
+     778.8
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 8,
+  "title": "Bindungsorbitale, Resonanzstruktur und Dipolmoment des Nitroalkins",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+  "source_ref": "Aufgaben 4.2–4.3",
+  "drawing_types": [
+   "orbital_sketch",
+   "resonance",
+   "dipole_arrow"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+    "page": 10,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2019_S_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 11,
+    "y_range_pt": [
+     37.1,
+     792.6
+    ]
+   },
+   {
+    "page": 12,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 9,
+  "title": "Durch Deprotonierung aromatisch",
+  "points": 3,
+  "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+  "source_ref": "Aufgabe 4.5",
+  "drawing_types": [
+   "reaction_product",
+   "resonance"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+    "page": 11,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": true
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+    "page": 12,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2019_S_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 13,
+    "y_range_pt": [
+     35.6,
+     792.6
+    ]
+   },
+   {
+    "page": 14,
+    "y_range_pt": [
+     50.3,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 10,
+  "title": "Protonierte Stickstoffbasen",
+  "points": 2,
+  "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+  "source_ref": "Aufgabe 5.1.3",
+  "drawing_types": [
+   "reaction_product"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+    "page": 13,
+    "y_range_pt": [
+     28.0,
+     506.2
+    ],
+    "context_only": true
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+    "page": 14,
+    "y_range_pt": [
+     28.0,
+     318.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2019_S_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 15,
+    "y_range_pt": [
+     37.1,
+     516.9
+    ]
+   },
+   {
+    "page": 16,
+    "y_range_pt": [
+     35.6,
+     338.1
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 11,
+  "title": "Resonanzstrukturen mit freien Elektronenpaaren",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2019_W.pdf",
+  "source_ref": "Aufgabe 4.2",
+  "drawing_types": [
+   "resonance",
+   "lewis",
+   "annotate_circle"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2019_W.pdf",
+    "page": 8,
+    "y_range_pt": [
+     329.9,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2019_W_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 8,
+    "y_range_pt": [
+     334.0,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 12,
+  "title": "Sauerste Stelle: deprotonierte Produkte",
+  "points": 3,
+  "source_pdf": "allg_chem_1_oc_2019_W.pdf",
+  "source_ref": "Aufgabe 5.2",
+  "drawing_types": [
+   "reaction_product",
+   "resonance"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2019_W.pdf",
+    "page": 10,
+    "y_range_pt": [
+     212.2,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2019_W_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 10,
+    "y_range_pt": [
+     231.0,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 13,
+  "title": "Durch Deprotonierung aromatisch",
+  "points": 2,
+  "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+  "source_ref": "Aufgabe 4.2 b)",
+  "drawing_types": [
+   "reaction_product",
+   "resonance"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+    "page": 10,
+    "y_range_pt": [
+     256.9,
+     792.6
+    ],
+    "context_only": true
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+    "page": 11,
+    "y_range_pt": [
+     28.0,
+     170.7
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2020_S_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 10,
+    "y_range_pt": [
+     252.0,
+     792.6
+    ]
+   },
+   {
+    "page": 11,
+    "y_range_pt": [
+     35.6,
+     184.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 14,
+  "title": "Bindungsorbitale in Vorlage einzeichnen",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+  "source_ref": "Aufgabe 4.1",
+  "drawing_types": [
+   "orbital_sketch",
+   "hybrid_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+    "page": 10,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2020_W_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 10,
+    "y_range_pt": [
+     37.1,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 15,
+  "title": "Durch Deprotonierung aromatisch",
+  "points": 2,
+  "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+  "source_ref": "Aufgabe 4.2 b)",
+  "drawing_types": [
+   "reaction_product",
+   "resonance"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+    "page": 11,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": true
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+    "page": 12,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2020_W_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 11,
+    "y_range_pt": [
+     37.5,
+     792.6
+    ]
+   },
+   {
+    "page": 12,
+    "y_range_pt": [
+     35.6,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_07_resonanz_aromatizitaet.pdf",
+  "task": 16,
+  "title": "Resonanzstrukturen in vorgegebene Strukturen",
+  "points": 4,
+  "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+  "source_ref": "Aufgabe 1.1 b)",
+  "drawing_types": [
+   "resonance",
+   "hybrid_label"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+    "page": 3,
+    "y_range_pt": [
+     52.8,
+     503.7
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2026_W_solution.pdf",
+  "solution_exam": "image_gen_07_resonanz_aromatizitaet_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 3,
+    "y_range_pt": [
+     73.0,
+     504.1
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_08_mo_diagramme.pdf",
+  "task": 1,
+  "title": "π-Molekülorbitale und Elektronenbesetzung",
+  "points": 9,
+  "source_pdf": "allg_chem_1_oc_2005_W.pdf",
+  "source_ref": "Aufgabe 4.1",
+  "drawing_types": [
+   "huckel_orbitals",
+   "mo_fill"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2005_W.pdf",
+    "page": 6,
+    "y_range_pt": [
+     42.7,
+     814.0
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2005_W_solution.pdf",
+  "solution_exam": "image_gen_08_mo_diagramme_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 6,
+    "y_range_pt": [
+     57.7,
+     814.0
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_08_mo_diagramme.pdf",
+  "task": 2,
+  "title": "MO-Diagramm der C=C-Bindung in Ethen",
+  "points": 9,
+  "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+  "source_ref": "Aufgabe 4.3",
+  "drawing_types": [
+   "orbital_sketch",
+   "mo_diagram",
+   "mo_fill"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+    "page": 11,
+    "y_range_pt": [
+     158.7,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2020_S_solution.pdf",
+  "solution_exam": "image_gen_08_mo_diagramme_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 11,
+    "y_range_pt": [
+     172.9,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_08_mo_diagramme.pdf",
+  "task": 3,
+  "title": "MO-Diagramm des Hydroxid-Anions",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+  "source_ref": "Aufgabe 4.3",
+  "drawing_types": [
+   "mo_diagram",
+   "mo_fill"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+    "page": 13,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2020_W_solution.pdf",
+  "solution_exam": "image_gen_08_mo_diagramme_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 13,
+    "y_range_pt": [
+     50.7,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_08_mo_diagramme.pdf",
+  "task": 4,
+  "title": "MO-Diagramm und Lewis-Strukturen von CO",
+  "points": 10,
+  "source_pdf": "allg_chem_1_oc_2021_S.pdf",
+  "source_ref": "Teil 2, Q2–Q4",
+  "drawing_types": [
+   "mo_diagram",
+   "mo_fill",
+   "lewis",
+   "resonance"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2021_S.pdf",
+    "page": 9,
+    "y_range_pt": [
+     28.0,
+     778.9
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2021_S.pdf",
+    "page": 10,
+    "y_range_pt": [
+     28.0,
+     458.0
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2021_S_solution.pdf",
+  "solution_exam": "image_gen_08_mo_diagramme_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 9,
+    "y_range_pt": [
+     58.5,
+     778.9
+    ]
+   },
+   {
+    "page": 10,
+    "y_range_pt": [
+     57.2,
+     424.5
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_08_mo_diagramme.pdf",
+  "task": 5,
+  "title": "Hückel-Orbitale von Hexatrien und MO-Diagramm von NO",
+  "points": 15,
+  "source_pdf": "allg_chem_1_oc_2021_W.pdf",
+  "source_ref": "Aufgabe 4.3",
+  "drawing_types": [
+   "huckel_orbitals",
+   "mo_diagram",
+   "mo_fill",
+   "lewis"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2021_W.pdf",
+    "page": 10,
+    "y_range_pt": [
+     28.0,
+     792.8
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2021_W.pdf",
+    "page": 11,
+    "y_range_pt": [
+     28.0,
+     792.8
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2021_W_solution.pdf",
+  "solution_exam": "image_gen_08_mo_diagramme_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 10,
+    "y_range_pt": [
+     50.6,
+     792.8
+    ]
+   },
+   {
+    "page": 11,
+    "y_range_pt": [
+     28.0,
+     536.5
+    ]
+   },
+   {
+    "page": 11,
+    "y_range_pt": [
+     524.5,
+     792.8
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_08_mo_diagramme.pdf",
+  "task": 6,
+  "title": "MO-Diagramm von N2+",
+  "points": 10,
+  "source_pdf": "allg_chem_1_oc_2022_S.pdf",
+  "source_ref": "Aufgabe 4.3",
+  "drawing_types": [
+   "mo_diagram",
+   "mo_fill"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2022_S.pdf",
+    "page": 15,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2022_S.pdf",
+    "page": 16,
+    "y_range_pt": [
+     28.0,
+     192.9
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2022_S_solution.pdf",
+  "solution_exam": "image_gen_08_mo_diagramme_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 15,
+    "y_range_pt": [
+     29.2,
+     788.9
+    ]
+   },
+   {
+    "page": 16,
+    "y_range_pt": [
+     29.0,
+     187.0
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_08_mo_diagramme.pdf",
+  "task": 7,
+  "title": "π-Orbitale des Benzens",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2022_W.pdf",
+  "source_ref": "Aufgabe 4.3",
+  "drawing_types": [
+   "huckel_orbitals",
+   "mo_fill"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2022_W.pdf",
+    "page": 11,
+    "y_range_pt": [
+     28.0,
+     791.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2022_W_solution.pdf",
+  "solution_exam": "image_gen_08_mo_diagramme_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 11,
+    "y_range_pt": [
+     29.2,
+     788.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_08_mo_diagramme.pdf",
+  "task": 8,
+  "title": "MO-Diagramm und Lewis-Strukturen von CN+",
+  "points": 20,
+  "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+  "source_ref": "Aufgabe 3.1",
+  "drawing_types": [
+   "mo_diagram",
+   "mo_fill",
+   "lewis",
+   "resonance"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+    "page": 10,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_S_solution.pdf",
+  "solution_exam": "image_gen_08_mo_diagramme_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 10,
+    "y_range_pt": [
+     33.2,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_08_mo_diagramme.pdf",
+  "task": 9,
+  "title": "MO-Diagramm von BeH2",
+  "points": 20,
+  "source_pdf": "allg_chem_1_oc_2023_W.pdf",
+  "source_ref": "Aufgabe 3.1",
+  "drawing_types": [
+   "mo_diagram",
+   "mo_fill"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_W.pdf",
+    "page": 9,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_W_solution.pdf",
+  "solution_exam": "image_gen_08_mo_diagramme_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 9,
+    "y_range_pt": [
+     33.2,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_08_mo_diagramme.pdf",
+  "task": 10,
+  "title": "MO-Diagramm von XH2+",
+  "points": 15,
+  "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+  "source_ref": "Aufgabe 3.1",
+  "drawing_types": [
+   "mo_diagram",
+   "mo_fill"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+    "page": 9,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+    "page": 10,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_S_solution.pdf",
+  "solution_exam": "image_gen_08_mo_diagramme_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 9,
+    "y_range_pt": [
+     33.2,
+     791.4
+    ]
+   },
+   {
+    "page": 10,
+    "y_range_pt": [
+     30.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_08_mo_diagramme.pdf",
+  "task": 11,
+  "title": "MO-Diagramm von XYn",
+  "points": 18,
+  "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+  "source_ref": "Aufgabe 3.1",
+  "drawing_types": [
+   "mo_diagram",
+   "mo_fill"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+    "page": 10,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_W_solution.pdf",
+  "solution_exam": "image_gen_08_mo_diagramme_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 10,
+    "y_range_pt": [
+     33.2,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_08_mo_diagramme.pdf",
+  "task": 12,
+  "title": "π-MOs von Benzol und (verzerrtem) Cyclobutadien",
+  "points": 25,
+  "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+  "source_ref": "Aufgabe 3.1",
+  "drawing_types": [
+   "huckel_orbitals",
+   "mo_fill"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+    "page": 9,
+    "y_range_pt": [
+     52.8,
+     791.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2025_S_solution.pdf",
+  "solution_exam": "image_gen_08_mo_diagramme_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 9,
+    "y_range_pt": [
+     58.0,
+     791.5
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_08_mo_diagramme.pdf",
+  "task": 13,
+  "title": "Hückel-MOs von Butadien und Cyclobutadien",
+  "points": 17,
+  "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+  "source_ref": "Aufgabe 3.1 a)–c)",
+  "drawing_types": [
+   "huckel_orbitals",
+   "mo_fill"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+    "page": 8,
+    "y_range_pt": [
+     52.8,
+     712.0
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2025_W_solution.pdf",
+  "solution_exam": "image_gen_08_mo_diagramme_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 8,
+    "y_range_pt": [
+     58.0,
+     717.3
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_08_mo_diagramme.pdf",
+  "task": 14,
+  "title": "π-Orbitale des Cyclopentadienylanions",
+  "points": 15,
+  "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+  "source_ref": "Aufgabe 4.1",
+  "drawing_types": [
+   "huckel_orbitals",
+   "mo_fill"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+    "page": 9,
+    "y_range_pt": [
+     52.8,
+     739.7
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2026_W_solution.pdf",
+  "solution_exam": "image_gen_08_mo_diagramme_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 9,
+    "y_range_pt": [
+     52.8,
+     739.7
+    ]
+   },
+   {
+    "page": 10,
+    "y_range_pt": [
+     52.8,
+     71.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 1,
+  "title": "Energiediagramm einer Reaktion",
+  "points": 4,
+  "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+  "source_ref": "Aufgabe 5.1.1–5.1.2",
+  "drawing_types": [
+   "energy_profile"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2009_S.pdf",
+    "page": 13,
+    "y_range_pt": [
+     71.9,
+     368.0
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2009_S_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 13,
+    "y_range_pt": [
+     71.9,
+     409.3
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 2,
+  "title": "Qualitatives Reaktionsprofil",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2019_W.pdf",
+  "source_ref": "Aufgabe 6.2",
+  "drawing_types": [
+   "energy_profile"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2019_W.pdf",
+    "page": 14,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2019_W_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 14,
+    "y_range_pt": [
+     36.0,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 3,
+  "title": "Energiediagramm der Prolin-katalysierten Reaktion",
+  "points": 2,
+  "source_pdf": "allg_chem_1_oc_2021_W.pdf",
+  "source_ref": "Aufgabe 5.2.4",
+  "drawing_types": [
+   "energy_profile"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2021_W.pdf",
+    "page": 14,
+    "y_range_pt": [
+     28.0,
+     441.4
+    ],
+    "context_only": true
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2021_W.pdf",
+    "page": 15,
+    "y_range_pt": [
+     28.0,
+     792.8
+    ],
+    "context_only": true
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2021_W.pdf",
+    "page": 16,
+    "y_range_pt": [
+     28.0,
+     792.8
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2021_W_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 14,
+    "y_range_pt": [
+     36.0,
+     445.8
+    ]
+   },
+   {
+    "page": 15,
+    "y_range_pt": [
+     50.2,
+     792.8
+    ]
+   },
+   {
+    "page": 16,
+    "y_range_pt": [
+     28.0,
+     378.2
+    ]
+   },
+   {
+    "page": 16,
+    "y_range_pt": [
+     366.2,
+     792.8
+    ]
+   },
+   {
+    "page": 17,
+    "y_range_pt": [
+     28.0,
+     792.8
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 4,
+  "title": "Reaktionsdiagramm mit Aktivierungsenergien",
+  "points": 5,
+  "source_pdf": "allg_chem_1_oc_2022_S.pdf",
+  "source_ref": "Aufgabe 5.2.2",
+  "drawing_types": [
+   "energy_profile"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2022_S.pdf",
+    "page": 19,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2022_S_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 19,
+    "y_range_pt": [
+     29.2,
+     788.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 5,
+  "title": "Energieprofil der (nicht-)katalysierten Ozonzersetzung",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2022_W.pdf",
+  "source_ref": "Aufgabe 5.2",
+  "drawing_types": [
+   "energy_profile"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2022_W.pdf",
+    "page": 13,
+    "y_range_pt": [
+     28.0,
+     791.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2022_W_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 13,
+    "y_range_pt": [
+     29.2,
+     788.9
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 6,
+  "title": "Energiediagramm einer Enzymreaktion",
+  "points": 9,
+  "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+  "source_ref": "Aufgabe 5.2 f)",
+  "drawing_types": [
+   "energy_profile"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+    "page": 17,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": true
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+    "page": 18,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_S_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 17,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   },
+   {
+    "page": 18,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 7,
+  "title": "Energiediagramm einer SN1-Reaktion",
+  "points": 5,
+  "source_pdf": "allg_chem_1_oc_2023_W.pdf",
+  "source_ref": "Aufgabe 5.2 d)",
+  "drawing_types": [
+   "energy_profile"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_W.pdf",
+    "page": 17,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_W_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 17,
+    "y_range_pt": [
+     31.5,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 8,
+  "title": "Energiediagramm beschriften",
+  "points": 6,
+  "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+  "source_ref": "Aufgabe 6.2 b)",
+  "drawing_types": [
+   "annotate_label",
+   "energy_profile"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2026_W.pdf",
+    "page": 15,
+    "y_range_pt": [
+     333.2,
+     662.1
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2026_W_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 15,
+    "y_range_pt": [
+     332.6,
+     661.5
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 9,
+  "title": "Reaktionsschema beschriften",
+  "points": 2.5,
+  "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+  "source_ref": "Aufgabe 5.1 a)",
+  "drawing_types": [
+   "annotate_label",
+   "energy_profile"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2020_W.pdf",
+    "page": 14,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2020_W_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 14,
+    "y_range_pt": [
+     37.1,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 10,
+  "title": "Arrhenius-Plot beschriften",
+  "points": 4,
+  "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+  "source_ref": "Aufgabe 5.2.3",
+  "drawing_types": [
+   "annotate_label",
+   "xy_plot"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2019_S.pdf",
+    "page": 15,
+    "y_range_pt": [
+     334.6,
+     792.6
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2019_S_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 17,
+    "y_range_pt": [
+     212.4,
+     792.6
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 11,
+  "title": "Arrhenius-Auftragung skizzieren",
+  "points": 4,
+  "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+  "source_ref": "Aufgabe 5.3 b)",
+  "drawing_types": [
+   "xy_plot"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+    "page": 15,
+    "y_range_pt": [
+     57.3,
+     487.2
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2025_W_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 15,
+    "y_range_pt": [
+     57.3,
+     487.2
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 12,
+  "title": "Maxwell-Verteilung skizzieren",
+  "points": 3,
+  "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+  "source_ref": "Aufgabe 5.1 d)",
+  "drawing_types": [
+   "xy_plot"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2025_S.pdf",
+    "page": 15,
+    "y_range_pt": [
+     230.4,
+     791.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2025_S_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 15,
+    "y_range_pt": [
+     230.4,
+     791.5
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 13,
+  "title": "Homodesmische Reaktionen für Barrelen",
+  "points": 8,
+  "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+  "source_ref": "Aufgaben 5.1.1 und 5.1.3",
+  "drawing_types": [
+   "reaction_scheme"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+    "page": 12,
+    "y_range_pt": [
+     28.0,
+     792.6
+    ],
+    "context_only": false
+   },
+   {
+    "source_pdf": "allg_chem_1_oc_2020_S.pdf",
+    "page": 13,
+    "y_range_pt": [
+     28.0,
+     261.2
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2020_S_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 12,
+    "y_range_pt": [
+     37.1,
+     792.6
+    ]
+   },
+   {
+    "page": 13,
+    "y_range_pt": [
+     36.0,
+     307.1
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 14,
+  "title": "Homodesmische Reaktionen für Cyclopropane",
+  "points": 4,
+  "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+  "source_ref": "Aufgabe 4.1 a)",
+  "drawing_types": [
+   "reaction_scheme"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2023_S.pdf",
+    "page": 12,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2023_S_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 12,
+    "y_range_pt": [
+     33.2,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 15,
+  "title": "Iso- und homodesmische Reaktionen vervollständigen",
+  "points": 20,
+  "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+  "source_ref": "Aufgabe 4.1",
+  "drawing_types": [
+   "reaction_scheme"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_S.pdf",
+    "page": 12,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_S_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 12,
+    "y_range_pt": [
+     33.2,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 16,
+  "title": "Homodesmische Reaktionen für Hausan und Cyclobutadien",
+  "points": 21,
+  "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+  "source_ref": "Aufgabe 4.1",
+  "drawing_types": [
+   "reaction_scheme"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2024_W.pdf",
+    "page": 12,
+    "y_range_pt": [
+     28.0,
+     791.4
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2024_W_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 12,
+    "y_range_pt": [
+     33.2,
+     791.4
+    ]
+   }
+  ]
+ },
+ {
+  "exam": "image_gen_09_thermochemie_kinetik.pdf",
+  "task": 17,
+  "title": "Homodesmotische Reaktionen für Methano[10]annulene",
+  "points": 10,
+  "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+  "source_ref": "Aufgabe 4.1",
+  "drawing_types": [
+   "reaction_scheme"
+  ],
+  "segments": [
+   {
+    "source_pdf": "allg_chem_1_oc_2025_W.pdf",
+    "page": 10,
+    "y_range_pt": [
+     52.8,
+     791.5
+    ],
+    "context_only": false
+   }
+  ],
+  "solution_pdf": "allg_chem_1_oc_2025_W_solution.pdf",
+  "solution_exam": "image_gen_09_thermochemie_kinetik_solution.pdf",
+  "solution_segments": [
+   {
+    "page": 10,
+    "y_range_pt": [
+     58.0,
+     791.5
+    ]
+   }
+  ]
+ }
+]
