@@ -14,3 +14,6 @@ node_modules/
 
 # Virtual environments
 .venv
+
+# official solutions stay out of git (synced copy: rubric-generation/exam_solutions)
+exams/*/solutions/

@@ -1,1 +1,16 @@
 .DS_Store
+# secrets (API keys) and per-machine state
+api_keys.json
+.env_aux
+.key_pause/
+jobq.db*
+jobq_tuning.json
+jobq_logs/
+*.log
+baselines_logs/
+subpart_rag_logs/
+__pycache__/
+llm-exam-solving/test_out/
+# scoring bundles and datasets live on DigitalOcean Spaces (utils/data.sh)
+command_line_scoring/runs_*/
+llm-exam-solving/dataset_*/
