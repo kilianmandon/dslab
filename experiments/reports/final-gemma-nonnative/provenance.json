@@ -1,0 +1,1053 @@
+{
+  "aggregation": {
+    "across_exams": "equal_exam_mean",
+    "different_grading_conditions": "separate_groups",
+    "empty_categories": "null",
+    "missing_results": "excluded_from_means_and_reported_in_coverage",
+    "sample_sd": "sample standard deviation (n-1), null when n<2",
+    "unknown_tags": "excluded_and_counted",
+    "within_exam": "equal_sample_mean",
+    "within_exam_sample": "sum_awarded_points / sum_eligible_max_points"
+  },
+  "artifacts": {
+    "exam_scores.csv": "264140734d4eede4196a61aeaf0b54e5b9a784154569a71b8a0ecabf062c249f",
+    "report.md": "0ab6b12845ae6574ba8242f6dbe1469e7d064050d93520498a07b71e2ffac5f4",
+    "summary.csv": "fe7e079a2e6503b2fad4bf20f7525a1b2764948847a1583892802510e4352468",
+    "task_categories.json": "fd77981818a270834b56ec0642be7e6d962538678f6587bd6cc065707bd98a9d",
+    "task_scores.csv": "348cc0a66b1fde7d9480a8995624e1f97fb10c30104e77d6800e8006a09260d7"
+  },
+  "config_path": null,
+  "dataset_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative",
+  "evaluation_version": "0.2.0",
+  "exams": [
+    {
+      "bundle_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2022_S_solution/bundle",
+      "course_id": "ac_praktikum",
+      "exam_id": "ac_praktikum_2022_S_solution_53071215",
+      "exam_title": "Written Practical Exam 2022-SP (Schriftliche Kontrolle Praktikum 2022-SP)",
+      "manifest_sha256": "554cafdbd0b9d6b708180d09ef071eac1980e59c18fc333b6d688c479b3c9bbc",
+      "rubric_sha256": "823c40fab13126bbaf95d973e41bb6fc904624b0d6c60960571438220032b07f",
+      "scoring_config_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2022_S_solution/bundle/exam_config.json",
+      "source_exam_sha256": "53071215e3268df29d6fdb64e8090423cef8024af795541630e44a5ba4531cc6",
+      "source_solutions_sha256": "53071215e3268df29d6fdb64e8090423cef8024af795541630e44a5ba4531cc6",
+      "source_verification": {
+        "exam": "verified",
+        "solutions": "verified"
+      },
+      "tags_sha256": "cae9492cb4ce4fe362f4b98472af63724683cd8e018969c27087f84b8eec40de"
+    },
+    {
+      "bundle_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2014_W_solution/bundle",
+      "course_id": "ac_praktikum",
+      "exam_id": "ac_praktikum_2014_W_solution_c4fbe01f",
+      "exam_title": "Written Practical Exam 2014-FP (Schriftliche Kontrolle Praktikum 2014-FP)",
+      "manifest_sha256": "b1a4dd2e9f7f7e5952787f7b9ac7b01f4e9bd77a5cc008a9d4f7f2e1d40a9c45",
+      "rubric_sha256": "c530e20e020f44ccf7a278a2bfe0c19b300494ebc1ce36fe3f5bc3d3262ca493",
+      "scoring_config_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2014_W_solution/bundle/exam_config.json",
+      "source_exam_sha256": "c4fbe01fbaecfae660629137043e1763256a1ef2c11c150176604f6454de3f5d",
+      "source_solutions_sha256": "c4fbe01fbaecfae660629137043e1763256a1ef2c11c150176604f6454de3f5d",
+      "source_verification": {
+        "exam": "verified",
+        "solutions": "verified"
+      },
+      "tags_sha256": "6292a430b641787228c41d6c41da0227425195744d22b8ffa771fe057ea0049d"
+    },
+    {
+      "bundle_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2017_W_solution/bundle",
+      "course_id": "ac_praktikum",
+      "exam_id": "ac_praktikum_2017_W_solution_acb21246",
+      "exam_title": "Written Examination Practicum 2017-FP (Chemistry)",
+      "manifest_sha256": "c15f37ddf2db5827e6309f988b66bc05f0501e1a181b2affff55fb8612572bc5",
+      "rubric_sha256": "aa305f7caec398540457d36ba8a7ac98971539592b2c638bd10471a425ae83e9",
+      "scoring_config_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2017_W_solution/bundle/exam_config.json",
+      "source_exam_sha256": "acb212465e65fb8bde7346743b25dd3f7da3ca20da978439a8c3c175181b8dca",
+      "source_solutions_sha256": "acb212465e65fb8bde7346743b25dd3f7da3ca20da978439a8c3c175181b8dca",
+      "source_verification": {
+        "exam": "verified",
+        "solutions": "verified"
+      },
+      "tags_sha256": "626cef9a5955e7f23b515e0ab55f206b452b75d1ba218d41019609ee6cb53c33"
+    },
+    {
+      "bundle_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2010_S_solution/bundle",
+      "course_id": "ac_praktikum",
+      "exam_id": "ac_praktikum_2010_S_solution_022a027f",
+      "exam_title": "Written Examination Praktikum 2010-HS (Chemistry)",
+      "manifest_sha256": "0ecd730230d032110ababbcc416a15e2423cf00466e6c62c22de38df1859aee3",
+      "rubric_sha256": "f072f5530cd03597063be4a696924842633fa21e61a52ccf6da7b5739878e072",
+      "scoring_config_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2010_S_solution/bundle/exam_config.json",
+      "source_exam_sha256": "022a027fee44765e0d5c1f8f2ad4ca0c6a3810eadf9da1969c98962e80a7292f",
+      "source_solutions_sha256": "022a027fee44765e0d5c1f8f2ad4ca0c6a3810eadf9da1969c98962e80a7292f",
+      "source_verification": {
+        "exam": "verified",
+        "solutions": "verified"
+      },
+      "tags_sha256": "36d6aae88eee94bb47886ecbd57aab00120fd4ffdedde8745699286253d224b1"
+    },
+    {
+      "bundle_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2016_S_solution/bundle",
+      "course_id": "ac_praktikum",
+      "exam_id": "ac_praktikum_2016_S_solution_5763714f",
+      "exam_title": "Written Exam Praktikum 2016-HS (Chemistry)",
+      "manifest_sha256": "af4bf0f10698d2d637babd8a72ca7c624f85fe7c0d7841e2ed9db1b0321d1d4d",
+      "rubric_sha256": "2405899604d8494ba4bc2da310577c24c6e4951af5d2e61036842ac5c1bda1b9",
+      "scoring_config_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2016_S_solution/bundle/exam_config.json",
+      "source_exam_sha256": "5763714f6264a66a29e6ebef1332a690812f123e7dfa8f96a829cf2c86a6e194",
+      "source_solutions_sha256": "5763714f6264a66a29e6ebef1332a690812f123e7dfa8f96a829cf2c86a6e194",
+      "source_verification": {
+        "exam": "verified",
+        "solutions": "verified"
+      },
+      "tags_sha256": "2177790098cd059542dfc4e7a4d29e79dabb42e323475333594327b910617920"
+    },
+    {
+      "bundle_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2011_W_solution/bundle",
+      "course_id": "ac_praktikum",
+      "exam_id": "ac_praktikum_2011_W_solution_2074047a",
+      "exam_title": "Written Practical Exam 2011-FP (Schriftliche Kontrolle Praktikum 2011-FP)",
+      "manifest_sha256": "fbaad24d329e8a83c0194232c680f2a8b2b118bda36c883f4914dc92c144abd2",
+      "rubric_sha256": "f471e31803e10ec0335b0bd69135d189aeec72f0248076fc52fb1a23a42aee65",
+      "scoring_config_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2011_W_solution/bundle/exam_config.json",
+      "source_exam_sha256": "2074047a7e996f3a422bb5f32454b7984a05be63694226828a7f3e64246cabd6",
+      "source_solutions_sha256": "2074047a7e996f3a422bb5f32454b7984a05be63694226828a7f3e64246cabd6",
+      "source_verification": {
+        "exam": "verified",
+        "solutions": "verified"
+      },
+      "tags_sha256": "2d049a979d0515eedefa7d073cae687d75eb7044a38d92c33d3a9961bea57b5b"
+    },
+    {
+      "bundle_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2013_S_solution/bundle",
+      "course_id": "ac_praktikum",
+      "exam_id": "ac_praktikum_2013_S_solution_a0adc350",
+      "exam_title": "Written Test Practical Course 2013-HS (Schriftliche Kontrolle Praktikum 2013-HS)",
+      "manifest_sha256": "6589acc666c00e5765e367dab8f4ce1de656edaf92de9762ee42a9cb9d75ed8f",
+      "rubric_sha256": "cee712ec60e758013f2b3f6112b5a2b613b07a914072f85f499e166a805392e7",
+      "scoring_config_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2013_S_solution/bundle/exam_config.json",
+      "source_exam_sha256": "a0adc3505c4941f748a7933954af34ef01c37b4dc19e73318f3e4001e6480ee4",
+      "source_solutions_sha256": "a0adc3505c4941f748a7933954af34ef01c37b4dc19e73318f3e4001e6480ee4",
+      "source_verification": {
+        "exam": "verified",
+        "solutions": "verified"
+      },
+      "tags_sha256": "3de088dcb52e41e4cecebd2d3618f48d09c4b54237ff2b0e850758900f93e420"
+    },
+    {
+      "bundle_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2019_S_solution/bundle",
+      "course_id": "ac_praktikum",
+      "exam_id": "ac_praktikum_2019_S_solution_916a047a",
+      "exam_title": "Written Practical Examination 2019-HS (Aluminum Chemistry)",
+      "manifest_sha256": "0d2d3854733ad41e5d791ca7836c50cd2bb3ca184142866117ffab10262aca56",
+      "rubric_sha256": "62396180fc6c7cf2ebe932768f92e4d5a691fb3ec3b285525972fffca8ff2e7b",
+      "scoring_config_path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2019_S_solution/bundle/exam_config.json",
+      "source_exam_sha256": "916a047a281298c70c893b9c467dd4f65699f0919bd11a085aea72f0eee731ee",
+      "source_solutions_sha256": "916a047a281298c70c893b9c467dd4f65699f0919bd11a085aea72f0eee731ee",
+      "source_verification": {
+        "exam": "verified",
+        "solutions": "verified"
+      },
+      "tags_sha256": "528a61f4a850d253db2d7b6b9e0a3f0c191f4c31e1dd9adafb5e9214a5f5b24f"
+    }
+  ],
+  "experiment_id": "dataset_gemma_nonnative",
+  "generated_at_utc": "2026-12-14T11:41:08.109557+00:00",
+  "inputs": [
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/samples.jsonl",
+      "sha256": "5e563d27ec850e0bc2937b27f3cc50879fd707681006f59a3b4fb4b26b2f0c79",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/2a3fc64c23.json",
+      "sha256": null,
+      "status": "missing"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/3947687271.json",
+      "sha256": null,
+      "status": "missing"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/97d4af36aa.json",
+      "sha256": null,
+      "status": "missing"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/a070bd2da9.json",
+      "sha256": null,
+      "status": "missing"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/cb6f20b047.json",
+      "sha256": null,
+      "status": "missing"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/e5e4812d41.json",
+      "sha256": null,
+      "status": "missing"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/e683756e0d.json",
+      "sha256": null,
+      "status": "missing"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/ffa493270e.json",
+      "sha256": null,
+      "status": "missing"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/2a3fc64c23.json",
+      "sha256": "d4678968b72a79f6a3934b6519abef2c4b501b2e8b93608c1c4137dbc9860b6b",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/3947687271.json",
+      "sha256": "aea90351ef077b713c6b8b8d768bc31972de4d6eba3ae0a03f386199d6c2705c",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/97d4af36aa.json",
+      "sha256": "7c5eb722a1babe776c68ad215b7a78842e0d04b366c3151b932b393726c41257",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/a070bd2da9.json",
+      "sha256": "32fe341aafe2574c326f8a8f414b987882ec390b2bb3b4bf006172ae4257738a",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/cb6f20b047.json",
+      "sha256": "a54b7de44750063b3196fa8281a905c1be4bf27b649577fed3fd38042c64206f",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/e5e4812d41.json",
+      "sha256": "4d136a8a26e47c5687b228fed3311c5e2634f6f088a098214e5b28d802855a83",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/e683756e0d.json",
+      "sha256": "3611a08317eab27e3130d916093db820460dd12adf914b294cee42ab091a9900",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/ffa493270e.json",
+      "sha256": "cf336245ff36ccbf27547514dd03b9537ba908b99f09db87595d19de25294abb",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2010_S_solution/bundle/Rubrics/rubric.pdf",
+      "sha256": "f072f5530cd03597063be4a696924842633fa21e61a52ccf6da7b5739878e072",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2010_S_solution/bundle/Sources/exam.pdf",
+      "sha256": "022a027fee44765e0d5c1f8f2ad4ca0c6a3810eadf9da1969c98962e80a7292f",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2010_S_solution/bundle/Sources/solutions.pdf",
+      "sha256": "022a027fee44765e0d5c1f8f2ad4ca0c6a3810eadf9da1969c98962e80a7292f",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2010_S_solution/bundle/exam_config.json",
+      "sha256": "af6fa19775748e8ab522ae18a3faa394ba3c57db3682c6694b12769e9a6d8185",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2010_S_solution/bundle/provenance.json",
+      "sha256": "09db21308bc49c367a61012a7bc2865e6c767c38f7e3e8388aac8f487b6ef19d",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2010_S_solution/bundle/rubric_manifest.json",
+      "sha256": "0ecd730230d032110ababbcc416a15e2423cf00466e6c62c22de38df1859aee3",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2010_S_solution/bundle/task_tags_and_topics.json",
+      "sha256": "36d6aae88eee94bb47886ecbd57aab00120fd4ffdedde8745699286253d224b1",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2010_W_solution/bundle/provenance.json",
+      "sha256": "1d540060c13545fcb32fb99b998076c33b42f878bbf50d65322e87c1877264bf",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2011_S_solution/bundle/provenance.json",
+      "sha256": "9a9681830af7002d42e8c9ca9a24521f15f326f4f42865caf7cb928c557efd4d",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2011_W_solution/bundle/Rubrics/rubric.pdf",
+      "sha256": "f471e31803e10ec0335b0bd69135d189aeec72f0248076fc52fb1a23a42aee65",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2011_W_solution/bundle/Sources/exam.pdf",
+      "sha256": "2074047a7e996f3a422bb5f32454b7984a05be63694226828a7f3e64246cabd6",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2011_W_solution/bundle/Sources/solutions.pdf",
+      "sha256": "2074047a7e996f3a422bb5f32454b7984a05be63694226828a7f3e64246cabd6",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2011_W_solution/bundle/exam_config.json",
+      "sha256": "7b8ba3e18cbf0f60b64d27f6fbb92dcd47913fb9c58ef421465013f87ea5c20c",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2011_W_solution/bundle/provenance.json",
+      "sha256": "f92fd40d1f9e5763580642c24e61a13dfedff7f0598454eaa528d362b5ddf506",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2011_W_solution/bundle/rubric_manifest.json",
+      "sha256": "fbaad24d329e8a83c0194232c680f2a8b2b118bda36c883f4914dc92c144abd2",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2011_W_solution/bundle/task_tags_and_topics.json",
+      "sha256": "2d049a979d0515eedefa7d073cae687d75eb7044a38d92c33d3a9961bea57b5b",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2012_S_solution/bundle/provenance.json",
+      "sha256": "9418d20725f37a3ebbbf2a72bd38ceef803f25150258a1e174170379ab8200f1",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2012_W_solution/bundle/provenance.json",
+      "sha256": "9fa314d105c12a0a4738f8605b61f26759000013305544bd7016b40ecef5a037",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2013_S_solution/bundle/Rubrics/rubric.pdf",
+      "sha256": "cee712ec60e758013f2b3f6112b5a2b613b07a914072f85f499e166a805392e7",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2013_S_solution/bundle/Sources/exam.pdf",
+      "sha256": "a0adc3505c4941f748a7933954af34ef01c37b4dc19e73318f3e4001e6480ee4",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2013_S_solution/bundle/Sources/solutions.pdf",
+      "sha256": "a0adc3505c4941f748a7933954af34ef01c37b4dc19e73318f3e4001e6480ee4",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2013_S_solution/bundle/exam_config.json",
+      "sha256": "bdce8fa5871afc7c170360e71261084e9ec55444fb5c42524929c318b881ec32",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2013_S_solution/bundle/provenance.json",
+      "sha256": "bf21da5070b5256f847e1a30e8ac63813a2661714c343dcd7024a74dd454e182",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2013_S_solution/bundle/rubric_manifest.json",
+      "sha256": "6589acc666c00e5765e367dab8f4ce1de656edaf92de9762ee42a9cb9d75ed8f",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2013_S_solution/bundle/task_tags_and_topics.json",
+      "sha256": "3de088dcb52e41e4cecebd2d3618f48d09c4b54237ff2b0e850758900f93e420",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2013_W_solution/bundle/provenance.json",
+      "sha256": "af60b4b99342b11e0cb4e6562f8d7a3ef526af40af321dd6943524eb73813103",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2014_S_solution/bundle/provenance.json",
+      "sha256": "ea3273cd19f3cdc987d31ed895e0d79c512a2183930c7d090266db66e2e5ab7b",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2014_W_solution/bundle/Rubrics/rubric.pdf",
+      "sha256": "c530e20e020f44ccf7a278a2bfe0c19b300494ebc1ce36fe3f5bc3d3262ca493",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2014_W_solution/bundle/Sources/exam.pdf",
+      "sha256": "c4fbe01fbaecfae660629137043e1763256a1ef2c11c150176604f6454de3f5d",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2014_W_solution/bundle/Sources/solutions.pdf",
+      "sha256": "c4fbe01fbaecfae660629137043e1763256a1ef2c11c150176604f6454de3f5d",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2014_W_solution/bundle/exam_config.json",
+      "sha256": "da7927292ad23eb07556c1cd20d6cd891448500936c6ecbeb011fd1e426429f0",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2014_W_solution/bundle/provenance.json",
+      "sha256": "039b9d2f481513e8c5755b147b841dc000d8d58c671e3acb7be80d869fec3dd5",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2014_W_solution/bundle/rubric_manifest.json",
+      "sha256": "b1a4dd2e9f7f7e5952787f7b9ac7b01f4e9bd77a5cc008a9d4f7f2e1d40a9c45",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2014_W_solution/bundle/task_tags_and_topics.json",
+      "sha256": "6292a430b641787228c41d6c41da0227425195744d22b8ffa771fe057ea0049d",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2015_S_solution/bundle/provenance.json",
+      "sha256": "fd37fdcce5d608691ecf130a6d05cc6ede15e1de00c5def191502e87030a53f1",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2015_W_solution/bundle/provenance.json",
+      "sha256": "a1ba7d545ca055badb428f94fdfe28da675988255588aee15d4354211a8b5e7e",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2016_S_solution/bundle/Rubrics/rubric.pdf",
+      "sha256": "2405899604d8494ba4bc2da310577c24c6e4951af5d2e61036842ac5c1bda1b9",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2016_S_solution/bundle/Sources/exam.pdf",
+      "sha256": "5763714f6264a66a29e6ebef1332a690812f123e7dfa8f96a829cf2c86a6e194",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2016_S_solution/bundle/Sources/solutions.pdf",
+      "sha256": "5763714f6264a66a29e6ebef1332a690812f123e7dfa8f96a829cf2c86a6e194",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2016_S_solution/bundle/exam_config.json",
+      "sha256": "98c7378a7d61c1fc7f9e1e22b9b48a259c3cf6e72140e636b5b6752e811843b3",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2016_S_solution/bundle/provenance.json",
+      "sha256": "f706578bd8a051a4cc46f2faa47ca741ae61606c01c575d3f8d81326003a6b52",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2016_S_solution/bundle/rubric_manifest.json",
+      "sha256": "af4bf0f10698d2d637babd8a72ca7c624f85fe7c0d7841e2ed9db1b0321d1d4d",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2016_S_solution/bundle/task_tags_and_topics.json",
+      "sha256": "2177790098cd059542dfc4e7a4d29e79dabb42e323475333594327b910617920",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2016_W_solution/bundle/provenance.json",
+      "sha256": "7c91d78a09651acfe64700cc5f1a79c70489b2b6b9092a55637a20bc5bf671ff",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2017_S_solution/bundle/provenance.json",
+      "sha256": "f362fd901b625ad0a5009976e041313f02587f28d7bead4192d47368bf93c10e",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2017_W_solution/bundle/Rubrics/rubric.pdf",
+      "sha256": "aa305f7caec398540457d36ba8a7ac98971539592b2c638bd10471a425ae83e9",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2017_W_solution/bundle/Sources/exam.pdf",
+      "sha256": "acb212465e65fb8bde7346743b25dd3f7da3ca20da978439a8c3c175181b8dca",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2017_W_solution/bundle/Sources/solutions.pdf",
+      "sha256": "acb212465e65fb8bde7346743b25dd3f7da3ca20da978439a8c3c175181b8dca",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2017_W_solution/bundle/exam_config.json",
+      "sha256": "6c818c1712c84034cc032ed3d63107fcb20d4c98f0a31bd756f451bffa42fd63",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2017_W_solution/bundle/provenance.json",
+      "sha256": "1c2844c8e09b2d0614ba9fbda7949026f2ed328ddbd714bde616eaab7285e5e5",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2017_W_solution/bundle/rubric_manifest.json",
+      "sha256": "c15f37ddf2db5827e6309f988b66bc05f0501e1a181b2affff55fb8612572bc5",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2017_W_solution/bundle/task_tags_and_topics.json",
+      "sha256": "626cef9a5955e7f23b515e0ab55f206b452b75d1ba218d41019609ee6cb53c33",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2018_S_solution/bundle/provenance.json",
+      "sha256": "6eef0b15618f7a7b1dc755f328f3ae7e5e14945bcb74958302611f1947af9c6e",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2018_W_solution/bundle/provenance.json",
+      "sha256": "6992f6b6306a0cee6a908ae71ffad95479851d38b0b1debf672ae3dc9b2225b4",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2019_S_solution/bundle/Rubrics/rubric.pdf",
+      "sha256": "62396180fc6c7cf2ebe932768f92e4d5a691fb3ec3b285525972fffca8ff2e7b",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2019_S_solution/bundle/Sources/exam.pdf",
+      "sha256": "916a047a281298c70c893b9c467dd4f65699f0919bd11a085aea72f0eee731ee",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2019_S_solution/bundle/Sources/solutions.pdf",
+      "sha256": "916a047a281298c70c893b9c467dd4f65699f0919bd11a085aea72f0eee731ee",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2019_S_solution/bundle/exam_config.json",
+      "sha256": "7979521ed5041a776659a153f015bad50ee271586d069a5cb2e39f75a02b7867",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2019_S_solution/bundle/provenance.json",
+      "sha256": "42db2aab191e85054714f135a940df6cad5c6c265046ac5ae2f24c97b4ce148d",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2019_S_solution/bundle/rubric_manifest.json",
+      "sha256": "0d2d3854733ad41e5d791ca7836c50cd2bb3ca184142866117ffab10262aca56",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2019_S_solution/bundle/task_tags_and_topics.json",
+      "sha256": "528a61f4a850d253db2d7b6b9e0a3f0c191f4c31e1dd9adafb5e9214a5f5b24f",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2019_W_solution/bundle/provenance.json",
+      "sha256": "716b74ba18be5754d563418ade4636944815a719d60f666a1b31341d4f4d0b72",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2021_S_solution/bundle/provenance.json",
+      "sha256": "5133d2d5e4d852eeabbcd4a49ccb8358325f99dd626c7323b000e62176700826",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2022_S_solution/bundle/Rubrics/rubric.pdf",
+      "sha256": "823c40fab13126bbaf95d973e41bb6fc904624b0d6c60960571438220032b07f",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2022_S_solution/bundle/Sources/exam.pdf",
+      "sha256": "53071215e3268df29d6fdb64e8090423cef8024af795541630e44a5ba4531cc6",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2022_S_solution/bundle/Sources/solutions.pdf",
+      "sha256": "53071215e3268df29d6fdb64e8090423cef8024af795541630e44a5ba4531cc6",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2022_S_solution/bundle/exam_config.json",
+      "sha256": "c031fe09d8a67005140fe5b3368ccdb9d45e8d76eeb80e5f4093d49a2ac96c6a",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2022_S_solution/bundle/provenance.json",
+      "sha256": "c6b6a1d6eddbaf17748a4236aa6547a4ce117c43ca2a9b4882c6698b5a8566ee",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2022_S_solution/bundle/rubric_manifest.json",
+      "sha256": "554cafdbd0b9d6b708180d09ef071eac1980e59c18fc333b6d688c479b3c9bbc",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2022_S_solution/bundle/task_tags_and_topics.json",
+      "sha256": "cae9492cb4ce4fe362f4b98472af63724683cd8e018969c27087f84b8eec40de",
+      "status": "present"
+    },
+    {
+      "path": "/root/dslab/rubric-generation/out/rubrics/ac_praktikum/ac_praktikum_2023_W_solution/bundle/provenance.json",
+      "sha256": "da4ff0464107aed300a17fb345fd1d5dd0079477a995d129c0cabe74f5728c6e",
+      "status": "present"
+    }
+  ],
+  "python_version": "3.14.4",
+  "samples": [
+    {
+      "error": "",
+      "exam_id": "ac_praktikum_2022_S_solution_53071215",
+      "generation_status": "ok",
+      "grader_model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "grader_model_source": "default",
+      "grading_conditions": "b0d84b28e21a24357edec79f30b26b53846bf9edaf33b3836b8d218a6fcd0e4f",
+      "grading_settings": {
+        "metadata_source": "default",
+        "request": {
+          "deployment": "RCP-AIaaS/zai-org/GLM-5.3-Flash"
+        }
+      },
+      "human_review_recommended": true,
+      "n_tasks_failed": 0,
+      "prompt_sha256": null,
+      "provenance_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/97d4af36aa.json",
+      "provenance_status": "missing",
+      "reported_grader_model": null,
+      "result_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/97d4af36aa.json",
+      "result_sha256": "7c5eb722a1babe776c68ad215b7a78842e0d04b366c3151b932b393726c41257",
+      "sample_id": "97d4af36aa",
+      "solver_group": "3334f4f0694a25ab2b8095f9cdc57768f0cd4eb726a33bc54a3b2a9f5b73f486",
+      "solver_model": "CSCS-Inference/google/gemma-4-31B-it",
+      "solver_settings": {
+        "cheatsheet_file": null,
+        "cheatsheet_per_query": 2,
+        "cheatsheet_retriever": "bm25",
+        "cheatsheet_threshold": 0.5,
+        "cheatsheet_top_k": 8,
+        "history_reasoning": "native",
+        "image_generation": false,
+        "max_tool_turns": 7,
+        "native_tool_calls": false,
+        "past_exam_per_query": 1,
+        "past_exam_reference_file": null,
+        "past_exam_reference_sha256": null,
+        "past_exam_retriever": "bm25",
+        "past_exam_threshold": 0.5,
+        "past_exam_top_k": 3,
+        "reasoning_effort": "high",
+        "seed": null,
+        "solve_per_subpart": false,
+        "temperature": null,
+        "use_chem_image_generation": false,
+        "use_coding": true,
+        "use_images": false,
+        "use_task_splitting": true
+      },
+      "status": "complete",
+      "submission_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/pdfs/ac_praktikum_2022_S__gemma-4-31B-it__97d4af36aa.pdf",
+      "submission_sha256": null
+    },
+    {
+      "error": "",
+      "exam_id": "ac_praktikum_2014_W_solution_c4fbe01f",
+      "generation_status": "ok",
+      "grader_model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "grader_model_source": "default",
+      "grading_conditions": "b0d84b28e21a24357edec79f30b26b53846bf9edaf33b3836b8d218a6fcd0e4f",
+      "grading_settings": {
+        "metadata_source": "default",
+        "request": {
+          "deployment": "RCP-AIaaS/zai-org/GLM-5.3-Flash"
+        }
+      },
+      "human_review_recommended": true,
+      "n_tasks_failed": 0,
+      "prompt_sha256": null,
+      "provenance_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/3947687271.json",
+      "provenance_status": "missing",
+      "reported_grader_model": null,
+      "result_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/3947687271.json",
+      "result_sha256": "aea90351ef077b713c6b8b8d768bc31972de4d6eba3ae0a03f386199d6c2705c",
+      "sample_id": "3947687271",
+      "solver_group": "3334f4f0694a25ab2b8095f9cdc57768f0cd4eb726a33bc54a3b2a9f5b73f486",
+      "solver_model": "CSCS-Inference/google/gemma-4-31B-it",
+      "solver_settings": {
+        "cheatsheet_file": null,
+        "cheatsheet_per_query": 2,
+        "cheatsheet_retriever": "bm25",
+        "cheatsheet_threshold": 0.5,
+        "cheatsheet_top_k": 8,
+        "history_reasoning": "native",
+        "image_generation": false,
+        "max_tool_turns": 7,
+        "native_tool_calls": false,
+        "past_exam_per_query": 1,
+        "past_exam_reference_file": null,
+        "past_exam_reference_sha256": null,
+        "past_exam_retriever": "bm25",
+        "past_exam_threshold": 0.5,
+        "past_exam_top_k": 3,
+        "reasoning_effort": "high",
+        "seed": null,
+        "solve_per_subpart": false,
+        "temperature": null,
+        "use_chem_image_generation": false,
+        "use_coding": true,
+        "use_images": false,
+        "use_task_splitting": true
+      },
+      "status": "complete",
+      "submission_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/pdfs/ac_praktikum_2014_W__gemma-4-31B-it__3947687271.pdf",
+      "submission_sha256": null
+    },
+    {
+      "error": "",
+      "exam_id": "ac_praktikum_2017_W_solution_acb21246",
+      "generation_status": "partial",
+      "grader_model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "grader_model_source": "default",
+      "grading_conditions": "b0d84b28e21a24357edec79f30b26b53846bf9edaf33b3836b8d218a6fcd0e4f",
+      "grading_settings": {
+        "metadata_source": "default",
+        "request": {
+          "deployment": "RCP-AIaaS/zai-org/GLM-5.3-Flash"
+        }
+      },
+      "human_review_recommended": true,
+      "n_tasks_failed": 1,
+      "prompt_sha256": null,
+      "provenance_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/e683756e0d.json",
+      "provenance_status": "missing",
+      "reported_grader_model": null,
+      "result_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/e683756e0d.json",
+      "result_sha256": "3611a08317eab27e3130d916093db820460dd12adf914b294cee42ab091a9900",
+      "sample_id": "e683756e0d",
+      "solver_group": "3334f4f0694a25ab2b8095f9cdc57768f0cd4eb726a33bc54a3b2a9f5b73f486",
+      "solver_model": "CSCS-Inference/google/gemma-4-31B-it",
+      "solver_settings": {
+        "cheatsheet_file": null,
+        "cheatsheet_per_query": 2,
+        "cheatsheet_retriever": "bm25",
+        "cheatsheet_threshold": 0.5,
+        "cheatsheet_top_k": 8,
+        "history_reasoning": "native",
+        "image_generation": false,
+        "max_tool_turns": 7,
+        "native_tool_calls": false,
+        "past_exam_per_query": 1,
+        "past_exam_reference_file": null,
+        "past_exam_reference_sha256": null,
+        "past_exam_retriever": "bm25",
+        "past_exam_threshold": 0.5,
+        "past_exam_top_k": 3,
+        "reasoning_effort": "high",
+        "seed": null,
+        "solve_per_subpart": false,
+        "temperature": null,
+        "use_chem_image_generation": false,
+        "use_coding": true,
+        "use_images": false,
+        "use_task_splitting": true
+      },
+      "status": "complete",
+      "submission_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/pdfs/ac_praktikum_2017_W__gemma-4-31B-it__e683756e0d.pdf",
+      "submission_sha256": null
+    },
+    {
+      "error": "",
+      "exam_id": "ac_praktikum_2010_S_solution_022a027f",
+      "generation_status": "ok",
+      "grader_model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "grader_model_source": "default",
+      "grading_conditions": "b0d84b28e21a24357edec79f30b26b53846bf9edaf33b3836b8d218a6fcd0e4f",
+      "grading_settings": {
+        "metadata_source": "default",
+        "request": {
+          "deployment": "RCP-AIaaS/zai-org/GLM-5.3-Flash"
+        }
+      },
+      "human_review_recommended": false,
+      "n_tasks_failed": 0,
+      "prompt_sha256": null,
+      "provenance_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/ffa493270e.json",
+      "provenance_status": "missing",
+      "reported_grader_model": null,
+      "result_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/ffa493270e.json",
+      "result_sha256": "cf336245ff36ccbf27547514dd03b9537ba908b99f09db87595d19de25294abb",
+      "sample_id": "ffa493270e",
+      "solver_group": "3334f4f0694a25ab2b8095f9cdc57768f0cd4eb726a33bc54a3b2a9f5b73f486",
+      "solver_model": "CSCS-Inference/google/gemma-4-31B-it",
+      "solver_settings": {
+        "cheatsheet_file": null,
+        "cheatsheet_per_query": 2,
+        "cheatsheet_retriever": "bm25",
+        "cheatsheet_threshold": 0.5,
+        "cheatsheet_top_k": 8,
+        "history_reasoning": "native",
+        "image_generation": false,
+        "max_tool_turns": 7,
+        "native_tool_calls": false,
+        "past_exam_per_query": 1,
+        "past_exam_reference_file": null,
+        "past_exam_reference_sha256": null,
+        "past_exam_retriever": "bm25",
+        "past_exam_threshold": 0.5,
+        "past_exam_top_k": 3,
+        "reasoning_effort": "high",
+        "seed": null,
+        "solve_per_subpart": false,
+        "temperature": null,
+        "use_chem_image_generation": false,
+        "use_coding": true,
+        "use_images": false,
+        "use_task_splitting": true
+      },
+      "status": "complete",
+      "submission_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/pdfs/ac_praktikum_2010_S__gemma-4-31B-it__ffa493270e.pdf",
+      "submission_sha256": null
+    },
+    {
+      "error": "",
+      "exam_id": "ac_praktikum_2016_S_solution_5763714f",
+      "generation_status": "ok",
+      "grader_model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "grader_model_source": "default",
+      "grading_conditions": "b0d84b28e21a24357edec79f30b26b53846bf9edaf33b3836b8d218a6fcd0e4f",
+      "grading_settings": {
+        "metadata_source": "default",
+        "request": {
+          "deployment": "RCP-AIaaS/zai-org/GLM-5.3-Flash"
+        }
+      },
+      "human_review_recommended": false,
+      "n_tasks_failed": 0,
+      "prompt_sha256": null,
+      "provenance_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/e5e4812d41.json",
+      "provenance_status": "missing",
+      "reported_grader_model": null,
+      "result_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/e5e4812d41.json",
+      "result_sha256": "4d136a8a26e47c5687b228fed3311c5e2634f6f088a098214e5b28d802855a83",
+      "sample_id": "e5e4812d41",
+      "solver_group": "3334f4f0694a25ab2b8095f9cdc57768f0cd4eb726a33bc54a3b2a9f5b73f486",
+      "solver_model": "CSCS-Inference/google/gemma-4-31B-it",
+      "solver_settings": {
+        "cheatsheet_file": null,
+        "cheatsheet_per_query": 2,
+        "cheatsheet_retriever": "bm25",
+        "cheatsheet_threshold": 0.5,
+        "cheatsheet_top_k": 8,
+        "history_reasoning": "native",
+        "image_generation": false,
+        "max_tool_turns": 7,
+        "native_tool_calls": false,
+        "past_exam_per_query": 1,
+        "past_exam_reference_file": null,
+        "past_exam_reference_sha256": null,
+        "past_exam_retriever": "bm25",
+        "past_exam_threshold": 0.5,
+        "past_exam_top_k": 3,
+        "reasoning_effort": "high",
+        "seed": null,
+        "solve_per_subpart": false,
+        "temperature": null,
+        "use_chem_image_generation": false,
+        "use_coding": true,
+        "use_images": false,
+        "use_task_splitting": true
+      },
+      "status": "complete",
+      "submission_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/pdfs/ac_praktikum_2016_S__gemma-4-31B-it__e5e4812d41.pdf",
+      "submission_sha256": null
+    },
+    {
+      "error": "",
+      "exam_id": "ac_praktikum_2011_W_solution_2074047a",
+      "generation_status": "ok",
+      "grader_model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "grader_model_source": "default",
+      "grading_conditions": "b0d84b28e21a24357edec79f30b26b53846bf9edaf33b3836b8d218a6fcd0e4f",
+      "grading_settings": {
+        "metadata_source": "default",
+        "request": {
+          "deployment": "RCP-AIaaS/zai-org/GLM-5.3-Flash"
+        }
+      },
+      "human_review_recommended": true,
+      "n_tasks_failed": 0,
+      "prompt_sha256": null,
+      "provenance_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/a070bd2da9.json",
+      "provenance_status": "missing",
+      "reported_grader_model": null,
+      "result_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/a070bd2da9.json",
+      "result_sha256": "32fe341aafe2574c326f8a8f414b987882ec390b2bb3b4bf006172ae4257738a",
+      "sample_id": "a070bd2da9",
+      "solver_group": "3334f4f0694a25ab2b8095f9cdc57768f0cd4eb726a33bc54a3b2a9f5b73f486",
+      "solver_model": "CSCS-Inference/google/gemma-4-31B-it",
+      "solver_settings": {
+        "cheatsheet_file": null,
+        "cheatsheet_per_query": 2,
+        "cheatsheet_retriever": "bm25",
+        "cheatsheet_threshold": 0.5,
+        "cheatsheet_top_k": 8,
+        "history_reasoning": "native",
+        "image_generation": false,
+        "max_tool_turns": 7,
+        "native_tool_calls": false,
+        "past_exam_per_query": 1,
+        "past_exam_reference_file": null,
+        "past_exam_reference_sha256": null,
+        "past_exam_retriever": "bm25",
+        "past_exam_threshold": 0.5,
+        "past_exam_top_k": 3,
+        "reasoning_effort": "high",
+        "seed": null,
+        "solve_per_subpart": false,
+        "temperature": null,
+        "use_chem_image_generation": false,
+        "use_coding": true,
+        "use_images": false,
+        "use_task_splitting": true
+      },
+      "status": "complete",
+      "submission_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/pdfs/ac_praktikum_2011_W__gemma-4-31B-it__a070bd2da9.pdf",
+      "submission_sha256": null
+    },
+    {
+      "error": "",
+      "exam_id": "ac_praktikum_2013_S_solution_a0adc350",
+      "generation_status": "ok",
+      "grader_model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "grader_model_source": "default",
+      "grading_conditions": "b0d84b28e21a24357edec79f30b26b53846bf9edaf33b3836b8d218a6fcd0e4f",
+      "grading_settings": {
+        "metadata_source": "default",
+        "request": {
+          "deployment": "RCP-AIaaS/zai-org/GLM-5.3-Flash"
+        }
+      },
+      "human_review_recommended": false,
+      "n_tasks_failed": 0,
+      "prompt_sha256": null,
+      "provenance_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/2a3fc64c23.json",
+      "provenance_status": "missing",
+      "reported_grader_model": null,
+      "result_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/2a3fc64c23.json",
+      "result_sha256": "d4678968b72a79f6a3934b6519abef2c4b501b2e8b93608c1c4137dbc9860b6b",
+      "sample_id": "2a3fc64c23",
+      "solver_group": "3334f4f0694a25ab2b8095f9cdc57768f0cd4eb726a33bc54a3b2a9f5b73f486",
+      "solver_model": "CSCS-Inference/google/gemma-4-31B-it",
+      "solver_settings": {
+        "cheatsheet_file": null,
+        "cheatsheet_per_query": 2,
+        "cheatsheet_retriever": "bm25",
+        "cheatsheet_threshold": 0.5,
+        "cheatsheet_top_k": 8,
+        "history_reasoning": "native",
+        "image_generation": false,
+        "max_tool_turns": 7,
+        "native_tool_calls": false,
+        "past_exam_per_query": 1,
+        "past_exam_reference_file": null,
+        "past_exam_reference_sha256": null,
+        "past_exam_retriever": "bm25",
+        "past_exam_threshold": 0.5,
+        "past_exam_top_k": 3,
+        "reasoning_effort": "high",
+        "seed": null,
+        "solve_per_subpart": false,
+        "temperature": null,
+        "use_chem_image_generation": false,
+        "use_coding": true,
+        "use_images": false,
+        "use_task_splitting": true
+      },
+      "status": "complete",
+      "submission_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/pdfs/ac_praktikum_2013_S__gemma-4-31B-it__2a3fc64c23.pdf",
+      "submission_sha256": null
+    },
+    {
+      "error": "",
+      "exam_id": "ac_praktikum_2019_S_solution_916a047a",
+      "generation_status": "ok",
+      "grader_model": "RCP-AIaaS/zai-org/GLM-5.3-Flash",
+      "grader_model_source": "default",
+      "grading_conditions": "b0d84b28e21a24357edec79f30b26b53846bf9edaf33b3836b8d218a6fcd0e4f",
+      "grading_settings": {
+        "metadata_source": "default",
+        "request": {
+          "deployment": "RCP-AIaaS/zai-org/GLM-5.3-Flash"
+        }
+      },
+      "human_review_recommended": true,
+      "n_tasks_failed": 0,
+      "prompt_sha256": null,
+      "provenance_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/.provenance/cb6f20b047.json",
+      "provenance_status": "missing",
+      "reported_grader_model": null,
+      "result_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/scores/cb6f20b047.json",
+      "result_sha256": "a54b7de44750063b3196fa8281a905c1be4bf27b649577fed3fd38042c64206f",
+      "sample_id": "cb6f20b047",
+      "solver_group": "3334f4f0694a25ab2b8095f9cdc57768f0cd4eb726a33bc54a3b2a9f5b73f486",
+      "solver_model": "CSCS-Inference/google/gemma-4-31B-it",
+      "solver_settings": {
+        "cheatsheet_file": null,
+        "cheatsheet_per_query": 2,
+        "cheatsheet_retriever": "bm25",
+        "cheatsheet_threshold": 0.5,
+        "cheatsheet_top_k": 8,
+        "history_reasoning": "native",
+        "image_generation": false,
+        "max_tool_turns": 7,
+        "native_tool_calls": false,
+        "past_exam_per_query": 1,
+        "past_exam_reference_file": null,
+        "past_exam_reference_sha256": null,
+        "past_exam_retriever": "bm25",
+        "past_exam_threshold": 0.5,
+        "past_exam_top_k": 3,
+        "reasoning_effort": "high",
+        "seed": null,
+        "solve_per_subpart": false,
+        "temperature": null,
+        "use_chem_image_generation": false,
+        "use_coding": true,
+        "use_images": false,
+        "use_task_splitting": true
+      },
+      "status": "complete",
+      "submission_path": "/root/dslab/llm-exam-solving/dataset_gemma_nonnative/pdfs/ac_praktikum_2019_S__gemma-4-31B-it__cb6f20b047.pdf",
+      "submission_sha256": null
+    }
+  ],
+  "schema_version": 1,
+  "selection": {
+    "mode": "available_exams",
+    "selected_exams": [
+      "ac_praktikum_2010_S",
+      "ac_praktikum_2011_W",
+      "ac_praktikum_2013_S",
+      "ac_praktikum_2014_W",
+      "ac_praktikum_2016_S",
+      "ac_praktikum_2017_W",
+      "ac_praktikum_2019_S",
+      "ac_praktikum_2022_S"
+    ],
+    "selected_samples": 8,
+    "skipped_exams": [],
+    "skipped_samples": 0,
+    "total_exams": 8,
+    "total_samples": 8
+  },
+  "source_code_sha256": {
+    "command_line_scoring/exam_common.py": "087b0d00bcf264bb06074b15dd3b03b61c7315cee980ed138de6b3d1fd1f4cf5",
+    "evaluation/__init__.py": "2b4498d79ed190b6ae1fe6612454b0763ad2d3256df65e9f600d7ed99f9c40be",
+    "evaluation/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "evaluation/cli.py": "e9aa4d2407bc3c10ddcc26c61bbb53ac25b3b503a2df73099dfcf6f56cbba518",
+    "evaluation/demo.py": "b9d797e48a6f4ecc39766322dc5d3ea10e1184b1b9860f1303152ffe27d3e209",
+    "evaluation/inputs.py": "e06efc8e63641d6ae230e924e000a165424905fda92cb4c9906d4886d544af52",
+    "evaluation/report.py": "d347f6d00c18a5d47fe9342f8bd5fc71501f1194dd377a3e0a8b6ea9c370ac2a",
+    "evaluation/shared.py": "0af426c4911b661e0e242ae2c6950328dcd601e3b746524d017a20afa80ed86d",
+    "rubric-generation/rubricgen/taxonomy.py": "0e3606d5b947cc6ddf0ad30455b4342ee8749fce9b981a2a9c03f123a6f3298f"
+  }
+}

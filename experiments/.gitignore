@@ -1,2 +1,9 @@
 reports/*
 !reports/fourth-evaluation/
+!reports/final-baselines-ac/
+!reports/final-baselines-igen/
+!reports/final-rag/
+!reports/final-visual/
+!reports/final-gemma-nonnative/
+!reports/figures/
+!reports/RESULTS.md

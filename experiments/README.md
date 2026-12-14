@@ -1,6 +1,8 @@
 # Evaluate available exams
 
-Latest saved results: [fourth evaluation](reports/fourth-evaluation/report.md).
+Final results (December 2026): [RESULTS.md](reports/RESULTS.md), with figures in
+[reports/figures](reports/figures/) (regenerate with `llm-exam-solving/.venv/bin/python experiments/figures/make_figures.py`).
+Earlier results: [fourth evaluation](reports/fourth-evaluation/report.md).
 
 Use the shared dataset and original rubric outputs already downloaded on this PC.
 From the repository root:
