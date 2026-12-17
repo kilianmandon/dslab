@@ -1,0 +1,270 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LaTeX Template
+% Version 1.0 (22/06/13)
+% Version 2.0 (08/04/22)
+% Version 3.0 (14/11/24)
+%
+% The a0poster class was created by:
+% Gerlinde Kettl and Matthias Weiser (tex@kettl.de)
+% adapted by Danny McDonald for LiRI/UZH (mcddjx@gmail.com)
+% adapted by Giovanni Acampa for Data Science Lab/ETH AI Center (gacampa@etzh.ch)
+% 
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[a0,landscape]{a0poster}
+
+% control margins here
+\usepackage{geometry}
+ \geometry{
+ a0paper,
+ left=5cm,
+ top=4.5cm,
+ right=5cm,
+ bottom=4.5cm
+ }
+\addtolength{\textwidth}{4.5cm} % width of text can be adjusted if margins above are adjusted
+
+\usepackage{multicol} % This is so we can have multiple columns of text side-by-side
+\columnsep=3em % This is the amount of white space between the columns in the poster
+\columnseprule=0pt % This is the thickness of the black line between the columns in the poster
+
+\usepackage[svgnames]{xcolor}
+\definecolor{uzhblau100}{RGB}{0, 40, 165}
+\definecolor{uzhblau80}{RGB}{51,83,183}
+\definecolor{uzhockerrot100}{RGB}{220, 96, 39}
+\definecolor{uzhockerrot80}{RGB}{227, 128, 82}
+\definecolor{uzhflaschengruen100}{RGB}{42, 127, 98}
+\definecolor{uzhflaschengruen80}{RGB}{86, 157, 133}
+\definecolor{conclusion}{RGB}{204,212,237} % the conclusion box colour
+
+\usepackage{ifthen} % needed to stop horizontal line above 'Conclusions' section
+\usepackage{graphicx} % Required for including images
+\graphicspath{{figures/}} % Location of the graphics files
+\usepackage{mwe,tikz}\usepackage[percent]{overpic} % overlay your photo over the background
+\usepackage{booktabs} % Top and bottom rules for table
+\usepackage[font=small,labelfont=bf]{caption} % Required for specifying captions to tables and figures
+\usepackage{amsfonts, amsmath, amsthm, amssymb} % For math fonts, symbols and environments
+\usepackage{wrapfig} % Allows wrapping text around tables and figures
+
+\usepackage{fontspec} % custom fonts
+\defaultfontfeatures[Palatino]
+{
+    Extension = .ttf,
+    UprightFont = font/LT_41167,
+    BoldFont = font/LT_41169,
+    ItalicFont  = font/LT_41168,
+    BoldItalicFont = font/LT_41170,
+}
+\defaultfontfeatures[TheSans]
+{
+    Extension = .otf,
+    UprightFont = font/TheSans-LP5Plain,
+    BoldFont = font/TheSans-LP7Bld,
+    ItalicFont  = font/TheSans-LP5PlainIT,
+    BoldItalicFont = font/TheSans-LP7BldIT,
+}
+\setmainfont{TheSans} % choose your font here
+\usepackage[onehalfspacing]{setspace} % remove for single spacing
+\usepackage{tcolorbox} % for the conclusions box
+\usepackage{blindtext} % you can remove this once you add your content
+\usepackage[export]{adjustbox} % allow floating a graphic right
+\usepackage{titlesec} % customising section titles
+\usepackage{needspace} % prevent break between line and section title
+\usepackage{nameref} % package and command to get the name of the current section (for ifthen)
+
+
+\usepackage{graphicx}
+\usepackage{subcaption}
+
+\begin{document}
+
+% define how our section titles will look (with ruled line)
+\titleformat{\section}
+  {\needspace{1\baselineskip}\sectionrule\huge\bfseries}
+  {\color{uzhblau100}\thesection.}
+  {1em}
+  {\color{uzhblau100}}
+
+% draw horizontal line before section unless it is conclusions (if you change name of Conclusions, you should
+% also change it here too so it is recognised and the line suppressed
+\makeatletter
+\newcommand{\sectionrule}{%
+ \ifthenelse{\equal{\@currentlabelname}{Conclusions}}
+ % use the below line instead of the above if conclusions is a section*
+ % \ifthenelse{\equal{\@currentlabelname}{}}
+  {}
+  {\vspace*{-\baselineskip}
+   \vrule height 1pt depth 1pt width \linewidth\vskip0.4pt
+   \bigskip}%
+}
+\makeatother
+
+%----------------------------------------------------------------------------------------
+%	POSTER HEADER 
+%----------------------------------------------------------------------------------------
+\title{Lorem ipsum dolor sit amet, consectetur adipiscing elit.}
+
+% the top logo (in english!) and unit title
+\noindent
+\begin{minipage}{.32\linewidth}
+ \includegraphics[height=7cm]{figures/eth_zurich_logo.pdf}
+\end{minipage}%
+\begin{minipage}{.33\linewidth}
+ \begin{center}
+     \huge{\textbf{Data Science Lab Fall 24}}
+ \end{center}
+\end{minipage}
+\hspace{4em}
+\begin{minipage}{.32\linewidth}
+\begin{flushright}
+ \includegraphics[height=7cm]{figures/eth_ai_center_logo.pdf}
+ \end{flushright}
+\end{minipage}%
+\vspace{4em}
+
+% The header is divided into two boxes, on the left is the text and on the right is the image
+\begin{minipage}[b][][t]{.6\linewidth}
+\vfill
+\makeatletter
+\raggedright{\fontsize{92pt}{100pt}\selectfont\color{uzhblau100}\textbf{{\@title}}\par}
+\makeatother
+\color{Black}
+\vspace{1cm}
+%\Huge\textit{Subtitle goes here}\\[2.4cm] % Subtitle if it exists
+Student 1 \textsuperscript{1}, Student 2\textsuperscript{1}, Challenge Giver Name \textsuperscript{2}, Academic Coach Name \textsuperscript{3}\\
+\vspace{0.2cm}
+\textsuperscript{1}ETH Zurich, D-INFK
+\textsuperscript{2}Challenge Giver Institution
+\textsuperscript{3}ETH AI Center, ETH Zurich
+%\\ % add your institution
+%\texttt{you@ethz.ch}%\\ % add your email
+\end{minipage}%
+%
+\begin{minipage}[b][][t]{0.39\linewidth}
+\vfill
+\includegraphics[width=0.5\linewidth]{figures/llama2_dsl_demo.png} % your image goes in here
+\centering
+\captionof{figure}{Llama 2 chatbot interface \citep{nantasenamat2023llama2chatbot}. Access: \url{https://llama2.streamlit.app/}}
+\end{minipage}
+\vspace{1cm}
+
+%----------------------------------------------------------------------------------------
+%	POSTER BODY
+%----------------------------------------------------------------------------------------
+
+\begin{multicols}{4} % This is how many columns your poster will be broken into
+
+%----------------------------------------------------------------------------------------
+%	INTRODUCTION
+%----------------------------------------------------------------------------------------
+
+\section{Problem Statement}
+
+In cursus mollis nulla id interdum. Fusce accumsan aliquam velit, non bibendum nisl blandit non. Quisque commodo dolor at felis porta tincidunt. \\
+In a nunc arcu. Donec eu efficitur risus. Vestibulum sit amet lorem vel eros lobortis consectetur sed nec metus. Mauris nec fringilla diam. Ut eu nisl vel magna posuere congue et sed leo.
+
+%----------------------------------------------------------------------------------------
+%	SECTIONS
+%----------------------------------------------------------------------------------------
+
+\section{Related work}
+
+\begin{itemize}
+\item Ut est est, commodo et accumsan sit amet, maximus tincidunt mauris. Nunc in neque mattis, vulputate nisi porttitor, condimentum dolor.
+\item Fusce tincidunt lorem laoreet mauris malesuada maximus accumsan sit amet sapien. Proin tortor felis, varius eu consectetur et, imperdiet in quam.
+\end{itemize}
+
+\section{Data}
+Sed tincidunt vestibulum leo in ornare. Integer tempus nulla velit, venenatis vestibulum ex aliquet feugiat. Curabitur id tortor commodo, aliquam mauris in, viverra est~\citep{nantasenamat2023llama2chatbot}.
+
+\begin{center}\vspace{2cm}
+    \includegraphics[width=0.75\linewidth]{figures/transformer.png}
+    \captionof{figure}{Transformer.}
+\end{center}\vspace{1cm}
+
+\section{Methods}
+Nullam eget justo scelerisque, tincidunt quam sit amet, venenatis leo. Nunc nulla elit, rhoncus pulvinar vehicula a, mattis malesuada dui. Nullam quis euismod ante, sit amet euismod lorem. Vivamus ornare lorem tellus, tincidunt semper felis elementum et. Vivamus varius mi turpis, nec pretium lorem auctor sit amet. Curabitur mattis blandit tortor vitae egestas. Proin fringilla fermentum nulla, in rhoncus felis venenatis ut.
+
+\begin{center}
+    \includegraphics[width=1.05\linewidth]{figures/bert-architecture.jpg}
+    \captionof{figure}{BERT.}
+\end{center}
+
+\section{Results}
+Cras efficitur purus non eros tincidunt elementum. Donec pulvinar tellus sit amet augue congue ultricies. Suspendisse condimentum faucibus risus eget accumsan. Vivamus efficitur sapien fringilla sem rhoncus, ut rutrum dolor malesuada.
+
+\begin{center}
+ \vspace{2cm}
+\begin{tabular}{lllll}
+\hline
+         & F1-score & Accuracy & Precision & Recall \\ \hline
+Experiment & 1.0    & 1.0    & 1.0     & 1.0  \\
+SOTA \citep{devos2024few} & 0.5    & 0.5    & 0.5     & 0.5  \\
+Baseline \citep{devos2024few} & 0.0    & 0.0    & 0.0     & 0.0  \\ \hline
+
+\end{tabular}
+\captionof{table}{Evaluation metrics.}
+\vspace{2cm}
+\end{center}
+
+%----------------------------------------------------------------------------------------
+%	CONCLUSIONS BOX
+%----------------------------------------------------------------------------------------
+
+%\section*{} % this dummy section draws a horizontal line above conclusions
+\vspace{2cm}
+\begin{tcolorbox}[width=1\linewidth,colback={conclusion},frame empty,boxsep=1cm]
+\section{Conclusions}
+Integer cursus gravida ante ut consectetur. Nam id ullamcorper enim. Nulla gravida mauris orci, nec maximus ligula varius rhoncus. Quisque tincidunt vestibulum dui, eget hendrerit lacus vestibulum a. Ut pulvinar erat in ante porttitor, eget mollis orci ullamcorper. Etiam nec eros nibh. Phasellus vel felis sem. Ut ultrices, sapien vel bibendum semper, neque massa gravida orci, a convallis ex ex ut orci.
+\end{tcolorbox}    
+
+%----------------------------------------------------------------------------------------
+%	FORTHCOMING RESEARCH
+%----------------------------------------------------------------------------------------
+
+\section{Future Work}
+
+\color{uzhockerrot100}
+\begin{itemize}
+ \item Donec vulputate, erat at sollicitudin bibendum, ex velit vehicula felis, nec tincidunt odio elit ac lorem. 
+ \item Quisque in urna blandit, auctor nunc ac, posuere magna. Integer euismod magna a diam cursus, eu aliquet mauris malesuada.
+\end{itemize}
+\color{Black}
+
+%----------------------------------------------------------------------------------------
+%	REFERENCES
+%----------------------------------------------------------------------------------------
+\singlespacing
+\footnotesize
+% \nocite{*} % Print all references regardless of whether they were cited in the poster or not
+\bibliographystyle{plainnat} % Plain referencing style
+\bibliography{bibliography} % Use the example bibliography file sample.bib
+
+%----------------------------------------------------------------------------------------
+
+\vspace{-10mm}
+\section*{Contributions}
+\vspace{-10mm}
+Author contributions using the CRediT framework \citep{brand2015beyond, devos2024few}:\\
+S1: Methodology, Software, Visualization, Investigation, Writing -
+Original Draft\\
+S2: Methodology, Software, Visualization, Investigation, Writing -
+Original Draft\\
+CG: Conceptualization, Supervision\\
+AC: Supervision, Methodology, Project Administration
+%----------------------------------------------------------------------------------------
+\vspace{0.75cm}
+
+{\setstretch{0.9}\scriptsize
+  \textbf{Preprint}. This course project work can be distributed as a preprint and has not been peer-reviewed. It does not constitute archival publication and remains eligible for submission to academic venues, including workshops, conferences, and journals.
+
+  \textbf{License}. The authors grant ETH Zurich and the ETH AI Center a non-exclusive license to display this work on their platforms to showcase student projects. Redistribution or publication by others outside of academic venues requires the consent of the authors.
+
+  \textbf{Code}. Associated code is available open-source and under the MIT License, which permits free reuse, free modification, and free distribution, provided proper attribution is given to the authors, and no liability is assumed by the authors. Follow up work is not required to be open-source and is not required to have an MIT License. The code and its MIT license are publicly available here: \textbf{\url{https://github.com/dataprofessor/llama2}}
+  
+}
+\end{multicols}
+\end{document}

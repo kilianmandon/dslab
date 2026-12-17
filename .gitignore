@@ -14,3 +14,6 @@ llm-exam-solving/test_out/
 # scoring bundles and datasets live on DigitalOcean Spaces (utils/data.sh)
 command_line_scoring/runs_*/
 llm-exam-solving/dataset_*/
+# iPad deck images and slides contain official solutions; synced by utils/data.sh
+experiments/ipad_deck/img/
+experiments/ipad_deck/out/

@@ -2,7 +2,7 @@
 
 # Sync the exam-solving datasets (dataset/, dataset_base/ AC baselines, dataset_igen/ image-gen,
 # dataset_rag/, dataset_visual/, dataset_gemma_nonnative/), exam-solving out/, rubrics/ and
-# rubrics_visual/, rubric-generation exam_solutions/ + runs/ and the scoring bundles
+# rubrics_visual/, rubric-generation exam_solutions/ + runs/, the iPad deck's img/ + out/ and the scoring bundles
 # command_line_scoring/runs_*/ (-> scoring-runs/<name>) with s3://af3-data/dslab_data/... on
 # DigitalOcean Spaces.
 #
@@ -43,6 +43,8 @@ SYNC_PAIRS=(
   "rubric-generation/out/rubrics_visual:rubrics-visual"
   "rubric-generation/exam_solutions:rubricgen-exam-solutions"
   "rubric-generation/runs:rubricgen-runs"
+  "experiments/ipad_deck/img:ipad-deck/img"
+  "experiments/ipad_deck/out:ipad-deck/out"
 )
 
 # scoring bundles: push uploads each local command_line_scoring/runs_* dir to scoring-runs/<name>;

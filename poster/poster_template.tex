@@ -1,0 +1,287 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LaTeX Template
+% Version 1.0 (22/06/13)
+% Version 2.0 (08/04/22)
+% Version 3.0 (14/11/24)
+%
+% The a0poster class was created by:
+% Gerlinde Kettl and Matthias Weiser (tex@kettl.de)
+% adapted by Danny McDonald for LiRI/UZH (mcddjx@gmail.com)
+% adapted by Giovanni Acampa for Data Science Lab/ETH AI Center (gacampa@etzh.ch)
+% 
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[a0,landscape]{a0poster}
+
+% control margins here
+\usepackage{geometry}
+ \geometry{
+ a0paper,
+ left=5cm,
+ top=4.5cm,
+ right=5cm,
+ bottom=4.5cm
+ }
+\addtolength{\textwidth}{4.5cm} % width of text can be adjusted if margins above are adjusted
+
+\usepackage{multicol} % This is so we can have multiple columns of text side-by-side
+\columnsep=3em % This is the amount of white space between the columns in the poster
+\columnseprule=0pt % This is the thickness of the black line between the columns in the poster
+
+\usepackage[svgnames]{xcolor}
+\definecolor{uzhblau100}{RGB}{0, 40, 165}
+\definecolor{uzhblau80}{RGB}{51,83,183}
+\definecolor{uzhockerrot100}{RGB}{220, 96, 39}
+\definecolor{uzhockerrot80}{RGB}{227, 128, 82}
+\definecolor{uzhflaschengruen100}{RGB}{42, 127, 98}
+\definecolor{uzhflaschengruen80}{RGB}{86, 157, 133}
+\definecolor{conclusion}{RGB}{204,212,237} % the conclusion box colour
+
+\usepackage{ifthen} % needed to stop horizontal line above 'Conclusions' section
+\usepackage{graphicx} % Required for including images
+\graphicspath{{figures/}} % Location of the graphics files
+\usepackage{mwe,tikz}\usepackage[percent]{overpic} % overlay your photo over the background
+\usepackage{booktabs} % Top and bottom rules for table
+\usepackage[font=small,labelfont=bf]{caption} % Required for specifying captions to tables and figures
+\usepackage{amsfonts, amsmath, amsthm, amssymb} % For math fonts, symbols and environments
+\usepackage{wrapfig} % Allows wrapping text around tables and figures
+
+\usepackage{fontspec} % custom fonts
+\defaultfontfeatures[Palatino]
+{
+    Extension = .ttf,
+    UprightFont = font/LT_41167,
+    BoldFont = font/LT_41169,
+    ItalicFont  = font/LT_41168,
+    BoldItalicFont = font/LT_41170,
+}
+\defaultfontfeatures[TheSans]
+{
+    Extension = .otf,
+    UprightFont = font/TheSans-LP5Plain,
+    BoldFont = font/TheSans-LP7Bld,
+    ItalicFont  = font/TheSans-LP5PlainIT,
+    BoldItalicFont = font/TheSans-LP7BldIT,
+}
+\setmainfont{TheSans} % choose your font here
+\usepackage[onehalfspacing]{setspace} % remove for single spacing
+\usepackage{tcolorbox} % for the conclusions box
+\usepackage{blindtext} % you can remove this once you add your content
+\usepackage[export]{adjustbox} % allow floating a graphic right
+\usepackage{titlesec} % customising section titles
+\usepackage{needspace} % prevent break between line and section title
+\usepackage{nameref} % package and command to get the name of the current section (for ifthen)
+
+
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning}
+
+\begin{document}
+
+% define how our section titles will look (with ruled line)
+\titleformat{\section}
+  {\needspace{1\baselineskip}\sectionrule\huge\bfseries}
+  {\color{uzhblau100}\thesection.}
+  {1em}
+  {\color{uzhblau100}}
+
+% draw horizontal line before section unless it is conclusions (if you change name of Conclusions, you should
+% also change it here too so it is recognised and the line suppressed
+\makeatletter
+\newcommand{\sectionrule}{%
+ \ifthenelse{\equal{\@currentlabelname}{Conclusions}}
+ % use the below line instead of the above if conclusions is a section*
+ % \ifthenelse{\equal{\@currentlabelname}{}}
+  {}
+  {\vspace*{-\baselineskip}
+   \vrule height 1pt depth 1pt width \linewidth\vskip0.4pt
+   \bigskip}%
+}
+\makeatother
+
+%----------------------------------------------------------------------------------------
+%	POSTER HEADER 
+%----------------------------------------------------------------------------------------
+\title{Can open LLMs pass chemistry exams,\\ drawings included?}
+
+% the top logo (in english!) and unit title
+\noindent
+\begin{minipage}{.32\linewidth}
+ \includegraphics[height=7cm]{figures/eth_zurich_logo.pdf}
+\end{minipage}%
+\begin{minipage}{.33\linewidth}
+ \begin{center}
+     \huge{\textbf{Data Science Lab Fall 26}}% TODO: check semester
+ \end{center}
+\end{minipage}
+\hspace{4em}
+\begin{minipage}{.32\linewidth}
+\begin{flushright}
+ \includegraphics[height=7cm]{figures/eth_ai_center_logo.pdf}
+ \end{flushright}
+\end{minipage}%
+\vspace{4em}
+
+% The header is divided into two boxes, on the left is the text and on the right is the image
+\begin{minipage}[b][][t]{.6\linewidth}
+\vfill
+\makeatletter
+\raggedright{\fontsize{92pt}{100pt}\selectfont\color{uzhblau100}\textbf{{\@title}}\par}
+\makeatother
+\color{Black}
+\vspace{1cm}
+%\Huge\textit{Subtitle goes here}\\[2.4cm] % Subtitle if it exists
+Kilian Mandon\textsuperscript{1}, Student 2\textsuperscript{1}, Student 3\textsuperscript{1}, Challenge Giver Name \textsuperscript{2}, Academic Coach Name \textsuperscript{3}\\
+\vspace{0.2cm}
+\textsuperscript{1}ETH Zurich, D-INFK
+\textsuperscript{2}Challenge Giver Institution
+\textsuperscript{3}ETH AI Center, ETH Zurich
+%\\ % add your institution
+%\texttt{you@ethz.ch}%\\ % add your email
+\end{minipage}%
+%
+\begin{minipage}[b][][t]{0.39\linewidth}
+\vfill
+\centering
+\includegraphics[height=12cm]{figures/examples/kimi_chem_aufgabe16b_double_newman.png}\hspace{1.5cm}%
+\includegraphics[height=12cm]{figures/examples/apertus_chem_aufgabe7_benzene_huckel.png}
+\captionof{figure}{Exam answers drawn with our chemistry tool. Left: Kimi K3.1, double Newman projection (92\,\%).
+Right: Apertus, π orbitals of benzene (100\,\%; 0\,\% without the tool).}
+\end{minipage}
+\vspace{1cm}
+
+%----------------------------------------------------------------------------------------
+%	POSTER BODY
+%----------------------------------------------------------------------------------------
+
+\begin{multicols}{4} % This is how many columns your poster will be broken into
+
+%----------------------------------------------------------------------------------------
+%	INTRODUCTION
+%----------------------------------------------------------------------------------------
+
+\section{Problem Statement}
+ETH chemistry exams ask students to calculate, explain and, very often, to \textbf{draw}: structures, chair
+conformations, Newman projections, MO diagrams.\\
+How far do open LLMs get on real exams, can they draw, and what helps the weaker models?
+
+%----------------------------------------------------------------------------------------
+%	SECTIONS
+%----------------------------------------------------------------------------------------
+
+\section{Related work}
+
+\begin{itemize}
+\item Chemistry benchmarks test knowledge with short questions~\citep{mirza2025chembench}; we grade complete exam answers, drawings included.
+\item We grade with an LLM~\citep{zheng2023judging} and test retrieval of past exams~\citep{lewis2020rag}.
+\end{itemize}
+
+\section{Data}
+23 AC Praktikum exams (463 tasks) and 9 drawing exams built from Organic Chemistry I (330 rubric criteria).
+Rubrics are generated from the official solutions.
+
+\begin{center}\vspace{2cm}
+\begin{tikzpicture}[node distance=1.1cm, every node/.style={font=\normalsize},
+  box/.style={draw=uzhblau100, line width=2pt, rounded corners=8pt, align=center, text width=14cm, minimum height=2.4cm, fill=white},
+  tool/.style={draw=uzhockerrot100, line width=2pt, rounded corners=8pt, align=center, text width=14cm, minimum height=2.4cm},
+  >={Stealth[length=14pt]}]
+ \node[box] (exam) {Exam PDF};
+ \node[box, below=of exam] (llm) {Solver LLM};
+ \node[tool, below=of llm] (tools) {Tools: Python, plotting,\\chemistry drawing};
+ \node[box, below=of tools] (grade) {Answer PDF};
+ \node[box, below=of grade] (score) {LLM grader + rubric\\(sees the drawings)};
+ \draw[->, line width=2.5pt, uzhblau100] (exam) -- (llm);
+ \draw[<->, line width=2.5pt, uzhockerrot100] (llm) -- (tools);
+ \draw[->, line width=2.5pt, uzhblau100] (tools) -- (grade);
+ \draw[->, line width=2.5pt, uzhblau100] (grade) -- (score);
+\end{tikzpicture}
+\captionof{figure}{Pipeline.}
+\end{center}\vspace{1cm}
+
+\section{Methods}
+Five open models (Kimi K3.1, GLM-5.3-Flash, gpt-oss-120b, Gemma 4 31B, Apertus 70B) solve each exam
+problem by problem. For drawings they get either a generic plotting tool or \textbf{ocdraw}, our chemistry
+drawing library on top of RDKit~\citep{rdkit}: it computes chair flips, Newman groups and Hückel phases, so a
+model writes one call instead of placing lines. An LLM grader scores each answer against the rubric.
+
+\begin{center}
+    \includegraphics[width=1.0\linewidth]{figures/gen_a0/2_igen_tools.pdf}
+    \captionof{figure}{Drawing exams: score with no tool, a generic plotting tool and our chemistry tool.}
+\end{center}
+
+\section{Results}
+A drawing tool adds about \textbf{40 points} for the strong models. The weak models stay below 20 with any tool,
+but solving one subpart per call lifts Apertus on AC exams from 29 to 47. Retrieving past exams changes scores by
+at most 3 points.
+
+\begin{center}
+ \vspace{2cm}
+\begin{tabular}{lccc}
+\hline
+ & AC exams & Drawing, no tool & Drawing, chem.\ tool \\ \hline
+Kimi K3.1 & 94 & 44 & 86 \\
+GLM-5.3-Flash & 93 & 41 & 84 \\
+gpt-oss-120b & 84 & -- & -- \\
+Apertus 70B & 27 & 4 & 8 \\ \hline
+\end{tabular}
+\captionof{table}{Mean score (\%), 2--3 repeats.}
+\vspace{2cm}
+\end{center}
+
+%----------------------------------------------------------------------------------------
+%	CONCLUSIONS BOX
+%----------------------------------------------------------------------------------------
+
+%\section*{} % this dummy section draws a horizontal line above conclusions
+\vspace{2cm}
+\begin{tcolorbox}[width=1\linewidth,colback={conclusion},frame empty,boxsep=1cm]
+\section{Conclusions}
+Strong open models pass these exams. For drawings, \textbf{the tool matters more than the model}: a
+chemistry-specific drawing tool turns 0-point answers into full marks, even for a weak model.
+\end{tcolorbox}    
+
+%----------------------------------------------------------------------------------------
+%	FORTHCOMING RESEARCH
+%----------------------------------------------------------------------------------------
+
+\section{Future Work}
+
+\color{uzhockerrot100}
+\begin{itemize}
+ \item Check the LLM grader against human graders.
+ \item Combine the chemistry tool with per-subpart solving for weak models.
+\end{itemize}
+\color{Black}
+
+%----------------------------------------------------------------------------------------
+%	REFERENCES
+%----------------------------------------------------------------------------------------
+\singlespacing
+\footnotesize
+% \nocite{*} % Print all references regardless of whether they were cited in the poster or not
+\bibliographystyle{plainnat} % Plain referencing style
+\bibliography{refs}
+
+%----------------------------------------------------------------------------------------
+
+\vspace{-10mm}
+\section*{Contributions}
+\vspace{-10mm}
+Author contributions using the CRediT framework: TODO.
+%----------------------------------------------------------------------------------------
+\vspace{0.75cm}
+
+{\setstretch{0.9}\scriptsize
+  \textbf{Preprint}. This course project work can be distributed as a preprint and has not been peer-reviewed. It does not constitute archival publication and remains eligible for submission to academic venues, including workshops, conferences, and journals.
+
+  \textbf{License}. The authors grant ETH Zurich and the ETH AI Center a non-exclusive license to display this work on their platforms to showcase student projects. Redistribution or publication by others outside of academic venues requires the consent of the authors.
+
+  \textbf{Code}. Associated code is available open-source and under the MIT License, which permits free reuse, free modification, and free distribution, provided proper attribution is given to the authors, and no liability is assumed by the authors. Follow up work is not required to be open-source and is not required to have an MIT License. The code and its MIT license are publicly available here: \textbf{\url{https://github.com/kilianmandon/dslab}} % TODO: confirm repo is public
+  
+}
+\end{multicols}
+\end{document}

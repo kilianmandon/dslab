@@ -1,0 +1,270 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LaTeX Template
+% Version 1.0 (22/06/13)
+% Version 2.0 (08/04/22)
+% Version 3.0 (14/11/24)
+%
+% The a0poster class was created by:
+% Gerlinde Kettl and Matthias Weiser (tex@kettl.de)
+% adapted by Danny McDonald for LiRI/UZH (mcddjx@gmail.com)
+% adapted by Giovanni Acampa for Data Science Lab/ETH AI Center (gacampa@etzh.ch)
+% 
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[a1,landscape]{a0poster}
+
+% control margins here
+\usepackage{geometry}
+ \geometry{
+ a1paper,
+ left=3cm,
+ top=2.5cm,
+ right=3cm,
+ bottom=2.5cm
+ }
+\addtolength{\textwidth}{2.5cm} % width of text can be adjusted if margins above are adjusted
+
+\usepackage{multicol} % This is so we can have multiple columns of text side-by-side
+\columnsep=2.2em % This is the amount of white space between the columns in the poster
+\columnseprule=0pt % This is the thickness of the black line between the columns in the poster
+
+\usepackage[svgnames]{xcolor}
+\definecolor{uzhblau100}{RGB}{0, 40, 165}
+\definecolor{uzhblau80}{RGB}{51,83,183}
+\definecolor{uzhockerrot100}{RGB}{220, 96, 39}
+\definecolor{uzhockerrot80}{RGB}{227, 128, 82}
+\definecolor{uzhflaschengruen100}{RGB}{42, 127, 98}
+\definecolor{uzhflaschengruen80}{RGB}{86, 157, 133}
+\definecolor{conclusion}{RGB}{204,212,237} % the conclusion box colour
+
+\usepackage{ifthen} % needed to stop horizontal line above 'Conclusions' section
+\usepackage{graphicx} % Required for including images
+\graphicspath{{figures/}} % Location of the graphics files
+\usepackage{mwe,tikz}\usepackage[percent]{overpic} % overlay your photo over the background
+\usepackage{booktabs} % Top and bottom rules for table
+\usepackage[font=small,labelfont=bf]{caption} % Required for specifying captions to tables and figures
+\usepackage{amsfonts, amsmath, amsthm, amssymb} % For math fonts, symbols and environments
+\usepackage{wrapfig} % Allows wrapping text around tables and figures
+
+\usepackage{fontspec} % custom fonts
+\defaultfontfeatures[Palatino]
+{
+    Extension = .ttf,
+    UprightFont = font/LT_41167,
+    BoldFont = font/LT_41169,
+    ItalicFont  = font/LT_41168,
+    BoldItalicFont = font/LT_41170,
+}
+\defaultfontfeatures[TheSans]
+{
+    Extension = .otf,
+    UprightFont = font/TheSans-LP5Plain,
+    BoldFont = font/TheSans-LP7Bld,
+    ItalicFont  = font/TheSans-LP5PlainIT,
+    BoldItalicFont = font/TheSans-LP7BldIT,
+}
+\setmainfont{TheSans} % choose your font here
+\usepackage{setspace}\setstretch{1.15}
+\usepackage{tcolorbox} % for the conclusions box
+\usepackage[export]{adjustbox} % allow floating a graphic right
+\usepackage{titlesec} % customising section titles
+\usepackage{needspace} % prevent break between line and section title
+\usepackage{nameref} % package and command to get the name of the current section (for ifthen)
+
+
+% A1: the class hard-codes A0 font sizes; scale them by 1/sqrt(2)
+\renewcommand{\tiny}{\fontsize{9}{11}\selectfont}
+\renewcommand{\scriptsize}{\fontsize{10.5}{13}\selectfont}
+\renewcommand{\footnotesize}{\fontsize{12.2}{15.5}\selectfont}
+\renewcommand{\small}{\fontsize{14.7}{18}\selectfont}
+\renewcommand{\normalsize}{\fontsize{17.6}{21.5}\selectfont}
+\renewcommand{\large}{\fontsize{21.1}{26}\selectfont}
+\renewcommand{\Large}{\fontsize{25.3}{31}\selectfont}
+\renewcommand{\LARGE}{\fontsize{30.4}{38}\selectfont}
+\renewcommand{\huge}{\fontsize{36.5}{45}\selectfont}
+\renewcommand{\Huge}{\fontsize{43.8}{54}\selectfont}
+\normalsize
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{tabularx}
+\definecolor{kimi}{HTML}{257de0}\definecolor{apertus}{HTML}{ee7fac}\definecolor{codebg}{HTML}{e6f0fc}\definecolor{failbg}{HTML}{f3f3f3}
+\newcommand{\code}[1]{{\ttfamily\small #1}}
+
+\begin{document}
+
+% define how our section titles will look (with ruled line)
+\titleformat{\section}
+  {\needspace{1\baselineskip}\sectionrule\huge\bfseries}
+  {\color{uzhblau100}\thesection.}
+  {1em}
+  {\color{uzhblau100}}
+
+% draw horizontal line before section unless it is conclusions (if you change name of Conclusions, you should
+% also change it here too so it is recognised and the line suppressed
+\makeatletter
+\newcommand{\sectionrule}{%
+ \ifthenelse{\equal{\@currentlabelname}{Conclusions}}
+ % use the below line instead of the above if conclusions is a section*
+ % \ifthenelse{\equal{\@currentlabelname}{}}
+  {}
+  {\vspace*{-\baselineskip}
+   \vrule height 1pt depth 1pt width \linewidth\vskip0.4pt
+   \bigskip}%
+}
+\makeatother
+
+%----------------------------------------------------------------------------------------
+%	POSTER HEADER 
+%----------------------------------------------------------------------------------------
+\title{Can open LLMs pass ETH chemistry exams, drawings included?}
+
+\noindent
+\begin{minipage}[c]{.17\linewidth}
+ \includegraphics[height=3.2cm]{figures/eth_zurich_logo.pdf}
+\end{minipage}%
+\begin{minipage}[c]{.66\linewidth}
+\makeatletter
+\centering{\fontsize{50pt}{58pt}\selectfont\color{uzhblau100}\textbf{{\@title}}\par}
+\makeatother
+\vspace{0.4cm}
+{\large Kilian Mandon\textsuperscript{1}, Student 2\textsuperscript{1}, Student 3\textsuperscript{1}, Challenge Giver Name\textsuperscript{2}, Academic Coach Name\textsuperscript{3}}\\[0.15cm]% TODO: names
+{\small\textsuperscript{1}ETH Zurich, D-INFK \quad \textsuperscript{2}Challenge Giver Institution \quad \textsuperscript{3}ETH AI Center, ETH Zurich \quad · \quad Data Science Lab Fall 26}% TODO: semester
+\end{minipage}%
+\begin{minipage}[c]{.17\linewidth}
+\begin{flushright}
+ \includegraphics[height=3.2cm]{figures/eth_ai_center_logo.pdf}
+\end{flushright}
+\end{minipage}
+\vspace{0.3cm}
+
+% key numbers strip
+\noindent\colorbox{conclusion}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering\vspace{0.12cm}
+\begin{tabular}{@{}c@{\hspace{4.5cm}}c@{\hspace{4.5cm}}c@{\hspace{4.5cm}}c@{}}
+{\fontsize{40pt}{44pt}\selectfont\color{uzhblau100}\textbf{94\,\%}} &
+{\fontsize{40pt}{44pt}\selectfont\color{uzhblau100}\textbf{+40}} &
+{\fontsize{40pt}{44pt}\selectfont\color{uzhblau100}\textbf{29 → 47}} &
+{\fontsize{40pt}{44pt}\selectfont\color{uzhblau100}\textbf{±3}} \\
+best model (Kimi) on 23 AC exams & points from a drawing tool (Kimi, GLM) & Apertus: one call per subpart & points from retrieval or cheat sheet\\
+\end{tabular}\vspace{0.12cm}}}
+\vspace{0.1cm}
+
+\raggedcolumns
+\begin{multicols}{3}
+
+\section{Setup}
+ETH chemistry exams ask students to calculate, explain and often to \textbf{draw}. How far do open LLMs on the
+Swiss AI infrastructure get, and what helps the weaker ones?
+\begin{itemize}
+ \item \textbf{AC Praktikum}: 23 past exams, 463 tasks (text, calculations, page figures).
+ \item \textbf{Image-generation exams}: 9 exams built from Organic Chemistry I past exams (330 rubric criteria);
+ most points need a drawing.
+ \item \textbf{Rubrics} are generated from the official solutions; \textbf{GLM-5.3-Flash} grades each answer PDF
+ against them and \emph{sees the rendered drawings}. Score = awarded / maximum points.
+ \item 5 models (Kimi K3.1, GLM-5.3-Flash, gpt-oss-120b, Gemma 4 31B, Apertus 1.5 70B), 2--3 repeats each.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.6cm and 0.8cm, every node/.style={font=\small},
+  box/.style={draw=uzhblau100, line width=1.2pt, rounded corners=5pt, align=center, minimum height=1.6cm, text width=4.4cm, fill=white},
+  tool/.style={draw=uzhockerrot100, line width=1.2pt, rounded corners=5pt, align=center, minimum height=1.2cm},
+  >={Stealth[length=9pt]}]
+ \node[box] (exam) {Exam PDF, split\\per problem / subpart};
+ \node[box, right=of exam] (llm) {Solver LLM\\(+ page images)};
+ \node[box, right=of llm] (grade) {Answer PDF →\\GLM grader + rubric};
+ \node[tool, above=0.6cm of llm, text width=14.4cm] (ctx) {Tools: Python · generic drawing · chemistry drawing \quad|\quad Context: past exams · cheat sheet};
+ \draw[->, line width=1.5pt, uzhblau100] (exam) -- (llm);
+ \draw[->, line width=1.5pt, uzhblau100] (llm) -- (grade);
+ \draw[<->, line width=1.5pt, uzhockerrot100] (ctx) -- (llm);
+\end{tikzpicture}
+\captionof{figure}{Pipeline; orange = what we vary.}
+\end{center}
+
+\section{Baselines: AC Praktikum}
+\begin{center}
+\includegraphics[width=0.86\linewidth]{figures/gen/1_ac_baselines.pdf}
+\captionof{figure}{Mean score over 23 exams; bar = mean of repeats, dot = one repeat.}
+\end{center}
+\begin{itemize}
+ \item One call per problem helps every weaker model; the Python tool never helps (−0.5 to −6.5).
+ \item Apertus stays below 30 (long answers hit a fixed $\sim$300\,s server limit).
+\end{itemize}
+
+%\columnbreak
+
+\section{Drawing: a tool is the difference}
+\begin{center}
+\includegraphics[width=0.92\linewidth]{figures/gen/2_igen_tools.pdf}
+\captionof{figure}{Image-generation exams, mean over 9 exams (2 repeats).}
+\end{center}
+\begin{itemize}
+ \item A drawing tool adds $\sim$\textbf{40 points} for Kimi and GLM; the chemistry tool adds a few more (Kimi 82 → 86).
+ \item Without a tool the strong models still get $\sim$40\,\%: names, R/S labels, calculations and text-art
+ energy diagrams.
+\end{itemize}
+\begin{center}
+\includegraphics[width=0.92\linewidth]{figures/gen/3_igen_per_exam.pdf}
+\captionof{figure}{Per exam: no tool → generic tool → chemistry tool. Structural formulas go from 0 to $\sim$95;
+thermochemistry does not need a drawing.}
+\end{center}
+
+\section{Two tasks up close}
+\noindent
+\begin{minipage}[t]{0.5\linewidth}
+\textbf{\color{kimi}Kimi K3.1}: double Newman projections (12 P.)\\[0.2em]
+\colorbox{failbg}{\parbox{0.92\linewidth}{\small Generic tool: \textbf{0\,\%}. Spent all 7 tool turns computing chair coordinates, never drew.}}\\[0.3em]
+\colorbox{codebg}{\parbox{0.92\linewidth}{\small Chemistry tool: \textbf{92\,\%}\\\code{od.double\_newman(...)}}}\\[0.3em]
+\centering\includegraphics[width=0.8\linewidth]{figures/examples/kimi_chem_aufgabe16b_double_newman.png}
+\end{minipage}%
+\begin{minipage}[t]{0.5\linewidth}
+\textbf{\color{apertus}Apertus 1.5 70B}: π orbitals of benzene (6 P.)\\[0.2em]
+\colorbox{failbg}{\parbox{0.92\linewidth}{\small No / generic tool: \textbf{0\,\%}. Prose list of orbitals, wrong ordering.}}\\[0.3em]
+\colorbox{codebg}{\parbox{0.92\linewidth}{\small Chemistry tool: \textbf{100\,\%}\\\code{od.huckel(6, cyclic=True, electrons=6)}}}\\[0.3em]
+\centering\includegraphics[width=0.62\linewidth]{figures/examples/apertus_chem_aufgabe7_benzene_huckel.png}
+\end{minipage}
+\captionof{figure}{The tool does the chemistry; the model picks the call. Grader caveat: a wrong (open-chain) Apertus diagram in the other repeat also got full marks.}
+
+%\columnbreak
+
+\section{Helping the weaker models}
+\begin{center}
+\includegraphics[width=0.86\linewidth]{figures/gen/10_subpart_solving.pdf}
+\captionof{figure}{Same 11 AC exams. Light bar = whole problem per call.}
+\end{center}
+\begin{itemize}
+ \item \textbf{One call per subpart} is the largest gain: Apertus 29 → 47, Gemma 77 → 88.
+ \item \textbf{Retrieval} of past-exam problems (BM25, Qwen, hybrid) or of a mined \textbf{cheat sheet}:
+ at most $\pm$3 points, no 95\,\% CI excludes zero (runs differ by $\pm$10 per exam).
+ \item A pairwise GLM judge preferred Apertus answers \emph{with} cheat-sheet entries in 45 of 90 pairs (21 worse).
+\end{itemize}
+
+
+\end{multicols}
+
+\newsavebox{\bandbox}
+\sbox{\bandbox}{\parbox{\linewidth}{\noindent\begin{minipage}[t]{0.655\linewidth}
+\vspace{0pt}\begin{tcolorbox}[width=\linewidth,colback={conclusion},frame empty,boxsep=0.3cm]
+{\LARGE\bfseries\color{uzhblau100}Conclusions}\vspace{-0.3cm}
+\begin{multicols}{2}\begin{itemize}
+ \item Strong open models (Kimi, GLM) score 90+\,\% on text exams and $\sim$85\,\% on drawing exams.
+ \item For drawings \textbf{the tool matters more than the model's knowledge}: a domain tool turns 0-point answers into full marks.
+ \item Small calls help weak models; retrieval and cheat sheets did not measurably.
+ \item Limits: one LLM grader, 2--3 repeats, Gemma's tool runs unusable on its endpoint.
+\end{itemize}\end{multicols}\vspace{-0.4cm}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\vspace{0pt}\textbf{\color{uzhblau100}Contributions} {\footnotesize TODO (CRediT).}\\[0.2cm]
+{\setstretch{0.85}\tiny
+  \textbf{Preprint}. This course project work can be distributed as a preprint and has not been peer-reviewed. It does not constitute archival publication and remains eligible for submission to academic venues, including workshops, conferences, and journals.
+  \textbf{License}. The authors grant ETH Zurich and the ETH AI Center a non-exclusive license to display this work on their platforms to showcase student projects. Redistribution or publication by others outside of academic venues requires the consent of the authors.
+  \textbf{Code}. Associated code is available open-source and under the MIT License. The code and its MIT license are publicly available here: \textbf{\url{https://github.com/kilianmandon/dslab}}% TODO: confirm repo is public
+}
+\end{minipage}}}
+
+\noindent\usebox{\bandbox}
+\end{document}

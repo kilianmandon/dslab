@@ -1,0 +1,19 @@
+{
+ "what": "GLM-5.3-Flash labelled the context each retriever gave Apertus (per-subpart runs, repeat 1) for 50 random subparts of the 11 target exams; the judge saw the subpart, its master answer and the context.",
+ "date": "2026-12-11",
+ "source": "Tallies recovered from the analysis session log of 2026-12-11. The per-item file (retrieval_judge.jsonl) was in a temporary folder and no longer exists.",
+ "labels": {
+  "bm25":      {"helpful": 25, "related": 15, "irrelevant": 10, "misleading": 0, "nothing": 0},
+  "qwen":      {"helpful": 21, "related": 19, "irrelevant": 2,  "misleading": 0, "nothing": 8},
+  "sheetbm25": {"helpful": 27, "related": 11, "irrelevant": 12, "misleading": 0, "nothing": 0},
+  "sheetqwen": {"helpful": 30, "related": 5,  "irrelevant": 0,  "misleading": 1, "nothing": 14}
+ },
+ "score_change_vs_no_retrieval_by_label": {
+  "helpful": {"n": 102, "mean": 7.1, "better": 56, "worse": 31},
+  "related": {"n": 50, "mean": -4.0, "better": 18, "worse": 19},
+  "irrelevant": {"n": 21, "mean": 3.6, "better": 8, "worse": 4},
+  "nothing": {"n": 22, "mean": 0.9, "better": 7, "worse": 6}
+ },
+ "score_change_when_helpful": {"bm25": 16.6, "qwen": -0.6, "sheetbm25": 9.0, "sheetqwen": 2.6},
+ "hybrid_offline_check": {"subparts_with_known_outcome": 157, "hybrid": 5.1, "bm25": 4.0, "qwen": 1.1}
+}

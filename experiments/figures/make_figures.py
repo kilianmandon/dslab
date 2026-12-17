@@ -29,6 +29,22 @@ from matplotlib.colors import LinearSegmentedColormap
 ROOT = Path(__file__).resolve().parents[2]
 SOLVER = ROOT / 'llm-exam-solving'
 OUT = ROOT / 'experiments' / 'reports' / 'figures'
+# POSTER=1: write PDFs for the A1 poster to poster/figures/gen/, every figure narrowed to POSTER_WIDTH inches so
+# that its 10 pt text prints at ~17 pt when the figure fills a poster column (~24 cm).
+POSTER = os.environ.get('POSTER') == '1'
+POSTER_WIDTH = float(os.environ.get('POSTER_WIDTH', 5.6))
+if POSTER:
+    OUT = ROOT / 'poster' / 'figures' / os.environ.get('POSTER_OUT', 'gen')
+    _subplots, _figure = plt.subplots, plt.figure
+
+    def _narrow(kw):
+        if 'figsize' in kw:
+            w, h = kw['figsize']
+            kw['figsize'] = (POSTER_WIDTH, h * max(POSTER_WIDTH / w, 0.62))
+        return kw
+
+    plt.subplots = lambda *a, **kw: _subplots(*a, **_narrow(kw))
+    plt.figure = lambda *a, **kw: _figure(*a, **_narrow(kw))
 
 # ---- design tokens (dataviz reference palette, light mode) ----
 SURFACE, INK, INK2, GRID, AXIS = '#ffffff', '#191919', '#666666', '#e7e7e7', '#c2c2c2'
@@ -102,9 +118,35 @@ def style(ax, ylabel='Score (% of points)', ylim=(0, 100)):
 
 
 def save(fig, name):
+    if POSTER:  # titles, subtitles and footnotes go into the poster's LaTeX captions instead
+        if fig._suptitle is not None:
+            fig._suptitle.set_text('')
+        for ax in fig.axes:
+            if len(ax.get_title(loc='left')) > 30:
+                ax.set_title('', loc='left')
+            for t in list(ax.texts):
+                if t.get_transform() == ax.transAxes and len(t.get_text()) > 40:
+                    t.remove()
+            leg = ax.get_legend()
+            if leg is not None and len(leg.get_texts()) > 3:  # wrap wide legends into rows of 3
+                handles, labels = ax.get_legend_handles_labels()
+                if handles:
+                    loc, anchor = leg._loc, leg.get_bbox_to_anchor()
+                    ax.legend(handles, [l.replace(' 1.5 70B', '').replace(' 5.3 Flash', '').replace(' 4 31B', '')
+                                        .replace(' K3.1', '') for l in labels], ncol=len(labels), loc='upper left',
+                              bbox_to_anchor=anchor.transformed(ax.transAxes.inverted()).bounds[:2], fontsize=8.5,
+                              handlelength=1.0, handletextpad=0.3, columnspacing=0.8)
+        if (fig._suptitle is not None or len(fig.axes) > 1) and not getattr(fig, 'fixed_layout', False):
+            fig.tight_layout()
+        for _ in range(4):  # fit the tight bounding box (labels, legend) to POSTER_WIDTH
+            w, h = fig.get_size_inches()
+            tight = fig.get_tightbbox(fig.canvas.get_renderer()).width
+            if abs(tight - POSTER_WIDTH) < 0.05:
+                break
+            fig.set_size_inches(max(2.5, w + POSTER_WIDTH - tight), h)
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / f'{name}.png', dpi=200, bbox_inches='tight')
-    fig.savefig(OUT / f'{name}.svg', bbox_inches='tight')
+    fig.savefig(OUT / (f'{name}.pdf' if POSTER else f'{name}.svg'), bbox_inches='tight')
     plt.close(fig)
     print('wrote', OUT / f'{name}.png')
 
@@ -133,6 +175,8 @@ def fig_ac_baselines(base):
     means = cell_means(base, parse)
     variants = ['superbasic', 'basic', 'images', 'coding']
     vl = ['Whole exam\nin one call', 'Split by\nproblem', '+ page\nimages', '+ Python\ntool']
+    if POSTER:
+        vl = ['whole\nexam', 'per\nproblem', '+ page\nimages', '+ Python\ntool']
     fig, ax = plt.subplots(figsize=(10, 4.6))
     grouped_bars(ax, means, [m for m, *_ in MODELS], variants, vl)
     style(ax)
@@ -147,9 +191,10 @@ def fig_ac_baselines(base):
 def fig_igen(igen):
     parse = lambda b: (lambda m: (m[1], m[2]) if m else None)(re.match(r'igen_(r\d)_(noimg|imggen|chem)$', b))
     means = cell_means(igen, parse)
-    models = ['kimi', 'glm', 'gemma', 'apertus']
+    models = ['kimi', 'glm', 'apertus'] if os.environ.get('POSTER_NO_GEMMA') else ['kimi', 'glm', 'gemma', 'apertus']
     fig, ax = plt.subplots(figsize=(8.5, 4.6))
     grouped_bars(ax, means, models, ['noimg', 'imggen', 'chem'],
+                 ['no tool', 'plotting\ntool', 'chemistry\ntool'] if POSTER else
                  ['No drawing tool', 'Generic drawing tool\n(matplotlib)', 'Chemistry drawing tool\n(ocdraw)'])
     style(ax)
     ax.set_title('Image-generation exams (9 exams, 2 repeats): drawing tools add ~40 points')
@@ -158,38 +203,88 @@ def fig_igen(igen):
     return means
 
 
-def fig_igen_heatmap(igen):
-    variants = [('noimg', 'none'), ('imggen', 'generic'), ('chem', 'chem')]
-    models = ['kimi', 'glm', 'gemma', 'apertus']
+
+def fig_igen_dots(igen):
+    """Compact alternative to the drawing-exam table: one row per model, dots for no tool / generic / chemistry tool."""
+    parse = lambda b: (lambda m: (m[1], m[2]) if m else None)(re.match(r'igen_(r\d)_(noimg|imggen|chem)$', b))
+    means = cell_means(igen, parse)
+    variants = [('noimg', 'no tool', '#9dc8f7', 'o'), ('imggen', 'plotting tool', '#338ced', 's'),
+                ('chem', 'chemistry tool', '#0e3d7e', 'D')]
+    models = ['kimi', 'glm', 'apertus']
+    fig, ax = plt.subplots(figsize=(8.5, 3.0))
+    for y, m in enumerate(reversed(models)):
+        vals = {v: st.mean(means[m, v].values()) for v, *_ in variants}
+        ax.plot([min(vals.values()), max(vals.values())], [y, y], color=AXIS, lw=2, zorder=1)
+        for k, (v, lab, c, mk) in enumerate(variants):
+            ax.scatter(vals[v], y + {'noimg': 0, 'imggen': 0.14, 'chem': -0.14}[v], s=90, color=c, marker=mk, edgecolor='white', linewidth=1.5, zorder=3,
+                       label=lab if y == 0 else None)
+        lo, hi = vals['noimg'], max(vals['imggen'], vals['chem'])
+        ax.text(lo - 2.5, y, f'{lo:.0f}', ha='right', va='center', fontsize=10, color=INK)
+        ax.text(hi + 2.5, y, f'{hi:.0f}', ha='left', va='center', fontsize=10, color=INK)
+    ax.set_yticks(range(len(models)), [NAME[m].split(' ')[0] for m in reversed(models)])
+    ax.set_xlim(-8, 108); ax.set_ylim(-0.6, len(models) - 0.4)
+    ax.set_xticks([0, 25, 50, 75, 100]); ax.set_xlabel('score on drawing exams (% of points)', color=INK2)
+    ax.grid(axis='x', color=GRID, lw=0.8); ax.set_axisbelow(True)
+    for sp in ('top', 'right', 'left'):
+        ax.spines[sp].set_visible(False)
+    ax.spines['bottom'].set_color(AXIS); ax.tick_params(colors=INK2, length=0)
+    ax.legend(ncol=3, loc='lower left', bbox_to_anchor=(0, 1.0), frameon=False, fontsize=9.5,
+              handletextpad=0.3, columnspacing=1.2)
+    fig.subplots_adjust(left=0.13, right=0.97, top=0.82, bottom=0.25)
+    fig.fixed_layout = True
+    save(fig, '2b_igen_dots')
+
+def fig_igen_per_exam(igen):
+    """Per exam, one row: dots for no tool / generic tool / chemistry tool, joined by a line (one panel per model)."""
+    variants = [('noimg', 'no drawing tool', '#9dc8f7', 'o'), ('imggen', 'generic tool (matplotlib)', '#338ced', 's'),
+                ('chem', 'chemistry tool (ocdraw)', '#0e3d7e', 'D')]
+    models = ['kimi', 'glm']   # Apertus and Gemma stay below 20 on every exam
     acc = collections.defaultdict(list)
     for r in igen:
         m = re.match(r'igen_r\d_(noimg|imggen|chem)$', r['batch'])
         if m and r['model'] in models:
             acc[r['exam'], r['model'], m[1]].append(r['score'])
     exams = sorted({r['exam'] for r in igen})
-    cols = [(m, v) for m in models for v, _ in variants]
-    grid = [[st.mean(acc[e, m, v]) if acc[e, m, v] else float('nan') for m, v in cols] for e in exams]
-    cmap = LinearSegmentedColormap.from_list('blue', BLUE_RAMP)
-    fig, ax = plt.subplots(figsize=(10, 4.8))
-    ax.imshow(grid, cmap=cmap, vmin=0, vmax=100, aspect='auto')
-    for i, row in enumerate(grid):
-        for j, val in enumerate(row):
-            ax.text(j, i, f'{val:.0f}', ha='center', va='center', fontsize=7.5, color='#ffffff' if val > 55 else INK)
-    ax.set_yticks(range(len(exams)))
-    ax.set_yticklabels([re.sub(r'^image_gen_(\d+)_', r'\1 ', e).replace('_', ' ') for e in exams])
-    ax.set_xticks(range(len(cols)))
-    ax.set_xticklabels([dict(variants)[v] for _, v in cols], fontsize=8)
-    for k, m in enumerate(models):
-        ax.text(3 * k + 1, -0.9, NAME[m], ha='center', va='bottom', fontsize=9, color=INK, weight='bold')
-        if k:
-            ax.axvline(3 * k - 0.5, color=SURFACE, linewidth=3)
-    ax.set_xlabel('drawing tool')
-    ax.grid(False)
-    for s in ax.spines.values():
-        s.set_visible(False)
-    ax.tick_params(length=0)
-    ax.set_title('Score per image-generation exam (%, mean of 2 repeats)', pad=34)
-    save(fig, '3_igen_heatmap')
+    order = sorted(exams, key=lambda e: st.mean(acc[e, 'kimi', 'noimg']))  # most drawing-dependent first
+    labels = [re.sub(r'^image_gen_\d+_', '', e).replace('_', ' ').replace('topizitaet', 'Topizität')
+              .replace('aromatizitaet', 'Aromatizität').title().replace('Mo ', 'MO-') for e in order]
+    if POSTER:
+        short = {'Strukturformeln': 'Structures', 'Konformation Ringe': 'Ring conform.', 'Symmetrie Topizität': 'Symmetry',
+                 'Resonanz Aromatizität': 'Resonance', 'Konformation Offenkettig': 'Chain conform.',
+                 'MO-Diagramme': 'MO diagrams', 'Stereochemie': 'Stereochem.',
+                 'Isomere Funktionelle Gruppen': 'Isomers', 'Thermochemie Kinetik': 'Thermochem.'}
+        labels = [short.get(l, l) for l in labels]
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.6), sharey=True)
+    for ax, mk in zip(axes, models):
+        for i, e in enumerate(order):
+            vals = [st.mean(acc[e, mk, v]) for v, *_ in variants]
+            ax.plot([min(vals), max(vals)], [i, i], color=AXIS, linewidth=2, zorder=1, solid_capstyle='round')
+            for (v, lab, col, mrk), val in zip(variants, vals):
+                ax.scatter(val, i, s=46, color=col, marker=mrk, edgecolors=SURFACE, linewidths=1.5, zorder=3,
+                           label=lab if i == 0 else None)
+        ax.set_xlim(-3, 103)
+        ax.set_title(NAME[mk], fontsize=10.5)
+        ax.set_xlabel('score (% of points)')
+        for side in ('top', 'right', 'left'):
+            ax.spines[side].set_visible(False)
+        ax.tick_params(length=0)
+        ax.grid(axis='y', visible=False)
+    axes[0].set_yticks(range(len(order)))
+    axes[0].set_yticklabels(labels)
+    axes[0].invert_yaxis()
+    axes[0].legend(ncol=3, loc='upper left', bbox_to_anchor=(0, -0.16), fontsize=9)
+    fig.suptitle('Image-generation exams: where a drawing tool matters (mean of 2 repeats; rows sorted by Kimi without a tool)',
+                 x=0.01, ha='left', fontsize=11, weight='bold', color=INK)
+    fig.subplots_adjust(left=0.24, right=0.98, wspace=0.08, top=0.86, bottom=0.2)
+    if POSTER:
+        axes[0].legend(ncol=3, loc='upper left', bbox_to_anchor=(-0.45, -0.2), fontsize=8.5,
+                       handletextpad=0.2, columnspacing=0.8)
+        fig.subplots_adjust(left=0.22, right=0.97, wspace=0.2)
+        for a in axes:
+            a.set_xticks([0, 50, 100])
+            a.set_xlabel('score (%)')
+        fig.fixed_layout = True
+    save(fig, '3_igen_per_exam')
 
 
 def fig_repeat_stability(base):
@@ -401,8 +496,11 @@ def fig_subpart(rag):
             ('apertus', 'hybrid', '+ hybrid retrieval'), ('apertus', 'sheetbm25', '+ cheat sheet (BM25)'),
             ('apertus', 'sheetqwen', '+ cheat sheet (Qwen)'), ('gemma', 'whole', 'whole problem'),
             ('gemma', 'norag', 'per subpart')]
+    if os.environ.get('POSTER_NO_GEMMA'):
+        cols = cols[:7]
     fig, ax = plt.subplots(figsize=(10, 4.4))
     xs = [0, 1.2, 2.2, 3.2, 4.2, 5.2, 6.2, 7.8, 9.0]
+    xs = xs[:len(cols)]
     for x, (m, k, label) in zip(xs, cols):
         reps = {r: st.mean(v) for r, v in acc[m, k].items()}
         if not reps:
@@ -414,7 +512,8 @@ def fig_subpart(rag):
     ax.set_xticks(xs)
     ax.set_xticklabels([c[2] for c in cols], rotation=30, ha='right', fontsize=8.5)
     ax.text(3.1, 104, NAME['apertus'], ha='center', fontsize=9.5, color=INK, weight='bold')
-    ax.text(8.4, 104, NAME['gemma'], ha='center', fontsize=9.5, color=INK, weight='bold')
+    if len(cols) > 7:
+        ax.text(8.4, 104, NAME['gemma'], ha='center', fontsize=9.5, color=INK, weight='bold')
     style(ax, ylim=(0, 110))
     ax.set_title('One call per subpart lifts the weaker models (same 11 AC exams); retrieval adds little', pad=14)
     ax.text(0, -0.42, 'light column = whole problem per call · dot = one repeat · Gemma per subpart: 1 repeat, '
@@ -422,11 +521,153 @@ def fig_subpart(rag):
     save(fig, '10_subpart_solving')
 
 
+EXAMPLES = Path(__file__).resolve().parent / 'examples'
+
+
+def fig_igen_examples():
+    """Two showcase tasks: the chemistry drawing tool turns a failed or missing drawing into a full-mark one."""
+    import matplotlib.image as mpimg
+    fig = plt.figure(figsize=(12, 6.4))
+    gs = fig.add_gridspec(2, 2, width_ratios=[1, 1.15], height_ratios=[1, 1], wspace=0.08, hspace=0.32)
+    rows = [
+        ('Kimi K3.1 · Konformation (Ringe), Aufgabe 16 b · 12 points',
+         'Draw the double Newman projections along C1–C2 and C4–C5\nof both ring-flip conformers; mark a '
+         '1,3-diaxial and a gauche interaction.',
+         'Generic tool (matplotlib):  0 %  (both repeats)\nSpent all 7 tool turns computing chair\ncoordinates '
+         'in numpy; never drew a projection.',
+         'Chemistry tool:  92 %\n' + "od.double_newman(c1={'ax':'H','eq':'Me'},\n    c2={'ax':'OEt','eq':'H'}, "
+         "c4={'ax':'tBu',...})",
+         'kimi_chem_aufgabe16b_double_newman.png'),
+        ('Apertus 1.5 70B · MO-Diagramme, Aufgabe 7 · 6 points',
+         'Draw the π orbitals of benzene with Hückel phases and nodal\nplanes, fill in the electrons, mark HOMO '
+         'and LUMO.',
+         'Generic tool / no tool:  0 %  (both repeats)\nA list of six orbitals in prose, no diagram;\n'
+         'the orbital ordering is wrong.',
+         'Chemistry tool:  100 %\nod.huckel(6, cyclic=True, electrons=6)',
+         'apertus_chem_aufgabe7_benzene_huckel.png'),
+    ]
+    for i, (head, task, before, after, img) in enumerate(rows):
+        ax = fig.add_subplot(gs[i, 0])
+        ax.axis('off')
+        ax.text(0, 1.0, head, fontsize=10.5, weight='bold', color=INK, va='top', transform=ax.transAxes)
+        ax.text(0, 0.84, task, fontsize=9, color=INK2, va='top', style='italic', transform=ax.transAxes)
+        ax.text(0, 0.56, before, fontsize=9, color=INK, va='top', transform=ax.transAxes,
+                bbox=dict(boxstyle='round,pad=0.5', facecolor='#f3f3f3', edgecolor='none'))
+        ax.text(0, 0.18, after, fontsize=9, color=INK, va='top', family='DejaVu Sans Mono', transform=ax.transAxes,
+                bbox=dict(boxstyle='round,pad=0.5', facecolor='#e6f0fc', edgecolor='none'))
+        axi = fig.add_subplot(gs[i, 1])
+        axi.imshow(mpimg.imread(EXAMPLES / img))
+        axi.axis('off')
+    fig.suptitle('What the chemistry drawing tool changes: two tasks', x=0.01, ha='left', fontsize=11,
+                 weight='bold', color=INK)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.9, bottom=0.02)
+    save(fig, '11_igen_examples')
+
+
+def paired_effects(rag):
+    """{(setup, retriever): [per-exam mean over repeats of (arm - no retrieval)]}, same exam and repeat paired."""
+    S = {}
+    for r in rag:
+        m = re.match(r'rags_(r\d)_sp_(\w+?)_apertus$', r['batch'])
+        if m:
+            S['apertus-sub', m[2], m[1], r['exam']] = r['score']
+        m = re.match(r'ragn_(r[12])_(norag|bm25|qwen)_(kimi|glm|apertus)$', r['batch'])
+        if m:
+            S[m[3], m[2], m[1], r['exam']] = r['score']
+    out = {}
+    for setup, arm, _, _ in {k for k in S}:
+        if arm == 'norag' or (setup, arm) in out:
+            continue
+        per = collections.defaultdict(list)
+        for (s2, a2, rep, ex), v in S.items():
+            if s2 == setup and a2 == arm and (setup, 'norag', rep, ex) in S:
+                per[ex].append(v - S[setup, 'norag', rep, ex])
+        out[setup, arm] = [st.mean(v) for v in per.values()]
+    return out
+
+
+def bootstrap_ci(xs, n=4000, seed=0):
+    import random
+    rnd = random.Random(seed)
+    means = sorted(st.mean(rnd.choices(xs, k=len(xs))) for _ in range(n))
+    return means[int(0.025 * n)], means[int(0.975 * n)]
+
+
+def fig_retrieval_effect(rag):
+    eff = paired_effects(rag)
+    rows = [  # (setup, arm, label, model colour key)
+        ('kimi', 'bm25', 'Kimi · BM25', 'kimi'), ('kimi', 'qwen', 'Kimi · Qwen', 'kimi'),
+        ('glm', 'bm25', 'GLM · BM25', 'glm'), ('glm', 'qwen', 'GLM · Qwen', 'glm'),
+        ('apertus', 'bm25', 'Apertus · BM25', 'apertus'), ('apertus', 'qwen', 'Apertus · Qwen', 'apertus'),
+        ('apertus-sub', 'bm25', 'Apertus · BM25', 'apertus'),
+        ('apertus-sub', 'qwen', 'Apertus · Qwen', 'apertus'),
+        ('apertus-sub', 'hybrid', 'Apertus · hybrid', 'apertus'),
+        ('apertus-sub', 'sheetbm25', 'Apertus · cheat sheet (BM25)', 'apertus'),
+        ('apertus-sub', 'sheetqwen', 'Apertus · cheat sheet (Qwen)', 'apertus'),
+    ]
+    fig, ax = plt.subplots(figsize=(9, 5.4))
+    for i, (setup, arm, label, mk) in enumerate(rows):
+        xs = eff[setup, arm]
+        lo, hi = bootstrap_ci(xs)
+        mean = st.mean(xs)
+        ax.plot([lo, hi], [i, i], color=COLOR[mk], linewidth=2.5, solid_capstyle='round', zorder=2)
+        ax.scatter(mean, i, s=60, color=COLOR[mk], edgecolors=SURFACE, linewidths=1.5, zorder=3)
+        ax.text(9.6, i, f'{mean:+.1f}', va='center', ha='right', fontsize=9, color=INK)
+    ax.axvline(0, color=INK2, linewidth=1, zorder=1)
+    ax.axhline(5.5, color=GRID, linewidth=1)
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([r[2] for r in rows])
+    ax.set_xlim(-8, 10)
+    ax.set_xlabel('change vs. no retrieval (points)' if POSTER else
+                  'change vs. no retrieval (points, same exam and repeat; line = 95% bootstrap CI over 11 exams)')
+    for side in ('top', 'right', 'left'):
+        ax.spines[side].set_visible(False)
+    ax.tick_params(length=0)
+    ax.grid(axis='y', visible=False)
+    ax.text(-7.8, -0.55, 'whole problem per call' if POSTER else 'past exams, whole problem per call', fontsize=8.5, color=INK2, va='bottom', style='italic')
+    ax.text(-7.8, 5.45, 'one call per subpart' if POSTER else 'past exams or cheat sheet, one call per subpart',
+            fontsize=8.5, color=INK2, va='bottom', style='italic', bbox=dict(facecolor=SURFACE, edgecolor='none', pad=1))
+    ax.set_ylim(len(rows) - 0.5, -1.0)
+    ax.set_title('Retrieval effect on 11 AC exams (2 repeats): every interval includes zero', pad=10)
+    save(fig, '12_retrieval_effect')
+
+
+def fig_sheet_judged():
+    """GLM pairwise judgement of Apertus answers with vs. without context (cheat-sheet effect test)."""
+    path = SOLVER / 'out' / 'cheatsheet_mining' / 'design' / 'design-v1' / 'effect_t05b' / 'summary.json'
+    sm = json.load(open(path))
+    arms = [('sheet', 'Mined cheat-sheet entries\n(retrieved, gated)'), ('oracle', 'Oracle hint written\nfrom the master answer')]
+    cols = [('better', '#2370cd', 'better'), ('tie', '#c2c2c2', 'tie'), ('worse', '#e0662b', 'worse')]
+    fig, ax = plt.subplots(figsize=(9, 2.6))
+    for i, (k, lab) in enumerate(arms):
+        left = 0
+        n = sm[k]['judged']
+        for key, col, name in cols:
+            w = 100 * sm[k][key] / n
+            ax.barh(i, w - 0.4, left=left, color=col, height=0.6, label=name if i == 0 else None)
+            ax.text(left + w / 2, i, f'{sm[k][key]}', ha='center', va='center', fontsize=9,
+                    color='#ffffff' if key != 'tie' else INK)
+            left += w
+    ax.set_yticks(range(len(arms)))
+    ax.set_yticklabels([a[1] for a in arms])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xlabel('share of 90 judged pairs (%)' if POSTER else
+                  'share of judged answer pairs (%); 30 subparts × 3 solver seeds = 90 pairs per arm')
+    for side in ('top', 'right', 'left'):
+        ax.spines[side].set_visible(False)
+    ax.tick_params(length=0)
+    ax.grid(False)
+    ax.legend(ncol=3, loc='upper left', bbox_to_anchor=(0, -0.42), fontsize=9)
+    ax.set_title('Apertus with vs. without context, judged pairwise by GLM (blind to arm, order swapped)')
+    save(fig, '13_sheet_judged')
+
+
 if __name__ == '__main__':
     base, igen, rag = load('dataset_base'), load('dataset_igen'), load('dataset_rag')
     fig_ac_baselines(base)
     fig_igen(igen)
-    fig_igen_heatmap(igen)
+    fig_igen_per_exam(igen)
     fig_repeat_stability(base)
     fig_truncation_fix(base)
     fig_rag(rag)
@@ -434,3 +675,6 @@ if __name__ == '__main__':
     fig_gemma_failures()
     fig_ac_categories()
     fig_subpart(rag)
+    fig_igen_examples()
+    fig_retrieval_effect(rag)
+    fig_sheet_judged()
