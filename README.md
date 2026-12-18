@@ -11,7 +11,8 @@ generated from the official solutions.
 | `rubric-generation/` | rubrics and capability tags generated from exams and official solutions |
 | `command_line_scoring/` | grading of answer PDFs against the rubrics (third-party, see below) |
 | `evaluation/` | scores by course, capability and topic |
-| `experiments/` | experiment runs, final results ([RESULTS.md](experiments/reports/RESULTS.md)) and figures |
+| `experiments/` | experiment runs, final results ([RESULTS.md](experiments/reports/RESULTS.md), [grader consistency](experiments/reports/GRADER_CONSISTENCY.md)) and figures |
+| `report/` | final report: LaTeX source, figure scripts and [PDF](report/report.pdf) |
 | `utils/` | job queue for the runs, scoring helpers, grader consistency |
 | `poster/` | poster sources |
 

@@ -1,0 +1,286 @@
+{
+  "seed": 1,
+  "repeats": 3,
+  "answers": [
+    {
+      "sample_id": "ffdf004cf8",
+      "course": "ac",
+      "model": "Kimi-K3.1-Pro",
+      "variant": "basic",
+      "exam": "ac_praktikum_2022_S",
+      "pdf": "llm-exam-solving/dataset_base/pdfs/ac_praktikum_2022_S__Kimi-K3.1-Pro__ffdf004cf8.pdf",
+      "score": "llm-exam-solving/dataset_base/scores/ffdf004cf8.json",
+      "rubrics": "rubric-generation/out/rubrics/ac_praktikum"
+    },
+    {
+      "sample_id": "e7cdc264c7",
+      "course": "ac",
+      "model": "Kimi-K3.1-Pro",
+      "variant": "coding",
+      "exam": "ac_praktikum_2012_S",
+      "pdf": "llm-exam-solving/dataset_base/pdfs/ac_praktikum_2012_S__Kimi-K3.1-Pro__e7cdc264c7.pdf",
+      "score": "llm-exam-solving/dataset_base/scores/e7cdc264c7.json",
+      "rubrics": "rubric-generation/out/rubrics/ac_praktikum"
+    },
+    {
+      "sample_id": "d89af5d025",
+      "course": "ac",
+      "model": "Kimi-K3.1-Pro",
+      "variant": "images",
+      "exam": "ac_praktikum_2019_W",
+      "pdf": "llm-exam-solving/dataset_base/pdfs/ac_praktikum_2019_W__Kimi-K3.1-Pro__d89af5d025.pdf",
+      "score": "llm-exam-solving/dataset_base/scores/d89af5d025.json",
+      "rubrics": "rubric-generation/out/rubrics/ac_praktikum"
+    },
+    {
+      "sample_id": "423eaa4705",
+      "course": "ac",
+      "model": "GLM-5.3-Flash",
+      "variant": "basic",
+      "exam": "ac_praktikum_2010_W",
+      "pdf": "llm-exam-solving/dataset_base/pdfs/ac_praktikum_2010_W__GLM-5.3-Flash__423eaa4705.pdf",
+      "score": "llm-exam-solving/dataset_base/scores/423eaa4705.json",
+      "rubrics": "rubric-generation/out/rubrics/ac_praktikum"
+    },
+    {
+      "sample_id": "e5ddccbef0",
+      "course": "ac",
+      "model": "GLM-5.3-Flash",
+      "variant": "coding",
+      "exam": "ac_praktikum_2017_W",
+      "pdf": "llm-exam-solving/dataset_base/pdfs/ac_praktikum_2017_W__GLM-5.3-Flash__e5ddccbef0.pdf",
+      "score": "llm-exam-solving/dataset_base/scores/e5ddccbef0.json",
+      "rubrics": "rubric-generation/out/rubrics/ac_praktikum"
+    },
+    {
+      "sample_id": "3722ed48e4",
+      "course": "ac",
+      "model": "GLM-5.3-Flash",
+      "variant": "images",
+      "exam": "ac_praktikum_2018_S",
+      "pdf": "llm-exam-solving/dataset_base/pdfs/ac_praktikum_2018_S__GLM-5.3-Flash__3722ed48e4.pdf",
+      "score": "llm-exam-solving/dataset_base/scores/3722ed48e4.json",
+      "rubrics": "rubric-generation/out/rubrics/ac_praktikum"
+    },
+    {
+      "sample_id": "2d43c08af3",
+      "course": "ac",
+      "model": "gpt-oss-120b",
+      "variant": "superbasic",
+      "exam": "ac_praktikum_2014_S",
+      "pdf": "llm-exam-solving/dataset_base/pdfs/ac_praktikum_2014_S__gpt-oss-120b__2d43c08af3.pdf",
+      "score": "llm-exam-solving/dataset_base/scores/2d43c08af3.json",
+      "rubrics": "rubric-generation/out/rubrics/ac_praktikum"
+    },
+    {
+      "sample_id": "0cd4f1efb4",
+      "course": "ac",
+      "model": "gpt-oss-120b",
+      "variant": "basic",
+      "exam": "ac_praktikum_2012_S",
+      "pdf": "llm-exam-solving/dataset_base/pdfs/ac_praktikum_2012_S__gpt-oss-120b__0cd4f1efb4.pdf",
+      "score": "llm-exam-solving/dataset_base/scores/0cd4f1efb4.json",
+      "rubrics": "rubric-generation/out/rubrics/ac_praktikum"
+    },
+    {
+      "sample_id": "a8f1e0a48f",
+      "course": "ac",
+      "model": "gpt-oss-120b",
+      "variant": "coding",
+      "exam": "ac_praktikum_2011_W",
+      "pdf": "llm-exam-solving/dataset_base/pdfs/ac_praktikum_2011_W__gpt-oss-120b__a8f1e0a48f.pdf",
+      "score": "llm-exam-solving/dataset_base/scores/a8f1e0a48f.json",
+      "rubrics": "rubric-generation/out/rubrics/ac_praktikum"
+    },
+    {
+      "sample_id": "ea75501dce",
+      "course": "ac",
+      "model": "gemma-4-31B-it",
+      "variant": "basic",
+      "exam": "ac_praktikum_2017_S",
+      "pdf": "llm-exam-solving/dataset_base/pdfs/ac_praktikum_2017_S__gemma-4-31B-it__ea75501dce.pdf",
+      "score": "llm-exam-solving/dataset_base/scores/ea75501dce.json",
+      "rubrics": "rubric-generation/out/rubrics/ac_praktikum"
+    },
+    {
+      "sample_id": "66fb484060",
+      "course": "ac",
+      "model": "gemma-4-31B-it",
+      "variant": "images",
+      "exam": "ac_praktikum_2023_W",
+      "pdf": "llm-exam-solving/dataset_base/pdfs/ac_praktikum_2023_W__gemma-4-31B-it__66fb484060.pdf",
+      "score": "llm-exam-solving/dataset_base/scores/66fb484060.json",
+      "rubrics": "rubric-generation/out/rubrics/ac_praktikum"
+    },
+    {
+      "sample_id": "926da90d98",
+      "course": "ac",
+      "model": "gemma-4-31B-it",
+      "variant": "basic",
+      "exam": "ac_praktikum_2019_S",
+      "pdf": "llm-exam-solving/dataset_base/pdfs/ac_praktikum_2019_S__gemma-4-31B-it__926da90d98.pdf",
+      "score": "llm-exam-solving/dataset_base/scores/926da90d98.json",
+      "rubrics": "rubric-generation/out/rubrics/ac_praktikum"
+    },
+    {
+      "sample_id": "f2f9c92f45",
+      "course": "ac",
+      "model": "Apertus-v1.5-70B-thinking",
+      "variant": "coding",
+      "exam": "ac_praktikum_2013_W",
+      "pdf": "llm-exam-solving/dataset_base/pdfs/ac_praktikum_2013_W__Apertus-v1.5-70B-thinking__f2f9c92f45.pdf",
+      "score": "llm-exam-solving/dataset_base/scores/f2f9c92f45.json",
+      "rubrics": "rubric-generation/out/rubrics/ac_praktikum"
+    },
+    {
+      "sample_id": "03c5e8fb46",
+      "course": "ac",
+      "model": "Apertus-v1.5-70B-thinking",
+      "variant": "images",
+      "exam": "ac_praktikum_2017_W",
+      "pdf": "llm-exam-solving/dataset_base/pdfs/ac_praktikum_2017_W__Apertus-v1.5-70B-thinking__03c5e8fb46.pdf",
+      "score": "llm-exam-solving/dataset_base/scores/03c5e8fb46.json",
+      "rubrics": "rubric-generation/out/rubrics/ac_praktikum"
+    },
+    {
+      "sample_id": "9cd777566f",
+      "course": "ac",
+      "model": "Apertus-v1.5-70B-thinking",
+      "variant": "basic",
+      "exam": "ac_praktikum_2018_S",
+      "pdf": "llm-exam-solving/dataset_base/pdfs/ac_praktikum_2018_S__Apertus-v1.5-70B-thinking__9cd777566f.pdf",
+      "score": "llm-exam-solving/dataset_base/scores/9cd777566f.json",
+      "rubrics": "rubric-generation/out/rubrics/ac_praktikum"
+    },
+    {
+      "sample_id": "fe8c273442",
+      "course": "igen",
+      "model": "Kimi-K3.1-Pro",
+      "variant": "imggen",
+      "exam": "image_gen_01_strukturformeln",
+      "pdf": "llm-exam-solving/dataset_igen/pdfs/image_gen_01_strukturformeln__Kimi-K3.1-Pro__fe8c273442.pdf",
+      "score": "llm-exam-solving/dataset_igen/scores/fe8c273442.json",
+      "rubrics": "rubric-generation/out/rubrics_visual/allg_chem_1_oc_image_gen"
+    },
+    {
+      "sample_id": "7bca62cc02",
+      "course": "igen",
+      "model": "Kimi-K3.1-Pro",
+      "variant": "noimg",
+      "exam": "image_gen_07_resonanz_aromatizitaet",
+      "pdf": "llm-exam-solving/dataset_igen/pdfs/image_gen_07_resonanz_aromatizitaet__Kimi-K3.1-Pro__7bca62cc02.pdf",
+      "score": "llm-exam-solving/dataset_igen/scores/7bca62cc02.json",
+      "rubrics": "rubric-generation/out/rubrics_visual/allg_chem_1_oc_image_gen"
+    },
+    {
+      "sample_id": "bde168d9eb",
+      "course": "igen",
+      "model": "Kimi-K3.1-Pro",
+      "variant": "chem",
+      "exam": "image_gen_02_isomere_funktionelle_gruppen",
+      "pdf": "llm-exam-solving/dataset_igen/pdfs/image_gen_02_isomere_funktionelle_gruppen__Kimi-K3.1-Pro__bde168d9eb.pdf",
+      "score": "llm-exam-solving/dataset_igen/scores/bde168d9eb.json",
+      "rubrics": "rubric-generation/out/rubrics_visual/allg_chem_1_oc_image_gen"
+    },
+    {
+      "sample_id": "2d904ad313",
+      "course": "igen",
+      "model": "Kimi-K3.1-Pro",
+      "variant": "imggen",
+      "exam": "image_gen_04_symmetrie_topizitaet",
+      "pdf": "llm-exam-solving/dataset_igen/pdfs/image_gen_04_symmetrie_topizitaet__Kimi-K3.1-Pro__2d904ad313.pdf",
+      "score": "llm-exam-solving/dataset_igen/scores/2d904ad313.json",
+      "rubrics": "rubric-generation/out/rubrics_visual/allg_chem_1_oc_image_gen"
+    },
+    {
+      "sample_id": "bd41bbd675",
+      "course": "igen",
+      "model": "GLM-5.3-Flash",
+      "variant": "chem",
+      "exam": "image_gen_01_strukturformeln",
+      "pdf": "llm-exam-solving/dataset_igen/pdfs/image_gen_01_strukturformeln__GLM-5.3-Flash__bd41bbd675.pdf",
+      "score": "llm-exam-solving/dataset_igen/scores/bd41bbd675.json",
+      "rubrics": "rubric-generation/out/rubrics_visual/allg_chem_1_oc_image_gen"
+    },
+    {
+      "sample_id": "f7c335a4c2",
+      "course": "igen",
+      "model": "GLM-5.3-Flash",
+      "variant": "noimg",
+      "exam": "image_gen_02_isomere_funktionelle_gruppen",
+      "pdf": "llm-exam-solving/dataset_igen/pdfs/image_gen_02_isomere_funktionelle_gruppen__GLM-5.3-Flash__f7c335a4c2.pdf",
+      "score": "llm-exam-solving/dataset_igen/scores/f7c335a4c2.json",
+      "rubrics": "rubric-generation/out/rubrics_visual/allg_chem_1_oc_image_gen"
+    },
+    {
+      "sample_id": "75c7759a89",
+      "course": "igen",
+      "model": "GLM-5.3-Flash",
+      "variant": "imggen",
+      "exam": "image_gen_05_konformation_offenkettig",
+      "pdf": "llm-exam-solving/dataset_igen/pdfs/image_gen_05_konformation_offenkettig__GLM-5.3-Flash__75c7759a89.pdf",
+      "score": "llm-exam-solving/dataset_igen/scores/75c7759a89.json",
+      "rubrics": "rubric-generation/out/rubrics_visual/allg_chem_1_oc_image_gen"
+    },
+    {
+      "sample_id": "4279485ee4",
+      "course": "igen",
+      "model": "GLM-5.3-Flash",
+      "variant": "noimg",
+      "exam": "image_gen_03_stereochemie",
+      "pdf": "llm-exam-solving/dataset_igen/pdfs/image_gen_03_stereochemie__GLM-5.3-Flash__4279485ee4.pdf",
+      "score": "llm-exam-solving/dataset_igen/scores/4279485ee4.json",
+      "rubrics": "rubric-generation/out/rubrics_visual/allg_chem_1_oc_image_gen"
+    },
+    {
+      "sample_id": "bb47ad0425",
+      "course": "igen",
+      "model": "Apertus-v1.5-70B-thinking",
+      "variant": "imggen",
+      "exam": "image_gen_08_mo_diagramme",
+      "pdf": "llm-exam-solving/dataset_igen/pdfs/image_gen_08_mo_diagramme__Apertus-v1.5-70B-thinking__bb47ad0425.pdf",
+      "score": "llm-exam-solving/dataset_igen/scores/bb47ad0425.json",
+      "rubrics": "rubric-generation/out/rubrics_visual/allg_chem_1_oc_image_gen"
+    },
+    {
+      "sample_id": "3598adb48c",
+      "course": "igen",
+      "model": "Apertus-v1.5-70B-thinking",
+      "variant": "noimg",
+      "exam": "image_gen_04_symmetrie_topizitaet",
+      "pdf": "llm-exam-solving/dataset_igen/pdfs/image_gen_04_symmetrie_topizitaet__Apertus-v1.5-70B-thinking__3598adb48c.pdf",
+      "score": "llm-exam-solving/dataset_igen/scores/3598adb48c.json",
+      "rubrics": "rubric-generation/out/rubrics_visual/allg_chem_1_oc_image_gen"
+    },
+    {
+      "sample_id": "bfdc829e3e",
+      "course": "igen",
+      "model": "Apertus-v1.5-70B-thinking",
+      "variant": "chem",
+      "exam": "image_gen_01_strukturformeln",
+      "pdf": "llm-exam-solving/dataset_igen/pdfs/image_gen_01_strukturformeln__Apertus-v1.5-70B-thinking__bfdc829e3e.pdf",
+      "score": "llm-exam-solving/dataset_igen/scores/bfdc829e3e.json",
+      "rubrics": "rubric-generation/out/rubrics_visual/allg_chem_1_oc_image_gen"
+    },
+    {
+      "sample_id": "8b5ba3e87c",
+      "course": "igen",
+      "model": "gemma-4-31B-it",
+      "variant": "noimg",
+      "exam": "image_gen_01_strukturformeln",
+      "pdf": "llm-exam-solving/dataset_igen/pdfs/image_gen_01_strukturformeln__gemma-4-31B-it__8b5ba3e87c.pdf",
+      "score": "llm-exam-solving/dataset_igen/scores/8b5ba3e87c.json",
+      "rubrics": "rubric-generation/out/rubrics_visual/allg_chem_1_oc_image_gen"
+    },
+    {
+      "sample_id": "45d80251ee",
+      "course": "igen",
+      "model": "gemma-4-31B-it",
+      "variant": "noimg",
+      "exam": "image_gen_05_konformation_offenkettig",
+      "pdf": "llm-exam-solving/dataset_igen/pdfs/image_gen_05_konformation_offenkettig__gemma-4-31B-it__45d80251ee.pdf",
+      "score": "llm-exam-solving/dataset_igen/scores/45d80251ee.json",
+      "rubrics": "rubric-generation/out/rubrics_visual/allg_chem_1_oc_image_gen"
+    }
+  ]
+}

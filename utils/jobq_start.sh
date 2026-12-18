@@ -9,6 +9,6 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 SLOTS=${1:-14}; shift || true
 KEYS=("$@"); [ ${#KEYS[@]} -gt 0 ] || mapfile -t KEYS < <(python3 -c 'import json, sys; print("\n".join(json.load(open(sys.argv[1]))))' "$ROOT/api_keys.json")
 for k in "${KEYS[@]}"; do
-  systemd-run --user --unit="jobq-$k" -E GEMMA_MAX_CONCURRENT="${GEMMA_MAX_CONCURRENT:-4}" -p MemoryMax=6G -p Restart=always -p RestartSec=30 \
+  systemd-run --user --unit="jobq-$k" -E GEMMA_MAX_CONCURRENT="${GEMMA_MAX_CONCURRENT:-4}" -p MemoryMax=${MEMORY_MAX:-6G} -p OOMScoreAdjust=900 -p Restart=always -p RestartSec=30 \
     "$ROOT/llm-exam-solving/.venv/bin/python" -B "$ROOT/utils/jobq.py" worker --key "$k" --slots "$SLOTS"
 done

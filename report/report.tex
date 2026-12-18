@@ -1,0 +1,460 @@
+%%
+%% This is file `sample-sigconf.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% samples.dtx  (with options: `all,proceedings,bibtex,sigconf')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from sample-sigconf.tex.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file samples.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, a s listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+%%
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+%%
+%%
+%% The first command in your LaTeX source must be the \documentclass
+%% command.
+%%
+%% For submission and review of your manuscript please change the
+%% command to \documentclass[manuscript, screen, review]{acmart}.
+%%
+%% When submitting camera ready or to TAPS, please change the command
+%% to \documentclass[sigconf]{acmart} or whichever template is required
+%% for your publication.
+%%
+%%
+\documentclass[sigconf]{acmart}
+\settopmatter{printacmref=true}
+
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+%% Rights management information.  This information is sent to you
+%% when you complete the rights form.  These commands have SAMPLE
+%% values in them; it is your responsibility as an author to replace
+%% the commands and values with those provided to you when you
+%% complete the rights form.
+\setcopyright{acmlicensed}
+\copyrightyear{2026}
+\acmYear{2018}
+% \acmDOI{XXXXXXX.XXXXXXX}
+
+%% These commands are for a PROCEEDINGS abstract or paper.
+\acmConference[263-3300-10L Data Science Lab]{}{\today}{Zurich, Switzerland}
+%%
+%%  Uncomment \acmBooktitle if the title of the proceedings is different
+%%  from ``Proceedings of ...''!
+%%
+%%\acmBooktitle{Woodstock '18: ACM Symposium on Neural Gaze Detection,
+%%  June 03--05, 2018, Woodstock, NY}
+\acmISBN{978-1-4503-XXXX-X/18/06}
+
+
+%%
+%% Submission ID.
+%% Use this when submitting an article to a sponsored event. You'll
+%% receive a unique submission ID from the organizers
+%% of the event, and this ID should be used as the parameter to this command.
+%%\acmSubmissionID{123-A56-BU3}
+
+%%
+%% For managing citations, it is recommended to use bibliography
+%% files in BibTeX format.
+%%
+%% You can then either use BibTeX with the ACM-Reference-Format style,
+%% or BibLaTeX with the acmnumeric or acmauthoryear sytles, that include
+%% support for advanced citation of software artefact from the
+%% biblatex-software package, also separately available on CTAN.
+%%
+%% Look at the sample-*-biblatex.tex files for templates showcasing
+%% the biblatex styles.
+%%
+
+%%
+%% The majority of ACM publications use numbered citations and
+%% references.  The command \citestyle{authoryear} switches to the
+%% "author year" style.
+%%
+%% If you are preparing content for an event
+%% sponsored by ACM SIGGRAPH, you must use the "author year" style of
+%% citations and references.
+%% Uncommenting
+%% the next command will enable that style.
+%%\citestyle{acmauthoryear}
+\citestyle{acmauthoryear}
+\setcitestyle{round,aysep={,}}
+
+%%
+%% end of the preamble, start of the body of the document source.
+% ---- figures are drawn at print size by make_figures.py: include them without scaling
+\graphicspath{{figures/}}
+\AtBeginDocument{\captionsetup[figure]{labelfont={bf,small},textfont={md,small}}\captionsetup[table]{labelfont={bf,small},textfont={md,small}}}  % bold only the first sentence, via \textbf
+
+\begin{document}
+
+\title[What Helps Language Models Ace Chemistry Exams?]{What Helps Language Models Ace Chemistry Exams?}
+\author{Kilian Mandon}
+\affiliation{\institution{ETH Zurich, Switzerland}\city{}\state{}\country{}}
+\author{Manuel Di Sabatino}
+\affiliation{\institution{ETH Zurich, Switzerland}\city{}\state{}\country{}}
+\author{Arnout Devos}
+\authornote{Challenge giver and academic coach.}
+\affiliation{\institution{ETH AI Center, ETH Zurich, Switzerland}\city{}\state{}\country{}}
+\repolink{https://github.com/kilianmandon/dslab}
+\renewcommand{\shortauthors}{Mandon, Di Sabatino and Devos}
+\begin{abstract}
+University chemistry exams ask students to calculate, to explain and often to draw. We test how well five open-weight language models solve such exams from ETH Zurich, and what helps them: splitting the exam into smaller calls, page images, a Python tool, drawing tools, and retrieval from past exams. Answers are graded by a language model against rubrics generated from the official solutions. On 23 practical chemistry exams, the two strongest models, Kimi K3.1 Pro and GLM-5.3-Flash, score 90 to 95\,\% in every setting, so there is little left to gain. On 9 organic chemistry exams that mostly require drawings, they score only 41 to 44\,\% without a drawing tool and 82 to 86\,\% with one. Our chemistry drawing library ocdraw scores a further 1.6 to 3.8 points, a difference that is uncertain with two runs. For Apertus, the weakest model, solving one subpart per call raises the score from 28.5 to 47.4\,\% on 11 exams, while retrieval changes it by at most 3.4 points, which we cannot distinguish from zero. All grades come from a single language model and have not been validated against human graders. Repeated gradings mostly agree, but drawing-exam answers without drawings can vary by more than 20 points.
+\end{abstract}
+
+\keywords{Large Language Models, Chemistry, Exams, Tool Use, Scientific Drawing, Retrieval-Augmented Generation, Automated Grading}
+
+\newcommand\blfootnote[1]{%
+  \begingroup
+  \renewcommand\thefootnote{}\footnote{#1}%
+  \addtocounter{footnote}{-1}%
+  \endgroup
+}
+\maketitle
+\blfootnote{Author contributions using the CRediT framework \citep{brand2015beyond}:\\
+KM: Methodology, Software, Investigation, Visualization, Writing -- Original Draft\\
+MDS: Methodology, Software, Data Curation, Formal Analysis, Writing -- Original Draft\\
+AD: Conceptualization, Methodology, Supervision, Project Administration}
+
+\section{Introduction}
+Language models answer many chemistry questions well, but most of the evidence comes from short questions with a single correct answer. A written university exam is different. Its problems have several subparts that build on each other, partial credit depends on the reasoning, and many answers are not text at all: students draw structures, Newman projections, ring conformations and orbital diagrams. A model that knows the chemistry can still fail because it cannot produce the drawing, or because its answer is too long for a single call.
+
+We therefore ask two questions. How well do open-weight models solve complete ETH Zurich chemistry exams? And which changes to the setup around a model, rather than to the model itself, improve the result?
+
+We study two sets of exams. The first has 23 practical chemistry exams with calculations, concepts and laboratory methods. The second has 9 exams that we assembled from past organic chemistry exams and in which most subparts require a drawing. We compare five models and vary how the exam is split, whether the model sees the page images, which tools it can use, and whether it receives material from past exams. Our contributions are:
+\begin{itemize}
+  \item an automated pipeline that solves exam PDFs, generates rubrics from official solutions and grades the answers, including drawings;
+  \item ocdraw, a Python library with which a model draws organic chemistry from a chemical description instead of coordinates;
+  \item a comparison of splitting, tools and retrieval over repeated runs, including an analysis of where the infrastructure rather than the model limits the score.
+\end{itemize}
+The main result is that the useful intervention depends on the bottleneck. Strong models gain about 40 points on drawing exams from a drawing tool. The weakest model gains most from smaller calls.
+
+\section{Related Work}
+\paragraph{Chemistry benchmarks.} ChemBench compares language models with human chemists on more than 2{,}700 question--answer pairs \citep{mirza2025chembench}. \citet{cui2025olympiad} evaluate multimodal models on chemistry olympiad questions that combine text and images. In these benchmarks, images are part of the input. We use whole exams with partial credit, and in our second set the model must also produce images.
+
+\paragraph{Grading with language models.} \citet{zheng2023judging} show that strong models can judge open-ended answers, but also describe biases, such as a preference for long answers and for a model's own answers. For a handwritten general chemistry exam at ETH Zurich, \citet{cvengros2026grading} find good agreement between AI and human grading on text and reaction equations, and lower reliability on numerical and graphical tasks. This matters for our drawing exams, and we return to it in the discussion.
+
+\paragraph{Splitting, tools and retrieval.} Decomposed prompting solves a complex task through simpler subtasks \citep{khot2023decomposed}, and program-aided models leave calculations to an interpreter \citep{gao2023pal}. ChemCrow gives a language model expert-designed chemistry tools \citep{bran2024chemcrow}. Our library ocdraw follows the same idea for exam drawings. Retrieval-augmented generation adds retrieved documents to the prompt \citep{lewis2020rag}. We apply it to past exams of the same course, where questions often recur in similar form.
+
+\section{Methodology}
+Our pipeline has three stages: a model solves the exam, a rubric is generated from the official solution, and a grader scores the answer against the rubric. We use \emph{problem} for a numbered exam question and \emph{subpart} for its parts, such as 1a.
+
+\subsection{Solving Exams}
+The solver receives the text extracted from the exam PDF and writes an answer, which we render as a PDF. We vary three aspects.
+
+\paragraph{Call size.} The model solves the whole exam in one call, one problem per call, or one subpart per call. For a subpart, it still sees the pages of the whole problem, as the introduction and data are often shared, followed by the text of the subpart and the instruction to answer only this one. Subparts are solved independently: the answer to 1a is not passed on to 1b. In both split settings, a second call to the same model turns each solution into a clean final answer without changing its content, and the answers are joined into one PDF. The problem and subpart boundaries are provided to the solver. They come from the rubric generator, which also sees the solutions, but contain only short generated titles, points, page numbers and subpart labels.
+
+\paragraph{Input.} The model sees only the extracted text, or additionally an image of each page.
+
+\paragraph{Tools.} Tools run the model's Python code in a sandbox without network access and return the output and any images. The model can use up to 7 tool turns per problem and can correct its code or drawing after seeing the result. The \emph{Python} tool is meant for calculations. The \emph{Matplotlib + RDKit} tool produces images with general plotting and cheminformatics packages \citep{rdkit}. The \emph{ocdraw} tool adds our own library to the same environment.
+
+\subsection{The ocdraw Library}
+With general plotting packages, a model has to place every bond and label itself. With ocdraw, it states the chemistry and the library derives the geometry. A Newman projection, for example, needs only the groups on each carbon and the dihedral angle:
+\begin{verbatim}
+od.newman(front=['Me','Me','Me'],
+          back=['Me','Me','H'],
+          dihedral=180)
+\end{verbatim}
+The library covers structural formulas, Fischer and Newman projections, chair and boat conformations, energy profiles and molecular orbital diagrams. It also returns derived facts, such as R/S labels or bond orders, which the model can use to check its drawing. It thus takes over part of the chemistry and not only the drawing. Kimi's drawing calls have a median length of 16 lines with ocdraw and 66 lines with Matplotlib and RDKit.
+
+\subsection{Rubrics and Grading}
+GLM-5.3-Flash generates a rubric for each exam from the exam and its official solution. It first lists problems, subparts and points, and then writes criteria with fixed partial-credit levels, one problem at a time. Automatic checks ensure that all points add up; they do not check the chemistry. The same model tags each subpart with the skills it requires, for example whether it needs a drawing.
+
+GLM-5.3-Flash also grades. It receives the rubric and the answer PDF as text and page images and assigns points to every criterion. For the drawing exams we use stricter rubrics: where a criterion asks for a structure or diagram, a textual description or a SMILES string earns no points, and the drawing itself is judged.
+
+\subsection{Retrieval}
+\label{sec:method-retrieval}
+We retrieve from two sources. The first consists of 12 past practical chemistry exams (2010--2015) with their official solutions. The second is a \emph{cheat sheet}, which GLM wrote from 8 of these exams (2010--2013) and from notes on mistakes Apertus had made on them. Entries that copied solutions were removed and near-duplicates merged, which left 81 short entries with rules, methods and typical mistakes.
+
+Each subpart is a separate query. We compare three retrievers:
+\begin{itemize}
+  \item \textbf{BM25} ranks by shared words \citep{robertson2009bm25} and always returns a result.
+  \item \textbf{Qwen} finds 8 candidates by embedding similarity (with Qwen3-Embedding-8B) and scores them with a reranker (Qwen3-Reranker-8B) \citep{zhang2025qwen3embedding}. Candidates with a relevance below 0.5 are dropped, so it may return nothing.
+  \item \textbf{Hybrid} lets Qwen choose the past problem and BM25 the subpart within it. We ran it only on past exams.
+\end{itemize}
+The prompt receives one solved past subpart or up to two cheat-sheet entries.
+
+\section{Experimental Setup}
+\subsection{Data}
+The \emph{practical chemistry} set contains 23 exams of the ETH Zurich course AC Praktikum from 2010 to 2023, with 77 problems and 463 subparts. The \emph{drawing} set contains 132 questions from 20 past organic chemistry exams, which we regrouped by topic into 9 exams with 330 subparts. Of these, 251 require a drawing; the other 79 can be answered in text. The exams are in German.
+
+\subsection{Models and Settings}
+\begin{table}[t]
+  \caption{\textbf{Models and the number of runs per setting.} gpt-oss cannot read images and is therefore not tested with page images or on the drawing exams.}
+  \label{tab:models}
+  \begin{tabular}{lccc}
+    \toprule
+    Model & Vision & Practical & Drawing\\
+    \midrule
+    Kimi K3.1 Pro & yes & 3 & 2\\
+    GLM-5.3-Flash & yes & 3 & 2\\
+    gpt-oss-120b & no & 3 & --\\
+    Gemma 4 31B & yes & 3 & 2\\
+    Apertus 1.5 70B & yes & 3 & 2\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Table~\ref{tab:models} lists the models, including gpt-oss \citep{openai2025gptoss} and Apertus, developed by the Swiss AI Initiative (version 1 is described by \citealp{apertus2025}). We access all of them through the Swiss AI platform. We requested high reasoning effort in every call, but in early tests only GLM appeared to respond to this setting, so the other models may have run with their default behaviour. On the practical exams we compare four settings: the whole exam in one call, one problem per call, and one problem per call with either page images or Python. On the drawing exams, models always solve one problem per call with page images, and we compare no tool, Matplotlib + RDKit, and ocdraw.
+
+\subsection{Server Limits}
+\label{sec:limits}
+The server closes connections to Gemma and Apertus after about 300 seconds, often while the model is still reasoning. We repeated cut-off Gemma calls from scratch up to two times, but not Apertus calls, as we expected a retry to hit the same limit.
+
+In the split settings, the pipeline can also \emph{continue} an unfinished answer. The model receives its own reasoning and answer so far and is asked to complete the solution, up to two times. If this fails, the problem or subpart stays unanswered. For Apertus, continuing mostly worked: with one problem per call, 52 of 231 problems needed it and 45 of them were completed; with one subpart per call, 584 of 2{,}352 needed it and 552 were completed. When the whole exam is solved in one call, there is no continuation. We then graded the answer written so far, which is empty if the model was still reasoning.
+
+Gemma additionally returned garbled text in many calls. We detect such output automatically and repeat the call up to three times.
+
+\subsection{Evaluation}
+The score of an exam is the share of points awarded. We average over exams, so that every exam counts equally, and then over runs, and report the standard deviation between runs. Differences between scores are given in percentage points.
+
+\subsection{Retrieval}
+We test retrieval on the 11 practical exams from 2016 to 2023, which neither source contains, with two runs per setting. The main experiment uses Apertus with one subpart per call, as the weakest model has the most to gain. We compare each retrieval setting with the same setup without retrieval and compute 95\,\% bootstrap intervals by resampling the 11 exams.
+
+We also used GLM to judge whether a retrieved text is useful for a subpart, given the official solution. This served two purposes. Before the experiments, GLM marked which cheat-sheet entries would help with 70 subparts from the 2010--2015 exams, and we used these judgments to choose Qwen's relevance threshold (Section~\ref{sec:method-retrieval}). The test exams played no part in this choice. After the experiments, GLM labelled what four of the retrieval settings had returned for 50 random subparts of the test exams as helpful, related, irrelevant or misleading.
+
+\section{Results}
+We evaluated the models on three tasks. On practical chemistry exams, we tested how well they solve exams with different harnesses. On image generation for organic chemistry exams, we tested how well they use different drawing tools. For retrieval augmentation, we tested how well a database of either old exam solutions or a purpose-built cheat sheet supports Apertus in practical chemistry. Finally, we tested how consistently the grader scores the same answer.
+
+\subsection{Practical Chemistry}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{ac_scores}
+  \caption{\textbf{Scores on the practical chemistry exams.} Mean over 23 exams for each model and setting. Page images and Python are added to solving per problem. Dots: the three runs; $\pm$: standard deviation over runs. Whole-exam scores of Gemma and Apertus are limited by the 300-second server limit: 49 and 53 of their 69 runs were cut off, and unfinished answers were graded as they were.}
+  \Description{Horizontal bars for five models and four settings. Kimi and GLM score 90 to 95 percent in every setting, gpt-oss 77 to 84. Gemma scores 76 per problem but about 30 for whole exams and with Python. Apertus stays between 12 and 27.}
+  \label{fig:ac-scores}
+\end{figure}
+\begin{figure}[t]
+  \centering
+  \includegraphics{tool_use_python}
+  \caption{\textbf{Use of the Python tool on the practical exams.} Share of problems by when the tool first returned output, over all runs. After silent call: the first call ran but printed nothing. Right columns: mean calls per problem with tool use, and share of calls that did not crash.}
+  \Description{Stacked bars. Kimi and GLM nearly always get output from the first call; gpt-oss does so in 42 percent of problems and after a silent call in 29 percent. Gemma and Apertus mostly do not use the tool.}
+  \label{fig:tool-python}
+\end{figure}
+
+Kimi and GLM solve the practical exams almost completely, with 90 to 95\,\% in every setting (Figure~\ref{fig:ac-scores}). gpt-oss follows with 77 to 84\,\%.
+
+\paragraph{Splitting the exam.} Solving one problem per call helps every model except Kimi, which scores about 94\,\% either way. GLM gains 2.5 points and gpt-oss 6.8. The gains of Gemma (31.3 to 76.3\,\%) and Apertus (11.6 to 27.1\,\%) are much larger, but mostly or partly reflect the server limit. Of Gemma's 69 whole-exam runs, 27 were cut off before any answer was written and scored zero. The 20 runs that finished average 70.8\,\%, compared with 79.9\,\% for the same exams solved per problem. This suggests a true gap closer to 9 than to 45 points, although the runs that finished may have been on easier exams.
+
+\paragraph{Page images.} Page images change the mean score of Kimi, GLM and Gemma by less than one point, because few questions depend on a figure. On the 16 subparts that do, Kimi improves from 80 to 95\,\% and GLM from 77 to 90\,\%. Apertus loses 9 points overall with page images.
+
+\paragraph{Python.} The Python tool does not improve any model. Kimi, GLM and gpt-oss lose 0.5 to 2.1 points and Apertus 5.6. Kimi and GLM use the tool for most problems and usually get output from the first call (Figure~\ref{fig:tool-python}), so failing code is not the reason. The calculations are apparently simple enough for these models without a tool. gpt-oss often forgets to print its result: for 66 of the 181 problems on which it used Python, the first call ran but returned nothing. Gemma drops to 26.9\,\%, but 48\,\% of its calls in this setting were garbled, so we do not interpret this score.
+
+\subsection{Image Generation}
+\label{sec:drawing}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{drawing_scores}
+  \caption{\textbf{Scores on the drawing exams.} Mean over 9 exams without a drawing tool, with Matplotlib and RDKit, and with ocdraw. Dots: the two runs; $\pm$: standard deviation over runs.}
+  \Description{Horizontal bars for four models and three tools. Kimi and GLM rise from about 42 percent without a tool to between 82 and 86 with one. Gemma falls from 21 to 3 percent and Apertus stays below 8.}
+  \label{fig:drawing-scores}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{drawing_types}
+  \caption{\textbf{Drawing exams by topic for the two strong models.} One exam per topic, mean of two runs. Topics are sorted by the score without a tool; these scores vary strongly between gradings (Section~\ref{sec:consistency}). Gemma and Apertus: Table~\ref{tab:drawing-types-weak}.}
+  \Description{Dot plot with nine topics for Kimi and GLM. Without a tool, structures from names score near zero, while thermochemistry and kinetics score about 88 percent. Tools help most where the score without a tool is lowest.}
+  \label{fig:drawing-types}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[b]{.49\columnwidth}\centering
+    \includegraphics[height=3.1cm]{kimi_generic_newman_eclipsed}\\[2pt]
+    {\small (a) Matplotlib + RDKit: 10/19 points}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{.49\columnwidth}\centering
+    \includegraphics[height=3.1cm]{kimi_ocdraw_newman_eclipsed}\\[2pt]
+    {\small (b) ocdraw: 19/19 points}
+  \end{minipage}
+  \caption{\textbf{The same eclipsed Newman projection drawn by Kimi with both tools.} In (a) the labels of front and rear groups collide; ocdraw turns the rear bonds slightly so that all groups stay readable. Points are for the whole question, which asks for more than this drawing.}
+  \Description{Two Newman projections. On the left, front and rear labels overlap. On the right, the rear bonds are rotated slightly and every label is readable.}
+  \label{fig:newman}
+\end{figure}
+
+\paragraph{Strong models need a drawing tool.} Without a tool, Kimi scores 43.8\,\% and GLM 40.9\,\% (Figure~\ref{fig:drawing-scores}). With Matplotlib and RDKit, both reach about 82\,\%. The remaining score without a tool comes from subparts that can be answered in text and from diagrams built from characters, some of which the grader accepted. On the 251 subparts that require a drawing, Kimi rises from 32 to 84\,\% and GLM from 23 to 85\,\%.
+
+The effect depends on the topic (Figure~\ref{fig:drawing-types}). Drawing structures from names goes from almost 0 to between 87 and 100\,\%. Thermochemistry and kinetics, which need few drawings, already score 87 to 89\,\% without a tool and do not consistently improve with one.
+
+\paragraph{ocdraw adds a smaller gain.} Compared with Matplotlib and RDKit, ocdraw adds 3.8 points for Kimi and 1.6 for GLM. With only two runs, differences of this size are uncertain, and they are not uniform: Kimi gains 15 points on symmetry and 11 on orbital diagrams, while GLM loses 14 on ring conformations.
+
+Individual questions show where the library helps. In Figure~\ref{fig:newman}, the labels of an eclipsed Newman projection collide in Kimi's own code but stay readable with ocdraw. In a question on double Newman projections, Kimi spent all its tool turns calculating coordinates with the general tool and scored 0 of 12 points in both runs. With ocdraw it scored 10 and 12. In other cases both tools earn the same points although the ocdraw figure is clearer (Figures~\ref{fig:newman-series} and~\ref{fig:mo} in the appendix).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{tool_use_drawing}
+  \caption{\textbf{Use of the drawing tools on the drawing exams.} Share of problems by when the tool first returned an image, over all runs, whether or not the drawing was right. Right columns: mean calls per problem with tool use, and share of calls that returned an image.}
+  \Description{Stacked bars for two tools. Kimi and GLM get an image for most problems. Gemma rarely does. Apertus gets an image for 6 percent of problems with Matplotlib and RDKit and for 37 percent with ocdraw.}
+  \label{fig:tool-drawing}
+\end{figure}
+
+\paragraph{Weaker models do not benefit.} Apertus stays below 8\,\%. ocdraw does help it to produce something: it obtains an image for 37\,\% of the problems, compared with 6\,\% with Matplotlib and RDKit (Figure~\ref{fig:tool-drawing}). Most of these drawings earn few points. Gemma falls from 20.9\,\% without a tool to 9.8 and 3.0\,\% with one. It often skips the tools, and 30\,\% of its calls with Matplotlib and RDKit and 76\,\% with ocdraw were garbled, compared with 16\,\% without a tool. These scores therefore say little about its chemistry.
+
+\subsection{Retrieval-Augmented Generation}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{retrieval}
+  \caption{\textbf{Retrieval with Apertus on 11 practical chemistry exams.} Left: mean score, dots are the two runs. Right: change against solving per subpart without retrieval, with 95\,\% bootstrap intervals over exams. All retrieval settings solve per subpart.}
+  \Description{Bars and intervals. Solving per subpart raises the score from 28.5 to 47.4 percent. The five retrieval settings change it by between minus 0.5 and plus 3.4 points, and every interval includes zero.}
+  \label{fig:retrieval}
+\end{figure}
+
+\paragraph{Smaller calls help more than retrieval.} Moving from one problem to one subpart per call raises Apertus from 28.5 to 47.4\,\% without any retrieval (Figure~\ref{fig:retrieval}). This is the largest gain we found for this model. In a single run, Gemma also improved, from 77 to 88\,\%.
+
+Retrieval adds little on top. The best setting, BM25 on past exams, gains 3.4 points with a 95\,\% interval from $-0.6$ to $7.9$. The cheat sheet gains 2.8 points with Qwen and 2.1 with BM25. All five intervals include zero, so the data are compatible with a gain of a few points as well as with none. Two identical runs can differ by about 10 points on a single exam, and 11 exams with two runs are too few to resolve such small effects. For Kimi and GLM, which we tested with one problem per call, retrieval changed the score by $-0.2$ to $+1.4$ points.
+
+\paragraph{Are the retrieved texts useful?} The scores do not show why retrieval adds so little. One possible reason is that the retrieved texts do not fit the question. We therefore look at GLM's labels, which rate the texts themselves and not Apertus's answers (Figure~\ref{fig:relevance} in the appendix). About half of the texts were labelled helpful. Qwen returned almost no irrelevant past questions (2 of 50, compared with 10 for BM25), but many were only related: the right topic, but not the right task.
+
+We then checked whether the labels match the change in score on the same subparts, compared with no retrieval. On average, scores rose by 7.1 points where the text was labelled helpful and fell by 4.0 where it was only related. However, they also rose by 3.6 points where it was irrelevant, although this group has only 21 cases. The labels thus predict the benefit only roughly, also because scores of single subparts vary strongly between runs.
+
+\paragraph{Comparing answers directly.} Small improvements may not show up in rubric points. In a separate test, GLM therefore compared pairs of Apertus's answers, one written with the cheat sheet and one without, and chose the better one without knowing which was which. We used 30 subparts from the 2014 and 2015 exams for which Qwen had found an entry, with three pairs each. GLM preferred the answer with the cheat sheet in 45 of 90 pairs and the one without in 21; 24 were ties. This suggests that good entries can help, but the test leaves out subparts without a match, and we did not include irrelevant entries as a control.
+
+\subsection{Grader Consistency}
+\label{sec:consistency}
+To see how much the grading itself varies, we graded 28 finished answers three more times with identical requests. The answers were drawn at random for each model and cover 15 practical and 13 drawing exams. Two gradings of the same answer agreed on about 9 of 10 rubric criteria, and the three scores of an answer typically lay within 3 points of each other (Table~\ref{tab:consistency}).
+
+\begin{table}[t]
+  \caption{\textbf{Agreement of repeated gradings of the same answer.} Three gradings per answer. Agreement: share of criteria on which two gradings award the same points. Range: highest minus lowest score of an answer, in points.}
+  \label{tab:consistency}
+  \begin{tabular}{lcccc}
+    \toprule
+    & & & \multicolumn{2}{c}{Range}\\
+    \cmidrule(l){4-5}
+    Exams & Answers & Agreement & Median & Largest\\
+    \midrule
+    Practical & 15 & 92.2\,\% & 2.5 & 6.6\\
+    Drawing & 13 & 89.7\,\% & 2.6 & 42.2\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+On the practical exams, no answer varied by more than 7 points. On the drawing exams, three of the 13 answers varied by 30 to 42 points. In each of them, the answer gave many structures only in words or as diagrams built from characters. The rubric awards no points for these, but the grader did not always apply this rule: one grading rejected them as ``not an actual drawing'', while another accepted the same content. As the decision usually held for a large part of the exam, the whole score shifted.
+
+We therefore graded all 108 drawing-exam answers of Kimi and GLM twice more; for one answer, both new gradings failed. With a drawing tool, the scores were stable: the standard deviation between gradings of an answer was 2 to 6 points. Without a tool, it was 15 points for Kimi and 24 for GLM, and 16 of the 36 answers varied by more than 20 points. One GLM exam on structures from names scored 0, 0 and 99\,\%. The deviations largely cancel in the means. With the median of the three gradings, the scores without a tool are 40.0\,\% for Kimi and 40.4\,\% for GLM, and ocdraw adds 4.3 and 2.2 points over Matplotlib and RDKit, compared with 3.8 and 1.6 with a single grading. The conclusions of Section~\ref{sec:drawing} therefore hold, but scores of single drawing exams without a tool, as in Figure~\ref{fig:drawing-types}, are unreliable.
+
+\section{Discussion}
+
+\paragraph{The bottleneck decides what helps.} No single change helped every model. On the practical exams, Kimi and GLM are close to the maximum, and neither images nor Python could add much. On the drawing exams, the same models knew much of the required chemistry but could not express it, and a tool roughly doubled their score. Apertus had the opposite problem: ocdraw got it to draw more often, but the drawings were mostly wrong. Tools let a model show what it knows; they rarely replace missing knowledge.
+
+\paragraph{General or specialised tools.} Most of the gain came from being able to draw at all. ocdraw shortened the code and made difficult views possible, but added only a few points on average. It also blurs what is measured, because the library computes part of the chemistry. For example, a single correct call yields the complete set of benzene orbitals.
+
+\paragraph{Infrastructure affects scores.} A time limit on the server and garbled output account for a large part of the differences we measured for Gemma and Apertus. Without checking the logs, we would have concluded that Gemma cannot solve whole exams. Smaller calls also finish in time more often, so the gain of Apertus from splitting combines easier tasks with fewer cut-offs. Our experiments do not separate the two.
+
+\paragraph{Reliability of the grades.} All scores depend on one grader, GLM-5.3-Flash, which we have not compared with human graders. Graded repeatedly, it mostly agrees with itself, but on the drawing exams it applies the rule against text-only answers inconsistently (Section~\ref{sec:consistency}). This mainly affects answers without a drawing tool, which consist of such text. It also wrote the rubrics and graded its own exam answers, which may favour GLM. We found at least one clear error: Apertus received full points for an orbital diagram of open-chain hexatriene where benzene was asked for. Rubric wording matters as well. On 99 drawing-exam answers from an earlier run, graded with both versions, the stricter rubrics lowered Kimi's score without a tool from 88 to 44\,\%, but its score with ocdraw only from 92 to 86\,\%. Without the requirement of an actual drawing, the benefit of the tools would have been almost invisible. Large differences, such as the effect of drawing tools, are unlikely to be caused by grading noise alone. Differences of a few points should be read with caution.
+
+\paragraph{Further limitations.} We have only two or three runs per setting. The exams come from two courses at one university, and we do not know whether some of them were in the models' training data. The problem boundaries were given. In earlier runs, in which the models had to find them, GLM produced a usable split in 66 of 66 cases, but Apertus in only 10 of 88. Splitting would therefore help Apertus less if it had to do this step itself.
+
+\section{Conclusion and Future Work}
+We evaluated five open-weight models on complete chemistry exams with partial credit. The strongest models solve practical chemistry exams with over 90\,\% of the points and need little support. On exams that require drawings, they depend on a tool: Matplotlib and RDKit raise their scores by about 40 points, and our library ocdraw by a few more. For Apertus, solving one subpart at a time helped most, while retrieval from past exams or a cheat sheet had no measurable effect.
+
+The most important next step is to validate the grader. Chemistry instructors should grade a sample of answers, especially drawings. The requirement of an actual drawing should be made harder to overlook in the rubrics, and each answer could be graded several times and the median score used. Running Gemma and Apertus without the time limit would show how much of the benefit of splitting remains. Solving per subpart should be tested on the drawing exams, and retrieval on more exams and runs, so that effects of two to three points become visible. Finally, a retriever that distinguishes the same task from the same topic may avoid the merely related examples that did not seem to help.
+
+\begin{acks}
+We thank Arnout Devos for his supervision and guidance throughout the project, and the Swiss AI Initiative for access to the models through its inference platform.
+
+\paragraph{Use of AI tools.} We used Claude (Anthropic) to help write code, analyse results, create figures and draft the text of this report. The authors are responsible for its content.
+\end{acks}
+
+\bibliographystyle{plainnat}
+\bibliography{bibliography}
+
+\section*{Appendices}
+\appendix
+\raggedbottom  % no stretched gaps between figures
+
+\section{Drawing Exams: Weaker Models}
+
+\begin{table}[H]
+  \caption{\textbf{Drawing exams by topic for Gemma and Apertus.} Mean score in \% over two runs, one exam per topic, same order as in Figure~\ref{fig:drawing-types}. None: no drawing tool; M+R: Matplotlib + RDKit.}
+  \label{tab:drawing-types-weak}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    & \multicolumn{3}{c}{Gemma} & \multicolumn{3}{c}{Apertus}\\
+    \cmidrule(lr){2-4}\cmidrule(l){5-7}
+    Topic & None & M+R & ocdraw & None & M+R & ocdraw\\
+    \midrule
+    Structures from names & 0 & 0 & 0 & 0 & 1 & 2\\
+    Ring conformations & 5 & 3 & 0 & 0 & 1 & 2\\
+    Resonance, aromaticity & 11 & 6 & 1 & 3 & 6 & 7\\
+    MO diagrams & 15 & 10 & 6 & 8 & 13 & 19\\
+    Open-chain conformations & 17 & 3 & 5 & 3 & 3 & 12\\
+    Symmetry, topicity & 6 & 1 & 0 & 2 & 3 & 3\\
+    Stereochemistry & 39 & 14 & 1 & 3 & 5 & 7\\
+    Isomers, functional groups & 52 & 24 & 7 & 6 & 12 & 7\\
+    Thermochemistry, kinetics & 42 & 26 & 7 & 10 & 9 & 11\\
+    \midrule
+    Mean & 20.9 & 9.8 & 3.0 & 3.9 & 5.8 & 7.8\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Relevance of Retrieved Material}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics{relevance}
+  \caption{\textbf{Relevance of the retrieved material for 50 random subparts.} The labels are from GLM, which saw the subpart, its official solution and the retrieved text.}
+  \Description{Stacked bars of counts out of 50. Helpful: 25 and 21 for past exams with BM25 and Qwen, 27 and 30 for the cheat sheet. BM25 returns 10 to 12 irrelevant results; Qwen returns nothing for 8 and 14 subparts.}
+  \label{fig:relevance}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=.66\textwidth]{ex_newman_generic_eclipsed}\\[2pt]
+  {\small (a) Matplotlib + RDKit}\\[8pt]
+  \includegraphics[width=.66\textwidth]{ex_newman_ocdraw_eclipsed}\\[2pt]
+  {\small (b) ocdraw}
+  \caption{\textbf{Eclipsed Newman projections of one question drawn by Kimi with both tools.} Excerpt: the question asks for six projections, and the three staggered ones look alike with both tools. Both answers received 7 of 7 points, although the rear bonds are hidden in (a): the rubric checks whether the required content is present, not how clearly it is drawn.}
+  \Description{Two rows of three Newman projections. In the upper row, the rear bonds disappear behind the front bonds; in the lower row, they are turned slightly and stay visible.}
+  \label{fig:newman-series}
+\end{figure*}
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[b]{.5\textwidth}\centering
+    \includegraphics[width=\linewidth]{ex_mo_generic_crop}\\[2pt]
+    {\small (a) Matplotlib + RDKit}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{.48\textwidth}\centering
+    \includegraphics[width=\linewidth]{ex_mo_ocdraw_crop}\\[2pt]
+    {\small (b) ocdraw}
+  \end{minipage}
+  \caption{\textbf{$\pi$ orbitals of hexatriene drawn by Kimi with both tools.} Both answers received 14 of 15 points. ocdraw also scales each lobe by its H\"uckel coefficient. The title of (a) is cropped.}
+  \Description{Two orbital diagrams with six levels each. On the left all lobes have the same size; on the right their size follows the coefficients.}
+  \label{fig:mo}
+\end{figure*}
+
+\end{document}

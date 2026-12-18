@@ -20,6 +20,8 @@ llm-exam-solving/run_baselines.py (COURSES, DEFAULT_MODELS, ONLY_VARIANTS). Job 
   solve:<prefix>_r<r>_<variant>/<model>/<exam>     (= the output folder under llm-exam-solving/out/)
   score:<course>:<r>:<exam>
   report:<course>
+  regrade:<tag>:r<k>:<part>                        grader consistency: already graded answers, graded again
+                                                   (added by utils/grader_consistency.py, not by plan)
 
 Keys: a worker re-executes itself with SWISSAI_RESEARCH_API_KEY set, so utils/apikey_ctl.py sees
 it. `apikey_ctl.py stop NAME` writes the pause flag and kills the worker and its scoring
@@ -54,7 +56,8 @@ TUNING = f'{ROOT}/jobq_tuning.json'                   # optional, re-read by the
 
 
 def tuning():
-    t = {'max_score_jobs': MAX_SCORE_JOBS, 'max_score_jobs_idle': 6, 'score_workers': 2}
+    t = {'max_score_jobs': MAX_SCORE_JOBS, 'max_score_jobs_idle': 6, 'score_workers': 2,
+         'max_regrade_jobs': 1, 'regrade_workers': 14}   # parallel calls within one regrade job
     try:
         t.update(json.load(open(TUNING)))
     except (OSError, ValueError):
@@ -259,10 +262,10 @@ def reclaim(con):
             log(f'reclaimed {j["name"]} (worker {j["pid"]} gone)')
 
 
-def claim(con, key, allow_score):
+def claim(con, key, allow_score, allow_regrade=False):
     con.execute('BEGIN IMMEDIATE')
     try:
-        kinds = ('"solve", "score"' if allow_score else '"solve"')
+        kinds = '"solve"' + (', "score"' if allow_score else '') + (', "regrade"' if allow_regrade else '')
         j = con.execute(f'SELECT * FROM jobs WHERE state = "pending" AND kind IN ({kinds}) '
                         'ORDER BY prio, id LIMIT 1').fetchone()
         if j is None:
@@ -290,21 +293,34 @@ class Worker:
         self.key, self.slots = key, slots
         self.lock = threading.Lock()
         self.scoring = 0
+        self.regrading = 0
         sys.path.insert(0, SOLVER_DIR)
         os.chdir(SOLVER_DIR)
         from dotenv import load_dotenv
-        import openai
-        from streaming_client import StreamingClient
         load_dotenv()
-        self.rb = baseline_defs()
-        self.client = StreamingClient(openai.Client(api_key=os.environ['SWISSAI_RESEARCH_API_KEY'],
-                                                    base_url='https://api.swissai.svc.cscs.ch/v1', max_retries=0))
+        self.client = None
+
+    def load_solver(self):
+        """Solver libraries need ~100 MB; loaded with the first solve job only."""
+        with self.lock:
+            if self.client is not None:
+                return
+            import openai
+            from streaming_client import StreamingClient
+            self.rb = baseline_defs()
+            self.client = self.make_client(openai, StreamingClient)
+
+    @staticmethod
+    def make_client(openai, StreamingClient):
+        return StreamingClient(openai.Client(api_key=os.environ['SWISSAI_RESEARCH_API_KEY'],
+                                             base_url='https://api.swissai.svc.cscs.ch/v1', max_retries=0))
 
     def log(self, msg):
         log(msg, f'worker_{self.key}')
 
     # -- solve: one exam run, same logic as exam_solving.solve_all, then collect into the dataset
     def solve(self, job):
+        self.load_solver()
         import copy
         import dataclasses
         from pathlib import Path
@@ -387,6 +403,24 @@ class Worker:
             raise Incomplete(f'scoring incomplete after {SCORE_ATTEMPTS} attempts')
         return None
 
+    # -- regrade: bundles prepared by utils/grader_consistency.py, one answer each; finished grades are kept
+    def regrade(self, job):
+        s = json.loads(job['spec'])
+        runs = f'{ROOT}/command_line_scoring/{s["runs"]}'
+        lg = open(f'{LOGDIR}/{job["name"].replace(":", "_")}.log', 'a')
+        env = dict(os.environ)
+        if s.get('dpi'):
+            env['SWISSAI_PDF_DPI'] = str(s['dpi'])
+        for attempt in range(SCORE_ATTEMPTS):
+            if attempt:
+                time.sleep(30 * attempt)
+            rc = subprocess.run([PY, 'utils/score_all_threads.py', '--runs', runs, '--model', SCORING_MODEL,
+                                 '--no-compile', '--exams', *s['answers'], '--exam-workers', str(tuning()['regrade_workers']), '--workers', '1'],
+                                cwd=ROOT, env=env, stdout=lg, stderr=lg).returncode
+            if rc == 0:
+                return None
+        raise Incomplete(f'regrading incomplete after {SCORE_ATTEMPTS} attempts')
+
     def report(self, job):
         course = json.loads(job['spec'])['course']
         data, rubr, prefix = COURSE[course]
@@ -429,12 +463,20 @@ class Worker:
             limit = t['max_score_jobs'] if solving_left else t['max_score_jobs_idle']
             with self.lock:
                 allow_score = self.scoring < limit
+                allow_regrade = self.regrading < t['max_regrade_jobs']
+                if allow_regrade:
+                    self.regrading += 1           # reserved here so two slots cannot both claim one
+            job = None
             try:
-                job = claim(con, self.key, allow_score)
+                job = claim(con, self.key, allow_score, allow_regrade)
             except sqlite3.OperationalError as e:
                 self.log(f'slot {i}: claim failed ({e}), retrying')
                 time.sleep(5)
                 continue
+            finally:
+                if allow_regrade and (job is None or job['kind'] != 'regrade'):
+                    with self.lock:
+                        self.regrading -= 1
             if job is None:
                 time.sleep(20)
                 continue
@@ -467,6 +509,9 @@ class Worker:
                 if job['kind'] == 'score':
                     with self.lock:
                         self.scoring -= 1
+                elif job['kind'] == 'regrade':
+                    with self.lock:
+                        self.regrading -= 1
 
     def run(self):
         self.log(f'worker start: key {self.key}, {self.slots} slots, pid {os.getpid()}')

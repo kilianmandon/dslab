@@ -1,0 +1,124 @@
+{
+ "coding/kimi": {
+  "tasks": 231,
+  "used": 197,
+  "first": 194,
+  "silent": 0,
+  "crashed": 2,
+  "never": 1,
+  "calls": 220,
+  "good": 215
+ },
+ "coding/glm": {
+  "tasks": 231,
+  "used": 203,
+  "first": 200,
+  "silent": 0,
+  "crashed": 3,
+  "never": 0,
+  "calls": 301,
+  "good": 287
+ },
+ "coding/gptoss": {
+  "tasks": 231,
+  "used": 181,
+  "first": 97,
+  "silent": 66,
+  "crashed": 16,
+  "never": 2,
+  "calls": 788,
+  "good": 721
+ },
+ "coding/gemma": {
+  "tasks": 231,
+  "used": 32,
+  "first": 12,
+  "silent": 0,
+  "crashed": 1,
+  "never": 19,
+  "calls": 44,
+  "good": 17
+ },
+ "coding/apertus": {
+  "tasks": 231,
+  "used": 69,
+  "first": 50,
+  "silent": 0,
+  "crashed": 15,
+  "never": 4,
+  "calls": 213,
+  "good": 129
+ },
+ "imggen/kimi": {
+  "tasks": 263,
+  "used": 207,
+  "first": 131,
+  "later": 58,
+  "never": 18,
+  "calls": 527,
+  "good": 288
+ },
+ "imggen/glm": {
+  "tasks": 264,
+  "used": 261,
+  "first": 209,
+  "later": 51,
+  "never": 1,
+  "calls": 600,
+  "good": 475
+ },
+ "imggen/gemma": {
+  "tasks": 264,
+  "used": 78,
+  "first": 3,
+  "later": 4,
+  "never": 71,
+  "calls": 165,
+  "good": 7
+ },
+ "imggen/apertus": {
+  "tasks": 264,
+  "used": 57,
+  "first": 4,
+  "later": 13,
+  "never": 40,
+  "calls": 163,
+  "good": 24
+ },
+ "chem/kimi": {
+  "tasks": 264,
+  "used": 244,
+  "first": 168,
+  "later": 67,
+  "never": 9,
+  "calls": 752,
+  "good": 479
+ },
+ "chem/glm": {
+  "tasks": 264,
+  "used": 264,
+  "first": 166,
+  "later": 89,
+  "never": 9,
+  "calls": 1154,
+  "good": 730
+ },
+ "chem/gemma": {
+  "tasks": 264,
+  "used": 81,
+  "first": 20,
+  "later": 7,
+  "never": 54,
+  "calls": 112,
+  "good": 29
+ },
+ "chem/apertus": {
+  "tasks": 264,
+  "used": 150,
+  "first": 51,
+  "later": 47,
+  "never": 52,
+  "calls": 597,
+  "good": 168
+ }
+}
